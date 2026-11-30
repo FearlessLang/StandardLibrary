@@ -334,7 +334,7 @@ final class Stage extends MouseAdapter{
     still = 0;
     var w= workArea();
     var c= Desk.bounds(f);
-    var e= Desk.extents(f);
+    var e= f.isUndecorated() ? new Insets(0, 0, 0, 0) : Desk.extents(f);//KWin gives an undecorated window no _NET_FRAME_EXTENTS
     var b= new Rectangle(c.x-e.left, c.y-e.top, c.width+e.left+e.right, c.height+e.top+e.bottom);
     int vw= Math.min(screen.width/3, b.width);
     int vh= Math.min(screen.height/3, b.height);

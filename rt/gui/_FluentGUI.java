@@ -118,7 +118,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     if (SwingUtilities.isEventDispatchThread()){
       throw new IllegalStateException("FluentGUI.run must not be called from the EDT");
     }
-    Desk.nonReparentingOnSway();
+    Desk.nonReparenting();
     var done= new CompletableFuture<Void>();
     var fb= new _Frame(done, this);
     try{
