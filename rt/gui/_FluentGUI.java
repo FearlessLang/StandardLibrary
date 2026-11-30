@@ -7,22 +7,27 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.nio.ByteOrder;
 import java.util.Arrays;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 import javax.swing.SwingUtilities;
 
 import io.github.humbleui.skija.Bitmap;
 import io.github.humbleui.skija.ColorAlphaType;
 import io.github.humbleui.skija.ColorType;
+import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.ImageInfo;
 
 public final class _FluentGUI implements CapGui$2s$0, Cloneable{
-  static final LinkedHashMap<Object,String> preloaded= new LinkedHashMap<>(Map.of(IconsFearless$9kw$0.instance, "base.IconsFearless"));
+  static final List<String> desktops= Stream.of(Objects.requireNonNullElse(System.getenv("XDG_CURRENT_DESKTOP"), "").split(":")).map(d -> d.toLowerCase(Locale.ROOT)).toList();
+  static final boolean gnome= desktops.contains("gnome");
+  static final boolean iconSlots= gnome || desktops.contains("cosmic");
+  static String mainName= "Fearless";
+  static Object defaultIcon= IconsFearless$9kw$0.instance;
   String name= "Fearless App";
-  Object icon;
   enum Start{ window, maximised, undecorated, fullScreen }
   Start start= Start.window;
   double initialArea= 0.3;
@@ -30,9 +35,6 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   int opacityFloor= 255;
   String closeKey= "ESCAPE";
   String fullScreenKey= "CONTROL+SHIFT+F";
-  BufferedImage awtIcon;
-  String iconName;
-  String iconPath;
 
   private _FluentGUI set(Consumer<_FluentGUI> r){
     var res= copy();
@@ -83,13 +85,6 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     var t= Character.getType(c);
     return Character.isSpaceChar(c) || t == Character.FORMAT || t == Character.CONTROL;
   }
-  @Override public Object mut$icon$1(Object i){
-    if (preloaded.containsKey(i)){ return set(g -> g.icon = i); }
-    var path= AssetBytesRead.str(((ImageFile$lk$0) i).imm$path$0());
-    throw Util.detErr("CapGui.icon is given the image \""+path+"\",\nbut the main running this CapGui preloads only the icons "+String.join(", ", preloaded.values())+".\n"
-      +"A window shows only an icon its main preloads: the I of each Shortcut[I], OpenWith[I] and PreLoadIcon[I] of the main, and base.IconsFearless.\n"
-      +"Add PreLoadIcon[I] to the main, with I the icon type of \""+path+"\".");
-  }
   @Override public Object mut$startAsWindow$1(Object f){ return start(f, Start.window, "CapGui.startAsWindow"); }
   @Override public Object mut$startMaximised$0(){ return set(g -> g.start = Start.maximised); }
   @Override public Object mut$startUndecorated$1(Object f){ return start(f, Start.undecorated, "CapGui.startUndecorated"); }
@@ -124,13 +119,8 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
       throw new IllegalStateException("FluentGUI.run must not be called from the EDT");
     }
     Desk.nonReparentingOnSway();
-    var shown= icon != null ? icon : preloaded.firstEntry().getKey();
-    var g= copy();
-    g.iconName = preloaded.get(shown);
-    g.iconPath = AssetBytesRead.str(((ImageFile$lk$0) shown).imm$path$0()).substring("fear:/".length());
-    g.awtIcon = awtIcon(shown);
     var done= new CompletableFuture<Void>();
-    var fb= new _Frame(done, g);
+    var fb= new _Frame(done, this);
     try{
       f.mut$accept$1(fb);
       fb.changeOnEdt(fb::start);
@@ -140,13 +130,17 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     catch (Throwable e){ throw Util.asFearlessError(e); }
     return Void$o$0.instance;
   }
-  public static void preload(Object... namesAndIcons){
-    preloaded.clear();
-    for (int i= 0; i < namesAndIcons.length; i += 2){ preloaded.put(namesAndIcons[i+1], (String) namesAndIcons[i]); }
+  public static void startMain(String name, Object icon){
+    mainName = name.substring(name.lastIndexOf('.')+1);
+    defaultIcon = icon;
+    if (gnome){ IconSlots.refill(); }
   }
-  static BufferedImage awtIcon(Object i){
-    var subject= "Resource with path "+AssetBytesRead.str(((ImageFile$lk$0) i).imm$path$0()).substring("fear:".length());
-    try (var image= AssetImageRead.decode(subject, iconBytes(i), -1L); var bm= new Bitmap()){
+  static String defaultIconPath(){ return AssetBytesRead.str(((ImageFile$lk$0) defaultIcon).imm$path$0()).substring("fear:/".length()); }
+  static BufferedImage defaultAwtIcon(){
+    try (var image= AssetImageRead.decode("Resource with path /"+defaultIconPath(), iconBytes(defaultIcon), -1L)){ return awtIcon(image); }
+  }
+  static BufferedImage awtIcon(Image image){
+    try (var bm= new Bitmap()){
       bm.allocPixels(new ImageInfo(image.getWidth(), image.getHeight(), ColorType.BGRA_8888, ColorAlphaType.PREMUL));
       image.readPixels(bm);
       var res= new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB_PRE);

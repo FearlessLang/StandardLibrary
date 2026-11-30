@@ -10,6 +10,7 @@ import java.awt.GraphicsEnvironment;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Taskbar;
 import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.desktop.QuitEvent;
@@ -24,6 +25,7 @@ import java.awt.event.MouseWheelEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
+import javax.swing.Timer;
 import javax.swing.WindowConstants;
 
 import io.github.humbleui.skija.Canvas;
@@ -76,10 +78,12 @@ final class Stage extends MouseAdapter{
   Frame watched;
   int still;
   boolean settled;
+  IconSlots.Slot slot;
 
   Stage(_Frame owner){
     this.owner= owner;
     this.gui= owner.gui;
+    if (_FluentGUI.iconSlots){ slot = IconSlots.take(owner.icon); reassert(); }
     owner.surface.addMouseListener(this);
     owner.surface.addMouseMotionListener(this);
     owner.surface.addMouseWheelListener(this);
@@ -116,7 +120,7 @@ final class Stage extends MouseAdapter{
     frame.setUndecorated(undecorated);
     frame.setBackground(java.awt.Color.black);
     frame.setContentPane(owner.surface);
-    frame.setIconImage(gui.awtIcon);
+    frame.setIconImage(owner.icon);
     frame.setTitle(owner.windowTitle());
     frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     var l= new WindowAdapter(){
@@ -130,8 +134,35 @@ final class Stage extends MouseAdapter{
     new DropTarget(frame, DnDConstants.ACTION_COPY, new DropTargetAdapter(){
       @Override public void drop(DropTargetDropEvent e){ GuiRun.dropped(e); }
     });
-    Desk.identify(frame, gui.iconName, gui.iconPath, gui.name);
+    Desk.identify(frame, gui.name);
+    if (Desk.mac){ Taskbar.getTaskbar().setIconImage(owner.icon); }
+    if (slot != null){ frame.addNotify(); Desk.windowClass(frame, slot.windowClass()); }
     return frame;
+  }
+  void icon(){
+    if (Desk.mac){ Taskbar.getTaskbar().setIconImage(owner.icon); }
+    if (slot != null){
+      IconSlots.retire(slot);
+      slot = IconSlots.take(owner.icon);
+      Desk.windowClass(f, slot.windowClass());
+      reassert();
+    }
+    f.setIconImage(owner.icon);
+  }
+  private void reassert(){
+    if (!_FluentGUI.gnome){ return; }
+    var s= slot;
+    for (var at : new long[]{ 10_000, 30_000 }){
+      var t= new Timer((int)Math.max(0, s.registered()+at-System.currentTimeMillis()), _ -> { if (slot == s){ Desk.windowClass(f, s.windowClass()); } });
+      t.setRepeats(false);
+      t.start();
+    }
+  }
+  void close(){
+    f.dispose();
+    if (slot == null){ return; }
+    IconSlots.retire(slot);
+    slot = null;
   }
   private void quit(QuitEvent e, QuitResponse r){
     r.cancelQuit();

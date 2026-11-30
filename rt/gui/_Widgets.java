@@ -755,6 +755,7 @@ final class _Frame implements Frame$1c$0{
   private long modelPeriodNs;
   private ArrayList<MF$7$1> modelTickActions= new ArrayList<>();// live, EDT confined
   float opacity= 1f;
+  java.awt.image.BufferedImage icon= _FluentGUI.defaultAwtIcon();
   private String title= "";
   int canvasW= 1000;
   int canvasH= 1000;
@@ -1047,6 +1048,17 @@ final class _Frame implements Frame$1c$0{
     return onEdt(() -> {
       opacity = v / 255f;
       if (started){ stage.opacity(); }
+    });
+  }
+  @Override public Object mut$icon$1(Object i){
+    var image= ((Image$1c$0Instance) i).image;
+    int w= image.getWidth();
+    int h= image.getHeight();
+    if (w != h || w < 64 || w > 1024){ throw Util.detErr("Frame.icon is given an image of " + w + "x" + h + " pixels: the icon of a window is a square image with a side from 64 to 1024 pixels. Image.scale gives an image of another size"); }
+    var awt= _FluentGUI.awtIcon(image);
+    return onEdt(() -> {
+      icon = awt;
+      if (started){ stage.icon(); }
     });
   }
   private void requireOpen(){ if (guiRun.completed()){ throw Util.detErr("This Frame is closed: the CapGui.run that showed it has returned, so changing it would have no effect"); } }
