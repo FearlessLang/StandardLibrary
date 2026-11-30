@@ -272,7 +272,6 @@ RevokableGui: { #(r: mut Revocation, u: mut CapGui): mut CapGui -> {'s
   .screenWidth -> Block#(r#, u.screenWidth);
   .screenHeight -> Block#(r#, u.screenHeight);
   .uName n -> Block#(r#, RevokableGui#(r, u.uName n));
-  .icon i -> Block#(r#, RevokableGui#(r, u.icon i));
   .startAsWindow a -> Block#(r#, RevokableGui#(r, u.startAsWindow a));
   .startMaximised -> Block#(r#, RevokableGui#(r, u.startMaximised));
   .startUndecorated a -> Block#(r#, RevokableGui#(r, u.startUndecorated a));

@@ -356,6 +356,10 @@ Frame:_Styled[Frame]{ .self->this;
   mut .virtualHeight: HeightNat;
   mut .bands(Color): mut Frame;
   mut .opacity(Alpha): mut Frame;
+  ///The icon that the desk shows for the window, where the desk shows one.
+  ///A window opens with the icon of the first `Shortcut[_]` or `Shortcut[_,_]` of the running main, or with `IconsFearless` when the main has none.
+  ///The image is square, with a side from 64 to 1024 pixels.
+  mut .icon(Image): mut Frame;
   mut .onResize(mut Consumer[ResizeRequest]): mut Frame;
   mut .onClose(mut MF[Void]): mut Frame;
   mut .close: Void;
@@ -431,7 +435,6 @@ CapGui: ToIso[CapGui], WidenTo[CapGui]{
   mut .screenHeight: HeightNat;
   mut .name(s: Str): mut CapGui -> this.uName(s.u);
   mut .uName(UStr): mut CapGui;
-  mut .icon(ImageFile): mut CapGui;
   mut .startAsWindow(initialArea: Float): mut CapGui;
   mut .startMaximised: mut CapGui;
   mut .startUndecorated(initialArea: Float): mut CapGui;

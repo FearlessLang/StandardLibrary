@@ -232,7 +232,7 @@ final class GuiRun{
   }
 
   private void dispose(){
-    if (owner.stage != null){ owner.stage.f.dispose(); }
+    if (owner.stage != null){ owner.stage.close(); }
   }
 
   private void stopTimers(){

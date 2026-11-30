@@ -19,10 +19,7 @@ import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
 import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
 import java.util.stream.IntStream;
-import java.util.stream.Stream;
 import java.util.stream.LongStream;
 import javax.swing.SwingUtilities;
 
@@ -40,7 +37,7 @@ final class Desk{
     var os= System.getProperty("os.name");
     if (os.startsWith("Windows")){ return Kind.windows; }
     if (os.startsWith("Mac")){ return Kind.mac; }
-    var desktops= Stream.of(Objects.requireNonNullElse(System.getenv("XDG_CURRENT_DESKTOP"), "").split(":")).map(d -> d.toLowerCase(Locale.ROOT)).toList();
+    var desktops= _FluentGUI.desktops;
     if (System.getenv("SWAYSOCK") != null || desktops.stream().anyMatch(List.of("hyprland", "sway", "i3")::contains)){ return Kind.managed; }
     if (desktops.contains("cosmic")){ return Kind.cosmic; }
     if (System.getenv("WAYLAND_DISPLAY") != null && desktops.contains("kde")){ return Kind.kdeWayland; }
@@ -95,14 +92,16 @@ final class Desk{
   static void moveResize(Frame f, java.awt.Point at, int direction){ message(f, "_NET_WM_MOVERESIZE", at.x, at.y, direction, 1, 1); }
   static final Field peer= open(reflect(() -> Component.class.getDeclaredField("peer")));
   static final String deskId= System.getProperty("fearlessDesk.id");
-  static void identify(Frame f, String icon, String iconPath, String name){
-    if (mac){ java.awt.Taskbar.getTaskbar().setIconImage(f.getIconImage()); return; }
-    if (deskId == null){ return; }
-    var windowClass= deskId+"-"+icon;
-    if (!windows){ call(X11.appClass, windowClass); return; }
+  static void identify(Frame f, String name){
+    if (!windows || deskId == null){ return; }
     f.addNotify();
+    var iconPath= _FluentGUI.defaultIconPath();
     var ico= Util.pathProperty("fearlessDesk.icons").resolve(iconPath.substring(0, iconPath.lastIndexOf('.'))+".ico")+",0";
-    Win.identify(hwnd(f), List.of(windowClass, System.getProperty("fearlessDesk.relaunch"), ico, name));
+    Win.identify(hwnd(f), List.of(deskId, System.getProperty("fearlessDesk.relaunch"), ico, name));
+  }
+  static void windowClass(Frame f, String c){
+    reflect(() -> X11.setClass.invoke(peer.get(f), (Object) new String[]{ c, c }));
+    Toolkit.getDefaultToolkit().sync();
   }
   private static boolean keyboards;
   static void watchKeyboards(){
@@ -307,7 +306,7 @@ final class Desk{
     static final MethodHandle ungrab= fn(lib, "XUngrabPointer", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_LONG));
     static final MethodHandle flush= fn(lib, "XFlush", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS));
     static final Method window= reflect(() -> Class.forName("sun.awt.X11.XBaseWindow").getMethod("getWindow"));
-    static final MethodHandle appClass= reflect(() -> MethodHandles.lookup().unreflectSetter(open(Class.forName("sun.awt.X11.XToolkit").getDeclaredField("awtAppClassName"))));
+    static final Method setClass= open(reflect(() -> Class.forName("sun.awt.X11.XBaseWindow").getDeclaredMethod("setWMClass", String[].class)));
     static long window(Frame f){ return (long)reflect(() -> window.invoke(reflect(() -> peer.get(f)))); }
     static long atom(String name){
       try (var a= Arena.ofConfined()){ return (long)call(internAtom, display, a.allocateFrom(name), 0); }
