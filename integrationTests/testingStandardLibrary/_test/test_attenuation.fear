@@ -20,6 +20,7 @@ TestAttenuation: Test {::
   .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager"}}}
   .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.out}).assertOk}
   .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager: System.manager is revoked."}}}
+  .checkWithSys{sys -> sys.try#(FullAccessAttenuator#(sys).iso.close, {s -> s.manager.show}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
   .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.quit}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.quit is revoked."}}}
   .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.reset}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.reset is revoked."}}}
   .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.show}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}

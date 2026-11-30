@@ -47,6 +47,10 @@ ErrorSystem: System {
 _Revoked: { #[R:**](m: Str): R -> Error.nonDeterministic("System"+m+" is revoked.") }
 
 //@Group `SystemAttenuator`
+///The received System, unchanged: the system capability returned by FullAccessAttenuator has all the authority of the received System.
+///The Fearless manager gives its default attenuators to a main that lists no attenuator; a main that lists FullAccessAttenuator gets none of them.
+FullAccessAttenuator: SystemAttenuator { u -> u }
+//@Group `SystemAttenuator`
 ///Every method reaches the received System, but `.manager` is revoked: the system capability returned by NoManager cannot call the Fearless manager.
 NoManager: SystemAttenuator { u -> {'s
   .try -> u.try; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
