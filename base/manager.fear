@@ -9,7 +9,7 @@
 ///Arguments that do not make a Message are a deterministic error, and no Message is sent.
 ///A method returns when the answer of the Message ends; an `Info` result is the Info of that answer.
 ///An answer that starts with the word ``Refused`` is a non deterministic error with the text after that word.
-///A program started by the portable Fearless has no manager: every call is a non deterministic error.
+///A program that the Fearless manager did not start has no manager: every call is a non deterministic error.
 CapManager: ToIso[CapManager], WidenTo[CapManager]{
   ///``"Metadata"``
   mut .metadata: Info;
