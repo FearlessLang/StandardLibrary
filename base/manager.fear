@@ -63,25 +63,42 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
   mut .quit: Void;
   ///``"Follow " Target``
   ///Returns after the word ``Applied``: a cursor at the first event of that answer.
-  ///``cleaner`` turns the bytes of each line of the output into the text of that line.
-  mut .follow(name: Str, cleaner: F[UStr, mut UStrCleaner]): mut CapManagerCursor[FollowEvent];
+  mut .follow(name: Str): mut CapFollowCursor;
   ///``"Changes"``
   ///Returns after the word ``Applied``: a cursor at the first event of that answer; each word ``Changed`` is one event.
-  mut .changes: mut CapManagerCursor[Void];
+  mut .changes: mut CapChangesCursor;
   }
 
 //@Group `CapManager`
-///A cursor on the list of the events of the answer of one `CapManager.follow` or of one `CapManager.changes`, in the order they arrived.
+///A cursor on the list of the events of the answer of one `CapManager.follow`, in the order they arrived.
 ///The cursor keeps only the events from its position on.
-///The list ends at `CapManagerCursor.stop`, when this program no longer holds the cursor, and when that answer ends.
-///On a position after the last event of a list that ended, `#`, `CapManagerCursor.await` and `CapManagerCursor.awaitUpTo` are a non deterministic error.
-CapManagerCursor[E]: ToIso[CapManagerCursor[E]], WidenTo[CapManagerCursor[E]]{
-  mut #: Opt[E]; ///the event at the position of this cursor: empty until an event arrives there, then that event
+///The list ends at `CapFollowCursor.stop`, when this program no longer holds the cursor, and when that answer ends.
+///On a position after the last event of a list that ended, `#`, `CapFollowCursor.await` and `CapFollowCursor.awaitUpTo` are a non deterministic error.
+CapFollowCursor: ToIso[CapFollowCursor], WidenTo[CapFollowCursor]{
+  mut #: Opt[FollowEvent]; ///the event at the position of this cursor: empty until an event arrives there, then that event
   mut .next: Void; ///moves this cursor to the next position
   ///Waits until an event arrives at the position of this cursor, and returns that event.
-  mut .await: E;
+  mut .await: FollowEvent;
   ///Waits until an event arrives at the position of this cursor, or until ``time`` has passed: empty when no event arrived.
-  mut .awaitUpTo(time: Duration): Opt[E];
+  mut .awaitUpTo(time: Duration): Opt[FollowEvent];
+  ///The bytes so far of the line that is arriving at the position of this cursor.
+  ///No bytes when no byte arrived there, and when the event at that position arrived.
+  mut .inProgress: OutputLine;
+  ///Ends the fearlessMessage of that answer.
+  mut .stop: Void;
+  }
+
+//@Group `CapManager`
+///A cursor on the list of the events of the answer of one `CapManager.changes`, in the order they arrived.
+///The list ends at `CapChangesCursor.stop`, when this program no longer holds the cursor, and when that answer ends.
+///On a position after the last event of a list that ended, `#`, `CapChangesCursor.await` and `CapChangesCursor.awaitUpTo` are a non deterministic error.
+CapChangesCursor: ToIso[CapChangesCursor], WidenTo[CapChangesCursor]{
+  mut #: Opt[Void]; ///the event at the position of this cursor: empty until an event arrives there
+  mut .next: Void; ///moves this cursor to the next position
+  ///Waits until an event arrives at the position of this cursor.
+  mut .await: Void;
+  ///Waits until an event arrives at the position of this cursor, or until ``time`` has passed: empty when no event arrived.
+  mut .awaitUpTo(time: Duration): Opt[Void];
   ///Ends the fearlessMessage of that answer.
   mut .stop: Void;
   }
@@ -93,7 +110,7 @@ FollowEvent: Sealed{ .match[R:**](m: mut FollowEventMatch[R]): R; }
 FollowEvents: Sealed{
   .compile: FollowEvent -> {::.compile};
   .run(main: Str): FollowEvent -> {::.run main};
-  .output(line: UStr): FollowEvent -> {::.output line};
+  .output(line: OutputLine): FollowEvent -> {::.output line};
   .compileError: FollowEvent -> {::.compileError};
   .terminated: FollowEvent -> {::.terminated};
   }
@@ -102,7 +119,15 @@ FollowEvents: Sealed{
 FollowEventMatch[R:**]: {
   mut .compile: R;            ///the word of a ``"Compile "`` that starts
   mut .run(main: Str): R;     ///the word of a ``"Run "`` that starts; ``main`` is the TypeName of that Message
-  mut .output(line: UStr): R; ///one line of the text that is not a word, without its new line; the text after the last new line is one more line, before the next word
+  mut .output(line: OutputLine): R; ///one line of the text that is not a word; the text after the last new line is one more line, before the next word
   mut .compileError: R;       ///the word ``CompileError``
   mut .terminated: R;         ///the word ``Terminated``
+  }
+
+//@Group `FollowEvent`
+///The bytes of one line of the output, without the new line.
+OutputLine: {
+  .readStr(cleaner: F[Str, mut StrCleaner]): Str;
+  .readUStr(cleaner: F[UStr, mut UStrCleaner]): UStr;
+  .readBytes: List[Byte];
   }

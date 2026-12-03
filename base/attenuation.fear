@@ -79,7 +79,7 @@ NoQuitManager: { #(u: mut CapManager): mut CapManager -> {'s
   .compile n -> u.compile n; .run(n, m) -> u.run(n, m); .run(n, m, i) -> u.run(n, m, i);
   .terminate n -> u.terminate n; .terminatePath p -> u.terminatePath p; .deleteCache n -> u.deleteCache n;
   .packages n -> u.packages n; .packageInfo(n, p) -> u.packageInfo(n, p); .extensions -> u.extensions; .openers p -> u.openers p;
-  .refreshCache -> u.refreshCache; .follow(n, c) -> u.follow(n, c); .changes -> u.changes;
+  .refreshCache -> u.refreshCache; .follow n -> u.follow n; .changes -> u.changes;
   .iso -> NoQuitManager#(u.iso.close); .close -> s;
   }}
 
@@ -240,20 +240,32 @@ RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {
   .openers p -> Block#(r#, u.openers p);
   .refreshCache -> Block#(r#, u.refreshCache);
   .quit -> Block#(r#, u.quit);
-  .follow(n, c) -> Block#(r#, RevokableManagerCursor#(r, u.follow(n, c)));
-  .changes -> Block#(r#, RevokableManagerCursor#(r, u.changes));
+  .follow n -> Block#(r#, RevokableFollowCursor#(r, u.follow n));
+  .changes -> Block#(r#, RevokableChangesCursor#(r, u.changes));
   .iso -> RevokableManager#(r.iso.close, u.iso.close);
   .close -> s;
   }}
-//@Group `CapManagerCursor`
+//@Group `CapFollowCursor`
 //@Group `Revocation`
-RevokableManagerCursor: { #[E](r: mut Revocation, u: mut CapManagerCursor[E]): mut CapManagerCursor[E] -> {'s
+RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFollowCursor -> {'s
+  # -> Block#(r#, u#);
+  .next -> Block#(r#, u.next);
+  .await -> Block#(r#, u.await);
+  .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
+  .inProgress -> Block#(r#, u.inProgress);
+  .stop -> Block#(r#, u.stop);
+  .iso -> RevokableFollowCursor#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapChangesCursor`
+//@Group `Revocation`
+RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut CapChangesCursor -> {'s
   # -> Block#(r#, u#);
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .stop -> Block#(r#, u.stop);
-  .iso -> RevokableManagerCursor#(r.iso.close, u.iso.close);
+  .iso -> RevokableChangesCursor#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapProcess`
