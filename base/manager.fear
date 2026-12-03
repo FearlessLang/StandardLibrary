@@ -1,79 +1,148 @@
 //@Group `System`
-///The object capability to send messages to the Fearless manager running this program.
-///Each method sends one message, as the manager program does when started with one argument, a call ``FearlessCommand<Verb> ...``,
-///and returns once the manager has applied the message; `.run` and `.compile` return once the mains or the compilation end.
-///A message the manager refuses is a deterministic error saying why, as the manager window shows it.
-///`.quit`, `.reset` and `.terminate` naming the project of this program never return: this program ends.
+///The object capability to send Messages to the Fearless manager running this program.
+///Each method sends one Message, as the program fearlessMessage does when started with that Message as its one argument.
+///A method returns when the manager has answered the Message.
+///`CapManager.follow` and `CapManager.changes` return when the manager has accepted the Message: their cursor gives what the manager sends later.
+///A Message that the manager refuses is a non deterministic error with the text of the error that the manager gives.
 ///A program started by the portable Fearless has no manager: every call is a non deterministic error.
-///``name`` is the name of a registered project.
+///``name`` and ``data`` are names of registered projects.
 ///``path`` is the bytes naming an absolute path on this system:
 ///on Windows the UTF-16 code units of the path, little endian (`UStr.utf16Le`);
 ///on the other systems the bytes of the path, most often its UTF-8 encoding (`UStr.utf8`).
-///Arguments that do not make a call are a deterministic error, and no message is sent:
-///a ``path`` that is not absolute or is the root of a drive, a ``name`` that is not a project name,
-///a main, a type or an attenuator that is not a qualified type name, `.selectMains` with two equal mains.
+///``main``, ``type`` and each attenuator are qualified type names, like "hello.Main".
+///Arguments that do not make a Message are a deterministic error, and no Message is sent:
+///a ``path`` that is not absolute or is the root of a drive, a ``name`` or a ``data`` that is not a project name,
+///a ``main``, a ``type`` or an attenuator that is not a qualified type name, a ``package`` that is not a package name.
+///`CapManager.quit` never returns: this program ends.
+///`CapManager.terminate`, `CapManager.terminatePath` and `CapManager.refreshCache` never return when the manager ends this program.
 CapManager: ToIso[CapManager], WidenTo[CapManager]{
-  ///Shows the manager window.
-  mut .show: Void;
-  ///Shows the manager window and selects the project ``name``.
-  mut .show(name: Str): Void;
-  ///Registers the folder at ``path``, or the folder holding the file at ``path``, then selects it.
+  ///The record of the registered projects: a list with one map for each project, with the keys "path", "kind", "mounts" and "attenuators".
+  ///"path" is the path of the project folder as a tagged text: "Str:" then a Str literal, "UStr:" then a UStr expression, or "Base16:" then hexadecimal digits.
+  ///"kind" is "idle", "code" or "data".
+  ///"mounts" is a map from each mounted type to the name of the project mounted on that type.
+  ///"attenuators" is a map from each main to the list of the attenuators of that main.
+  mut .metadata: Info;
+  ///Replaces the record of the registered projects with ``metadata``.
+  ///The manager refuses it when it changes a busy project.
+  ///A project that is no longer in the record loses its compilation cache.
+  mut .editMetadata(metadata: Info): Void;
+  ///Replaces the record of the registered projects with the content of the file at ``path``, as `CapManager.editMetadata` does.
+  mut .editMetadataFile(path: List[Byte]): Void;
+  ///The names of the registered projects: a map with the keys "busy" and "available".
+  ///Each of the two values is a map from the name of a project to the "path" of that project in `CapManager.metadata`.
+  ///A project is busy while a compile or a main of that project runs, and while a main that mounts that project runs.
+  mut .names: Info;
+  ///Registers the folder at ``path``.
   mut .register(path: List[Byte]): Void;
-  ///Ends the manager and every main and compilation it runs, this program included.
-  mut .quit: Void;
-  ///Ends the manager and every main and compilation it runs, this program included,
-  ///removes every file association of the manager and deletes the manager folder.
-  mut .reset: Void;
-  ///Connects the Eclipse found from ``path``.
-  mut .connectEclipse(path: List[Byte]): Void;
-  ///Replaces the record of the registered projects with the content of the file at ``path``.
-  mut .editMetadata(path: List[Byte]): Void;
-  ///Opens the file at ``path`` with the main claiming its extension, as a double click on the file does.
-  mut .openWithOrShortcut(path: List[Byte]): Void;
-  ///Opens the file at ``path`` with the main ``main`` of the project ``name``, one of the mains claiming its extension.
-  mut .openWithOrShortcut(path: List[Byte], name: Str, main: Str): Void;
-  ///Selects the project ``name`` and runs the selected mains of the project, in the order of the selected mains.
-  ///Returns the Output of those mains.
-  mut .run(name: Str): UStr;
-  ///Selects the project ``name`` and compiles it if it needs compiling.
-  ///Returns the Output of that compilation, or the line saying that the project was already up to date and compiled.
-  mut .compile(name: Str): UStr;
-  ///Selects the project ``name`` and reports in its Output why it is invalid or out of date, or that it is neither.
-  ///Returns that report.
-  mut .check(name: Str): UStr;
-  ///Selects the project ``name`` and fixes its project folder: deletes the files that desktops, archive programs, office programs and text editors add,
-  ///renames the files and the folders whose name a project cannot hold, cleans the text of the Fearless source files,
-  ///resets the file times that are unset or in the future, deletes the folders and the zips left with nothing inside,
-  ///and moves what a project cannot hold, like a symbolic link, into the folder ``<f>_fix`` next to the project folder ``<f>``
-  ///(``<f>_fix2``, ``<f>_fix3`` and so on when that name is taken).
-  ///The manager refuses it while a main or a compilation of the project runs, and while a main of a project with a mount of the project runs.
-  ///Returns one line for each change, or the line saying that the project needs no fix.
-  ///A change that the file system refuses ends the fix: the result is then the lines of the changes done, followed by the text of the error.
-  mut .fix(name: Str): UStr;
-  ///Selects the project ``name`` and ends the main of the project currently running, if any.
-  ///The manager refuses it while a compilation of the project runs.
-  mut .terminate(name: Str): Void;
-  ///Selects the project ``name`` and deletes its compilation cache.
-  mut .deleteCache(name: Str): Void;
+  ///Forgets the project ``name`` and deletes its compilation cache.
+  ///The manager refuses it while that project is busy.
+  mut .forget(name: Str): Void;
+  ///Forgets the project registered at ``path``, as `CapManager.forget` does.
+  mut .forgetPath(path: List[Byte]): Void;
   ///Sets the kind of the project ``name`` to idle.
   mut .kindIdle(name: Str): Void;
   ///Sets the kind of the project ``name`` to code.
   mut .kindCode(name: Str): Void;
-  ///Sets the kind of the project ``name`` to dataRead.
-  mut .kindDataRead(name: Str): Void;
-  ///Sets the kind of the project ``name`` to dataEdit.
-  mut .kindDataEdit(name: Str): Void;
-  ///Forgets the project ``name``.
-  mut .forget(name: Str): Void;
-  ///Mounts the data project ``data`` on the DataRead type ``type`` of the code project ``name``;
-  ///``type`` is a qualified type name, like "hello.Diary".
+  ///Sets the kind of the project ``name`` to data.
+  mut .kindData(name: Str): Void;
+  ///Mounts the project ``data`` on the type ``type`` of the project ``name``.
   mut .mount(name: Str, type: Str, data: Str): Void;
-  ///Removes the mount of the DataRead type ``type`` of the code project ``name``.
+  ///Removes the mount of the type ``type`` of the project ``name``.
   mut .unmount(name: Str, type: Str): Void;
-  ///Sets the attenuators the manager applies to the main ``main`` of the project ``name`` to ``attenuators``, in that order.
-  ///No attenuator removes them all.
+  ///Sets the attenuators that the manager applies to the main ``main`` of the project ``name`` to ``attenuators``, in that order.
+  ///No attenuator removes the entry of ``main``: the manager then applies the default attenuators.
   mut .attenuate(name: Str, main: Str, attenuators: List[Str]): Void;
-  ///Sets the selected mains of the project ``name`` to ``mains``, in that order.
-  ///No main removes the selected mains.
-  mut .selectMains(name: Str, mains: List[Str]): Void;
+  ///Starts a compile of the project ``name``, and returns when that compile has started.
+  ///The manager refuses it while a compile or a main of that project runs.
+  ///The events of that compile reach only the cursors of `CapManager.follow` that exist already: call `CapManager.follow` first.
+  mut .compile(name: Str): Void;
+  ///Starts the main ``main`` of the project ``name`` with no input file, and returns when that main has started.
+  ///When that main runs already, nothing changes.
+  ///The manager does not compile the project ``name``: it refuses the Message when that project is not of kind code or is not up to date,
+  ///and when that project, or a project that it mounts, runs a compile.
+  ///The events of that main reach only the cursors of `CapManager.follow` that exist already: call `CapManager.follow` first.
+  mut .run(name: Str, main: Str): Void;
+  ///As `CapManager.run` with no input file, but the file at ``path`` is the input file of that main.
+  ///When that main runs already, the file at ``path`` arrives as one more input file of that main, and no main starts.
+  mut .run(name: Str, main: Str, path: List[Byte]): Void;
+  ///Ends the compile or the main of the project ``name``.
+  ///When the project ``name`` runs no compile and no main, ends each main that mounts the project ``name``; those mains end after this method returns.
+  ///The manager refuses it when there is nothing to end.
+  mut .terminate(name: Str): Void;
+  ///As `CapManager.terminate`, for the project registered at ``path``.
+  mut .terminatePath(path: List[Byte]): Void;
+  ///Deletes the compilation cache of the project ``name``.
+  ///The manager refuses it while that project is busy.
+  mut .deleteCache(name: Str): Void;
+  ///The packages of the project ``name``: a map with the keys "state", "upToDate" and "outOfDate".
+  ///"state" is one of "upToDate", "notCompiled", "changed", "compileNotEnded", "notAccepted" and "kindChanged".
+  ///"upToDate" and "outOfDate" are lists of the names of the packages with files in that project: the package base is in neither list.
+  mut .packages(name: Str): Info;
+  ///The info file of the package ``package`` of the project ``name``.
+  ///That info file lists the mains, the attenuators and the data types that the package declares.
+  ///The package "base" gives the info file of the package base.
+  mut .packageInfo(name: Str, package: Str): Info;
+  ///A map from each extension that the manager handles to the path of the image file of the icon of that extension.
+  ///That path is a text: "Base16:" then the hexadecimal digits of the bytes of the path.
+  mut .extensions: Info;
+  ///The mains that open the file at ``path``: a list with one map for each main that claims the extension of that file, with the keys "icon" and "message".
+  ///"icon" is the path of the image file of that claim, as in `CapManager.extensions`.
+  ///"message" is the text of the Message that runs that main with that file as its input file.
+  mut .openers(path: List[Byte]): Info;
+  ///Asks the manager to read the names of the registered projects again.
+  ///The manager first ends each compile and each main whose project, or a project that it mounts, gets another name.
+  mut .refreshCache: Void;
+  ///Ends the manager and every main and compile it runs, this program included.
+  mut .quit: Void;
+  ///The events from now on of the project that ``name`` names at the call: the first position of a new list of events.
+  ///The list keeps following that project when that project gets another name.
+  ///The events of a compile are `FollowEventMatch.compile`, then, for a compile that fails, `FollowEventMatch.compileError` and one `FollowEventMatch.output` for each line of the errors, then `FollowEventMatch.terminated`.
+  ///The events of a main are `FollowEventMatch.run`, then one `FollowEventMatch.output` for each line that the main prints, then `FollowEventMatch.terminated`.
+  ///A list that starts while a compile or a main runs holds only the events from the call on: its first `FollowEventMatch.output` can be the end of a line.
+  ///``cleaner`` turns the bytes of each line into the text of that line.
+  mut .follow(name: Str, cleaner: F[UStr, mut UStrCleaner]): mut CapManagerCursor[FollowEvent];
+  ///The changes of the registered projects from now on: the first position of a new list of events.
+  ///The list gets an event after the answer of `CapManager.metadata` changes, and after a project gets, loses or changes its name.
+  ///Changes close in time can give one event.
+  ///A project that becomes busy or available adds no event.
+  mut .changes: mut CapManagerCursor[Void];
+  }
+
+//@Group `CapManager`
+///A position in the list of the events of one `CapManager.follow` or of one `CapManager.changes`, in the order they arrived.
+///The manager adds events to the list while this program does other work.
+///The list ends at `CapManagerCursor.stop`, and when the manager ends.
+///On a position after the last event of a list that ended, `#`, `CapManagerCursor.await` and `CapManagerCursor.awaitUpTo` are a non deterministic error.
+CapManagerCursor[E]: ToIso[CapManagerCursor[E]], WidenTo[CapManagerCursor[E]]{
+  mut #: Opt[E]; ///the event at this position: empty until an event arrives there, then always that event
+  mut .next: mut CapManagerCursor[E];
+  ///Waits until an event arrives at this position, and returns that event.
+  mut .await: E;
+  ///Waits until an event arrives at this position, or until ``time`` has passed: empty when no event arrived.
+  mut .awaitUpTo(time: Duration): Opt[E];
+  ///Ends the list: the manager sends no more events for it.
+  ///`.stop` on a list that ended does nothing.
+  ///The compile or the main that the list follows keeps running.
+  mut .stop: Void;
+  }
+
+//@Group `CapManager`
+FollowEvent: Sealed{ .match[R:**](m: mut FollowEventMatch[R]): R; }
+
+//@Group `FollowEvent`
+FollowEvents: Sealed{
+  .compile: FollowEvent -> {::.compile};
+  .run(main: Str): FollowEvent -> {::.run main};
+  .output(line: UStr): FollowEvent -> {::.output line};
+  .compileError: FollowEvent -> {::.compileError};
+  .terminated: FollowEvent -> {::.terminated};
+  }
+
+//@Group `FollowEvent`
+FollowEventMatch[R:**]: {
+  mut .compile: R;            ///a compile of the followed project started
+  mut .run(main: Str): R;     ///the main ``main`` of the followed project started
+  mut .output(line: UStr): R; ///one line that the compile or the main printed, without its new line; what is printed after the last new line is one more line, before `FollowEventMatch.terminated`
+  mut .compileError: R;       ///the compile failed: the `FollowEventMatch.output` events that follow are the errors of the compiler
+  mut .terminated: R;         ///the compile or the main ended
   }

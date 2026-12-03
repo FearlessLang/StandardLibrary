@@ -61,11 +61,15 @@ CapOutput: ToIso[CapOutput],WidenTo[CapOutput] {
 //@Group "input and output"
 //@Group `System`
 ///A position in the list of the input files of the program, in the order they arrived.
-///The file opened to start the program is the first one; every file dropped on a window of the program arrives after it.
+///The file opened to start the program is the first one; every file dropped on a window of the program, and every file that a `CapManager.run` gives to this program while it runs, arrives after it.
 ///``sys.inputCursor`` is the first position.
 CapInputCursor: ToIso[CapInputCursor],WidenTo[CapInputCursor] {
   mut #: mut Opt[mut CapInputCursorNode]; ///the file at this position: empty until a file arrives there, then always that file
   mut .next: mut CapInputCursor;
+  ///Waits until a file arrives at this position, and returns that file.
+  mut .await: mut CapInputCursorNode;
+  ///Waits until a file arrives at this position, or until ``time`` has passed: empty when no file arrived.
+  mut .awaitUpTo(time: Duration): mut Opt[mut CapInputCursorNode];
   }
 
 //@Group `CapInputCursor`
