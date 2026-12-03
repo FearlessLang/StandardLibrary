@@ -20,10 +20,9 @@ TestAttenuation: Test {::
   .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager"}}}
   .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.out}).assertOk}
   .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager: System.manager is revoked."}}}
-  .checkWithSys{sys -> sys.try#(FullAccessAttenuator#(sys).iso.close, {s -> s.manager.show}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
+  .checkWithSys{sys -> sys.try#(FullAccessAttenuator#(sys).iso.close, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
   .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.quit}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.quit is revoked."}}}
-  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.reset}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.reset is revoked."}}}
-  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.show}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
+  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
   .checkWithSys{sys -> sys.try#(OnlyOutput#(sys).iso.close, {s -> s.out}).assertOk}
   .checkWithSys{sys -> sys.try#(OnlyOutput#(sys).iso.close, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "System.download is revoked."}}}
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.out}).assertInfo{:: > "info" .isMsg{::.contains "System.out is revoked."}}}
@@ -140,7 +139,7 @@ TestAttenuation: Test {::
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
     .do{ root.start }
-    .let c= {s.inputCursor.next}
+    .let c= {s.inputCursor}
     .do{ root.revoke }
     .return{ c# }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
