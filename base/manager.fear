@@ -62,24 +62,25 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
   ///``"Quit"``
   mut .quit: Void;
   ///``"Follow " Target``
-  ///Returns after the word ``Applied``: the first position of the list of the events of that answer.
+  ///Returns after the word ``Applied``: a cursor at the first event of that answer.
   ///``cleaner`` turns the bytes of each line of the output into the text of that line.
   mut .follow(name: Str, cleaner: F[UStr, mut UStrCleaner]): mut CapManagerCursor[FollowEvent];
   ///``"Changes"``
-  ///Returns after the word ``Applied``: the first position of the list of the events of that answer, one event for each word ``Changed``.
+  ///Returns after the word ``Applied``: a cursor at the first event of that answer; each word ``Changed`` is one event.
   mut .changes: mut CapManagerCursor[Void];
   }
 
 //@Group `CapManager`
-///A position in the list of the events of the answer of one `CapManager.follow` or of one `CapManager.changes`, in the order they arrived.
-///The list ends at `CapManagerCursor.stop`, and when that answer ends.
+///A cursor on the list of the events of the answer of one `CapManager.follow` or of one `CapManager.changes`, in the order they arrived.
+///The cursor keeps only the events from its position on.
+///The list ends at `CapManagerCursor.stop`, when this program no longer holds the cursor, and when that answer ends.
 ///On a position after the last event of a list that ended, `#`, `CapManagerCursor.await` and `CapManagerCursor.awaitUpTo` are a non deterministic error.
 CapManagerCursor[E]: ToIso[CapManagerCursor[E]], WidenTo[CapManagerCursor[E]]{
-  mut #: Opt[E]; ///the event at this position: empty until an event arrives there, then always that event
-  mut .next: mut CapManagerCursor[E];
-  ///Waits until an event arrives at this position, and returns that event.
+  mut #: Opt[E]; ///the event at the position of this cursor: empty until an event arrives there, then that event
+  mut .next: Void; ///moves this cursor to the next position
+  ///Waits until an event arrives at the position of this cursor, and returns that event.
   mut .await: E;
-  ///Waits until an event arrives at this position, or until ``time`` has passed: empty when no event arrived.
+  ///Waits until an event arrives at the position of this cursor, or until ``time`` has passed: empty when no event arrived.
   mut .awaitUpTo(time: Duration): Opt[E];
   ///Ends the fearlessMessage of that answer.
   mut .stop: Void;

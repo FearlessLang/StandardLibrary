@@ -145,7 +145,7 @@ RevokableOutput: { #(r: mut Revocation, u: mut CapOutput): mut CapOutput -> {'s
 //@Group `Revocation`
 RevokableInputCursor: { #(r: mut Revocation, u: mut CapInputCursor): mut CapInputCursor -> {'s
   # -> Block#(r#, u#.match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
-  .next -> Block#(r#, RevokableInputCursor#(r, u.next));
+  .next -> Block#(r#, u.next);
   .await -> Block#(r#, RevokableInputCursorNode#(r, u.await));
   .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
   .iso -> RevokableInputCursor#(r.iso.close, u.iso.close);
@@ -249,7 +249,7 @@ RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {
 //@Group `Revocation`
 RevokableManagerCursor: { #[E](r: mut Revocation, u: mut CapManagerCursor[E]): mut CapManagerCursor[E] -> {'s
   # -> Block#(r#, u#);
-  .next -> Block#(r#, RevokableManagerCursor#(r, u.next));
+  .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .stop -> Block#(r#, u.stop);
