@@ -44,17 +44,19 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
     }
     catch (IOException _){ return nonDetErr("The answer of the message \""+verb(message)+"\" could not be read."); }
   }
-  private static String answer(String message){
-    var p= start(message);
+  static _ManagerAnswer applied(Process p, String message){
     var in= new _ManagerAnswer(p.getInputStream());
-    var word= in.next();
-    if (!(word instanceof _ManagerAnswer.Word(var w))){ throw ended(p, message); }
+    if (!(in.next() instanceof _ManagerAnswer.Word(var w))){ throw ended(p, message); }
+    if (w.equals("Refused\n")){ throw nonDetErr(InputFile.portable(text(in))); }
+    if (!w.equals("Applied\n")){ throw ended(p, message); }
+    return in;
+  }
+  private static String text(_ManagerAnswer in){
     var text= new java.io.ByteArrayOutputStream();
     for (var t= in.next(); t instanceof _ManagerAnswer.Text(var b); t = in.next()){ text.writeBytes(b); }
-    if (w.equals("Refused\n")){ throw nonDetErr(InputFile.portable(text.toString(UTF_8))); }
-    if (!w.equals("Applied\n")){ throw ended(p, message); }
     return text.toString(UTF_8);
   }
+  private static String answer(String message){ return text(applied(start(message), message)); }
   private static Object send(String message){ answer(message); return Void$o$0.instance; }
   private static Object info(String message){ return Infos$1c$0.instance.imm$fromStr$1(strOf(answer(message), "The answer of the message \""+verb(message)+"\"")); }
   private static String word(String verb, Object word, Pattern p, String what){

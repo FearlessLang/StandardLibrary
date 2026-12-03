@@ -20,15 +20,7 @@ final class _ManagerEvents{
   private _ManagerEvents(String message, Process p){ this.message= message; this.p= p; }
   static _ManagerEvents of(Object cursor, String message, Function<String,Object> ofWord){
     var p= _CapManager$18g$0.start(message);
-    var in= new _ManagerAnswer(p.getInputStream());
-    var first= in.next();
-    if (!(first instanceof _ManagerAnswer.Word(var w))){ throw _CapManager$18g$0.ended(p, message); }
-    if (w.equals("Refused\n")){
-      var text= new ByteArrayOutputStream();
-      for (var t= in.next(); t instanceof _ManagerAnswer.Text(var b); t = in.next()){ text.writeBytes(b); }
-      throw nonDetErr(InputFile.portable(text.toString(java.nio.charset.StandardCharsets.UTF_8)));
-    }
-    if (!w.equals("Applied\n")){ throw _CapManager$18g$0.ended(p, message); }
+    var in= _CapManager$18g$0.applied(p, message);
     var res= new _ManagerEvents(message, p);
     Thread.ofPlatform().daemon().start(() -> res.read(in, ofWord));
     dropped.register(cursor, p::destroyForcibly);
