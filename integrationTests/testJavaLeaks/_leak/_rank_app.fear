@@ -134,5 +134,5 @@ DataZips: Test{::
   }
 
 Manager: Test{::
-  .checkNonDetErrWithSys({::.isMsg{:: == `The message "Show" could not reach the Fearless manager: the manager program could not be started.`}}, {t -> t.manager.show})
+  .checkNonDetErrWithSys({::.isMsg{:: == `The message "Names" is not sent: the program fearlessMessage could not be started.`}}, {t -> Block#(t.manager.names, Void)})
   }

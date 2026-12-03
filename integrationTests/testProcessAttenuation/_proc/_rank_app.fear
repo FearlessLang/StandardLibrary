@@ -70,7 +70,7 @@ FailingInfo: InfoMain { sys, arg -> Error.msg "the failing info main throws" }
 SpinInfo: InfoMain { sys, arg -> Block#.do{ Spin.main(sys) }.return{ arg } }
 Caught: { #(a: mut Action[Void]): Str -> a.run{.ok _ -> "ok"; .info i -> (i.getMap.get "info").getMsg} }
 ChildFailed: { #(a: mut Action[Void]): Str -> a.run{.ok _ -> "ok"; .info i -> (i.getMap.get "info").getMap.get "info" .getMsg} }
-///Starts processes and waits for them, ends them, and calls them again once surely terminated.
+///Starts processes and waits for them, ends them, and asks them again after their end.
 Starter: Main { sys -> Block#
   .do{ sys.out.println "starter starts" }
   .let[mut CapRunningMain[Void]] child= {sys.process.start(Child, {})}
