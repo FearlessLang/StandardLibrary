@@ -23,7 +23,7 @@ final class _ManagerAnswer{
     try{ return in.available(); }
     catch (IOException _){ return 0; }
   }
-  /// null at the end of the answer
+  /// null at the end of the answer; a word that the end of the answer cuts is not a word
   Token next(){
     var first= read();
     if (first < 0){ return null; }
@@ -31,8 +31,9 @@ final class _ManagerAnswer{
     if (first != 0){ return text(res, first); }
     var second= read();
     if (second == 0){ return text(res, 0); }
-    for (var b= second; b > 0; b = read()){ res.write(b); }
-    return new Word(res.toString(UTF_8));
+    var b= second;
+    for (; b > 0; b = read()){ res.write(b); }
+    return b == 0 ? new Word(res.toString(UTF_8)) : null;
   }
   private Text text(ByteArrayOutputStream res, int first){
     res.write(first);

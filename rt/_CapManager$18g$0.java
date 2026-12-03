@@ -16,13 +16,25 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class _CapManager$18g$0 implements CapManager$18g$0{
-  private static final Pattern projectName= Pattern.compile("(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z_][a-z0-9_]{0,189}");
+  private static final Pattern projectName= Pattern.compile("(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z_][a-z0-9_]{0,190}");
   private static final Pattern packageName= Pattern.compile("(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]*");
   private static final Pattern typeName= Pattern.compile("(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[.])[a-z][a-z0-9_]*[.]_*[A-Z][A-Za-z0-9_]*'*");
   static Process start(String message){
     if (System.getProperty("fearlessMessage.program") == null){ throw nonDetErr("The message \""+verb(message)+"\" is not sent: this program was not started by the Fearless manager."); }
-    try{ return new ProcessBuilder(pathProperty("fearlessMessage.program").toString(), message).start(); }
+    try{ return new ProcessBuilder(pathProperty("fearlessMessage.program").toString(), argument(message)).start(); }
     catch (IOException _){ throw nonDetErr("The message \""+verb(message)+"\" is not sent: the program fearlessMessage could not be started."); }
+  }
+  /// On Windows the JDK does not write the double quotes inside an argument as the rules for the arguments of a program ask, and passes an argument that starts and ends with a double quote as it is.
+  private static String argument(String message){
+    if (!System.getProperty("os.name").startsWith("Windows")){ return message; }
+    var res= new StringBuilder("\"");
+    var slashes= 0;
+    for (var c : message.toCharArray()){
+      if (c == '\\'){ slashes += 1; continue; }
+      res.append("\\".repeat(c == '"' ? 2*slashes + 1 : slashes)).append(c);
+      slashes = 0;
+    }
+    return res.append("\\".repeat(2*slashes)).append('"').toString();
   }
   static String verb(String message){ return message.split(" ", 2)[0]; }
   static Error ended(Process p, String message){

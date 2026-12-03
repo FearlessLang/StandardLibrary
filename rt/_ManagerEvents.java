@@ -23,31 +23,42 @@ final class _ManagerEvents{
     var in= new _ManagerAnswer(p.getInputStream());
     var first= in.next();
     if (!(first instanceof _ManagerAnswer.Word(var w))){ throw _CapManager$18g$0.ended(p, message); }
-    if (!w.equals("Applied\n")){
+    if (w.equals("Refused\n")){
       var text= new ByteArrayOutputStream();
       for (var t= in.next(); t instanceof _ManagerAnswer.Text(var b); t = in.next()){ text.writeBytes(b); }
       throw nonDetErr(InputFile.portable(text.toString(java.nio.charset.StandardCharsets.UTF_8)));
     }
+    if (!w.equals("Applied\n")){ throw _CapManager$18g$0.ended(p, message); }
     var res= new _ManagerEvents(message, p);
     Thread.ofPlatform().daemon().start(() -> res.read(in, ofWord));
     dropped.register(cursor, p::destroyForcibly);
     return res;
   }
   private void read(_ManagerAnswer in, Function<String,Object> ofWord){
-    for (var t= in.next(); t != null; t = in.next()){
-      switch (t){
-        case _ManagerAnswer.Word(var w) -> { flush(); add(ofWord.apply(w)); }
-        case _ManagerAnswer.Text(var bytes) -> { for (var b : bytes){ text(b); } }
+    try{
+      for (var t= in.next(); t != null; t = in.next()){
+        switch (t){
+          case _ManagerAnswer.Word(var w) -> word(ofWord.apply(w));
+          case _ManagerAnswer.Text(var bytes) -> { for (var b : bytes){ text(b); } }
+        }
       }
     }
-    synchronized (this){ ended = true; notifyAll(); }
+    finally{ ended(); }
+  }
+  private synchronized void ended(){
+    ended = true;
+    notifyAll();
+  }
+  /// A line is the text up to an end of line, also when that text is empty; text with no end of line before a word is a line too.
+  private synchronized void word(Object event){
+    if (line.size() != 0){ line(); }
+    add(event);
   }
   private synchronized void text(byte b){
     if (b != '\n'){ line.write(b); return; }
-    flush();
+    line();
   }
-  private synchronized void flush(){
-    if (line.size() == 0){ return; }
+  private void line(){
     add(FollowEvents$4rk$0.instance.imm$output$1(new _OutputLine(line.toByteArray())));
     line.reset();
   }

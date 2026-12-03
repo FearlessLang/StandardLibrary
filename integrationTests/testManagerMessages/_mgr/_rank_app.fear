@@ -13,6 +13,7 @@ Root: { #(s: mut base.System): base.List[base.Byte] -> s.dataRead(Pub).read(L#("
 ManagerMessageTests: UnitTests{::
   .test ManagerMessages
   .test ManagerMessagesFollow
+  .test ManagerMessagesEnded
   .test ManagerMessagesRefused
   .test ManagerMessagesRoot
   .test ManagerMessagesLost
@@ -23,7 +24,7 @@ ManagerMessages: Test{::
   .checkWithSys{s -> s.manager.editMetadataFile(Path#s)}
   .checkWithSys{s -> s.manager.forgetPath(Path#s)}
   .checkWithSys{s -> s.manager.terminatePath(Path#s)}
-  .checkWithSys{s -> s.manager.editMetadata(base.Infos.msg "")}
+  .checkWithSys{s -> s.manager.editMetadata(base.Infos.list(base.Infos.msg `a "quoted" word`))}
   .checkWithSys{s -> s.manager.metadata.getMsg.assertEq "Metadata"}
   .checkWithSys{s -> s.manager.names.getMsg.assertEq "Names"}
   .checkWithSys{s -> s.manager.kindIdle "hello"}
@@ -62,12 +63,18 @@ ManagerMessagesFollow: Test{::
     .let[mut base.CapFollowCursor] c= {s.manager.follow "hello"}
     .do{Next#c .assertEq "run hello.A"}
     .do{Next#c .assertEq "output one"}
+    .do{Block#(c.await, Void)}
+    .do{c#.isSome.assertTrue}
+    .do{Next#c .assertEq "output "}
     .do{Next#c .assertEq "output two"}
     .do{Next#c .assertEq "terminated"}
     .do{Next#c .assertEq "compile"}
     .do{Next#c .assertEq "compileError"}
     .do{Next#c .assertEq "output bad"}
     .do{Next#c .assertEq "terminated"}
+    .do{c#.isSome.assertFalse}
+    .do{c.awaitUpTo(base.Duration.milliSeconds 500).isSome.assertFalse}
+    .do{c.inProgress.readStr(base.StrCleaners.softText).assertEq "partial"}
     .return{c.stop}
     }
   .checkWithSys{s -> Block#
@@ -79,10 +86,22 @@ ManagerMessagesFollow: Test{::
     }
   }
 
+ManagerMessagesEnded: Test{::
+  .checkNonDetErrWithSys({::.isMsg{:: == `The list of the events of the message "Follow" ended.`}}, {t -> Block#
+    .openIso s = t
+    .let[mut base.CapFollowCursor] c= {s.manager.follow "ended"}
+    .do{Next#c .assertEq "terminated"}
+    .return{Block#(c.awaitUpTo(base.Duration.seconds 30), Void)}
+    })
+  }
+
 ManagerMessagesRefused: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The manager refuses to forget nope."
     )}}, {t -> t.manager.forget "nope"})
+  .checkNonDetErrWithSys({::.isMsg{:: == (
+     "The Fearless manager is not reachable."
+    )}}, {t -> t.manager.forget "silent"})
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Register" is not sent: the path "relative"`
     |`is not an absolute path of this system other than the root of a drive.`
