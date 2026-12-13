@@ -11,8 +11,8 @@ NoManagerTests: UnitTests{::
 
 NoManagerMessages: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
-     `The message "Show" is not sent: this program was not started by the Fearless manager.`
-    )}}, {t -> t.manager.show})
+     `The message "Names" is not sent: this program was not started by the Fearless manager.`
+    )}}, {t -> base.Block#(t.manager.names, base.Void)})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `The message "Register" is not sent: this program was not started by the Fearless manager.`
     )}}, {t -> base.Block#
