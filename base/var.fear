@@ -114,7 +114,7 @@ Reprs: {
     .if {inv#(_x).not} .error {Infos.msg"Invariant does not initially hold"}
     //@Group "state and caching"
     .return{mut Repr[T]: {'self
-      mut .mutate[R:iso,imm,mut,read](f: mut MF[mutH T,R]): R -> _IdOrErr#(f#(_x),inv#(_x),_ReprCacheFlush#(self));
+      mut .mutate[R:iso,imm,mut,read](f: F[mutH T,R]): R -> _IdOrErr#(f#(_x),inv#(_x),_ReprCacheFlush#(self));
       read .look[R](f: read F[read T,R]): R -> f#(_x);
       read .cachableLook[R](f: CacheReprF[T,R]): R -> f._get(self);
       read .cachableLook[A,R](a: Norm[A], f: CacheReprF[T,A,R]): R -> f._get(self,a);
