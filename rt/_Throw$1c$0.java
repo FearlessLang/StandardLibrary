@@ -27,7 +27,8 @@ public interface _Throw$1c$0{
       if (f == null){ continue; }
       if (literal && fmtFrame(res.getLast()).equals(fmtFrame(f))){ res.removeLast(); }
       res.add(f);
-      literal= load(e.getClassName()).isAnonymousClass();
+      var c= load(e.getClassName());
+      literal= c.isAnonymousClass() || c.getSimpleName().contains("$$$");
     }
     return res;
   }
@@ -47,8 +48,9 @@ public interface _Throw$1c$0{
       m = em.getName();
       c = c.getEnclosingClass();
     }
-    if (InferredName.class.isAssignableFrom(c)){ return null; }
-    var ty= c.getName().substring(dot + 1).split("\\$");
+    var place= c.getSimpleName().split("\\$\\$\\$");
+    if (place.length == 3){ m = place[1]; }
+    var ty= place[0].split("\\$");
     if (machinery.contains(e.getFileName()) && !exampleSuite.matcher(ty[0]).matches()){ return null; }
     var meth= fmtMethodName(m);
     var primed= ty.length == 4 && primes(ty[1]) >= 0;
