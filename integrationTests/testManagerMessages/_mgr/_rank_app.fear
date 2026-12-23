@@ -1,6 +1,9 @@
 use base.UnitTests as UnitTests;
 use base.Test as Test;
 use base.Lists as L;
+use base.Block as Block;
+use base.Void as Void;
+use base.Str as Str;
 
 Pub: base.DataRead{}
 Path: { #(s: mut base.System): base.List[base.Byte] -> s.dataRead(Pub).read(L#("path.bin")).readBytes }
@@ -9,6 +12,8 @@ Root: { #(s: mut base.System): base.List[base.Byte] -> s.dataRead(Pub).read(L#("
 
 ManagerMessageTests: UnitTests{::
   .test ManagerMessages
+  .test ManagerMessagesFollow
+  .test ManagerMessagesEnded
   .test ManagerMessagesRefused
   .test ManagerMessagesRoot
   .test ManagerMessagesLost
@@ -16,51 +21,112 @@ ManagerMessageTests: UnitTests{::
 
 ManagerMessages: Test{::
   .checkWithSys{s -> s.manager.register(Path#s)}
-  .checkWithSys{s -> s.manager.show}
-  .checkWithSys{s -> s.manager.show "hello"}
-  .checkWithSys{s -> s.manager.selectMains("hello", L#("hello.B", "hello.A"))}
-  .checkWithSys{s -> s.manager.selectMains("hello", {})}
-  .checkWithSys{s -> s.manager.run "hello" .getStr.assertEq "Output of FearlessCommandRun"}
-  .checkWithSys{s -> s.manager.compile "hello" .getStr.assertEq "Output of FearlessCommandCompile"}
-  .checkWithSys{s -> s.manager.check "hello" .getStr.assertEq "Output of FearlessCommandCheck"}
-  .checkWithSys{s -> s.manager.fix "hello" .getStr.assertEq "Output of FearlessCommandFix"}
-  .checkWithSys{s -> s.manager.kindDataRead "hello"}
+  .checkWithSys{s -> s.manager.editMetadataFile(Path#s)}
+  .checkWithSys{s -> s.manager.forgetPath(Path#s)}
+  .checkWithSys{s -> s.manager.terminatePath(Path#s)}
+  .checkWithSys{s -> s.manager.editMetadata(base.Infos.list(base.Infos.msg `a "quoted" word`))}
+  .checkWithSys{s -> s.manager.metadata.getMsg.assertEq "Metadata"}
+  .checkWithSys{s -> s.manager.names.getMsg.assertEq "Names"}
+  .checkWithSys{s -> s.manager.kindIdle "hello"}
+  .checkWithSys{s -> s.manager.kindCode "hello"}
+  .checkWithSys{s -> s.manager.kindData "hello"}
   .checkWithSys{s -> s.manager.mount("hello", "hello.Notes", "notes")}
   .checkWithSys{s -> s.manager.unmount("hello", "hello.Pub")}
   .checkWithSys{s -> s.manager.attenuate("hello", "hello.A", L#("base.NoManagerQuit", "hello.NoGui"))}
   .checkWithSys{s -> s.manager.attenuate("hello", "hello.B", {})}
-  .checkWithSys{s -> s.manager.openWithOrShortcut(Path#s, "hello", "hello.A")}
+  .checkWithSys{s -> s.manager.compile "hello"}
+  .checkWithSys{s -> s.manager.run("hello", "hello.A")}
+  .checkWithSys{s -> s.manager.run("hello", "hello.A", Path#s)}
+  .checkWithSys{s -> s.manager.deleteCache "hello"}
+  .checkWithSys{s -> s.manager.packages "hello" .getMsg.assertEq "Packages"}
+  .checkWithSys{s -> s.manager.packageInfo("hello", "base") .getMsg.assertEq "PackageInfo"}
+  .checkWithSys{s -> s.manager.extensions.getMsg.assertEq "Extensions"}
+  .checkWithSys{s -> s.manager.openers(Path#s) .getMsg.assertEq "Openers"}
+  .checkWithSys{s -> s.manager.refreshCache}
+  }
+
+Shown: { #(e: base.FollowEvent): Str -> e.match{
+  .compile -> "compile";
+  .run m -> "run " + m;
+  .output l -> "output " + (l.readStr(base.StrCleaners.softText));
+  .compileError -> "compileError";
+  .terminated -> "terminated";
+  }}
+Next: { #(c: mut base.CapFollowCursor): Str -> Block#
+  .let e= {Shown#(c.await)}
+  .do{c.next}
+  .return{e}
+  }
+
+ManagerMessagesFollow: Test{::
+  .checkWithSys{s -> Block#
+    .let[mut base.CapFollowCursor] c= {s.manager.follow "hello"}
+    .do{Next#c .assertEq "run hello.A"}
+    .do{Next#c .assertEq "output one"}
+    .do{Block#(c.await, Void)}
+    .do{c#.isSome.assertTrue}
+    .do{Next#c .assertEq "output "}
+    .do{Next#c .assertEq "output two"}
+    .do{Next#c .assertEq "terminated"}
+    .do{Next#c .assertEq "compile"}
+    .do{Next#c .assertEq "compileError"}
+    .do{Next#c .assertEq "output bad"}
+    .do{Next#c .assertEq "terminated"}
+    .do{c#.isSome.assertFalse}
+    .do{c.awaitUpTo(base.Duration.milliSeconds 500).isSome.assertFalse}
+    .do{c.inProgress.readStr(base.StrCleaners.softText).assertEq "partial"}
+    .return{c.stop}
+    }
+  .checkWithSys{s -> Block#
+    .let[mut base.CapChangesCursor] c= {s.manager.changes}
+    .do{c.await}
+    .do{c.next}
+    .do{c.await}
+    .return{c.stop}
+    }
+  }
+
+ManagerMessagesEnded: Test{::
+  .checkNonDetErrWithSys({::.isMsg{:: == `The list of the events of the message "Follow" ended.`}}, {t -> Block#
+    .openIso s = t
+    .let[mut base.CapFollowCursor] c= {s.manager.follow "ended"}
+    .do{Next#c .assertEq "terminated"}
+    .return{Block#(c.awaitUpTo(base.Duration.seconds 30), Void)}
+    })
   }
 
 ManagerMessagesRefused: Test{::
-  .checkDetErrWithSys({::.isMsg{:: == (
+  .checkNonDetErrWithSys({::.isMsg{:: == (
      "The manager refuses to forget nope."
     )}}, {t -> t.manager.forget "nope"})
+  .checkNonDetErrWithSys({::.isMsg{:: == (
+     "The Fearless manager is not reachable."
+    )}}, {t -> t.manager.forget "silent"})
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Register" is not sent: the path "relative"`
     |`is not an absolute path of this system other than the root of a drive.`
-    )}}, {t -> base.Block#
+    )}}, {t -> Block#
       .openIso s = t
       .return{s.manager.register(Relative#s)}
       })
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The message "Show" is not sent: "Hello" is not a project name.`
-    )}}, {t -> t.manager.show "Hello"})
+     `The message "Forget" is not sent: "Hello" is not a project name.`
+    )}}, {t -> t.manager.forget "Hello"})
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Unmount" is not sent: "Pub" is not a qualified type name, like "hello.Main".`
     )}}, {t -> t.manager.unmount("hello", "Pub")})
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The message "SelectMains" is not sent: the mains are all different, and "hello.A" is named twice.`
-    )}}, {t -> t.manager.selectMains("hello", L#("hello.A", "hello.A"))})
+     `The message "PackageInfo" is not sent: "Base" is not a package name.`
+    )}}, {t -> Block#(t.manager.packageInfo("hello", "Base"), Void)})
   }
 
 ManagerMessagesRoot: Test{::
-  .checkDetErrWithSys({::.isMsg{::.startsWith `The message "Register" is not sent: the path "`}}, {t -> base.Block#
+  .checkDetErrWithSys({::.isMsg{::.startsWith `The message "Register" is not sent: the path "`}}, {t -> Block#
       .openIso s = t
       .return{s.manager.register(Root#s)}
       })
   }
 
 ManagerMessagesLost: Test{::
-  .checkNonDetErrWithSys({::.isMsg{m -> m.startsWith(`The message "Terminate" could not reach the Fearless manager: `) & (m.endsWith "Exception").not}}, {t -> t.manager.terminate "hello"})
+  .checkNonDetErrWithSys({::.isMsg{:: == `The Fearless manager ended the answer of the message "Terminate" without saying whether it applied it.`}}, {t -> t.manager.terminate "hello"})
   }

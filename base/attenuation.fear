@@ -60,7 +60,7 @@ NoManager: SystemAttenuator { u -> {'s
   .iso -> NoManager#(u.iso.close); .close -> s;
   }}
 //@Group `SystemAttenuator`
-///Every method reaches the received System, but the `CapManager` it gives revokes `.quit` and `.reset`:
+///Every method reaches the received System, but the `CapManager` it gives revokes `.quit`:
 ///the system capability returned by NoManagerQuit cannot end the Fearless manager.
 NoManagerQuit: SystemAttenuator { u -> {'s
   .try -> u.try; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
@@ -71,16 +71,15 @@ NoManagerQuit: SystemAttenuator { u -> {'s
   }}
 //@Group `CapManager`
 NoQuitManager: { #(u: mut CapManager): mut CapManager -> {'s
-  .show -> u.show; .show n -> u.show n; .register p -> u.register p;
   .quit -> Error.nonDeterministic "NoManagerQuit: CapManager.quit is revoked.";
-  .reset -> Error.nonDeterministic "NoManagerQuit: CapManager.reset is revoked.";
-  .connectEclipse p -> u.connectEclipse p; .editMetadata p -> u.editMetadata p;
-  .openWithOrShortcut p -> u.openWithOrShortcut p; .openWithOrShortcut(p, n, m) -> u.openWithOrShortcut(p, n, m);
-  .run n -> u.run n; .compile n -> u.compile n; .check n -> u.check n; .fix n -> u.fix n; .terminate n -> u.terminate n;
-  .deleteCache n -> u.deleteCache n; .kindIdle n -> u.kindIdle n; .kindCode n -> u.kindCode n;
-  .kindDataRead n -> u.kindDataRead n; .kindDataEdit n -> u.kindDataEdit n; .forget n -> u.forget n;
+  .metadata -> u.metadata; .editMetadata i -> u.editMetadata i; .editMetadataFile p -> u.editMetadataFile p; .names -> u.names;
+  .register p -> u.register p; .forget n -> u.forget n; .forgetPath p -> u.forgetPath p;
+  .kindIdle n -> u.kindIdle n; .kindCode n -> u.kindCode n; .kindData n -> u.kindData n;
   .mount(n, t, d) -> u.mount(n, t, d); .unmount(n, t) -> u.unmount(n, t); .attenuate(n, m, as) -> u.attenuate(n, m, as);
-  .selectMains(n, ms) -> u.selectMains(n, ms);
+  .compile n -> u.compile n; .run(n, m) -> u.run(n, m); .run(n, m, i) -> u.run(n, m, i);
+  .terminate n -> u.terminate n; .terminatePath p -> u.terminatePath p; .deleteCache n -> u.deleteCache n;
+  .packages n -> u.packages n; .packageInfo(n, p) -> u.packageInfo(n, p); .extensions -> u.extensions; .openers p -> u.openers p;
+  .refreshCache -> u.refreshCache; .follow n -> u.follow n; .changes -> u.changes;
   .iso -> NoQuitManager#(u.iso.close); .close -> s;
   }}
 
@@ -146,7 +145,9 @@ RevokableOutput: { #(r: mut Revocation, u: mut CapOutput): mut CapOutput -> {'s
 //@Group `Revocation`
 RevokableInputCursor: { #(r: mut Revocation, u: mut CapInputCursor): mut CapInputCursor -> {'s
   # -> Block#(r#, u#.match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
-  .next -> Block#(r#, RevokableInputCursor#(r, u.next));
+  .next -> Block#(r#, u.next);
+  .await -> Block#(r#, RevokableInputCursorNode#(r, u.await));
+  .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
   .iso -> RevokableInputCursor#(r.iso.close, u.iso.close);
   .close -> s;
   }}
@@ -214,31 +215,57 @@ RevokableDataEdit: { #(r: mut Revocation, u: mut CapDataEdit): mut CapDataEdit -
 //@Group `CapManager`
 //@Group `Revocation`
 RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {'s
-  .show -> Block#(r#, u.show);
-  .show n -> Block#(r#, u.show n);
+  .metadata -> Block#(r#, u.metadata);
+  .editMetadata i -> Block#(r#, u.editMetadata i);
+  .editMetadataFile p -> Block#(r#, u.editMetadataFile p);
+  .names -> Block#(r#, u.names);
   .register p -> Block#(r#, u.register p);
-  .quit -> Block#(r#, u.quit);
-  .reset -> Block#(r#, u.reset);
-  .connectEclipse p -> Block#(r#, u.connectEclipse p);
-  .editMetadata p -> Block#(r#, u.editMetadata p);
-  .openWithOrShortcut p -> Block#(r#, u.openWithOrShortcut p);
-  .openWithOrShortcut(p, n, m) -> Block#(r#, u.openWithOrShortcut(p, n, m));
-  .run n -> Block#(r#, u.run n);
-  .compile n -> Block#(r#, u.compile n);
-  .check n -> Block#(r#, u.check n);
-  .fix n -> Block#(r#, u.fix n);
-  .terminate n -> Block#(r#, u.terminate n);
-  .deleteCache n -> Block#(r#, u.deleteCache n);
+  .forget n -> Block#(r#, u.forget n);
+  .forgetPath p -> Block#(r#, u.forgetPath p);
   .kindIdle n -> Block#(r#, u.kindIdle n);
   .kindCode n -> Block#(r#, u.kindCode n);
-  .kindDataRead n -> Block#(r#, u.kindDataRead n);
-  .kindDataEdit n -> Block#(r#, u.kindDataEdit n);
-  .forget n -> Block#(r#, u.forget n);
+  .kindData n -> Block#(r#, u.kindData n);
   .mount(n, t, d) -> Block#(r#, u.mount(n, t, d));
   .unmount(n, t) -> Block#(r#, u.unmount(n, t));
   .attenuate(n, m, as) -> Block#(r#, u.attenuate(n, m, as));
-  .selectMains(n, ms) -> Block#(r#, u.selectMains(n, ms));
+  .compile n -> Block#(r#, u.compile n);
+  .run(n, m) -> Block#(r#, u.run(n, m));
+  .run(n, m, i) -> Block#(r#, u.run(n, m, i));
+  .terminate n -> Block#(r#, u.terminate n);
+  .terminatePath p -> Block#(r#, u.terminatePath p);
+  .deleteCache n -> Block#(r#, u.deleteCache n);
+  .packages n -> Block#(r#, u.packages n);
+  .packageInfo(n, p) -> Block#(r#, u.packageInfo(n, p));
+  .extensions -> Block#(r#, u.extensions);
+  .openers p -> Block#(r#, u.openers p);
+  .refreshCache -> Block#(r#, u.refreshCache);
+  .quit -> Block#(r#, u.quit);
+  .follow n -> Block#(r#, RevokableFollowCursor#(r, u.follow n));
+  .changes -> Block#(r#, RevokableChangesCursor#(r, u.changes));
   .iso -> RevokableManager#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapFollowCursor`
+//@Group `Revocation`
+RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFollowCursor -> {'s
+  # -> Block#(r#, u#);
+  .next -> Block#(r#, u.next);
+  .await -> Block#(r#, u.await);
+  .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
+  .inProgress -> Block#(r#, u.inProgress);
+  .stop -> Block#(r#, u.stop);
+  .iso -> RevokableFollowCursor#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapChangesCursor`
+//@Group `Revocation`
+RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut CapChangesCursor -> {'s
+  # -> Block#(r#, u#);
+  .next -> Block#(r#, u.next);
+  .await -> Block#(r#, u.await);
+  .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
+  .stop -> Block#(r#, u.stop);
+  .iso -> RevokableChangesCursor#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapProcess`
@@ -255,6 +282,7 @@ RevokableProcess: { #(r: mut Revocation, u: mut CapProcess): mut CapProcess -> {
 //@Group `CapRunningMain`
 //@Group `Revocation`
 RevokableRunningMain: { #[R](r: mut Revocation, u: mut CapRunningMain[R]): mut CapRunningMain[R] -> {'s
+  # -> Block#(r#, u#);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .terminate -> Block#(r#, u.terminate);
@@ -315,7 +343,13 @@ CapProcess: ToIso[CapProcess], WidenTo[CapProcess]{
 
 //@Group `CapProcess`
 CapRunningMain[R]: ToIso[CapRunningMain[R]], WidenTo[CapRunningMain[R]]{
+  ///The result of the main: empty until the main ends, then always that result.
+  ///A main that threw makes `#`, `CapRunningMain.await` and `CapRunningMain.awaitUpTo` throw what that main threw, at every call.
+  mut #: Opt[R];
+  ///Waits until the main ends, and returns the result of the main.
   mut .await: R;
+  ///Waits until the main ends, or until ``time`` has passed: empty when the main did not end.
   mut .awaitUpTo(time: Duration): Opt[R];
+  ///Ends the main; does nothing when the main ended.
   mut .terminate: Void;
   }

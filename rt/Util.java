@@ -24,10 +24,20 @@ public final class Util{
   }
   private static void watchParentLifeline(){
     try{
-      while (System.in.read()!=-1){}
+      var line= new java.io.ByteArrayOutputStream();
+      for (var b= System.in.read(); b != -1; b = System.in.read()){
+        if (b != '\n'){ line.write(b); continue; }
+        inputFile(line.toString(java.nio.charset.StandardCharsets.UTF_8));
+        line.reset();
+      }
       parentGone();
     }
     catch (java.io.IOException _){ parentGone(); }
+  }
+  ///A line FearlessInputFile: followed by a path, as PathClassLoader.argOf of Commons writes it, is one more input file of this program.
+  private static void inputFile(String line){
+    var prefix= "FearlessInputFile:";
+    if (line.startsWith(prefix)){ _CapInputCursor$js0$0.add(java.util.List.of(pathOfArg(line.substring(prefix.length())))); }
   }
   private static void parentGone(){
     int code= 121;
@@ -86,8 +96,8 @@ public final class Util{
     return res;
   }
   ///The paths a Fearless program reads from its properties are written by PathClassLoader.argOf of Commons.
-  public static Path pathProperty(String key){
-    var text= System.getProperty(key);
+  public static Path pathProperty(String key){ return pathOfArg(System.getProperty(key)); }
+  static Path pathOfArg(String text){
     if (!System.getProperty("os.name").startsWith("Windows")){ return Path.of(URI.create(text)); }
     assert text.startsWith("Base16:");
     var units= HexFormat.of().parseHex(text, "Base16:".length(), text.length());
