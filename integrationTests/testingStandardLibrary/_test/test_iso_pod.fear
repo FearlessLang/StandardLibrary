@@ -1,0 +1,47 @@
+IsoPodClosedTests: Test {::
+  .check{IsoPods#(base.Count.nat 5).look{c -> c.get}.assertEq 5}
+  .check{IsoPods#(base.Count.nat 5).mutate{.some c -> Block#(c++, c.get); .empty -> 0}.assertEq 6}
+  .check{IsoPods#(base.Count.nat 5).consume{.some c -> c.get; .empty -> 0}.assertEq 5}
+  .check{Block#
+    .let pod = {IsoPods#(base.Count.nat 5)}
+    .do{pod.blindMutate{c -> c++}}
+    .do{pod.peek{.some c -> c.get; .empty -> 0}.assertEq 6}
+    .do{pod.isClosed.assertTrue}
+    .done}
+  }
+
+IsoPodCaptureTests: Test {::
+  .check{Block#
+    .let pod = {IsoPods#(base.Count.nat 5)}
+    .let other = {base.Count.nat 10}
+    .do{pod.mutate{.some c -> c += (other.get); .empty -> Void}}
+    .do{pod.look{c -> c.get + (other.get)}.assertEq 25}
+    .done}
+  .check{Block#
+    .let pod = {IsoPods#(base.Count.nat 5)}
+    .do{pod.mutate{.some c -> Block#(c++, pod.look{d -> d.get}); .empty -> 0}.assertEq 6}
+    .done}
+  }
+
+IsoPodOpenTests: Test {::
+  .check{Block#
+    .let pod = {IsoPods#(base.Count.nat 5)}
+    .do{pod.open.get.assertEq 5}
+    .do{pod.isOpen.assertTrue}
+    .do{pod.peek{.some c -> c.get; .empty -> 0}.assertEq 0}
+    .do{pod.mutate{.some c -> c.get; .empty -> 0}.assertEq 0}
+    .do{pod.consume{.some c -> c.get; .empty -> 0}.assertEq 0}
+    .do{pod.blindMutate{c -> c++}}
+    .done}
+  .checkDetErr({::}, {Block#
+    .let pod = {IsoPods#(base.Count.nat 5)}
+    .do{Block#(pod.open, Void)}
+    .return{pod.look{c -> c.get}}
+    })
+  }
+
+TestIsoPod: Test {::
+  .test IsoPodClosedTests
+  .test IsoPodCaptureTests
+  .test IsoPodOpenTests
+  }

@@ -72,8 +72,8 @@ IsoPods: {
 //@Group "state and caching"
 IsoPod[T]: {
   read .isClosed: Bool;
-  read .peek[R:iso,imm,mut,read,mutH](f: mut IsoViewer[T, R]): R;//Crucially not readH
-  read .look[R:iso,imm,mut,read,mutH](f: mut MF[readH T, R]): R -> this.peek{
+  read .peek[R:iso,imm,mut,read,mutH](f: read IsoViewer[T, R]): R;//Crucially not readH
+  read .look[R:iso,imm,mut,read,mutH](f: read F[readH T, R]): R -> this.peek{
     .some x -> f#x;
     .empty -> Error.msg "The IsoPod was open";
     };
@@ -81,7 +81,7 @@ IsoPod[T]: {
   read .isOpen: Bool -> this.isClosed.not;
   mut .consume[R:**](f: mut IsoConsumer[T, R]): R ->
     this.isClosed ? { .then -> f.some(this.open); .else -> f.empty };
-  mut .mutate[R:iso,imm,mut,read](f: mut IsoMutator[T, R]): R;
+  mut .mutate[R:iso,imm,mut,read](f: read IsoMutator[T, R]): R;
   mut .blindMutate(f: F[mut T, Void]): Void-> ///NO operation on open
     this.mutate{
       mhT->f#mhT;//by promotion "Allow mutH argument 1"
@@ -97,14 +97,14 @@ IsoConsumer[T, R:**]: {
 
 //@Group `IsoPod`
 IsoMutator[T, R:iso,imm,mut,read]: {
-  mut .some(x: mutH T): R;
-  mut .empty: R;
+  read .some(x: mutH T): R;
+  read .empty: R;
   }
 
 //@Group `IsoPod`
 IsoViewer[T, R:iso,imm,mut,read,mutH]: {//crucially readH not allowed
-  mut .some(x: readH T): R;
-  mut .empty: R;
+  read .some(x: readH T): R;
+  read .empty: R;
   }
 
 //@Group `Repr`
