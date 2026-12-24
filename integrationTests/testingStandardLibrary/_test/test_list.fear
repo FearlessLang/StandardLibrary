@@ -84,6 +84,21 @@ ListBasicsTests: Test {::
   .checkDetErr({::.isMsg{::.startsWith "List.withAlso:"}}, {List[Nat].withAlso(1, 0)})
   }
 
+_ReadListMoves: {
+  .around[E:*](xs: read List[E]): read List[E] -> xs <+ (xs.getLast) +> (xs.getFirst);
+  .swap[E:*](xs: read List[E]): read List[E] -> xs.with(0, xs.getLast).with(1, xs.getFirst);
+  .insert[E:*](xs: read List[E]): read List[E] -> xs.withAlso(1, xs.getLast);
+  .single[E:*](xs: read List[E]): read List[E] -> Lists.singletonRead[E](xs.getLast);
+  }
+ReadListMovesTests: Test {::
+  .check{_ReadListMoves.around(Lists#(1,2)).imm{::}.assertEq({::}, Lists#(2,1,2,1))}
+  .check{_ReadListMoves.swap(Lists#(1,2)).imm{::}.assertEq({::}, Lists#(2,1))}
+  .check{_ReadListMoves.insert(Lists#(1,2)).imm{::}.assertEq({::}, Lists#(1,2,2))}
+  .check{_ReadListMoves.single(Lists#(1,2)).imm{::}.assertEq({::}, Lists#(2))}
+  .check{_ReadListMoves.around(Lists#[mut base.Var[Nat]](Vars#1, Vars#2)).getFirst.get.assertEq 2}
+  }
+
 TestList: Test {::
   .test ListBasicsTests
+  .test ReadListMovesTests
   }

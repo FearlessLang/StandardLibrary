@@ -116,10 +116,10 @@ _List[E:*]: Sealed,ToFlow[E],BaseContainer[E],DataType[List[E],List[imm E],E,imm
   read ++ (xs: read List[E]): read List[E];  /// concat: this followed by xs
 
   mut  <+ (e: E): mut List[E];               /// add element to left (head)
-  read <+ (e: read E): read List[E];         /// add element to left
+  read <+ (e: read/imm E): read List[E];     /// add element to left
 
   mut  +> (e: E): mut List[E];               /// add element to right (tail)
-  read +> (e: read E): read List[E];         /// add element to right
+  read +> (e: read/imm E): read List[E];     /// add element to right
 
   mut  .subList(start: Nat, end: Nat): mut List[E];      /// slice [start,end); throws if start>end or end>size
   read .subList(start: Nat, end: Nat): read List[E];     /// slice [start,end); throws if start>end or end>size
@@ -128,10 +128,10 @@ _List[E:*]: Sealed,ToFlow[E],BaseContainer[E],DataType[List[E],List[imm E],E,imm
   read .subList(start: Nat): read List[E];     /// subList(start, size)
 
   mut  .with(i: Nat, e: E): mut List[E];       /// replace element at i; throws if i >= size
-  read .with(i: Nat, e: read E): read List[E]; /// replace element at i; throws if i >= size
+  read .with(i: Nat, e: read/imm E): read List[E]; /// replace element at i; throws if i >= size
 
   mut  .withAlso(i: Nat, e: E): mut List[E];       /// insert before i; i in [0,size]; throws otherwise
-  read .withAlso(i: Nat, e: read E): read List[E]; /// insert before i; i in [0,size]; throws otherwise
+  read .withAlso(i: Nat, e: read/imm E): read List[E]; /// insert before i; i in [0,size]; throws otherwise
 
   mut  .without(i: Nat): mut List[E];          /// remove element at i; throws if i>=size
   read .without(i: Nat): read List[E];         /// remove element at i; throws if i>=size
@@ -169,6 +169,6 @@ Lists: Sealed {//No need of empty, just use {}
   #[E:*](E,E,E,E,E,E,E,E,E,E,E,E,E,E,E): mut List[E]->_Magic!;
   #[E:*](E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E): mut List[E]->_Magic!;
 
-  .singletonRead[E:*](read E): read List[E]->_Magic!;
+  .singletonRead[E:*](read/imm E): read List[E]->_Magic!;
   }
 _ListCmp: { #[E:*,K](by: OrderBy[imm E,K], a: read List[E], b: read List[E]): Order -> _Magic! }
