@@ -132,6 +132,15 @@ InfoFromStrErrorTests: Test {::
     | "While inspecting map entry > map > full text"
     | "Unexpected end of the text."
     | "Expected: a value.")}}, {Infos.fromStr `{"a":nu`})
+  .checkDetErr({::.isMsg{:: == ("In the text given to Infos.fromStr:"
+    | ""
+    | "001| ["
+    | `002| "a",`
+    | "   |    ^"
+    | ""
+    | "While inspecting list element > list > full text"
+    | "Unexpected end of the text."
+    | "Expected: a value.")}}, {Infos.fromStr("[" | `"a",` | "" | "")})
   }
 
 TestInfoFromStr: Test {::
