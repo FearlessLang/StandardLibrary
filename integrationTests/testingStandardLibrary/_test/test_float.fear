@@ -8,6 +8,7 @@ FloatArithTests: Test {::
   .check{+9.0.sqrt .assertEq({::}, Opts#(+3.0))}
   .check{(-1.0).sqrt.isEmpty .assertEq True}
   .check{+2.0 ** +3.0 .assertEq +8.0}
+  .check{+2.0 ** +2.5 .assertEq +5.65685424949238soft}
   .check{Math.negInf ** 0.0 .isNaN .assertTrue}
   .check{-2.0 ** (Math.negInf) .isNaN .assertTrue}
   .check{-0.5 ** (Math.negInf) .isNaN .assertTrue}
@@ -211,6 +212,7 @@ FloatRangeTests: Test {::
 
 FloatIEEEPowTests: Test {::
   .check{5.0 .ieeePow(0.0) .assertEq 1.0}
+  .check{2.0 .ieeePow(2.5) .assertEq +5.65685424949238soft}
   .check{5.0 .ieeePow(Math.negZero) .assertEq 1.0}
   .check{(Math.nan) .ieeePow(0.0) .assertEq 1.0}
 

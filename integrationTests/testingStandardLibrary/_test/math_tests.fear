@@ -60,6 +60,7 @@ LnTests: Test {::
   .check{Math.ln(+2.0).assertInRange(+0.69314717soft =~~= +0.6931471805599453soft)}
   .check{Math.ln(Math.e).assertEq(+1.0)}
   .check{Math.ln(+1.0).assertEq(+0.0)}
+  .check{Math.ln(+3.0).assertEq(+1.0986122886681096soft)}
   .checkNonDetErr({::.isMsg{:: == "Math.ln: Cannot take the ln of a negative number, given -1.0"}}, {Math.ln(-1.0)})
   .checkNonDetErr({::.isMsg{:: == "Math.ln: Input was NaN, cannot take the ln of NaN"}}, {Math.ln(Math.nan)})
   .checkNonDetErr({::}, {Math.ln(Math.negInf)})
@@ -71,6 +72,7 @@ LogTests: Test {::
   .check{Math.log(Math.inf).assertEq(Math.inf)}
   .check{Math.log(+10.0).assertEq(+1.0)}
   .check{Math.log(+1.0).assertEq(+0.0)}
+  .check{Math.log(+11.0).assertEq(+1.041392685158225soft)}
   .check{Math.log(+2.0).assertInRange(+0.3010299956soft =~~= +0.3010299958soft)}
   .checkNonDetErr({::.isMsg{:: == "Math.log: Cannot take the log of a negative number, given -1.0"}}, {Math.log(-1.0)})
   .checkNonDetErr({::.isMsg{:: == "Math.log: Input was NaN, cannot take the log of NaN"}}, {Math.log(Math.nan)})
@@ -82,6 +84,7 @@ LogbTests: Test {::
   .check{Math.logb(+10.0, +100.0).assertEq(+2.0)}
   .check{_FloatTest.closeTo(Math.logb(+3.0, +3.0 ** +5.0), +5.0)}
   .check{Math.logb(+2.0, +1.0).assertEq(+0.0)}
+  .check{Math.logb(+3.0, +2.0).assertEq(+0.6309297535714575soft)}
   .check{Math.logb(+2.0, +0.0).assertEq(Math.negInf)}
   .check{Math.logb(+2.0, Math.inf).assertEq(Math.inf)}
   .checkNonDetErr({::}, {Math.logb(+2.0, -1.0)})
@@ -98,6 +101,7 @@ Log2Tests: Test {::
   .check{Math.log2(+1.0).assertEq(+0.0)}
   .check{Math.log2(+536870912.0).assertEq(+29.0)}
   .check{Math.log2(+0.5).assertEq(-1.0)}
+  .check{Math.log2(+3.0).assertEq(+1.584962500721156soft)}
   .check{Math.log2(+0.0 .getSucc).assertEq(-1074.0)}
   .check{(0 =~~= 1023).flow.filter{k -> Math.log2(+2.0 ** (k.softFloat)) != (k.softFloat)}.list.size.assertEq 0}
   .check{(1 =~~= 1074).flow.filter{k -> Math.log2(+2.0 ** (+0.0 - (k.softFloat))) != (+0.0 - (k.softFloat))}.list.size.assertEq 0}
@@ -232,6 +236,10 @@ RadianTests: Test {::
   .check{_FloatTest.closeTo((Math.pi / +4.0).rad!.tan, +1.0)}
   .check{_FloatTest.closeTo(Math.pi.rad!.tan, +0.0)}
   .check{_FloatTest.closeTo((Math.pi * +3.0 / +4.0).rad!.tan, -1.0)}
+
+  .check{+18.0.rad!.sin.assertEq(-0.7509872467716762soft)}
+  .check{+6.0.rad!.cos.assertEq(+0.9601702866503661soft)}
+  .check{+4.0.rad!.tan.assertEq(+1.1578212823495777soft)}
 
   .check{(Math.pi / +2.0).rad!.tan >= (+10.0 ** +10.0) .assertTrue}
   .check{(Math.pi / +2.0 + (+10.0 ** -6.0)).rad!.tan <= (+10.0 ** +10.0) .assertTrue}
