@@ -49,10 +49,10 @@ TestEList: Test {::
   }
 
 _EListPredicates: {
-  .bools[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): List[Bool] -> Lists#(l.all f, l.any f, l.none f);
-  .indexes[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): mut List[Nat] ->
+  .bools[E:*](l: mut base.EList[E], f: read F[E, Bool]): List[Bool] -> Lists#(l.all f, l.any f, l.none f);
+  .indexes[E:*](l: mut base.EList[E], f: read F[E, Bool]): mut List[Nat] ->
     Lists#(l.firstIndexWhere f!, l.lastIndexWhere f!) ++ (l.indicesWhere f .list);
-  .sizes[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): List[Nat] -> Lists#(
+  .sizes[E:*](l: mut base.EList[E], f: read F[E, Bool]): List[Nat] -> Lists#(
     l.shallowClone.removeIf f .size,
     l.shallowClone.retainIf f .size,
     l.shallowClone.removeFirstWhere f .size,
@@ -63,4 +63,33 @@ TestEListPredicates: Test {::
   .check{_EListPredicates.bools(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(False, True, False))}
   .check{_EListPredicates.indexes(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(1, 2, 1, 2))}
   .check{_EListPredicates.sizes(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(1, 2, 2, 2))}
+  }
+
+_SelfNode: { mut .list: mut base.EList[mut _SelfNode]; read .id: Nat; }
+_SelfLists: {
+  .node(l: mut base.EList[mut _SelfNode], id: Nat): mut _SelfNode -> { .list -> l; .id -> id; };
+  .fill(l: mut base.EList[mut _SelfNode]): mut base.EList[mut _SelfNode] ->
+    l.add(this.node(l, 1)).add(this.node(l, 2)).add(this.node(l, 3));
+  #: mut base.EList[mut _SelfNode] -> this.fill(ELists#);
+  .ids(l: mut base.EList[mut _SelfNode]): mut List[Nat] -> l.seqFlow.map{e -> e.id}.list;
+  }
+TestEListChangedByFunction: Test {::
+  .check{_SelfLists#.all{e -> Block#(e.list.clear, True)}.assertTrue}
+  .check{_SelfLists#.any{e -> Block#(e.list.clear, False)}.assertFalse}
+  .check{_SelfLists#.none{e -> Block#(e.list.clear, False)}.assertTrue}
+  .check{_SelfLists#.lastIndexWhere{e -> Block#(e.list.clear, False)}.assertEmpty{::}}
+  .check{_SelfLists#.indicesWhere{e -> Block#(e.list.clear, True)}.list.assertEq({::}, Lists#(0))}
+  .check{_SelfLists#.fold[Nat]({0}, {n, _, e -> Block#(e.list.clear, n + 1)}).assertEq 1}
+  .check{_SelfLists#.foldRight[Nat]({0}, {n, _, e -> Block#(e.list.clear, n + 1)}).assertEq 1}
+  .check{_SelfLists#.foldUntil[Nat]({0}, {n, _, e -> Block#(e.list.clear, n + 1)}, {_ -> False}).assertEq 1}
+  .check{_SelfLists#.foldRightUntil[Nat]({0}, {n, _, e -> Block#(e.list.clear, n + 1)}, {_ -> False}).assertEq 1}
+  .check{_SelfLists#.fold[Nat]({0}, {n, i, e -> Block#(i < 5 ?[mut base.EList[mut _SelfNode]]{ .then -> e.list.add(e); .else -> e.list }, n + 1)}).assertEq 8}
+  .check{_SelfLists#.mapInPlace{e -> Block#(e.list.clear, e)}.size.assertEq 0}
+  .check{_SelfLists#.accumulateInPlace{_, e -> Block#(e.list.clear, e)}.size.assertEq 0}
+  .check{_SelfLists#.accumulateRightInPlace{_, e -> Block#(e.list.clear, e)}.size.assertEq 0}
+  .check{_SelfLists#.removeIf{e -> Block#(e.list.clear, True)}.size.assertEq 0}
+  .check{_SelfLists.ids(_SelfLists#.removeIf{e -> e.list.size > 1}).assertEq({::}, Lists#(3))}
+  .check{_SelfLists.ids(_SelfLists#.removeIf{e -> Block#(e.list.trimTo(0, 1), False)}).assertEq({::}, Lists#(1))}
+  .check{_SelfLists.ids(_SelfLists#.removeFirstWhere{e -> Block#(e.list.swap(0, 2), True)}).assertEq({::}, Lists#(2, 1))}
+  .check{_SelfLists#.removeLastWhere{e -> Block#(e.list.clear, True)}.size.assertEq 0}
   }

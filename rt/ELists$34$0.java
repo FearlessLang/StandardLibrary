@@ -64,12 +64,15 @@ final class EList$1k$1Instance implements EList$1k$1{
     return s;
   }
   private boolean test(Object f, Object e){ return isTrue(callF$2(f, e)); }
+  private boolean in(int i){ return i >= 0 && i < xs.size(); }
+  private void set(int i, Object e){ if (in(i)){ xs.set(i, e); } }
+  private void remove(int i){ if (in(i)){ xs.remove(i); } }
   private int firstWhere(Object f){
-    for (int i= 0; i < xs.size(); i += 1){ if (test(f, xs.get(i))){ return i; } }
+    for (int i= 0; in(i); i += 1){ if (test(f, xs.get(i))){ return i; } }
     return -1;
   }
   private int lastWhere(Object f){
-    for (int i= xs.size() - 1; i >= 0; i -= 1){ if (test(f, xs.get(i))){ return i; } }
+    for (int i= xs.size() - 1; in(i); i -= 1){ if (test(f, xs.get(i))){ return i; } }
     return -1;
   }
   private static Object optIndex(int i){ return i == -1 ? optEmpty() : optSome(Nat$c$0Instance.instance(i)); }
@@ -91,17 +94,19 @@ final class EList$1k$1Instance implements EList$1k$1{
   @Override public Object mut$swap$2(Object p0, Object p1){ Collections.swap(xs, idx("swap", p0), idx("swap", p1)); return this; }
   @Override public Object mut$clear$0(){ xs.clear(); return this; }
   @Override public Object mut$remove$1(Object p0){ xs.remove(idx("remove", p0)); return this; }
-  @Override public Object mut$removeIf$1(Object p0){ xs.removeIf(e -> test(p0, e)); return this; }
-  @Override public Object mut$removeFirstWhere$1(Object p0){
-    int i= firstWhere(p0);
-    if (i != -1){ xs.remove(i); }
+  @Override public Object mut$removeIf$1(Object p0){
+    if (!(xs instanceof ArrayList<Object> a)){
+      for (int i= 0; in(i);){ if (test(p0, xs.get(i))){ remove(i); }else{ i += 1; } }
+      return this;
+    }
+    var g= new EListGap(a);
+    xs = g;
+    try{ g.removeEach(e -> test(p0, e)); }
+    finally{ xs = g.close(); }
     return this;
   }
-  @Override public Object mut$removeLastWhere$1(Object p0){
-    int i= lastWhere(p0);
-    if (i != -1){ xs.remove(i); }
-    return this;
-  }
+  @Override public Object mut$removeFirstWhere$1(Object p0){ remove(firstWhere(p0)); return this; }
+  @Override public Object mut$removeLastWhere$1(Object p0){ remove(lastWhere(p0)); return this; }
   @Override public Object mut$removeAll$1(Object p0){
     var is= ((EList$1k$1Instance) p0).xs.stream().map(i -> idx("removeAll", i)).sorted(Collections.reverseOrder()).toList();
     for (int k= 1; k < is.size(); k += 1){
@@ -121,16 +126,22 @@ final class EList$1k$1Instance implements EList$1k$1{
     return new EList$1k$1Instance(new EListWindow(this, s, idx("eView", p1, xs.size() + 1)));
   }
   @Override public Object mut$reverse$0(){ Collections.reverse(xs); return this; }
-  @Override public Object mut$mapInPlace$1(Object p0){ xs.replaceAll(e -> callF$2(p0, e)); return this; }
+  @Override public Object mut$mapInPlace$1(Object p0){
+    for (int i= 0; in(i); i += 1){ set(i, callF$2(p0, xs.get(i))); }
+    return this;
+  }
   @Override public Object mut$shallowClone$0(){ return new EList$1k$1Instance(new ArrayList<>(xs)); }
-  @Override public Object mut$all$1(Object p0){ return bool(xs.stream().allMatch(e -> test(p0, e))); }
-  @Override public Object mut$any$1(Object p0){ return bool(xs.stream().anyMatch(e -> test(p0, e))); }
-  @Override public Object mut$none$1(Object p0){ return bool(xs.stream().noneMatch(e -> test(p0, e))); }
+  @Override public Object mut$all$1(Object p0){
+    for (int i= 0; in(i); i += 1){ if (!test(p0, xs.get(i))){ return bool(false); } }
+    return bool(true);
+  }
+  @Override public Object mut$any$1(Object p0){ return bool(firstWhere(p0) != -1); }
+  @Override public Object mut$none$1(Object p0){ return bool(firstWhere(p0) == -1); }
   @Override public Object mut$firstIndexWhere$1(Object p0){ return optIndex(firstWhere(p0)); }
   @Override public Object mut$lastIndexWhere$1(Object p0){ return optIndex(lastWhere(p0)); }
   @Override public Object mut$indicesWhere$1(Object p0){
     var res= new ArrayList<Object>();
-    for (int i= 0; i < xs.size(); i += 1){ if (test(p0, xs.get(i))){ res.add(Nat$c$0Instance.instance(i)); } }
+    for (int i= 0; in(i); i += 1){ if (test(p0, xs.get(i))){ res.add(Nat$c$0Instance.instance(i)); } }
     return Flow$o$1Instance.of(res, FlowMode.ParImm);
   }
   @Override public Object mut$sort$1(Object p0){
@@ -158,7 +169,10 @@ final class EList$1k$1Instance implements EList$1k$1{
     try{ xs.sort((a,b) -> cmp(by, a, b)); }
     catch (IllegalArgumentException e){ throw detErr("EList."+m+": the OrderBy does not give a consistent order to the elements"); }
   }
-  private ArrayList<Object> storage(){ return xs instanceof EListWindow w ? w.parent.storage() : (ArrayList<Object>) xs; }
+  private ArrayList<Object> storage(){
+    if (xs instanceof EListWindow w){ return w.parent.storage(); }
+    return xs instanceof EListGap g ? g.close() : (ArrayList<Object>) xs;
+  }
   @Override public Object mut$trimToSize$0(){ storage().trimToSize(); return this; }
   @Override public Object mut$expandCapacity$1(Object p0){
     long c= Nat$c$0Instance.unwrap(p0);
@@ -170,36 +184,62 @@ final class EList$1k$1Instance implements EList$1k$1{
   }
   @Override public Object mut$fold$2(Object p0, Object p1){
     var acc= callMF$1(p0);
-    for (int i= 0; i < xs.size(); i += 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= 0; in(i); i += 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$foldRight$2(Object p0, Object p1){
     var acc= callMF$1(p0);
-    for (int i= xs.size() - 1; i >= 0; i -= 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= xs.size() - 1; in(i); i -= 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$foldUntil$3(Object p0, Object p1, Object p2){
     var acc= callMF$1(p0);
-    for (int i= 0; i < xs.size() && !isTrue(callF$2(p2, acc)); i += 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= 0; !isTrue(callF$2(p2, acc)) && in(i); i += 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$foldRightUntil$3(Object p0, Object p1, Object p2){
     var acc= callMF$1(p0);
-    for (int i= xs.size() - 1; i >= 0 && !isTrue(callF$2(p2, acc)); i -= 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= xs.size() - 1; !isTrue(callF$2(p2, acc)) && in(i); i -= 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$accumulateInPlace$1(Object p0){
-    for (int i= 1; i < xs.size(); i += 1){ xs.set(i, callF$3(p0, xs.get(i - 1), xs.get(i))); }
+    for (int i= 1; in(i); i += 1){ set(i, callF$3(p0, xs.get(i - 1), xs.get(i))); }
     return this;
   }
   @Override public Object mut$accumulateRightInPlace$1(Object p0){
-    for (int i= xs.size() - 2; i >= 0; i -= 1){ xs.set(i, callF$3(p0, xs.get(i + 1), xs.get(i))); }
+    for (int i= xs.size() - 2; in(i) && in(i + 1); i -= 1){ set(i, callF$3(p0, xs.get(i + 1), xs.get(i))); }
     return this;
   }
   @Override public Object mut$seqFlow$0(){ return Flow$o$1Instance.of(drain(), FlowMode.Seq); }
   @Override public Object mut$flow$1(Object p0){ return Flow$o$1Instance.of(drain(), FlowMode.of(p0)); }
   @Override public Object imm$flow$0(){ return Flow$o$1Instance.of(new ArrayList<>(xs), FlowMode.ParImm); }
   @Override public Object mut$list$0(){ return List$o$1Instance.wrap(drain()); }
+}
+final class EListGap extends AbstractList<Object> implements RandomAccess{
+  EListGap(ArrayList<Object> xs){ this.xs= xs; }
+  private final ArrayList<Object> xs;
+  private int start= 0;
+  private int end= 0;
+  ArrayList<Object> close(){
+    if (start != end){ xs.subList(start, end).clear(); }
+    end = start;
+    return xs;
+  }
+  void removeEach(Predicate<Object> f){
+    while (end < xs.size()){
+      var drop= f.test(xs.get(end));
+      if (end >= xs.size()){ return; }
+      if (!drop){ xs.set(start++, xs.get(end)); }
+      end += 1;
+    }
+  }
+  @Override public Object get(int i){ return close().get(i); }
+  @Override public Object set(int i, Object e){ return close().set(i, e); }
+  @Override public int size(){ return close().size(); }
+  @Override public void add(int i, Object e){ close().add(i, e); }
+  @Override public Object remove(int i){ return close().remove(i); }
+  @Override protected void removeRange(int from, int to){ close().subList(from, to).clear(); }
+  @Override public boolean addAll(Collection<?> c){ return close().addAll(c); }
 }
 final class EListWindow extends AbstractList<Object> implements RandomAccess{
   final EList$1k$1Instance parent;

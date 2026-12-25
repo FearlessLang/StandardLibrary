@@ -1,9 +1,9 @@
 package _base;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.TreeMap;
-import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 
 import static _base.Util.*;
@@ -19,7 +19,7 @@ interface SparseStore{
   long count();
   Object at(long i);
   void put(long i, Object e);
-  long[] present();
+  long next(long i, int d);
   SparseStore empty(long cap);
   SparseStore copy();
   void grow(String m, long cap);
@@ -39,7 +39,10 @@ final class SparseArrayStore implements SparseStore{
     count += (e == null ? 0 : 1) - (xs[(int) i] == null ? 0 : 1);
     xs[(int) i] = e;
   }
-  @Override public long[] present(){ return IntStream.range(0, xs.length).filter(i -> xs[i] != null).asLongStream().toArray(); }
+  @Override public long next(long i, int d){
+    for (int k= (int) i; k >= 0 && k < xs.length; k += d){ if (xs[k] != null){ return k; } }
+    return -1;
+  }
   @Override public SparseStore empty(long cap){ return new SparseArrayStore((int) cap); }
   @Override public SparseStore copy(){
     var r= new SparseArrayStore(0);
@@ -60,7 +63,10 @@ final class SparseMapStore implements SparseStore{
     if (e == null){ m.remove(i); return; }
     m.put(i, e);
   }
-  @Override public long[] present(){ return m.keySet().stream().mapToLong(i -> i).toArray(); }
+  @Override public long next(long i, int d){
+    var k= d > 0 ? m.ceilingKey(i) : m.floorKey(i);
+    return k == null ? -1 : k;
+  }
   @Override public SparseStore empty(long cap){ return new SparseMapStore(cap); }
   @Override public SparseStore copy(){
     var r= new SparseMapStore(cap);
@@ -117,18 +123,22 @@ final class SparseTreeStore implements SparseStore{
     n[c] = null;
     return n[1 - c] == null;
   }
-  private static void walk(Object[] n, int b, long base, LongStream.Builder out){
+  private static long next(Object[] n, int b, long i, int d){
+    if (n == null){ return -1; }
     if (b <= leafBits){
-      for (int k= 0; k < n.length; k += 1){ if (n[k] != null){ out.add(base + k); } }
-      return;
+      for (int k= (int) i; k >= 0 && k < n.length; k += d){ if (n[k] != null){ return k; } }
+      return -1;
     }
-    for (int c= 0; c < 2; c += 1){ if (n[c] != null){ walk((Object[]) n[c], b - 1, base | ((long) c << (b - 1)), out); } }
+    long half= 1L << (b - 1);
+    int c= child(i, b);
+    long r= next((Object[]) n[c], b - 1, i & (half - 1), d);
+    if (r == -1 && c + d >= 0 && c + d < 2){
+      c += d;
+      r = next((Object[]) n[c], b - 1, d > 0 ? 0 : half - 1, d);
+    }
+    return r == -1 ? -1 : r | c * half;
   }
-  @Override public long[] present(){
-    var out= LongStream.builder();
-    if (root != null){ walk(root, bits, 0, out); }
-    return out.build().toArray();
-  }
+  @Override public long next(long i, int d){ return next(root, bits, i, d); }
   private static Object[] deep(Object[] n, int b){
     var r= n.clone();
     if (b > leafBits){
@@ -170,10 +180,16 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     return i;
   }
   private boolean test(Object f, long i){ return isTrue(callF$2(f, s.at(i))); }
-  private LongStream where(Object f){ return Arrays.stream(s.present()).filter(i -> test(f, i)); }
+  private boolean in(long i){ return Long.compareUnsigned(i, s.cap()) < 0; }
+  private void put(long i, Object e){ if (in(i)){ s.put(i, e); } }
+  private static long next(SparseStore s, long i, int d){ return Long.compareUnsigned(i, s.cap()) < 0 ? s.next(i, d) : -1; }
+  private static LongStream present(SparseStore s){ return LongStream.iterate(next(s, 0, 1), i -> i != -1, i -> next(s, i + 1, 1)); }
+  private long firstWhere(Object f){
+    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (test(f, i)){ return i; } }
+    return -1;
+  }
   private long lastWhere(Object f){
-    var is= s.present();
-    for (int k= is.length - 1; k >= 0; k -= 1){ if (test(f, is[k])){ return is[k]; } }
+    for (long i= next(s, s.cap() - 1, -1); i != -1; i = next(s, i - 1, -1)){ if (test(f, i)){ return i; } }
     return -1;
   }
   private SparseStore drain(){
@@ -208,25 +224,26 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     s.put(j, e);
     return this;
   }
-  @Override public Object mut$all$1(Object p0){ return bool(Arrays.stream(s.present()).allMatch(i -> test(p0, i))); }
-  @Override public Object mut$any$1(Object p0){ return bool(Arrays.stream(s.present()).anyMatch(i -> test(p0, i))); }
-  @Override public Object mut$none$1(Object p0){ return bool(Arrays.stream(s.present()).noneMatch(i -> test(p0, i))); }
-  @Override public Object mut$firstIndexWhere$1(Object p0){
-    var r= where(p0).findFirst();
-    return r.isEmpty() ? optEmpty() : optSome(nat(r.getAsLong()));
+  @Override public Object mut$all$1(Object p0){
+    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (!test(p0, i)){ return bool(false); } }
+    return bool(true);
   }
-  @Override public Object mut$lastIndexWhere$1(Object p0){
-    long i= lastWhere(p0);
-    return i == -1 ? optEmpty() : optSome(nat(i));
+  @Override public Object mut$any$1(Object p0){ return bool(firstWhere(p0) != -1); }
+  @Override public Object mut$none$1(Object p0){ return bool(firstWhere(p0) == -1); }
+  private static Object optIndex(long i){ return i == -1 ? optEmpty() : optSome(nat(i)); }
+  @Override public Object mut$firstIndexWhere$1(Object p0){ return optIndex(firstWhere(p0)); }
+  @Override public Object mut$lastIndexWhere$1(Object p0){ return optIndex(lastWhere(p0)); }
+  @Override public Object mut$indicesWhere$1(Object p0){
+    var res= new ArrayList<Object>();
+    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (test(p0, i)){ res.add(nat(i)); } }
+    return Flow$o$1Instance.of(res, FlowMode.ParImm);
   }
-  @Override public Object mut$indicesWhere$1(Object p0){ return Flow$o$1Instance.of(where(p0).mapToObj(ESparseList$2rs$1Instance::nat).toList(), FlowMode.ParImm); }
-  @Override public Object mut$removeIf$1(Object p0){ where(p0).forEach(i -> s.put(i, null)); return this; }
-  @Override public Object mut$removeFirstWhere$1(Object p0){ where(p0).findFirst().ifPresent(i -> s.put(i, null)); return this; }
-  @Override public Object mut$removeLastWhere$1(Object p0){
-    long i= lastWhere(p0);
-    if (i != -1){ s.put(i, null); }
+  @Override public Object mut$removeIf$1(Object p0){
+    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (test(p0, i)){ put(i, null); } }
     return this;
   }
+  @Override public Object mut$removeFirstWhere$1(Object p0){ put(firstWhere(p0), null); return this; }
+  @Override public Object mut$removeLastWhere$1(Object p0){ put(lastWhere(p0), null); return this; }
   @Override public Object mut$removeAll$1(Object p0){
     var l= (EList$1k$1)p0;
     long n= Nat$c$0Instance.unwrap(l.read$size$0());
@@ -244,20 +261,20 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     if (Long.compareUnsigned(end, s.cap()) > 0){ throw detErr("ESparseList.trimTo: the range "+Long.toUnsignedString(start)+" to "+Long.toUnsignedString(end)+" is out of range for an ESparseList of capacity "+Long.toUnsignedString(s.cap())+"."); }
     if (Long.compareUnsigned(start, end) > 0){ throw detErr("ESparseList.trimTo: start "+Long.toUnsignedString(start)+" is greater than end "+Long.toUnsignedString(end)+"."); }
     var r= s.empty(end - start);
-    for (long i : s.present()){
+    present(s).forEach(i -> {
       if (Long.compareUnsigned(i, start) >= 0 && Long.compareUnsigned(i, end) < 0){ r.put(i - start, s.at(i)); }
-    }
+    });
     s = r;
     return this;
   }
   @Override public Object mut$reverse$0(){
     var r= s.empty(s.cap());
-    for (long i : s.present()){ r.put(s.cap() - 1 - i, s.at(i)); }
+    present(s).forEach(i -> r.put(s.cap() - 1 - i, s.at(i)));
     s = r;
     return this;
   }
   @Override public Object mut$mapInPlace$1(Object p0){
-    for (long i : s.present()){ s.put(i, callF$2(p0, s.at(i))); }
+    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ put(i, callF$2(p0, s.at(i))); }
     return this;
   }
   @Override public Object mut$shallowClone$0(){ return new ESparseList$2rs$1Instance(s.copy()); }
@@ -281,7 +298,7 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
   @Override public Object mut$mapOpts$1(Object p0){
     for (long i= 0; Long.compareUnsigned(i, s.cap()) < 0; i += 1){
       var o= (Opt$c$1)callF$3(p0, nat(i), opt(s.at(i)));
-      s.put(i, isTrue(o.read$isSome$0()) ? o.mut$$bang$0() : null);
+      put(i, isTrue(o.read$isSome$0()) ? o.mut$$bang$0() : null);
     }
     return this;
   }
@@ -301,7 +318,7 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     Iterable<Object> it= () -> upTo(d.cap()).mapToObj(i -> opt(d.at(i))).iterator();
     return Flow$o$1Instance.of(it, mode);
   }
-  private static Flow$o$1Instance flat(SparseStore d, FlowMode mode){ return Flow$o$1Instance.of(Arrays.stream(d.present()).mapToObj(d::at).toList(), mode); }
+  private static Flow$o$1Instance flat(SparseStore d, FlowMode mode){ return Flow$o$1Instance.of(present(d).mapToObj(d::at).toList(), mode); }
   @Override public Object mut$seqFlowOpts$0(){ return opts(drain(), FlowMode.Seq); }
   @Override public Object mut$flowOpts$1(Object p0){ return opts(drain(), FlowMode.of(p0)); }
   @Override public Object mut$flatSeqFlow$0(){ return flat(drain(), FlowMode.Seq); }
