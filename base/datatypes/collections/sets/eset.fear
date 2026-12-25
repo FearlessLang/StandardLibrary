@@ -4,6 +4,8 @@ ESets: Sealed {#[E, K](OrderHashBy[E, K]): mut ESet[E] -> _Magic! }
 
 //@Group "collections"
 /// A mutable set, allows for in place updates.
+/// Looking for an element ``k`` calls ``k == k0`` on the elements ``k0`` with the same hash as ``k``, in insertion order, until one gives `True`.
+/// Thus ``==`` should be an equivalence, and equal elements should have equal hashes.
 /// **NOTE:** Unlike Set this collection does not maintain a sorted order.
 ESet[E]: Pipe[ESet[E]] {
   /// `this.size` returns the number of elements in `this`.

@@ -7,7 +7,6 @@ import java.nio.ByteOrder;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.HexFormat;
-import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
@@ -152,24 +151,6 @@ public final class Util{
   public static Comparator<Object> toComparator(OrderBy$5e$2 ordering){
     return (a, b) -> cmp(ordering, a, b);
   }
-  public static final class MapKey{
-    public final OrderHash$lk$1 ord; // OrderHash[K0] closed at this key's projection
-    public final Object key;      // representative K (first inserted)
-    public final Object close;    // K0
-    public final long hc;
-    public MapKey(OrderHashBy$2ea$2 oh, Object k){
-      key= k;
-      ord= (OrderHash$lk$1)oh.imm$$hash$1(k);
-      close= ((Order$1c$1)ord).read$close$0();
-      hc= natToLong(ord.read$hash$0());
-  }
-  @Override public int hashCode(){ return Long.hashCode(hc); }
-  @Override public boolean equals(Object o){
-    return isTrue(((Order$1c$1)ord).read$$eq_eq$1(((MapKey)o).close));
-    }
-  }
-  public static MapKey mapKey(OrderHashBy$2ea$2 oh, Object k){ return new MapKey(oh, k); }
-  
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
   public static boolean topLevel(Supplier<Object> r){
@@ -196,22 +177,22 @@ public final class Util{
   private static void printPart(Info$o$0 i){
     var map= ((Map$c$2Instance)i.imm$softMap$0()).elems();
     var list= List$o$1Instance.asJava(i.imm$softList$0());
-    if (map.isEmpty() && list.isEmpty()){ printMsg(i); return; }
-    var caught= map.size() == 2 && map.keySet().stream().allMatch(k -> is(k, "info") || is(k, "stack"));
+    if (map.size() == 0 && list.isEmpty()){ printMsg(i); return; }
+    var caught= map.size() == 2 && map.keys().allMatch(k -> is(k, "info") || is(k, "stack"));
     if (caught){
       printPart((Info$o$0)entry(map, "info"));
       List$o$1Instance.asJava(((Info$o$0)entry(map, "stack")).imm$softList$0()).forEach(f -> printFrame((Info$o$0)f));
       return;
     }
     list.forEach(e -> printElement((Info$o$0)e));
-    map.forEach(Util::printEntry);
+    map.elems().forEach(Util::printEntry);
   }
-  private static void printEntry(MapKey k, Object v){
-    if (is(k, "msg")){ printPart((Info$o$0)v); return; }
-    System.err.print(toS(k.key)+": "+toS(v)+"\n");
+  private static void printEntry(KeyTable.Elem e){
+    if (is(e.key(), "msg")){ printPart((Info$o$0)e.val()); return; }
+    System.err.print(toS(e.key())+": "+toS(e.val())+"\n");
   }
   private static void printElement(Info$o$0 e){
-    var plain= ((Map$c$2Instance)e.imm$softMap$0()).elems().isEmpty() && List$o$1Instance.asJava(e.imm$softList$0()).isEmpty();
+    var plain= ((Map$c$2Instance)e.imm$softMap$0()).elems().size() == 0 && List$o$1Instance.asJava(e.imm$softList$0()).isEmpty();
     if (plain){ printMsg(e); return; }
     System.err.print(toS(e)+"\n");
   }
@@ -219,10 +200,10 @@ public final class Util{
     var m= ((Map$c$2Instance)f.imm$softMap$0()).elems();
     System.err.print(_Throw$1c$0.fmtFrame(msg(m, "fileName"), msg(m, "typeName"), msg(m, "methodName"), msg(m, "lineNumber"))+"\n");
   }
-  private static Object entry(Map<MapKey,Object> m, String label){ return m.entrySet().stream().filter(e -> is(e.getKey(), label)).findFirst().orElseThrow().getValue(); }
-  private static String msg(Map<MapKey,Object> m, String label){ return ((Str$c$0Instance)((Info$o$0)entry(m, label)).imm$softMsg$0()).val(); }
-  private static boolean is(MapKey k, String label){
-    return k.key instanceof Str$c$0Instance s && s.val().equals(label);
+  private static Object entry(KeyTable m, String label){ return m.elems().stream().filter(e -> is(e.key(), label)).findFirst().orElseThrow().val(); }
+  private static String msg(KeyTable m, String label){ return ((Str$c$0Instance)((Info$o$0)entry(m, label)).imm$softMsg$0()).val(); }
+  private static boolean is(Object k, String label){
+    return k instanceof Str$c$0Instance s && s.val().equals(label);
     }
   private static void printMsg(Info$o$0 i){ System.err.print(((Str$c$0Instance)i.imm$softMsg$0()).val()+"\n"); }
   public static RuntimeException asFearlessError(Throwable t){
