@@ -63,7 +63,7 @@ final class EList$1k$1Instance implements EList$1k$1{
     if (s > e){ throw detErr("EList."+m+": start "+s+" is greater than end "+e+"."); }
     return s;
   }
-  private boolean test(Object f, Object e){ return isTrue(callF$2(f, e)); }
+  private boolean test(Object f, Object e){ return isTrue(callMF$2(f, e)); }
   private boolean in(int i){ return i >= 0 && i < xs.size(); }
   private void set(int i, Object e){ if (in(i)){ xs.set(i, e); } }
   private void remove(int i){ if (in(i)){ xs.remove(i); } }
@@ -127,7 +127,7 @@ final class EList$1k$1Instance implements EList$1k$1{
   }
   @Override public Object mut$reverse$0(){ Collections.reverse(xs); return this; }
   @Override public Object mut$mapInPlace$1(Object p0){
-    for (int i= 0; in(i); i += 1){ set(i, callF$2(p0, xs.get(i))); }
+    for (int i= 0; in(i); i += 1){ set(i, callMF$2(p0, xs.get(i))); }
     return this;
   }
   @Override public Object mut$shallowClone$0(){ return new EList$1k$1Instance(new ArrayList<>(xs)); }
@@ -184,30 +184,30 @@ final class EList$1k$1Instance implements EList$1k$1{
   }
   @Override public Object mut$fold$2(Object p0, Object p1){
     var acc= callMF$1(p0);
-    for (int i= 0; in(i); i += 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= 0; in(i); i += 1){ acc = callMF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$foldRight$2(Object p0, Object p1){
     var acc= callMF$1(p0);
-    for (int i= xs.size() - 1; in(i); i -= 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= xs.size() - 1; in(i); i -= 1){ acc = callMF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$foldUntil$3(Object p0, Object p1, Object p2){
     var acc= callMF$1(p0);
-    for (int i= 0; !isTrue(callF$2(p2, acc)) && in(i); i += 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= 0; !isTrue(callMF$2(p2, acc)) && in(i); i += 1){ acc = callMF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$foldRightUntil$3(Object p0, Object p1, Object p2){
     var acc= callMF$1(p0);
-    for (int i= xs.size() - 1; !isTrue(callF$2(p2, acc)) && in(i); i -= 1){ acc = callF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
+    for (int i= xs.size() - 1; !isTrue(callMF$2(p2, acc)) && in(i); i -= 1){ acc = callMF$4(p1, acc, Nat$c$0Instance.instance(i), xs.get(i)); }
     return acc;
   }
   @Override public Object mut$accumulateInPlace$1(Object p0){
-    for (int i= 1; in(i); i += 1){ set(i, callF$3(p0, xs.get(i - 1), xs.get(i))); }
+    for (int i= 1; in(i); i += 1){ set(i, callMF$3(p0, xs.get(i - 1), xs.get(i))); }
     return this;
   }
   @Override public Object mut$accumulateRightInPlace$1(Object p0){
-    for (int i= xs.size() - 2; in(i) && in(i + 1); i -= 1){ set(i, callF$3(p0, xs.get(i + 1), xs.get(i))); }
+    for (int i= xs.size() - 2; in(i) && in(i + 1); i -= 1){ set(i, callMF$3(p0, xs.get(i + 1), xs.get(i))); }
     return this;
   }
   @Override public Object mut$seqFlow$0(){ return Flow$o$1Instance.of(drain(), FlowMode.Seq); }

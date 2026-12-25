@@ -179,7 +179,7 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     if (Long.compareUnsigned(i, s.cap()) >= 0){ throw detErr("ESparseList."+m+": index "+Long.toUnsignedString(i)+" is out of range for an ESparseList of capacity "+Long.toUnsignedString(s.cap())+"."); }
     return i;
   }
-  private boolean test(Object f, long i){ return isTrue(callF$2(f, s.at(i))); }
+  private boolean test(Object f, long i){ return isTrue(callMF$2(f, s.at(i))); }
   private boolean in(long i){ return Long.compareUnsigned(i, s.cap()) < 0; }
   private void put(long i, Object e){ if (in(i)){ s.put(i, e); } }
   private static long next(SparseStore s, long i, int d){ return Long.compareUnsigned(i, s.cap()) < 0 ? s.next(i, d) : -1; }
@@ -274,7 +274,7 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     return this;
   }
   @Override public Object mut$mapInPlace$1(Object p0){
-    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ put(i, callF$2(p0, s.at(i))); }
+    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ put(i, callMF$2(p0, s.at(i))); }
     return this;
   }
   @Override public Object mut$shallowClone$0(){ return new ESparseList$2rs$1Instance(s.copy()); }
@@ -291,13 +291,13 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
   }
   @Override public Object mut$fillHoles$1(Object p0){
     for (long i= 0; Long.compareUnsigned(i, s.cap()) < 0 && holes() != 0; i += 1){
-      if (s.at(i) == null){ s.put(i, callF$2(p0, nat(i))); }
+      if (s.at(i) == null){ put(i, callMF$2(p0, nat(i))); }
     }
     return this;
   }
   @Override public Object mut$mapOpts$1(Object p0){
     for (long i= 0; Long.compareUnsigned(i, s.cap()) < 0; i += 1){
-      var o= (Opt$c$1)callF$3(p0, nat(i), opt(s.at(i)));
+      var o= (Opt$c$1)callMF$3(p0, nat(i), opt(s.at(i)));
       put(i, isTrue(o.read$isSome$0()) ? o.mut$$bang$0() : null);
     }
     return this;

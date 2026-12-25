@@ -26,20 +26,24 @@ ELists: Sealed {
   }
 
 //@Group "collections"
-/// Every method taking a function of the elements is a loop over an index ``i``.
-/// ``i`` starts from ``0`` and goes up. In the methods with ``Right`` or ``Last`` in their name, ``i`` starts from the last index and goes down.
-/// The loop continues as long as ``i`` is a valid index of the list as it is at that moment.
-/// The function can change this list while the loop is running: every step reads the list as the previous step left it.
-/// If the function makes ``i`` not valid, the loop ends, and nothing is replaced or removed for that ``i``.
-/// For example, ``this.mapInPlace f`` behaves as:
-/// ```
-/// int i= 0;
-/// while (i < this.size){
-///   E res= f#(this.get(i));
-///   if (i < this.size){ this.set(i, res); }
-///   i = i + 1;
-/// }
-/// ```
+/// A list that can be changed in place.
+///
+/// The methods taking a function of the elements visit one index at a time: ``0``, ``1``, ``2`` and so on.
+/// `EList.foldRight`, `EList.foldRightUntil`, `EList.accumulateRightInPlace`, `EList.lastIndexWhere` and `EList.removeLastWhere`
+/// go from the last index down to ``0`` instead.
+/// The function can change the list: every visit reads the element at its index just before calling the function.
+/// The method ends when the result is known, or when the next index is out of range.
+/// For example, if ``l`` is ``ELists#(10,20,30)``:
+/// - ``l.fold({0}, {n, _, _ -> Block#(l.remove 0, n + 1)})`` is ``2``: it visits ``10`` and ``30``.
+/// - ``l.foldRight({0}, {n, _, _ -> Block#(l.trimTo(0, 1), n + 1)})`` is ``1``: after the first visit, index ``1`` is out of range.
+/// - ``l.mapInPlace{e -> Block#(l.add e, e)}`` never ends.
+///
+/// Methods using the function to replace or remove elements, like `EList.mapInPlace` and `EList.removeIf`:
+/// - Each visit calls the function, and then replaces or removes the element that is at the visited index after the call.
+///   If that index is out of range after the call, nothing is replaced or removed.
+/// - ``l.removeFirstWhere{e -> Block#(l.swap(0, 2), e == 10)}`` leaves ``20, 10``: after the swap, index ``0`` holds ``30``.
+/// - ``l.removeIf{_ -> l.size > 1}`` leaves ``30``: each removal happens before the next visit.
+/// - After a removal, `EList.removeIf` and `EList.retainIf` visit the same index again.
 EList[E:*]: Sealed, _EditableList[E, EList[E]] {
   /// ``this.size`` returns the number of elements in this collection.
   //> .check{Block#
@@ -195,33 +199,24 @@ EList[E:*]: Sealed, _EditableList[E, EList[E]] {
 
   /// ``this.removeIf(f)`` removes every element for which ``f`` returns `True`, returning ``this``;
   /// the remaining elements keep their order.
-  /// Each element is removed before ``f`` is called on the next one:
-  /// ```
-  /// int i= 0;
-  /// while (i < this.size){
-  ///   Bool res= f#(this.get(i));
-  ///   if (!res){ i = i + 1; }
-  ///   if (res && i < this.size){ this.remove(i); }
-  /// }
-  /// ```
   //> .check{ELists#(1, 2, 3, 4).removeIf{e -> (e.getRem 2) == 0}.list .assertEq({::}, Lists#(1, 3))}
-  mut .removeIf(read F[E, Bool]): mut EList[E];
+  mut .removeIf(mut MF[E, Bool]): mut EList[E];
 
   /// ``this.retainIf(f)`` removes every element for which ``f`` returns `False`, returning ``this``.
   /// Equivalent to: ``this.removeIf{e -> f#e .not}``
   //> .check{ELists#(1, 2, 3, 4).retainIf{e -> (e.getRem 2) == 0}.list .assertEq({::}, Lists#(2, 4))}
-  mut .retainIf(f: read F[E, Bool]): mut EList[E] -> this.removeIf{f#:: .not};
+  mut .retainIf(f: mut MF[E, Bool]): mut EList[E] -> this.removeIf{f#:: .not};
 
   /// ``this.removeFirstWhere(f)`` removes the first element for which ``f`` returns `True`, returning ``this``.
   /// Does nothing if no such element exists.
   //> .check{ELists#(1, 2, 3, 4).removeFirstWhere{e -> (e.getRem 2) == 0}.list .assertEq({::}, Lists#(1, 3, 4))}
-  mut .removeFirstWhere(read F[E, Bool]): mut EList[E];
+  mut .removeFirstWhere(mut MF[E, Bool]): mut EList[E];
 
   /// ``this.removeLastWhere(f)`` removes the last element for which ``f`` returns `True`, returning ``this``.
   /// Does nothing if no such element exists.
   //> .check{ELists#(1, 2, 3, 4).removeLastWhere{e -> (e.getRem 2) == 0}.list .assertEq({::}, Lists#(1, 2, 3))}
   //> .check{ELists#(1, 3).removeLastWhere{e -> (e.getRem 2) == 0}.list .assertEq({::}, Lists#(1, 3))}
-  mut .removeLastWhere(read F[E, Bool]): mut EList[E];
+  mut .removeLastWhere(mut MF[E, Bool]): mut EList[E];
 
   /// ``this.trimTo(start, end)`` keeps only the elements at indices ``[start, end)``, returning ``this``;
   /// the element at ``start`` moves to index ``0``.
@@ -286,7 +281,7 @@ EList[E:*]: Sealed, _EditableList[E, EList[E]] {
   //>   .do{l.fold({0}, {a,_,b -> a+b}) .assertEq 15}
   //>   .do{l.fold({1}, {a,_,b -> a*b}) .assertEq 120}
   //>   .done}
-  mut .fold[R:*](acc: iso MF[R], f: read F[R, Nat, E, R]): R;
+  mut .fold[R:*](acc: iso MF[R], f: mut MF[R, Nat, E, R]): R;
 
   /// ``this.foldRight(acc, f)`` folds this collection from right to left,
   /// starting with the given accumulator and applying ``f`` to the accumulator, the index of each element and the element.
@@ -295,7 +290,7 @@ EList[E:*]: Sealed, _EditableList[E, EList[E]] {
   //>   .do{l.foldRight({List[Nat]}, {a,_,b -> a +> b}) .assertEq({::}, Lists#(5,4,3,2,1))}
   //>   .do{l.foldRight({1}, {a,_,b -> a*b}) .assertEq 120}
   //>   .done}
-  mut .foldRight[R:*](acc: iso MF[R], f: read F[R, Nat, E, R]): R;
+  mut .foldRight[R:*](acc: iso MF[R], f: mut MF[R, Nat, E, R]): R;
 
   /// ``this.foldUntil(acc, f, pred)`` folds this collection from left to right as `EList.fold` does,
   /// stopping as soon as ``pred`` returns `True` for the accumulator.
@@ -307,8 +302,8 @@ EList[E:*]: Sealed, _EditableList[E, EList[E]] {
   //>   .done}
   mut .foldUntil[R:*](
     acc: iso MF[R],
-    f: read F[R, Nat, E, R],
-    pred: read F[R, Bool]
+    f: mut MF[R, Nat, E, R],
+    pred: mut MF[R, Bool]
     ): R;
 
   /// ``this.foldRightUntil(acc, f, pred)`` folds this collection from right to left as `EList.foldRight` does,
@@ -317,19 +312,21 @@ EList[E:*]: Sealed, _EditableList[E, EList[E]] {
   //> .check{ELists#(1,2,3,4,5).foldRightUntil({0}, {a,_,b -> a+b}, {a -> a >= 9}) .assertEq 9}
   mut .foldRightUntil[R:*](
     acc: iso MF[R],
-    f: read F[R, Nat, E, R],
-    pred: read F[R, Bool]
+    f: mut MF[R, Nat, E, R],
+    pred: mut MF[R, Bool]
     ): R;
 
-  /// ``this.accumulateInPlace f`` replaces each element, from left to right, with ``f`` applied to the (already replaced) previous element and the current element.
+  /// ``this.accumulateInPlace f`` replaces each element, from left to right, with ``f`` applied to the (already replaced) previous element and the current element, returning ``this``.
+  /// The first element has no previous element: it stays the same.
   /// Time Complexity: T(``this``, ``f``) * O(n), where T(l, f) is the maximum time complexity of ``f`` applied to any element of ``this`` and the accumulator.
   //> .check{ELists#(1,2,3,4,5).accumulateInPlace{acc, e -> acc + e}.list.assertEq({::}, Lists#(1, 3, 6, 10, 15))}
-  mut .accumulateInPlace(read F[E,E,E]): mut EList[E];
+  mut .accumulateInPlace(mut MF[E,E,E]): mut EList[E];
 
-  /// ``this.accumulateRightInPlace f`` replaces each element, from right to left, with ``f`` applied to the (already replaced) next element and the current element.
+  /// ``this.accumulateRightInPlace f`` replaces each element, from right to left, with ``f`` applied to the (already replaced) next element and the current element, returning ``this``.
+  /// The last element has no next element: it stays the same.
   /// Time Complexity: T(``this``, ``f``) * O(n), where T(l, f) is the maximum time complexity of ``f`` applied to any element of ``this`` and the accumulator.
   //> .check{ELists#(1,2,3,4,5).accumulateRightInPlace{acc, e -> acc + e}.list.assertEq({::}, Lists#(15, 14, 12, 9, 5))}
-  mut .accumulateRightInPlace(read F[E,E,E]): mut EList[E];
+  mut .accumulateRightInPlace(mut MF[E,E,E]): mut EList[E];
 
   /// ``this.seqFlow`` drains ``this`` and returns a sequential `Flow` of all the elements of this.
   //> .check{Block#
