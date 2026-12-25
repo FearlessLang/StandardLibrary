@@ -70,7 +70,7 @@ IsoPods: {
   }
 
 //@Group "state and caching"
-IsoPod[T]: {
+IsoPod[T]: Sealed{
   read .isClosed: Bool;
   read .peek[R:iso,imm,mut,read,mutH](f: read IsoViewer[T, R]): R;//Crucially not readH
   read .look[R:iso,imm,mut,read,mutH](f: read F[readH T, R]): R -> this.peek{
