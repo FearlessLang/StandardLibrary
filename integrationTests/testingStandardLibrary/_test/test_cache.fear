@@ -1,0 +1,23 @@
+_CacheRuns: base.InMemoryLog[Nat]{}
+_Fails0: base.CacheF[Nat]{ Block#(_CacheRuns.log 0, Error.nonDeterministic[Nat] "fails") }
+_Fails1: base.CacheF[Nat,Nat]{ a -> Block#(_CacheRuns.log(a.get), Error.nonDeterministic[Nat] "fails") }
+_Fails2: base.CacheF[Nat,Nat,Nat]{ a, b -> Block#(_CacheRuns.log(a.get + (b.get)), Error.nonDeterministic[Nat] "fails") }
+_FailsMemo: base.CacheMemo[Nat,Nat]{ a -> Block#(_CacheRuns.log(a.get), Error.nonDeterministic[Nat] "fails") }
+_FailsRepr: base.CacheReprF[Nat,Nat,Nat]{ _, b -> Block#(_CacheRuns.log(b.get), Error.nonDeterministic[Nat] "fails") }
+_RunsTwice: { #(sys: mut System, run: Nat, f: read F[Nat]): Void -> Block#
+  .let[mut base.CapLogReader[Nat]] r= {sys.readLog(_CacheRuns)}
+  .do{r.clear}
+  .do{sys.try#f.assertInfo}
+  .do{sys.try#f.assertInfo}
+  .return{r.consume.assertEq({::}, Lists#[Nat](run, run))}
+  }
+TestCache: Test {::
+  .checkWithSys{sys -> _RunsTwice#(sys, 0, {Cache#_Fails0})}
+  .checkWithSys{sys -> _RunsTwice#(sys, 1, {Cache#(1 .norm, _Fails1)})}
+  .checkWithSys{sys -> _RunsTwice#(sys, 5, {Cache#(2 .norm, 3 .norm, _Fails2)})}
+  .checkWithSys{sys -> _RunsTwice#(sys, 7, {Cache.ofMemo(7 .norm, _FailsMemo).get})}
+  .checkWithSys{sys -> Block#
+    .let[mut base.Repr[Nat]] r= {base.Reprs#(8, {_ -> True})}
+    .return{_RunsTwice#(sys, 9, {r.cachableLook(9 .norm, _FailsRepr)})}
+    }
+  }
