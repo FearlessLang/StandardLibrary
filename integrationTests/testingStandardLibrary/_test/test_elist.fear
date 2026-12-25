@@ -47,3 +47,20 @@ TestEList: Test {::
     .do{w.shallowClone.list.assertEq({::}, Lists#(2, 2, 3))}
     .return{l.list.assertEq({::}, Lists#(1, 2, 2, 3, 3))}}
   }
+
+_EListPredicates: {
+  .bools[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): List[Bool] -> Lists#(l.all f, l.any f, l.none f);
+  .indexes[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): mut List[Nat] ->
+    Lists#(l.firstIndexWhere f!, l.lastIndexWhere f!) ++ (l.indicesWhere f .list);
+  .sizes[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): List[Nat] -> Lists#(
+    l.shallowClone.removeIf f .size,
+    l.shallowClone.retainIf f .size,
+    l.shallowClone.removeFirstWhere f .size,
+    l.shallowClone.removeLastWhere f .size);
+  }
+_EListOfVars: { #: mut base.EList[mut base.Var[Nat]] -> ELists#(Vars#1, Vars#2, Vars#3) }
+TestEListPredicates: Test {::
+  .check{_EListPredicates.bools(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(False, True, False))}
+  .check{_EListPredicates.indexes(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(1, 2, 1, 2))}
+  .check{_EListPredicates.sizes(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(1, 2, 2, 2))}
+  }

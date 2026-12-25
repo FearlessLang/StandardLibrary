@@ -76,3 +76,16 @@ TestESparseList: Test {::
     .return{c.flatSeqFlow.list .assertEq({::}, Lists#(1, 2))}}
   .checkDetErr({::.isMsg{::.startsWith "ESparseList.increaseCapacity:"}}, {ESparseLists.backedWithArray[Nat] 2 .increaseCapacity 2147483647})
   }
+
+_ESparseListPredicates: {
+  .holes[E:*](l: mut ESparseList[E], f: read F[read/imm E, Bool]): List[Nat] -> Lists#(
+    l.shallowClone.removeIf f .numHoles,
+    l.shallowClone.retainIf f .numHoles,
+    l.shallowClone.removeFirstWhere f .numHoles,
+    l.shallowClone.removeLastWhere f .numHoles);
+  }
+TestESparseListPredicates: Test {::
+  .check{_ESparseListPredicates.holes(
+    ESparseLists.backedWithArray[mut base.Var[Nat]] 3 .set(0, Vars#1).set(1, Vars#2).set(2, Vars#3),
+    {v -> v.get >= 2}).assertEq({::}, Lists#(2, 1, 1, 1))}
+  }
