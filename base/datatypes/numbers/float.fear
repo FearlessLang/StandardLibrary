@@ -368,10 +368,11 @@ Float: Sealed,DataType[Float,Float],SumNumber[Float],_AssertApprox[Float] {
   ///   - ``x.ieeePow(y)`` is `Math.nan` for finite ``x < 0`` and finite non-integer ``y``.
   .ieeePow(x: Float): Float;
 
-  /// ``this.ieeeSameBits(x)`` compares raw bit patterns: distinguishes NaN payloads and signed zero
-  /// (unlike ``ieeeEq`` and the type's own ``==``).
+  /// ``this.ieeeSameBits(x)`` compares bit patterns: it distinguishes the two zeros (unlike ``ieeeEq`` and the type's own ``==``).
+  /// All the NaN have the same bits.
   //>   .check{(0.0 .ieeeSameBits(Math.negZero)) .assertFalse}
   //>   .check{(1.0 .ieeeSameBits 1.0) .assertTrue}
+  //>   .check{(Math.nan.ieeeSameBits(Math.inf - (Math.inf))) .assertTrue}
   .ieeeSameBits(x: Float): Bool;
 
   /// `this.ieeeStr` returns an IEEE 754 round-trip decimal string for `this` (includes NaN/Inf).
