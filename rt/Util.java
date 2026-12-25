@@ -251,6 +251,7 @@ public final class Util{
 @SuppressWarnings("serial")
 final class Deterministic extends RuntimeException{
   Info$o$0 i;Deterministic(Info$o$0 i){this.i= i;}
+  Deterministic copy(){ var res= new Deterministic(i); res.setStackTrace(getStackTrace()); return res; }
 }
 @SuppressWarnings("serial")
 final class NonDeterministic extends RuntimeException{

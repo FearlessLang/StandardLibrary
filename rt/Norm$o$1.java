@@ -25,7 +25,7 @@ final class Entry{
   volatile boolean broken= false;
   public Object computeNow(Supplier<Object> s){
     try{ ready.complete(s.get()); return ready.resultNow(); }//return the more normalized if possible
-    catch (Deterministic d){ ready.completeExceptionally(d); throw d; }
+    catch (Deterministic d){ ready.completeExceptionally(d.copy()); throw d; }
     catch (Throwable t){ broken = true; throw t; }//Compiles in Java 24
   }
   public Object joinWait(long time, Supplier<Object> s){
@@ -35,7 +35,7 @@ final class Entry{
       broken = true;
       return computeNow(s);
     }
-    catch (ExecutionException ex){ throw (Deterministic)ex.getCause(); }
+    catch (ExecutionException ex){ throw ((Deterministic)ex.getCause()).copy(); }
     catch (InterruptedException ex){
       Thread.currentThread().interrupt();
       throw new RuntimeException(ex);
