@@ -88,7 +88,10 @@ Flow[E:*]: {
   mut .peek[C](ctx: iso ToIso[C], f: read F[iso C, E, Void]): mut Flow[E] -> //crucial to do IO side effects while flowing
     this.map(ctx, {c, e -> Block#(f#(c, e), e)});
   mut .sort[K](by: OrderBy[imm E,K]): mut Flow[E] -> this.allToAll{xs -> _Sort#(xs, by, xs.size)};
+  /// ``this.max(by)`` emits all the elements tied for the biggest under ``by``, in flow order.
+  /// On a tie ``this.max(by).get`` is an error, and ``this.max(by).first!`` is the first of them.
   mut .max[K](by: OrderBy[imm E,K]): mut Flow[E] -> this.allToAll{xs -> _Max#(xs, by)};
+  /// ``this.min(by)`` is `Flow.max` for the smallest elements.
   mut .min[K](by: OrderBy[imm E,K]): mut Flow[E] -> this.max(Rev#by);
   mut .sortDistinct[K](by: OrderBy[imm E,K]): mut Flow[E] -> this.sort by .allToAll{xs -> _Collapse#(xs, by)};
   /// ``this.distinctMut(by)`` is `Flow.distinct` keeping the elements ``mut``, as a fence:
