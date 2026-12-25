@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 final class TextCleaning{
   static final Object emptyUStr= UStr$s$0Instance.instance(new int[0]);
@@ -266,6 +267,7 @@ final class TextCleaning{
   }
 
   static final class Clean extends Cleaner{
+    private static final Pattern beforeFraction= Pattern.compile("(?<=\\p{Nd})(?=[\\u00BC-\\u00BE\\u2150-\\u215F\\u2189])");
     final boolean oneLine;
     final StringBuilder line= new StringBuilder();
     boolean cr;
@@ -306,7 +308,8 @@ final class TextCleaning{
     String norm(CharSequence s){
       if (u){ return Normalizer.normalize(s, Normalizer.Form.NFC); }
       var res= new StringBuilder();
-      Normalizer.normalize(s.toString().replace('\t', ' '), Normalizer.Form.NFKD).codePoints().filter(UStr$s$0Instance::isStrScalar).forEach(res::appendCodePoint);
+      var spaced= beforeFraction.matcher(s.toString().replace('\t', ' ')).replaceAll(" ");
+      Normalizer.normalize(spaced, Normalizer.Form.NFKD).replace('\u2044', '/').codePoints().filter(UStr$s$0Instance::isStrScalar).forEach(res::appendCodePoint);
       return res.toString();
     }
   }
