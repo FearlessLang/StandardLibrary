@@ -77,7 +77,7 @@ CacheReprF[A,B,R]: CaptureFree, Final["._uniqueCache"]{
   //the cache is the field _reprCache of the Repr object p0, keyed by this and p1
   }
 
-_ListNorm:{#[T:*,R](List[T], mut MF[T,Norm[R]]): Norm[List[Norm[R]]] -> _Magic!}
+_ListNorm:{#[T:*,R](List[T], mut MF[imm T,Norm[R]]): Norm[List[Norm[R]]] -> _Magic!}
 
 _ReprCacheFlush:{ #[T](mut Repr[T]): Void->_Magic! }
 _CacheFlush:{ .flush(h:CacheHandler): Void->_Magic!; }

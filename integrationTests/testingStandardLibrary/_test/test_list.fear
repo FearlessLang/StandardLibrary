@@ -98,7 +98,16 @@ ReadListMovesTests: Test {::
   .check{_ReadListMoves.around(Lists#[mut base.Var[Nat]](Vars#1, Vars#2)).getFirst.get.assertEq 2}
   }
 
+_ListNorms: {
+  #[E:*](xs: List[E], f: mut base.MF[imm E,Norm[Nat]]): Norm[List[Norm[Nat]]] -> xs.norm f;
+  }
+ListNormTests: Test {::
+  .check{_ListNorms#[Nat](Lists#(1,2), {::.norm}).get.flow.map{::.get}.list.assertEq({::}, Lists#(1,2))}
+  .check{_ListNorms#[mut base.Var[Nat]](Lists#(Vars#1, Vars#2), {::.get.norm}).get.flow.map{::.get}.list.assertEq({::}, Lists#(1,2))}
+  }
+
 TestList: Test {::
   .test ListBasicsTests
   .test ReadListMovesTests
+  .test ListNormTests
   }
