@@ -146,19 +146,19 @@ final class FlowForEachSink implements FlowSink{
   @Override public void finish(){}
 }
 
-final class FlowActorSink implements FlowSink, ActorSink$lk$1, ControlFlowMatch$2428$1{
+final class FlowActorSink implements FlowSink, ActorSink$lk$2, ActorKey$as$1, ControlFlowMatch$2428$1{
   FlowActorSink(FlowSink down, Object state, Object f){ this.down= down; this.state= state; this.f= f; }
   private final FlowSink down;
   private final Object state;
   private final Object f;
   private boolean broke= false;
   @Override public void accept(Object e){
-    var r= f instanceof ActorImplMut$4sk$3 m ? m.read$$hash$3(this, state, e) : ((ActorImpl$lk$3)f).read$$hash$3(this, state, e);
+    var r= f instanceof ActorImplMut$4sk$3 m ? m.read$$hash$4(this, this, state, e) : ((ActorImpl$lk$3)f).read$$hash$4(this, this, state, e);
     ((ControlFlow$2dk$1)r).mut$match$1(this);
   }
   @Override public boolean done(){ return broke || down.done(); }
   @Override public void finish(){ down.finish(); }
-  @Override public Object mut$$hash$1(Object e){
+  @Override public Object mut$$hash$2(Object key, Object e){
     if (!down.done()){ down.accept(e); }
     return Void$o$0.instance;
   }

@@ -33,39 +33,26 @@ ParPod[T]:FlowMode[mut IsoPod[T]]{this}
 
 //@Group `Flow`
 ActorImpl[S:*,E:*,R]: {
-  read #(down: mut ActorSink[R], state: S, e: E): mut ContinueBreak[Void]
+  read #[X](down: mut ActorSink[X,R], key: mutH ActorKey[X], state: S, e: E): mut ContinueBreak[Void]
   }
 //@Group `Flow`
 ActorImplMut[S:*,E:*,R:*]: {
-  read #(down: mutH ActorSink[R], state: mutH S, e: E): mut ContinueBreak[Void]
+  read #[X](down: mut ActorSink[X,R], key: mutH ActorKey[X], state: mutH S, e: E): mut ContinueBreak[Void]
   }
 
 //@Group `Flow`
 /// Where an actor lambda pushes the elements it emits.
-/// ``down#e`` pushes ``e`` on a ``mut`` sink, as in `ActorImpl`.
-/// ``down.push#(down, e)`` pushes ``e`` on any sink, the ``mutH`` one of
-/// `ActorImplMut` included.
-/// ``down.pushOpt#(down, o)`` pushes what ``o`` holds, and nothing when it holds
+/// ``down#(key, e)`` pushes ``e``.
+/// ``down.pushOpt(key, o)`` pushes what ``o`` holds, and nothing when it holds
 /// nothing.
-ActorSink[E:*]: Sealed {
-  read .push: ActorSinkHelper -> ActorSinkHelper;
-  read .pushOpt: ActorSinkOptHelper -> ActorSinkOptHelper;
-  mut #(E): Void;
+/// The ``key`` is the one the lambda receives together with ``down``.
+/// The ``key`` can not be captured, so an object that captures ``down`` can not push.
+ActorSink[X,E:*]: Sealed {
+  mut #(key: mutH ActorKey[X], e: E): Void;
+  mut .pushOpt(key: mutH ActorKey[X], o: mut Opt[E]): Void -> o.seqFlow.forEach(key, {k, e -> this#(k, e)});
   }
-
 //@Group `ActorSink`
-/// ``ActorSinkHelper#(down, e)`` is ``down#e``, on a ``mutH`` sink too.
-ActorSinkHelper: Sealed {
-  imm #[E:*](down: mutH ActorSink[E], e: E): Void -> _Magic!;
-  }
-
-//@Group `ActorSink`
-ActorSinkOptHelper: Sealed {
-  imm #[E:*](down: mutH ActorSink[E], e: mut Opt[E]): Void -> e.isSome
-    .if[_PushOptStep[E]]{ .then -> {d, o -> d.push#(d, o!)}; .else -> {_, _ -> Void} }
-    #(down, e);
-  }
-_PushOptStep[E:*]: { read #(down: mutH ActorSink[E], e: mut Opt[E]): Void }
+ActorKey[X]: Sealed {}
 
 //@Group `Opt`
 IfSome: { #[E:*](b: Bool, e: E): mut Opt[E] -> b ?{ .then -> Opts#e; .else -> {} } }
