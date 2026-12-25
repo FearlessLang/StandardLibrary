@@ -49,10 +49,10 @@ TestEList: Test {::
   }
 
 _EListPredicates: {
-  .bools[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): List[Bool] -> Lists#(l.all f, l.any f, l.none f);
-  .indexes[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): mut List[Nat] ->
+  .bools[E:*](l: mut base.EList[E], f: mut base.MF[E, Bool]): List[Bool] -> Lists#(l.all f, l.any f, l.none f);
+  .indexes[E:*](l: mut base.EList[E], f: mut base.MF[E, Bool]): mut List[Nat] ->
     Lists#(l.firstIndexWhere f!, l.lastIndexWhere f!) ++ (l.indicesWhere f .list);
-  .sizes[E:*](l: mut base.EList[E], f: read F[read/imm E, Bool]): List[Nat] -> Lists#(
+  .sizes[E:*](l: mut base.EList[E], f: mut base.MF[E, Bool]): List[Nat] -> Lists#(
     l.shallowClone.removeIf f .size,
     l.shallowClone.retainIf f .size,
     l.shallowClone.removeFirstWhere f .size,
@@ -63,4 +63,36 @@ TestEListPredicates: Test {::
   .check{_EListPredicates.bools(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(False, True, False))}
   .check{_EListPredicates.indexes(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(1, 2, 1, 2))}
   .check{_EListPredicates.sizes(_EListOfVars#, {v -> v.get >= 2}).assertEq({::}, Lists#(1, 2, 2, 2))}
+  }
+
+_OnEList: { #[R:*](f: mut base.MF[mut base.EList[Nat], R]): R -> f#(ELists#(10, 20, 30)) }
+_SelfNode: { mut .list: mut base.EList[mut _SelfNode]; }
+TestEListChangedByFunction: Test {::
+  .check{_OnEList#{l -> l.fold[Nat]({0}, {n, _, _ -> Block#(l.remove 0, n + 1)})}.assertEq 2}
+  .check{_OnEList#{l -> l.fold[Nat]({0}, {n, _, e -> Block#(l.remove 0, n + e)})}.assertEq 40}
+  .check{_OnEList#{l -> l.fold[Nat]({0}, {n, i, e -> Block#(i < 5 ?[mut base.EList[Nat]]{ .then -> l.add e; .else -> l }, n + 1)})}.assertEq 8}
+  .check{_OnEList#{l -> l.foldRight[Nat]({0}, {n, _, _ -> Block#(l.trimTo(0, 1), n + 1)})}.assertEq 1}
+  .check{_OnEList#{l -> l.foldUntil[Nat]({0}, {n, _, _ -> Block#(l.clear, n + 1)}, {_ -> False})}.assertEq 1}
+  .check{_OnEList#{l -> l.foldRightUntil[Nat]({0}, {n, _, _ -> Block#(l.clear, n + 1)}, {_ -> False})}.assertEq 1}
+  .check{_OnEList#{l -> l.all{_ -> Block#(l.clear, True)}}.assertTrue}
+  .check{_OnEList#{l -> l.any{_ -> Block#(l.clear, False)}}.assertFalse}
+  .check{_OnEList#{l -> l.none{_ -> Block#(l.clear, False)}}.assertTrue}
+  .check{_OnEList#{l -> l.firstIndexWhere{e -> Block#(l.reverse, e == 20)}}.assertEq({::}, Opts# 1)}
+  .check{_OnEList#{l -> l.lastIndexWhere{_ -> Block#(l.clear, False)}}.assertEmpty{::}}
+  .check{_OnEList#{l -> l.indicesWhere{_ -> Block#(l.clear, True)}.list}.assertEq({::}, Lists#(0))}
+  .check{_OnEList#{l -> l.mapInPlace{e -> Block#(l.trimTo(0, 1), e + 1)}.list}.assertEq({::}, Lists#(11))}
+  .check{_OnEList#{l -> l.mapInPlace{e -> Block#(l.clear, e)}.list}.assertEq({::}, {})}
+  .check{_OnEList#{l -> l.accumulateInPlace{a, e -> Block#(l.trimTo(0, 1), a + e)}.list}.assertEq({::}, Lists#(10))}
+  .check{_OnEList#{l -> l.accumulateRightInPlace{a, e -> Block#(l.trimTo(0, 2), a + e)}.list}.assertEq({::}, Lists#(60, 50))}
+  .check{_OnEList#{l -> l.accumulateRightInPlace{a, e -> Block#(l.trimTo(0, 1), a + e)}.list}.assertEq({::}, Lists#(10))}
+  .check{_OnEList#{l -> l.removeIf{_ -> l.size > 1}.list}.assertEq({::}, Lists#(30))}
+  .check{_OnEList#{l -> l.eView(0, 3).removeIf{_ -> l.size > 1}.list}.assertEq({::}, Lists#(30))}
+  .check{_OnEList#{l -> l.removeIf{_ -> Block#(l.clear, True)}.list}.assertEq({::}, {})}
+  .check{_OnEList#{l -> l.retainIf{_ -> Block#(l.trimTo(0, 1), True)}.list}.assertEq({::}, Lists#(10))}
+  .check{_OnEList#{l -> l.removeFirstWhere{e -> Block#(l.swap(0, 2), e == 10)}.list}.assertEq({::}, Lists#(20, 10))}
+  .check{_OnEList#{l -> l.removeLastWhere{_ -> Block#(l.clear, True)}.list}.assertEq({::}, {})}
+  .check{Block#
+    .let l={ELists#[mut _SelfNode]}
+    .do{l.add(mut _SelfNode{ .list -> l }).add(mut _SelfNode{ .list -> l }).void}
+    .return{l.mapInPlace{e -> Block#(e.list.clear, e)}.size.assertEq 0}}
   }

@@ -78,7 +78,7 @@ TestESparseList: Test {::
   }
 
 _ESparseListPredicates: {
-  .holes[E:*](l: mut ESparseList[E], f: read F[read/imm E, Bool]): List[Nat] -> Lists#(
+  .holes[E:*](l: mut ESparseList[E], f: mut base.MF[E, Bool]): List[Nat] -> Lists#(
     l.shallowClone.removeIf f .numHoles,
     l.shallowClone.retainIf f .numHoles,
     l.shallowClone.removeFirstWhere f .numHoles,
@@ -88,4 +88,21 @@ TestESparseListPredicates: Test {::
   .check{_ESparseListPredicates.holes(
     ESparseLists.backedWithArray[mut base.Var[Nat]] 3 .set(0, Vars#1).set(1, Vars#2).set(2, Vars#3),
     {v -> v.get >= 2}).assertEq({::}, Lists#(2, 1, 1, 1))}
+  }
+
+_OnESparseLists: {
+  #[R:*](f: mut base.MF[mut ESparseList[Nat], R]): mut List[R] -> Lists#(
+    f#(this.fill(ESparseLists.backedWithArray 4)),
+    f#(this.fill(ESparseLists.backedWithMap 4)),
+    f#(this.fill(ESparseLists.backedWithSparseSegmentTree 4)));
+  .fill(l: mut ESparseList[Nat]): mut ESparseList[Nat] -> l.set(0, 1).set(1, 2).set(3, 4);
+  }
+TestESparseListChangedByFunction: Test {::
+  .check{_OnESparseLists#{l -> l.lastIndexWhere{_ -> Block#(l.trimTo(0, 1), False)}.isEmpty}.assertEq({::}, Lists#(True, True, True))}
+  .check{_OnESparseLists#{l -> l.removeIf{_ -> l.numHoles < 2}.numHoles}.assertEq({::}, Lists#(2, 2, 2))}
+  .check{_OnESparseLists#{l -> l.mapInPlace{e -> Block#(l.trimTo(0, 1), e)}.capacity}.assertEq({::}, Lists#(1, 1, 1))}
+  .check{_OnESparseLists#{l -> l.mapInPlace{e -> Block#(l.clear, e + 1)}.numHoles}.assertEq({::}, Lists#(3, 3, 3))}
+  .check{_OnESparseLists#{l -> l.indicesWhere{e -> Block#(l.set(2, e).remove 1, True)}.sum 0}.assertEq({::}, Lists#(5, 5, 5))}
+  .check{_OnESparseLists#{l -> l.mapOpts{i, o -> Block#(l.trimTo(0, 2 - i), o)}.capacity}.assertEq({::}, Lists#(1, 1, 1))}
+  .check{_OnESparseLists#{l -> l.fillHoles{i -> Block#(l.trimTo(0, 1), i)}.capacity}.assertEq({::}, Lists#(1, 1, 1))}
   }

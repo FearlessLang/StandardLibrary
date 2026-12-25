@@ -20,6 +20,8 @@ ESparseLists: Sealed {
 /// `ESparseList.set` fills a hole; `ESparseList.remove` makes a hole; the indices of the other elements never change,
 /// except by `ESparseList.trimTo`, `ESparseList.reverse` and `ESparseList.swap`.
 /// The holes are not elements: the methods taking a function of the elements never call it on a hole.
+/// The function can change the list, as for `EList`; here an index is out of range when it is not below `ESparseList.capacity`.
+/// `ESparseList.mapInPlace` puts each result at the visited index, also when the function made that index a hole.
 ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
   /// ``this.isFull`` returns `True` if there are no holes in this collection.
   //> .checkTrue{ESparseLists.backedWithArray[Nat] 3 .set(0, 1).set(1, 2).set(2, 3).isFull}
@@ -89,19 +91,19 @@ ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
 
   /// ``this.removeIf(f)`` makes a hole of every index whose element ``f`` returns `True` for, returning ``this``.
   //> .check{ESparseLists.backedWithArray[Nat] 3 .fillHoles{i -> i}.removeIf{e -> e > 0}.flatSeqFlow.list .assertEq({::}, Lists#(0))}
-  mut .removeIf(read F[read/imm E, Bool]): mut ESparseList[E];
+  mut .removeIf(mut MF[E, Bool]): mut ESparseList[E];
 
   /// ``this.retainIf(f)`` makes a hole of every index whose element ``f`` returns `False` for, returning ``this``.
   /// Equivalent to: ``this.removeIf{e -> f#e .not}``
-  mut .retainIf(f: read F[read/imm E, Bool]): mut ESparseList[E] -> this.removeIf{f#:: .not};
+  mut .retainIf(f: mut MF[E, Bool]): mut ESparseList[E] -> this.removeIf{f#:: .not};
 
   /// ``this.removeFirstWhere(f)`` makes a hole of the lowest index whose element ``f`` returns `True` for, returning ``this``.
   /// Does nothing if no such element exists.
-  mut .removeFirstWhere(read F[read/imm E, Bool]): mut ESparseList[E];
+  mut .removeFirstWhere(mut MF[E, Bool]): mut ESparseList[E];
 
   /// ``this.removeLastWhere(f)`` makes a hole of the highest index whose element ``f`` returns `True` for, returning ``this``.
   /// Does nothing if no such element exists.
-  mut .removeLastWhere(read F[read/imm E, Bool]): mut ESparseList[E];
+  mut .removeLastWhere(mut MF[E, Bool]): mut ESparseList[E];
 
   /// ``this.trimTo(start, end)`` keeps only the indices ``[start, end)``, elements and holes, returning ``this``;
   /// index ``start`` moves to index ``0``, and the capacity becomes ``end - start``.
@@ -123,7 +125,7 @@ ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
   /// Time Complexity: O(``this.capacity``), holes included, whatever the backing.
   //> .check{ESparseLists.backedWithArray[Nat] 3 .set(1, 7).fillHoles{i -> i}.getEList.list
   //>   .assertEq({::}, Lists#(0,7,2))}
-  mut .fillHoles(read F[Nat, E]): mut ESparseList[E];
+  mut .fillHoles(mut MF[Nat, E]): mut ESparseList[E];
 
   /// ``this.mapOpts f`` returns ``this`` after replacing every index ``i``, in ascending order, with ``f#(i, old)``:
   /// ``old`` is ``.some`` of the element at ``i`` or ``.empty`` for a hole; a ``.some`` result puts its element at ``i``, an ``.empty`` result makes ``i`` a hole.
@@ -131,7 +133,7 @@ ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
   //> .check{ESparseLists.backedWithArray[Nat] 3 .set(0, 5).set(1, 6)
   //>   .mapOpts{i, e -> (i == 0).if{ .then -> {}; .else -> Opts#(i)}}.flowOpts(ParImm#).map{o -> o.isSome}.list
   //>   .assertEq({::}, Lists#(False, True, True))}
-  mut .mapOpts(read F[Nat, mut Opt[E], mut Opt[E]]): mut ESparseList[E];
+  mut .mapOpts(mut MF[Nat, mut Opt[E], mut Opt[E]]): mut ESparseList[E];
 
   /// ``this.fillFrom list`` returns ``this`` after filling the holes, in ascending order, with the elements of ``list`` in order,
   /// until there are no more holes or no more elements. ``list`` is left unchanged.
