@@ -10,7 +10,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
-import java.math.BigInteger;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,21 +53,11 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
     return true;
   }
   private static Object instance(String name){
-    var simple= name.substring(name.indexOf('.')+1);
-    try{ return Class.forName("_"+primes(name)+"$"+caseTag(simple)+"$0").getField("instance").get(null); }
+    try{ return Class.forName("_"+name.substring(0, name.indexOf('.'))+".Main").getMethod("instance", String.class).invoke(null, name); }
     catch (ReflectiveOperationException _){ throw detErr("No type called "+name+"."); }
   }
-  private static String primes(String s){
-    var k= 0;
-    while (k < s.length() && s.charAt(s.length()-1-k) == '\''){ k += 1; }
-    return k == 0 ? s : s.substring(0, s.length()-k)+"$p"+k;
-  }
-  private static String caseTag(String s){
-    var bits= s.chars().filter(c -> ('A' <= c && c <= 'Z') || ('a' <= c && c <= 'z')).mapToObj(c -> c < 'a' ? "1" : "0").collect(Collectors.joining());
-    return new BigInteger("1"+bits, 2).toString(36);
-  }
   private static String name(Object instance){
-    var parts= instance.getClass().getInterfaces()[0].getName().substring(1).split("\\$");
+    var parts= instance.getClass().getInterfaces()[0].getName().substring(1).replaceFirst("\\..*\\$\\$\\$", ".").split("\\$");
     return parts.length == 3 ? parts[0] : parts[0]+"'".repeat(Integer.parseInt(parts[1].substring(1)));
   }
   @Override public Object mut$run$2(Object main, Object attenuators){ return ((_CapRunningMain$jrc$1)mut$start$2(main, attenuators)).mut$await$0(); }
