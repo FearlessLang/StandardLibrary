@@ -84,7 +84,7 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
     ){
       return Float$1c$0Instance.instance(Double.NaN);
     }
-    return instance(Math.pow(val, power));
+    return instance(Pow.pow(val, power));
   }
   @Override public Object imm$softInt$0(){ return Int$c$0Instance.instance((long) val); }
   /// clamp+trunc0; NaN->0; +Inf->maxNat; -Inf->0 (never throws)
@@ -290,7 +290,7 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
       return Float$1c$0Instance.instance(1.0);
     }
 
-    return Float$1c$0Instance.instance(Math.pow(val, f));
+    return Float$1c$0Instance.instance(Pow.pow(val, f));
   }
   @Override public Object imm$ieeeEq$1(Object p0){
     return bool(val == unwrap(p0));
