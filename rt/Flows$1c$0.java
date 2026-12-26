@@ -158,6 +158,7 @@ final class FlowActorSink implements FlowSink, ActorSink$lk$2, ActorKey$as$1, Co
   }
   @Override public boolean done(){ return broke || down.done(); }
   @Override public void finish(){ down.finish(); }
+  @Override public Object mut$_key$0(){ return Void$o$0.instance; }
   @Override public Object mut$$hash$2(Object key, Object e){
     if (!down.done()){ down.accept(e); }
     return Void$o$0.instance;

@@ -52,7 +52,7 @@ ActorSink[X,E:*]: Sealed {
   mut .pushOpt(key: mutH ActorKey[X], o: mut Opt[E]): Void -> o.seqFlow.forEach(key, {k, e -> this#(k, e)});
   }
 //@Group `ActorSink`
-ActorKey[X]: Sealed {}
+ActorKey[X]: Sealed { mut ._key: Void; }
 
 //@Group `Opt`
 IfSome: { #[E:*](b: Bool, e: E): mut Opt[E] -> b ?{ .then -> Opts#e; .else -> {} } }
