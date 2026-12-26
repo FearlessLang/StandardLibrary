@@ -115,7 +115,7 @@ interface Sk{
   }
 
   static MemorySegment font(int i){
-    if (fonts[i] == null){ fonts[i] = Hb.font(fontBytes(fontFiles[i])); upems[i] = Hb.upem(fonts[i]); }
+    if (fonts[i] == null){ var f= Hb.font(fontBytes(fontFiles[i])); upems[i] = Hb.upem(f); fonts[i] = f; }
     return fonts[i];
   }
 
