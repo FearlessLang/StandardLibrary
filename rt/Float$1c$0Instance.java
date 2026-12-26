@@ -7,7 +7,7 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   public static Float$1c$0 instance(double val){ return new Float$1c$0Instance(val); }
 
   private static double f(Object o){ return ((Float$1c$0Instance)o).val; }
-  private static long bits(double x){ return Double.doubleToRawLongBits(x); }
+  private static long bits(double x){ return Double.doubleToLongBits(x); }
   private static boolean isNegZero(double x){ return bits(x) == bits(-0.0d); }
   private static boolean isPosZero(double x){ return bits(x) == bits(0.0d); }
   private static int cmpFearless(double a, double b){
