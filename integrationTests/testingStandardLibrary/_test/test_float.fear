@@ -205,8 +205,10 @@ FloatRangeTests: Test {::
   .checkNonDetErr({::.isMsg{::.contains "Range.flow(step)"}}, {+0.0=~~= +1.0.flow(Math.nan)})
   .check{+9007199254740990.0=~~= +9007199254740994.0.flow +1.0 .limit 3 .list
     .assertEq({::}, Lists#(+9007199254740990.0, +9007199254740991.0, +9007199254740992.0))}
-  .checkNonDetErr({::.isMsg{:: == "Range.flow(step): the step +1.0 is too small to move past +9007199254740992.0: adding it gives the same Float back."}},
+  .checkNonDetErr({::.isMsg{:: == "Range.flow(step): the step +1.0 does not move past +9007199254740992.0: adding it gives +9007199254740992.0."}},
     {+9007199254740990.0=~~= +9007199254740994.0.flow +1.0 .limit 10 .list})
+  .checkNonDetErr({::.isMsg{:: == "Range.flow(step): the step (+1.0 / +0.0) does not move past (-1.0 / +0.0): adding it gives (+0.0 / +0.0)."}},
+    {(Math.negInf)=~~= +1.0.flow(Math.inf) .limit 10 .list})
   }
 
 FloatIEEEPowTests: Test {::
