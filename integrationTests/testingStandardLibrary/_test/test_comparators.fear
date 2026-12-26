@@ -216,6 +216,23 @@ TestOrderBasicsTests: Test {::
   .check{10.inRange(0~~=10).assertTrue}
   }
 
+_ByCalls: base.InMemoryLog[Nat]{}
+_LoggedBy: OrderBy[Nat,Nat]{ #(n) -> Block#(_ByCalls.log(n.imm), n) }
+_CallsOfBy: { #(sys: mut System, f: read F[Nat]): List[Nat] -> Block#
+  .let[mut base.CapLogReader[Nat]] r= {sys.readLog(_ByCalls)}
+  .do{r.clear}
+  .do{Block#(f#, Void)}
+  .return{r.consume}
+  }
+TestRevCallsTests: Test {::
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](7).flow.max(_LoggedBy).size}).assertEq({::}, Lists#[Nat](7))}
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](7).flow.min(_LoggedBy).size}).assertEq({::}, Lists#[Nat](7))}
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.max(_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.min(_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.sort(_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.sort(Rev#_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
+  }
+
 TestOrderByAndFlowsTests: Test {::
   .check{Data.natsDup.flow.max{::}.list.assertEq({::}, Lists#(3,3))}
   .check{List[Nat].flow.max{::}.list.isEmpty.assertEq True}
@@ -322,6 +339,7 @@ TestComparators: Test {::
   .test TestListOpsTests
   .test TestOrderBasicsTests
   .test TestOrderByAndFlowsTests
+  .test TestRevCallsTests
   .test TestMapsAndSetsTests
   .test TestOrderingCollectionsTests
   }
