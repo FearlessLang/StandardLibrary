@@ -72,8 +72,8 @@ IsoPods: {
 //@Group "state and caching"
 IsoPod[T]: Sealed{
   read .isClosed: Bool;
-  read .peek[R:iso,imm,mut,read,mutH](f: read IsoViewer[T, R]): R;//Crucially not readH
-  read .look[R:iso,imm,mut,read,mutH](f: read F[readH T, R]): R -> this.peek{
+  read .peek[R:iso,imm,mut,read](f: read IsoViewer[T, R]): R;//Crucially not readH
+  read .look[R:iso,imm,mut,read](f: read F[readH T, R]): R -> this.peek{
     .some x -> f#x;
     .empty -> Error.msg "The IsoPod was open";
     };
@@ -102,7 +102,7 @@ IsoMutator[T, R:iso,imm,mut,read]: {
   }
 
 //@Group `IsoPod`
-IsoViewer[T, R:iso,imm,mut,read,mutH]: {//crucially readH not allowed
+IsoViewer[T, R:iso,imm,mut,read]: {//crucially readH not allowed
   read .some(x: readH T): R;
   read .empty: R;
   }
