@@ -126,9 +126,7 @@ Set[E]: Sealed,ToFlow[E],DataType[Set[E],Set[E],E,E] {
   //>   .let s2={Sets#({::}, +2)}
   //>   .check{s1.difference({::}, s2) .assertEq({::}, Sets#({::}, +1, +3))}
   //>   .check{s1.difference({::.imm.abs.getInt}, Sets#({::}, -2)) .assertEq({::}, Sets#({::}, +1, +3))}
-  .difference[K](by: OrderHashBy[E, K], other: Set[E]): Set[E] -> Block#
-    .let other'={other.distinctBy by}
-    .return {this.flow.filter{e -> other'.contains(e).not}.set({::}, by)};
+  .difference[K](by: OrderHashBy[E, K], other: Set[E]): Set[E];
 
   /// ``this -- other`` returns a set containing the elements in this that are not in other,
   /// using this's orderHash.

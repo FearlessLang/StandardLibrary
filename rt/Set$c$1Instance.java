@@ -88,14 +88,21 @@ public final class Set$c$1Instance implements Set$c$1{
   @Override public Object imm$union$2(Object p0, Object p1){
     return fromUnsortedList(ordering(p0), Stream.concat(sortedList.stream(), toSet(p1).sortedList.stream()).toList());
   }
+  /// Without two elements of the same hash no element is compared with another one, so the table does not depend on the order of insertion.
+  private KeyTable under(OrderHashBy$2ea$2 by){ return by == ordering && !set.sharedHash ? set : KeyTable.of(by, sortedList.stream()); }
+  @Override public Object imm$difference$2(Object p0, Object p1){
+    var newOrdering= ordering(p0);
+    var other= toSet(p1).under(newOrdering);
+    return fromUnsortedList(newOrdering, sortedList.stream().filter(e -> other.get(newOrdering, e) == null).toList());
+  }
   @Override public Object imm$intersection$2(Object p0, Object p1){
     var newOrdering= ordering(p0);
-    var other= KeyTable.of(newOrdering, toSet(p1).sortedList.stream());
+    var other= toSet(p1).under(newOrdering);
     return fromUnsortedList(newOrdering, sortedList.stream().filter(e -> other.get(newOrdering, e) != null).toList());
   }
   @Override public Object imm$containsAll$2(Object p0, Object p1){
     var newOrdering= ordering(p0);
-    var all= KeyTable.of(newOrdering, sortedList.stream());
+    var all= under(newOrdering);
     return bool(toSet(p1).sortedList.stream().allMatch(e -> all.get(newOrdering, e) != null));
   }
   @Override public Object imm$distinctBy$1(Object p0){ return fromUnsortedList(ordering(p0), sortedList); }

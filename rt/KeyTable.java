@@ -13,6 +13,7 @@ final class KeyTable{
   private record Slot(long hash, int n){ Slot next(){ return new Slot(hash, n+1); } }
   record Elem(Object key, Object close, Object val){}
   private LinkedHashMap<Slot,Elem> elems= new LinkedHashMap<>();
+  boolean sharedHash;
   static KeyTable of(OrderHashBy$2ea$2 by, Stream<Object> keys){
     var res= new KeyTable();
     keys.forEach(k -> res.put(by, k, k));
@@ -21,6 +22,7 @@ final class KeyTable{
   KeyTable copy(){
     var res= new KeyTable();
     res.elems.putAll(elems);
+    res.sharedHash = sharedHash;
     return res;
   }
   int size(){ return elems.size(); }
@@ -37,6 +39,7 @@ final class KeyTable{
     var ord= (OrderHash$lk$1)by.imm$$hash$1(k);
     var s= slot(ord);
     var old= elems.get(s);
+    sharedHash |= s.n() > 0;
     elems.put(s, old == null ? new Elem(k, ord.read$close$0(), val) : new Elem(old.key(), old.close(), val));
     return old;
   }
