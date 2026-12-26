@@ -20,6 +20,8 @@ Maps: Sealed {
 
 //@Group "collections"
 /// Keys are only imm and compared/hashed using the map's stored OrderHashBy[K,...].
+/// Looking for a key ``k`` calls ``k == k0`` on the keys ``k0`` with the same hash as ``k``, in insertion order, until one gives `True`.
+/// Thus ``==`` should be an equivalence, and equal keys should have equal hashes.
 /// The flow order, .str order etc all respect/follow the map insertion order.
 Map[K,E:*]: Sealed,BaseContainer[E],DataType[Map[K,E],Map[K,imm E],E,imm E],_AssertEmpty,_AssertSize {
 
