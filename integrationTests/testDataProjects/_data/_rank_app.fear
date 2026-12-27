@@ -259,4 +259,7 @@ DataProjectLocks: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      "sys.locked is called inside the function of another sys.locked."
     )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Pub), {}, {s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})})}})
+  .checkDetErrWithSys({::.isMsg{:: == (
+     "sys.locked is called inside the function of another sys.locked."
+    )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.RunRecursion#[base.Void]{s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})}})}})
   }
