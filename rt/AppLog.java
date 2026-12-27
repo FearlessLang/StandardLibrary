@@ -74,7 +74,7 @@ public final class AppLog{
     }
   }
   private BufferedWriter start(){
-    if (!child){ synchronized (all){ startupFor(errPath, keepErrLogs); } startupFor(path, keepLogs); }
+    if (!child){ startupFor(path, keepLogs); }
     return openWriterAppend(path);
   }
   private void closeAndRotateQuiet(){
