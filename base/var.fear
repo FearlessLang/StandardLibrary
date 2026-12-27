@@ -126,11 +126,19 @@ _IdOrErr: {#[R:iso,imm,mut,read](r:R,b:Bool,_:Void):R->Block#(//Needed for the i
   r
   )}
 
+_FilterAny[R:imm,mut,read,mutH,readH]: { #(r: R, fallback: F[R]): R }
+
 //@Group "control flow"
 FilterAny: {
   /// ``FilterAny#(r, pred, fallback)`` returns ``r`` if ``pred#(r)`` is `True`, otherwise calls and returns ``fallback#``.
   //>   .check{FilterAny#(+5, {n -> n == +5}, {-1}) .assertEq +5}
   //>   .check{FilterAny#(+3, {n -> n == +5}, {-1}) .assertEq -1}
-  #[R:**](R,F[R,Bool],F[R]):R->_Magic!
+  //>   .check{FilterAny#[mut Count[Nat]](Count.nat 5, {c -> c.get == 5}, {Count.nat 0}).get .assertEq 5}
+  #[R:imm,mut,read,mutH,readH](r: R, pred: F[R,Bool], fallback: F[R]): R ->
+    pred#r ?[_FilterAny[R]]{ .then -> {r0, _ -> r0}; .else -> {_, f0 -> f0#} }#(r, fallback);
+  /// ``FilterAny.ofIso(r, pred, fallback)`` is ``FilterAny#(r, pred, fallback)`` for an ``iso``: ``pred`` sees ``r`` as ``mut``, and the result is ``iso`` again.
+  //>   .check{IsoPods#(FilterAny.ofIso[Count[Nat]](Count.nat 5, {c -> c.get == 5}, {Count.nat 0})).open.get .assertEq 5}
+  //>   .check{IsoPods#(FilterAny.ofIso[Count[Nat]](Count.nat 3, {c -> c.get == 5}, {Count.nat 0})).open.get .assertEq 0}
+  .ofIso[T](r: iso T, pred: F[mut T,Bool], fallback: F[mut T]): iso T -> this#[mut T](r, pred, fallback);
   }//Needed in some cases. Should it be part of the magic?
 //TODO: add .repr to block with .invariant?
