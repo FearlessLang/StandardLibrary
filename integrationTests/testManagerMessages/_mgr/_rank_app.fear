@@ -109,6 +109,12 @@ ManagerMessagesRefused: Test{::
       .return{s.manager.register(Relative#s)}
       })
   .checkDetErrWithSys({::.isMsg{:: == (
+     `The message "Run" is not sent: a sys.locked runs, and the main that this message starts could wait for a lock of that sys.locked.`
+    )}}, {t -> Block#.openIso s = t .return{s.locked[Void](L#[base.DataRead](Pub), {}, {s.manager.run("hello", "hello.A")})}})
+  .checkDetErrWithSys({::.isMsg{:: == (
+     `The message "Open" is not sent: a sys.locked runs, and the main that this message starts could wait for a lock of that sys.locked.`
+    )}}, {t -> Block#.openIso s = t .return{s.locked[Void](L#[base.DataRead](Pub), {}, {s.manager.open(Path#s)})}})
+  .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Forget" is not sent: "Hello" is not a project name.`
     )}}, {t -> t.manager.forget "Hello"})
   .checkDetErrWithSys({::.isMsg{:: == (

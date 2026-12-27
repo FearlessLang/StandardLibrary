@@ -37,7 +37,7 @@ final class _ManagerAnswer{
   }
   private Text text(ByteArrayOutputStream res, int first){
     res.write(first);
-    while (available() > 0){
+    while (available() > 0 && res.size() < 8192){
       in.mark(2);
       var b= read();
       if (b != 0){ res.write(b); continue; }

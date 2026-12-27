@@ -11,6 +11,7 @@ import java.util.function.Function;
 /// The thread that reads the answer holds this object and never the cursor: a cursor that the program no longer holds ends its fearlessMessage.
 final class _ManagerEvents{
   private static final Cleaner dropped= Cleaner.create();
+  private static final int maxEvents= 50_000;
   private final String message;
   private final ArrayDeque<Object> events= new ArrayDeque<>();
   private final ByteArrayOutputStream line= new ByteArrayOutputStream();
@@ -58,6 +59,9 @@ final class _ManagerEvents{
     if (skipped > 0){ skipped -= 1; return; }
     events.addLast(event);
     notifyAll();
+    if (events.size() < maxEvents){ return; }
+    try{ while (events.size() > maxEvents/2 && p.isAlive()){ wait(10); } }
+    catch (InterruptedException e){ throw new Error(e); }
   }
   private Object head(){
     if (events.isEmpty() && ended){ throw nonDetErr("The list of the events of the message \""+_CapManager$18g$0.verb(message)+"\" ended."); }
