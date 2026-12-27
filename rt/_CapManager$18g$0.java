@@ -58,6 +58,10 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   }
   private static String answer(String message){ return text(applied(start(message), message)); }
   private static Object send(String message){ answer(message); return Void$o$0.instance; }
+  private static Object starts(String message){
+    if (DataFiles.locked()){ throw detErr("The message \""+verb(message)+"\" is not sent: a sys.locked runs, and the main that this message starts could wait for a lock of that sys.locked."); }
+    return send(message);
+  }
   private static Object info(String message){ return Infos$1c$0.instance.imm$fromStr$1(strOf(answer(message), "The answer of the message \""+verb(message)+"\"")); }
   private static String word(String verb, Object word, Pattern p, String what){
     var w= AssetBytesRead.str(word);
@@ -101,14 +105,14 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
     return send(on("Attenuate", name, type("Attenuate", main), as.stream().map(a -> type("Attenuate", a)).collect(Collectors.joining(" "))));
   }
   @Override public Object mut$compile$1(Object name){ return send(on("Compile", name)); }
-  @Override public Object mut$run$2(Object name, Object main){ return send(on("Run", name, type("Run", main), "NoFile")); }
-  @Override public Object mut$run$3(Object name, Object main, Object path){ return send(on("Run", name, type("Run", main), base16("Run", path))); }
+  @Override public Object mut$run$2(Object name, Object main){ return starts(on("Run", name, type("Run", main), "NoFile")); }
+  @Override public Object mut$run$3(Object name, Object main, Object path){ return starts(on("Run", name, type("Run", main), base16("Run", path))); }
   @Override public Object mut$terminate$1(Object name){ return send(on("Terminate", name)); }
   @Override public Object mut$terminatePath$1(Object path){ return send("Terminate "+base16("Terminate", path)); }
   @Override public Object mut$deleteCache$1(Object name){ return send(on("DeleteCache", name)); }
   @Override public Object mut$packages$1(Object name){ return info(on("Packages", name)); }
   @Override public Object mut$packageInfo$2(Object name, Object pkg){ return info(on("PackageInfo", name, word("PackageInfo", pkg, packageName, "a package name"))); }
-  @Override public Object mut$open$1(Object path){ return send("Open "+base16("Open", path)); }
+  @Override public Object mut$open$1(Object path){ return starts("Open "+base16("Open", path)); }
   @Override public Object mut$refreshCache$0(){ return send("RefreshCache"); }
   @Override public Object mut$quit$0(){ send("Quit"); throw new EndedByManager(); }
   @Override public Object mut$follow$1(Object name){ return new _CapFollowCursor$13j4$0(on("Follow", name)); }
