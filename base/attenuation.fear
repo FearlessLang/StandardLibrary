@@ -78,7 +78,7 @@ NoQuitManager: { #(u: mut CapManager): mut CapManager -> {'s
   .mount(n, t, d) -> u.mount(n, t, d); .unmount(n, t) -> u.unmount(n, t); .attenuate(n, m, as) -> u.attenuate(n, m, as);
   .compile n -> u.compile n; .run(n, m) -> u.run(n, m); .run(n, m, i) -> u.run(n, m, i);
   .terminate n -> u.terminate n; .terminatePath p -> u.terminatePath p; .deleteCache n -> u.deleteCache n;
-  .packages n -> u.packages n; .packageInfo(n, p) -> u.packageInfo(n, p); .extensions -> u.extensions; .openers p -> u.openers p;
+  .packages n -> u.packages n; .packageInfo(n, p) -> u.packageInfo(n, p); .open p -> u.open p;
   .refreshCache -> u.refreshCache; .follow n -> u.follow n; .changes -> u.changes;
   .iso -> NoQuitManager#(u.iso.close); .close -> s;
   }}
@@ -236,8 +236,7 @@ RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {
   .deleteCache n -> Block#(r#, u.deleteCache n);
   .packages n -> Block#(r#, u.packages n);
   .packageInfo(n, p) -> Block#(r#, u.packageInfo(n, p));
-  .extensions -> Block#(r#, u.extensions);
-  .openers p -> Block#(r#, u.openers p);
+  .open p -> Block#(r#, u.open p);
   .refreshCache -> Block#(r#, u.refreshCache);
   .quit -> Block#(r#, u.quit);
   .follow n -> Block#(r#, RevokableFollowCursor#(r, u.follow n));

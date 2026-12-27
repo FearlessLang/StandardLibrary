@@ -53,10 +53,8 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
   mut .packages(name: Str): Info;
   ///``"PackageInfo " Target " " PackageName``
   mut .packageInfo(name: Str, package: Str): Info;
-  ///``"Extensions"``
-  mut .extensions: Info;
-  ///``"Openers " Base16``
-  mut .openers(path: List[Byte]): Info;
+  ///``"Open " Base16``
+  mut .open(path: List[Byte]): Void;
   ///``"RefreshCache"``
   mut .refreshCache: Void;
   ///``"Quit"``

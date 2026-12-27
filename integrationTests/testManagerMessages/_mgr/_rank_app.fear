@@ -40,8 +40,7 @@ ManagerMessages: Test{::
   .checkWithSys{s -> s.manager.deleteCache "hello"}
   .checkWithSys{s -> s.manager.packages "hello" .getMsg.assertEq "Packages"}
   .checkWithSys{s -> s.manager.packageInfo("hello", "base") .getMsg.assertEq "PackageInfo"}
-  .checkWithSys{s -> s.manager.extensions.getMsg.assertEq "Extensions"}
-  .checkWithSys{s -> s.manager.openers(Path#s) .getMsg.assertEq "Openers"}
+  .checkWithSys{s -> s.manager.open(Path#s)}
   .checkWithSys{s -> s.manager.refreshCache}
   }
 

@@ -108,8 +108,7 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   @Override public Object mut$deleteCache$1(Object name){ return send(on("DeleteCache", name)); }
   @Override public Object mut$packages$1(Object name){ return info(on("Packages", name)); }
   @Override public Object mut$packageInfo$2(Object name, Object pkg){ return info(on("PackageInfo", name, word("PackageInfo", pkg, packageName, "a package name"))); }
-  @Override public Object mut$extensions$0(){ return info("Extensions"); }
-  @Override public Object mut$openers$1(Object path){ return info("Openers "+base16("Openers", path)); }
+  @Override public Object mut$open$1(Object path){ return send("Open "+base16("Open", path)); }
   @Override public Object mut$refreshCache$0(){ return send("RefreshCache"); }
   @Override public Object mut$quit$0(){ send("Quit"); throw new EndedByManager(); }
   @Override public Object mut$follow$1(Object name){ return new _CapFollowCursor$13j4$0(on("Follow", name)); }
