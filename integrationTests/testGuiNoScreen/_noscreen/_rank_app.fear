@@ -1,0 +1,13 @@
+use base.UnitTests as UnitTests;
+use base.Test as Test;
+
+NoScreenTests: UnitTests{::
+  .test AWindowNeedsAScreen
+  }
+
+AWindowNeedsAScreen: Test{::
+  .checkNonDetErrWithSys({::.isMsg{:: == "This system has no screen, so no window can open."}}, {t -> t.gui.run{f -> f
+    .title "No screen"
+    .content.pane{::.label{:: .text "A label"}}
+    }})
+  }

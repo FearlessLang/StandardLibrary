@@ -114,6 +114,7 @@ final class DataFiles{
     catch (IOException e){ throw failed(root.name(), p, write, e); }
     catch (UncheckedIOException e){ throw failed(root.name(), p, write, e.getCause()); }
   }
+  static boolean locked(){ synchronized (gate){ return current != null; } }
   private static <T> T held(Root root, boolean edit, Locked<T> body) throws IOException{
     synchronized (gate){
       if (current != null){ return inside(root, edit, body); }

@@ -115,6 +115,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   }
   @Override public Object mut$run$1(Object o){
     var f= (Consumer$ao$1) o;
+    if (GraphicsEnvironment.isHeadless()){ throw Util.nonDetErr("This system has no screen, so no window can open."); }
     if (SwingUtilities.isEventDispatchThread()){
       throw new IllegalStateException("FluentGUI.run must not be called from the EDT");
     }
