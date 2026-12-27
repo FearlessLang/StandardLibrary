@@ -70,10 +70,10 @@ IsoPods: {
   }
 
 //@Group "state and caching"
-IsoPod[T]: {
+IsoPod[T]: Sealed{
   read .isClosed: Bool;
-  read .peek[R:iso,imm,mut,read,mutH](f: mut IsoViewer[T, R]): R;//Crucially not readH
-  read .look[R:iso,imm,mut,read,mutH](f: mut MF[readH T, R]): R -> this.peek{
+  read .peek[R:iso,imm,mut,read](f: read IsoViewer[T, R]): R;//Crucially not readH
+  read .look[R:iso,imm,mut,read](f: read F[readH T, R]): R -> this.peek{
     .some x -> f#x;
     .empty -> Error.msg "The IsoPod was open";
     };
@@ -81,7 +81,7 @@ IsoPod[T]: {
   read .isOpen: Bool -> this.isClosed.not;
   mut .consume[R:**](f: mut IsoConsumer[T, R]): R ->
     this.isClosed ? { .then -> f.some(this.open); .else -> f.empty };
-  mut .mutate[R:iso,imm,mut,read](f: mut IsoMutator[T, R]): R;
+  mut .mutate[R:iso,imm,mut,read](f: read IsoMutator[T, R]): R;
   mut .blindMutate(f: F[mut T, Void]): Void-> ///NO operation on open
     this.mutate{
       mhT->f#mhT;//by promotion "Allow mutH argument 1"
@@ -97,14 +97,14 @@ IsoConsumer[T, R:**]: {
 
 //@Group `IsoPod`
 IsoMutator[T, R:iso,imm,mut,read]: {
-  mut .some(x: mutH T): R;
-  mut .empty: R;
+  read .some(x: mutH T): R;
+  read .empty: R;
   }
 
 //@Group `IsoPod`
-IsoViewer[T, R:iso,imm,mut,read,mutH]: {//crucially readH not allowed
-  mut .some(x: readH T): R;
-  mut .empty: R;
+IsoViewer[T, R:iso,imm,mut,read]: {//crucially readH not allowed
+  read .some(x: readH T): R;
+  read .empty: R;
   }
 
 //@Group `Repr`
@@ -114,7 +114,7 @@ Reprs: {
     .if {inv#(_x).not} .error {Infos.msg"Invariant does not initially hold"}
     //@Group "state and caching"
     .return{mut Repr[T]: {'self
-      mut .mutate[R:iso,imm,mut,read](f: mut MF[mutH T,R]): R -> _IdOrErr#(f#(_x),inv#(_x),_ReprCacheFlush#(self));
+      mut .mutate[R:iso,imm,mut,read](f: F[mutH T,R]): R -> _IdOrErr#(f#(_x),inv#(_x),_ReprCacheFlush#(self));
       read .look[R](f: read F[read T,R]): R -> f#(_x);
       read .cachableLook[R](f: CacheReprF[T,R]): R -> f._get(self);
       read .cachableLook[A,R](a: Norm[A], f: CacheReprF[T,A,R]): R -> f._get(self,a);

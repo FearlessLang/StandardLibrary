@@ -22,6 +22,7 @@ use base.ELists as ELists;
 use base.ESparseLists as ESparseLists;
 use base.ESparseList as ESparseList;
 use base.Vars as Vars;
+use base.IsoPods as IsoPods;
 use base.Info as Info;
 use base.Map as Map;
 use base.Maps as Maps;
@@ -126,7 +127,11 @@ MyTests:UnitTests{::
   .test GuiSectionsTests
   .test TestList
   .test TestESparseList
+  .test TestESparseListPredicates
+  .test TestESparseListChangedByFunction
   .test TestEList
+  .test TestEListPredicates
+  .test TestEListChangedByFunction
   .test TestMultiFlowFence
   .test TestMultiFlowTrickle
   .test TestMultiFlowSizes
@@ -139,6 +144,7 @@ MyTests:UnitTests{::
   .test TestSet
   .test TestAs
   .test TestRepr
+  .test TestIsoPod
   .test TestLiteralErrors
   .test TestPipe
   .test TestComparators

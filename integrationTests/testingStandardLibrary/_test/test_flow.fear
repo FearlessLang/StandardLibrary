@@ -267,6 +267,15 @@ FlowHintTests: Test {::
 
 ReadHinted: { #(xs: read List[Nat]): Nat -> xs.seqFlow.hintParallel.size }
 
+FlowActorTests: Test {::
+  .check{ScanViaActor#[Nat,Nat](Flows#(1,2,3), 0, {s, e -> s + e}).list .assertEq({::}, Lists#(1,3,6))}
+  .check{LimitViaActorMut#[Nat](Flows#(1,2,3), 2).list .assertEq({::}, Lists#(1,2))}
+  .check{WindowsViaActor#(Flows#(1,2,3), 2).map{w -> w.flow.sum 0}.list .assertEq({::}, Lists#(3,5))}
+  .check{FlatMapMutViaActorMut#[Nat,Nat](Flows#(1,2), {e -> Lists#(e, e * 10)}).list .assertEq({::}, Lists#(1,10,2,20))}
+  .check{BreakOnBig#(Flows#(3,5,7,1)).list .assertEq({::}, Lists#(3,5))}
+  .check{JoinEqualSizesViaActorMut#(Flows#("x","y"), mut Pairs{.a -> Lists#("a","bb"); .b -> Lists#("c","d")}).list .assertEq({::}, Lists#("xac","yac"))}
+  }
+
 TestFlow: Test {::
   .test FlowForEachTests
   .test FlowBuildOrderTests
@@ -281,6 +290,7 @@ TestFlow: Test {::
   .test FlowModeTests
   .test FlowMaxFenceTests
   .test FlowHintTests
+  .test FlowActorTests
   }
 
 ReadSources: { #(xs: read List[Nat]): mut List[Nat] -> xs.seqFlow.list ++ (xs.flow(ParRead#).list) }
