@@ -61,19 +61,26 @@ ManagerMessagesFollow: Test{::
   .checkWithSys{s -> Block#
     .let[mut base.CapFollowCursor] c= {s.manager.follow "hello"}
     .do{Next#c .assertEq "run hello.A"}
-    .do{Next#c .assertEq "output one"}
     .do{Block#(c.await, Void)}
     .do{c#.isSome.assertTrue}
-    .do{Next#c .assertEq "output "}
-    .do{Next#c .assertEq "output two"}
+    .do{Next#c .assertEq ("output one" | "" | "two")}
     .do{Next#c .assertEq "terminated"}
     .do{Next#c .assertEq "compile"}
     .do{Next#c .assertEq "compileError"}
-    .do{Next#c .assertEq "output bad"}
+    .do{Next#c .assertEq ("output bad" | "")}
     .do{Next#c .assertEq "terminated"}
+    .do{Next#c .assertEq "output partial"}
     .do{c#.isSome.assertFalse}
     .do{c.awaitUpTo(base.Duration.milliSeconds 500).isSome.assertFalse}
-    .do{c.inProgress.readStr(base.StrCleaners.softText).assertEq "partial"}
+    .return{c.stop}
+    }
+  .checkWithSys{s -> Block#
+    .let[mut base.CapFollowCursor] c= {s.manager.follow "slow"}
+    .do{Next#c .assertEq "output a"}
+    .do{Next#c .assertEq ("output " | "b")}
+    .do{Next#c .assertEq "output ec"}
+    .do{Next#c .assertEq "output ?"}
+    .do{Next#c .assertEq "terminated"}
     .return{c.stop}
     }
   .checkWithSys{s -> Block#

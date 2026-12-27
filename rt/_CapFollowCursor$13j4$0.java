@@ -26,6 +26,5 @@ public final class _CapFollowCursor$13j4$0 implements CapFollowCursor$13j4$0{
     var e= events.await(micros(time));
     return e == null ? optEmpty() : optSome(e);
   }
-  @Override public Object mut$inProgress$0(){ return events.inProgress(); }
   @Override public Object mut$stop$0(){ events.stop(); return Void$o$0.instance; }
 }

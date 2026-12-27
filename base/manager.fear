@@ -79,9 +79,6 @@ CapFollowCursor: ToIso[CapFollowCursor], WidenTo[CapFollowCursor]{
   mut .await: FollowEvent;
   ///Waits until an event arrives at the position of this cursor, or until ``time`` has passed: empty when no event arrived.
   mut .awaitUpTo(time: Duration): Opt[FollowEvent];
-  ///The bytes so far of the line that is arriving at the position of this cursor.
-  ///No bytes when no byte arrived there, and when the event at that position arrived.
-  mut .inProgress: OutputLine;
   ///Ends the fearlessMessage of that answer.
   mut .stop: Void;
   }
@@ -108,7 +105,7 @@ FollowEvent: Sealed{ .match[R:**](m: mut FollowEventMatch[R]): R; }
 FollowEvents: Sealed{
   .compile: FollowEvent -> {::.compile};
   .run(main: Str): FollowEvent -> {::.run main};
-  .output(line: OutputLine): FollowEvent -> {::.output line};
+  .output(text: OutputText): FollowEvent -> {::.output text};
   .compileError: FollowEvent -> {::.compileError};
   .terminated: FollowEvent -> {::.terminated};
   }
@@ -117,14 +114,15 @@ FollowEvents: Sealed{
 FollowEventMatch[R:**]: {
   mut .compile: R;            ///the word of a ``"Compile "`` that starts
   mut .run(main: Str): R;     ///the word of a ``"Run "`` that starts; ``main`` is the TypeName of that Message
-  mut .output(line: OutputLine): R; ///one line of the text that is not a word; the text after the last new line is one more line, before the next word
+  mut .output(text: OutputText): R; ///a part of the text that is not a word, as that part arrives
   mut .compileError: R;       ///the word ``CompileError``
   mut .terminated: R;         ///the word ``Terminated``
   }
 
 //@Group `FollowEvent`
-///The bytes of one line of the output, without the new line.
-OutputLine: {
+///The bytes of a part of the output, with each new line.
+///No part ends in the middle of a character, or between the two bytes of a new line of Windows.
+OutputText: {
   .readStr(cleaner: F[Str, mut StrCleaner]): Str;
   .readUStr(cleaner: F[UStr, mut UStrCleaner]): UStr;
   .readBytes: List[Byte];

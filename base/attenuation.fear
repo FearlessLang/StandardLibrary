@@ -251,7 +251,6 @@ RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFo
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
-  .inProgress -> Block#(r#, u.inProgress);
   .stop -> Block#(r#, u.stop);
   .iso -> RevokableFollowCursor#(r.iso.close, u.iso.close);
   .close -> s;
