@@ -372,7 +372,7 @@ Float: Sealed,DataType[Float,Float],SumNumber[Float],_AssertApprox[Float] {
   /// All the NaN have the same bits.
   //>   .check{(0.0 .ieeeSameBits(Math.negZero)) .assertFalse}
   //>   .check{(1.0 .ieeeSameBits 1.0) .assertTrue}
-  //>   .check{(Math.nan.ieeeSameBits(Math.inf - (Math.inf))) .assertTrue}
+  //>   .check{(Math.nan.ieeeSameBits(Math.nan.absOrNaN)) .assertTrue}
   .ieeeSameBits(x: Float): Bool;
 
   /// `this.ieeeStr` returns an IEEE 754 round-trip decimal string for `this` (includes NaN/Inf).
