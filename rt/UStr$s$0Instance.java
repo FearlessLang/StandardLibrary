@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
 public record UStr$s$0Instance(int[] val) implements UStr$s$0{
-  private static final Pattern uCodeText= Pattern.compile("[0-9A-F]{1,6}(?: [0-9A-F]{1,6})*");
+  private static final Pattern uCodeText= Pattern.compile("[0-9A-F]{1,6}(?: [0-9A-F]{1,6})*+");
   private static final int[] empty= {};
   private static final int[] nl= {'\n'};
   private static final Charset utf32le= Charset.forName("UTF-32LE");

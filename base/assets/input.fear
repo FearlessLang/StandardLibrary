@@ -45,7 +45,7 @@ ImageFile:{
   .consumeImage(requestId: Str): Image -> this.consumeImage(requestId, Math.maxNat);
   }
 //@Group "graphics"
-Image:{
+Image: Sealed {
   read .width: WidthNat;
   read .height: HeightNat;
   .scale(width: WidthNat, height: HeightNat): Image;

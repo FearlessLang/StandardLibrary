@@ -11,6 +11,7 @@ System: ToIso[System],WidenTo[System] {
   ///A number chosen at random, a new one at every call: the seed of a generator of random numbers.
   mut .randomSeed: Nat;
   mut .try: mut CapTry;
+  mut .floatMath: mut CapFloatMath;
   mut .out: mut CapOutput;
   mut .inputCursor: mut CapInputCursor;
   mut .assetRead: mut CapAssetRead;
@@ -43,6 +44,17 @@ CapTry: ToIso[CapTry],WidenTo[CapTry] {
   
   ///Return the current stack trace
   mut .currentStackTrace: List[StackFrame];
+  }
+
+//@Group "math"
+//@Group `System`
+///Operations on `Float` where two equal calls can give different answers.
+CapFloatMath: ToIso[CapFloatMath],WidenTo[CapFloatMath] {
+  ///Compares the bits of ``a`` and ``b``. The two zeros have different bits.
+  ///A `Math.nan` can have many different bits, and the ones of a result that is a `Math.nan` can change from one call to the next.
+  mut .sameBits(a: Float, b: Float): Bool;
+  ///``a ** b`` with a faster algorithm: the last digit can change from one call to the next.
+  mut .pow(a: Float, b: Float): Float;
   }
 
 //@Group "input and output"

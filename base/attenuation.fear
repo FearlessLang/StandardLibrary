@@ -13,7 +13,7 @@ Attenuator[C]: CaptureFree, F[mut C, mut C]{}
 ///An attenuator that keeps `.process` gives ``u.process.with`` itself: ``u.process`` starts processes with the authority of ``u``.
 ///```
 ///NoDownload: SystemAttenuator { u -> {'s
-///  .try -> u.try; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
+///  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
 ///  .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
 ///  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager; .process -> u.process.with NoDownload;
 ///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
@@ -28,6 +28,7 @@ SystemAttenuator: Attenuator[System]{}
 ///The `.iso` of ErrorSystem is an ErrorSystem.
 ErrorSystem: System {
   .try -> _Revoked#".try";
+  .floatMath -> _Revoked#".floatMath";
   .out -> _Revoked#".out";
   .inputCursor -> _Revoked#".inputCursor";
   .assetRead -> _Revoked#".assetRead";
@@ -53,7 +54,7 @@ FullAccessAttenuator: SystemAttenuator { u -> u }
 //@Group `SystemAttenuator`
 ///Every method reaches the received System, but `.manager` is revoked: the system capability returned by NoManager cannot call the Fearless manager.
 NoManager: SystemAttenuator { u -> {'s
-  .try -> u.try; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
+  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
   .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> Error.nonDeterministic "NoManager: System.manager is revoked.";
   .process -> u.process.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
@@ -63,7 +64,7 @@ NoManager: SystemAttenuator { u -> {'s
 ///Every method reaches the received System, but the `CapManager` it gives revokes `.quit`:
 ///the system capability returned by NoManagerQuit cannot end the Fearless manager.
 NoManagerQuit: SystemAttenuator { u -> {'s
-  .try -> u.try; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
+  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
   .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> NoQuitManager#(u.manager);
   .process -> u.process.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
@@ -103,6 +104,7 @@ CapRevocationRoot: Revocation, ToIso[CapRevocationRoot]{ mut .start: Void; mut .
 ///``.iso`` does not check ``r``: the image it gives checks a copy of ``r`` at every call.
 RevokableSystem: { #(r: mut Revocation, u: mut System): mut System -> {'s
   .try -> Block#(r#, RevokableTry#(r, u.try));
+  .floatMath -> Block#(r#, RevokableFloatMath#(r, u.floatMath));
   .out -> Block#(r#, RevokableOutput#(r, u.out));
   .inputCursor -> Block#(r#, RevokableInputCursor#(r, u.inputCursor));
   .assetRead -> Block#(r#, RevokableAssetRead#(r, u.assetRead));
@@ -129,6 +131,14 @@ RevokableTry: { #(r: mut Revocation, u: mut CapTry): mut CapTry -> {'s
   .close -> s;
   }}
 _RevokableAction: { #[R:*](r: mut Revocation, u: mut Action[R]): mut Action[R] -> {m -> Block#(r#, u.run m)} }
+//@Group `CapFloatMath`
+//@Group `Revocation`
+RevokableFloatMath: { #(r: mut Revocation, u: mut CapFloatMath): mut CapFloatMath -> {'s
+  .sameBits(a, b) -> Block#(r#, u.sameBits(a, b));
+  .pow(a, b) -> Block#(r#, u.pow(a, b));
+  .iso -> RevokableFloatMath#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
 //@Group `CapOutput`
 //@Group `Revocation`
 RevokableOutput: { #(r: mut Revocation, u: mut CapOutput): mut CapOutput -> {'s
@@ -251,7 +261,6 @@ RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFo
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
-  .inProgress -> Block#(r#, u.inProgress);
   .stop -> Block#(r#, u.stop);
   .iso -> RevokableFollowCursor#(r.iso.close, u.iso.close);
   .close -> s;

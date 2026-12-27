@@ -2,6 +2,7 @@ package _base;
 
 import static _base.Util.*;
 import java.math.BigInteger;
+import java.util.function.DoubleBinaryOperator;
 
 public record Float$1c$0Instance(double val) implements Float$1c$0{
   public static Float$1c$0 instance(double val){ return new Float$1c$0Instance(val); }
@@ -72,7 +73,8 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   @Override public Object imm$signOrNaN$0(){
     return Float$1c$0Instance.instance(Math.signum(this.val));
   }
-  @Override public Object imm$$star_star$1(Object p0){
+  @Override public Object imm$$star_star$1(Object p0){ return pow(p0, Pow::pow); }
+  Object pow(Object p0, DoubleBinaryOperator pow){
     double power= Float$1c$0Instance.unwrap(p0);
     if (Double.isNaN(this.val) || Double.isNaN(power)){
       return Float$1c$0Instance.instance(Double.NaN);
@@ -84,7 +86,7 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
     ){
       return Float$1c$0Instance.instance(Double.NaN);
     }
-    return instance(Pow.pow(val, power));
+    return instance(pow.applyAsDouble(val, power));
   }
   @Override public Object imm$softInt$0(){ return Int$c$0Instance.instance((long) val); }
   /// clamp+trunc0; NaN->0; +Inf->maxNat; -Inf->0 (never throws)
@@ -258,7 +260,6 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   @Override public Object imm$isNegInfinity$0(){ return bool(val == Double.NEGATIVE_INFINITY); }
   @Override public Object imm$isNegZero$0(){ return bool(isNegZero(val)); }
   @Override public Object imm$isPosZero$0(){ return bool(isPosZero(val)); }
-  @Override public Object imm$ieeeSameBits$1(Object p0){ return bool(bits(val) == bits(f(p0))); }
   @Override public Object imm$ieeeStr$0(){ return Str$c$0Instance.instance(Double.toString(val)); }
   @Override public Object imm$ieeeRemainder$1(Object p0){ return instance(Math.IEEEremainder(val, f(p0))); }
   /* IEEE standard - note we don't have signalling NaN (I believe all NaN's are quiet NaN's in Java)
