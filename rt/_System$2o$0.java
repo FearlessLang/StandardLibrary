@@ -8,6 +8,7 @@ public final class _System$2o$0 implements System$2o$0{
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
   @Override public Object mut$try$0(){ return new _CapTry$2s$0(); }
+  @Override public Object mut$floatMath$0(){ return new _CapFloatMath$4y0$0(); }
   @Override public Object mut$out$0(){ return new _CapOutput$m8$0(); }
   @Override public Object mut$inputCursor$0(){ return new _CapInputCursor$js0$0(); }
   @Override public Object mut$readLog$1(Object inMemLog){
