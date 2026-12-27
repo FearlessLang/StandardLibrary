@@ -53,6 +53,14 @@ FloatRoundTests: Test {::
   .check{(-1.0) / +0.0 .softRoundTiesEven.softInt .assertEq (Math.minInt)}
   }
 
+FloatMathTests: Test {::
+  .checkWithSys{sys -> sys.floatMath.sameBits(0.0, Math.negZero).assertFalse}
+  .checkWithSys{sys -> sys.floatMath.sameBits(1.5, 1.5).assertTrue}
+  .checkWithSys{sys -> sys.floatMath.pow(2.0, 3.0).assertEq 8.0}
+  .checkWithSys{sys -> sys.floatMath.pow(Math.nan, 0.0).isNaN.assertTrue}
+  .checkWithSys{sys -> sys.floatMath.pow(2.0, 0.5).assertEqDelta(2.0 ** 0.5, 0.001953125)}
+  }
+
 FloatPredTests: Test {::
   .check{Math.nan .isNaN .assertEq True}
   .check{Math.inf .isInfinite .assertEq True}
@@ -303,6 +311,7 @@ TestFloat: Test {::
   .test FloatRoundTests
   .test FloatPredTests
   .test FloatIeeeTests
+  .test FloatMathTests
   .test FloatConvTests
   .test FloatRangeCheckTests
   .test FloatRangeTests

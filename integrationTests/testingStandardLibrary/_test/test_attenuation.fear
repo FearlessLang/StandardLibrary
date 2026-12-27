@@ -1,6 +1,6 @@
 ///Every method reaches the received System, but the download capability is revoked.
 NoDownload: SystemAttenuator { u -> {'s
-  .try -> u.try; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
+  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
   .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
   .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager; .process -> u.process.with NoDownload;
   .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
@@ -28,6 +28,16 @@ TestAttenuation: Test {::
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.out}).assertInfo{:: > "info" .isMsg{::.contains "System.out is revoked."}}}
   .checkWithSys{sys -> sys.try#(ErrorSystem.iso.close, {s -> s.out}).assertInfo{:: > "info" .isMsg{::.contains "System.out is revoked."}}}
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.revocation}).assertInfo{:: > "info" .isMsg{::.contains "System.revocation is revoked."}}}
+  .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.floatMath}).assertInfo{:: > "info" .isMsg{::.contains "System.floatMath is revoked."}}}
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+    .openIso real = r
+    .let[mut CapRevocationRoot] root= {real.revocation}
+    .let[mut System] s= {RevokableSystem#(root, real)}
+    .do{ root.start }
+    .do{ s.floatMath.iso.close.pow(2.0, 3.0).assertEq 8.0 }
+    .do{ root.revoke }
+    .return{ s.floatMath }
+    }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
   .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
     .openIso real = r
     .return{ real.revocation# }

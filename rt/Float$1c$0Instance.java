@@ -2,6 +2,7 @@ package _base;
 
 import static _base.Util.*;
 import java.math.BigInteger;
+import java.util.function.DoubleBinaryOperator;
 
 public record Float$1c$0Instance(double val) implements Float$1c$0{
   public static Float$1c$0 instance(double val){ return new Float$1c$0Instance(val); }
@@ -72,7 +73,8 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   @Override public Object imm$signOrNaN$0(){
     return Float$1c$0Instance.instance(Math.signum(this.val));
   }
-  @Override public Object imm$$star_star$1(Object p0){
+  @Override public Object imm$$star_star$1(Object p0){ return pow(p0, Pow::pow); }
+  Object pow(Object p0, DoubleBinaryOperator pow){
     double power= Float$1c$0Instance.unwrap(p0);
     if (Double.isNaN(this.val) || Double.isNaN(power)){
       return Float$1c$0Instance.instance(Double.NaN);
@@ -84,7 +86,7 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
     ){
       return Float$1c$0Instance.instance(Double.NaN);
     }
-    return instance(Pow.pow(val, power));
+    return instance(pow.applyAsDouble(val, power));
   }
   @Override public Object imm$softInt$0(){ return Int$c$0Instance.instance((long) val); }
   /// clamp+trunc0; NaN->0; +Inf->maxNat; -Inf->0 (never throws)
