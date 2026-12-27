@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="3" x2="0" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d1442"/>
+      <stop offset="0.6" stop-color="#1f2f86"/>
+      <stop offset="1" stop-color="#3b3f9e"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="3" x2="0" y2="17.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="18" cy="20" r="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd23a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="35.5" cy="12.5" r="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5fd2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff2fa0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="35" cy="33" r="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5dffb0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#00d0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rayA" cx="18" cy="20" r="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#ffe14a"/>
+      <stop offset="1" stop-color="#ff7a10"/>
+    </radialGradient>
+    <radialGradient id="rayB" cx="35.5" cy="12.5" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#ff9be6"/>
+      <stop offset="1" stop-color="#e8208f"/>
+    </radialGradient>
+    <radialGradient id="rayC" cx="35" cy="33" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#8dffcf"/>
+      <stop offset="1" stop-color="#19c6e8"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="0" y1="31" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd23a"/>
+      <stop offset="1" stop-color="#ff7a10" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="42" height="42" rx="7" fill="url(#sky)"/>
+  <rect x="3.5" y="3.5" width="41" height="41" rx="6.5" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
+  <path d="M3 10a7 7 0 0 1 7-7h28a7 7 0 0 1 7 7v8c-12 4-30 4-42 0z" fill="url(#gloss)"/>
+  <path d="M8.5 36.5l0.5 1.3 1.3 0.5-1.3 0.5-0.5 1.3-0.5-1.3-1.3-0.5 1.3-0.5z M25 6.5l0.4 1 1 0.4-1 0.4-0.4 1-0.4-1-1-0.4 1-0.4z M42 23l0.4 1 1 0.4-1 0.4-0.4 1-0.4-1-1-0.4 1-0.4z" fill="#ffffff" fill-opacity="0.85"/>
+  <path d="M18 31.5Q18.4 38 19.5 44" fill="none" stroke="url(#trail)" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M5 20a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z" fill="url(#glowA)"/>
+  <path d="M27 12.5a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0z" fill="url(#glowB)"/>
+  <path d="M26.5 33a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0z" fill="url(#glowC)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M20.6 20L27.6 20M20.25 21.3L26.31 24.8M19.3 22.25L22.8 28.31M18 22.6L18 29.6M16.7 22.25L13.2 28.31M15.75 21.3L9.69 24.8M15.4 20L8.4 20M15.75 18.7L9.69 15.2M16.7 17.75L13.2 11.69M18 17.4L18 10.4M19.3 17.75L22.8 11.69M20.25 18.7L26.31 15.2" stroke="url(#rayA)" stroke-width="1.7"/>
+    <path d="M21.86 21.04L24.76 21.81M20.83 22.83L22.95 24.95M19.04 23.86L19.81 26.76M16.96 23.86L16.19 26.76M15.17 22.83L13.05 24.95M14.14 21.04L11.24 21.81M14.14 18.96L11.24 18.19M15.17 17.17L13.05 15.05M16.96 16.14L16.19 13.24M19.04 16.14L19.81 13.24M20.83 17.17L22.95 15.05M21.86 18.96L24.76 18.19" stroke="#ff4d3a" stroke-width="1"/>
+    <path d="M37.21 13.06L40.83 14.23M36.56 13.96L38.79 17.03M35.5 14.3L35.5 18.1M34.44 13.96L32.21 17.03M33.79 13.06L30.17 14.23M33.79 11.94L30.17 10.77M34.44 11.04L32.21 7.97M35.5 10.7L35.5 6.9M36.56 11.04L38.79 7.97M37.21 11.94L40.83 10.77" stroke="url(#rayB)" stroke-width="1.5"/>
+    <path d="M36.66 33.69L39.99 35.07M35.69 34.66L37.07 37.99M34.31 34.66L32.93 37.99M33.34 33.69L30.01 35.07M33.34 32.31L30.01 30.93M34.31 31.34L32.93 28.01M35.69 31.34L37.07 28.01M36.66 32.31L39.99 30.93" stroke="url(#rayC)" stroke-width="1.5"/>
+  </g>
+  <path d="M28.1 20a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M26.6 25.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M22.5 29.7a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M16.9 31.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M11.3 29.7a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M7.2 25.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M5.7 20a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M7.2 14.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M11.3 10.3a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M16.9 8.8a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M22.5 10.3a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M26.6 14.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0" fill="#ffb21e"/>
+  <path d="M41.12 14.6a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M38.65 18a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M34.65 19.3a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M30.65 18a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M28.18 14.6a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M28.18 10.4a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M30.65 7a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M34.65 5.7a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M38.65 7a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M41.12 10.4a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0" fill="#ff5cc8"/>
+  <path d="M40.25 35.53a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M36.68 39.1a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M31.62 39.1a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M28.05 35.53a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M28.05 30.47a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M31.62 26.9a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M36.68 26.9a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0M40.25 30.47a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0" fill="#4cf0c0"/>
+  <path d="M16.2 20a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z M34.3 12.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z M33.8 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="walk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9e4da"/>
+      <stop offset="1" stop-color="#c9c2b4"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d6268"/>
+      <stop offset="0.5" stop-color="#43474d"/>
+      <stop offset="1" stop-color="#2e3135"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f1f3f5"/>
+      <stop offset="1" stop-color="#c8cdd3"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="kerb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7f4ee"/>
+      <stop offset="1" stop-color="#9b958a"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="42" height="42" rx="5" fill="url(#walk)" stroke="#5a554c" stroke-width="1"/>
+  <path d="M8 3.5V44.5M3.5 12H8M3.5 24H8M3.5 36H8M40 3.5V44.5M40 12H44.5M40 24H44.5M40 36H44.5" stroke="#b1a999" stroke-width="0.6" fill="none"/>
+  <rect x="9" y="3.5" width="30" height="41" fill="url(#road)"/>
+  <rect x="9" y="3.5" width="1.2" height="41" fill="url(#kerb)"/>
+  <rect x="37.8" y="3.5" width="1.2" height="41" fill="url(#kerb)" transform="matrix(-1 0 0 1 76.8 0)"/>
+  <path d="M10.2 3.5V44.5M37.8 3.5V44.5" stroke="#202225" stroke-width="0.6"/>
+  <path d="M23.2 4H24.8V9H23.2ZM23.2 39H24.8V44H23.2Z" fill="#f2c230" stroke="#b98a12" stroke-width="0.4"/>
+  <g stroke="#7d838a" stroke-width="0.5">
+    <rect x="11.6" y="13" width="4.4" height="22" rx="0.6" fill="url(#stripe)"/>
+    <rect x="18.4" y="13" width="4.4" height="22" rx="0.6" fill="url(#stripe)"/>
+    <rect x="25.2" y="13" width="4.4" height="22" rx="0.6" fill="url(#stripe)"/>
+    <rect x="32" y="13" width="4.4" height="22" rx="0.6" fill="url(#stripe)"/>
+  </g>
+  <path d="M8.5 3.5H39.5C42 3.5 44.5 4 44.5 8.5V16C30 13 18 13 3.5 16V8.5C3.5 4 6 3.5 8.5 3.5Z" fill="url(#gloss)"/>
+  <rect x="3" y="3" width="42" height="42" rx="5" fill="none" stroke="#3a362f" stroke-width="1"/>
+</svg>

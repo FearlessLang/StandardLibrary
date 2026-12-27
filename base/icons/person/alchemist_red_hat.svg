@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f7fd6"/>
+      <stop offset="1" stop-color="#1f3f8f"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8483c"/>
+      <stop offset="1" stop-color="#9c1c1c"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffe0c2"/>
+      <stop offset="1" stop-color="#e0a578"/>
+    </radialGradient>
+    <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bfc6d0"/>
+    </linearGradient>
+    <radialGradient id="potion" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#fff59a"/>
+      <stop offset="0.6" stop-color="#f2c02a"/>
+      <stop offset="1" stop-color="#c47a10"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#c8901c"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 44.5 A17 3 0 0 1 41 44.5 A17 3 0 0 1 7 44.5 Z" fill="#000" opacity="0.15"/>
+  <path d="M5 44 C5 34 10 29.5 22 29.5 C34 29.5 39 34 39 44 Z" fill="url(#robe)" stroke="#162c66" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M8 40 C9 34 13 31.5 21 31" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M15.5 30.5 L22 44 L28.5 30.5" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M15 21 C15 13.5 29 13.5 29 21 C29 26 26 29 22 29 C18 29 15 26 15 21 Z" fill="url(#skin)" stroke="#9a6440" stroke-width="1"/>
+  <path d="M14.8 21.5 C15.5 26 17 27.5 18 27 C19 25 25 25 26 27 C27 27.5 28.5 26 29.2 21.5 C30 30 27 35 22 35 C17 35 14 30 14.8 21.5 Z" fill="url(#beard)" stroke="#8790a0" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M19.5 26.5 C20.5 25.6 23.5 25.6 24.5 26.5" fill="none" stroke="#8790a0" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M18.3 21.3 A1.1 1.3 0 0 1 20.5 21.3 A1.1 1.3 0 0 1 18.3 21.3 Z" fill="#2a1d18"/>
+  <path d="M23.5 21.3 A1.1 1.3 0 0 1 25.7 21.3 A1.1 1.3 0 0 1 23.5 21.3 Z" fill="#2a1d18"/>
+  <path d="M17.8 19 L20.8 18.6 M23.2 18.6 L26.2 19" stroke="#8790a0" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M12.8 17.5 C12.2 13 10.5 9.5 11 7.5 C12 4.5 32 4.5 33 7.5 C33.5 9.5 31.8 13 31.2 17.5 C27 15.8 17 15.8 12.8 17.5 Z" fill="url(#cap)" stroke="#6e1010" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.5 17.5 C17 15.3 27 15.3 31.5 17.5 L31.5 19 C27 17.2 17 17.2 12.5 19 Z" fill="url(#gold)" stroke="#8a5a10" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M14.5 13.5 C14 10 13.5 8.2 15 7.2" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M35.2 13.5 L35.2 21 C31.8 22.2 30.2 24.5 30.2 27.3 C30.2 31 33 33.5 37 33.5 C41 33.5 43.8 31 43.8 27.3 C43.8 24.5 42.2 22.2 38.8 21 L38.8 13.5 Z" fill="#dff3ff" fill-opacity="0.55" stroke="#3e6a88" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M30.6 26.5 C32.5 25.4 41.5 25.4 43.4 26.5 C43.8 30.8 41 33.3 37 33.3 C33 33.3 30.2 30.8 30.6 26.5 Z" fill="url(#potion)"/>
+  <path d="M30.8 26.4 C32.8 25.2 41.2 25.2 43.2 26.4 C41.2 27.5 32.8 27.5 30.8 26.4 Z" fill="#fff8c0"/>
+  <path d="M35.2 13.5 L35.2 21 C31.8 22.2 30.2 24.5 30.2 27.3 C30.2 31 33 33.5 37 33.5 C41 33.5 43.8 31 43.8 27.3 C43.8 24.5 42.2 22.2 38.8 21 L38.8 13.5 Z" fill="none" stroke="#3e6a88" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M34.3 13 L39.7 13" stroke="#3e6a88" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M32.6 25.5 C32.8 24.2 33.6 23.3 34.6 22.8" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M31.5 33 C31.5 30.8 33.5 30 35.5 30.5 L39 31.5 C40.5 32 40.5 35.5 38.5 36 L34 36.5 C32.5 36.6 31.5 35 31.5 33 Z" fill="url(#skin)" stroke="#9a6440" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M34 33.2 L38.3 33.6" stroke="#9a6440" stroke-width="0.8" stroke-linecap="round"/>
+</svg>

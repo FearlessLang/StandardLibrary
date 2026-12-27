@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="12" y1="6" x2="30" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#e8f0fa"/><stop offset="1" stop-color="#93b2d8"/></linearGradient>
+<linearGradient id="rim" x1="12" y1="4" x2="32" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3f74c4"/><stop offset="1" stop-color="#0d1a38"/></linearGradient>
+<linearGradient id="gloss" x1="14" y1="8" x2="20" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0.2"/></linearGradient>
+</defs>
+<path d="M10 43A15 2.6 0 1 0 40 43A15 2.6 0 1 0 10 43Z" fill="url(#sh)"/>
+<path d="M14.6 7L14.6 38.2L22.4 30.4L28.25 43.1L33.1 41.1L27.3 29.4L37 29.4Z" fill="#0d1a38" fill-opacity="0.2" stroke="#0d1a38" stroke-opacity="0.1" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13 5L13 36.2L20.8 28.4L26.65 41.1L31.5 39.1L25.7 27.4L35.4 27.4Z" fill="url(#body)" stroke="url(#rim)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M14.7 9.3L14.7 24.6Q19.5 20.6 25.6 21Z" fill="url(#gloss)"/>
+<path d="M14.6 9.4L14.6 32.8" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M23.4 30.2L27.9 39.7" fill="none" stroke="#5f84b8" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/>
+</svg>

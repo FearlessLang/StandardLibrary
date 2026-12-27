@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="5" x2="0" y2="39" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe066"/><stop offset="0.35" stop-color="#ffa128"/><stop offset="0.75" stop-color="#fa6a0a"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<radialGradient id="tube" cx="24" cy="23.5" r="15.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a63c06" stop-opacity="0"/><stop offset="0.39" stop-color="#a63c06" stop-opacity="0.35"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.18"/><stop offset="1" stop-color="#a63c06" stop-opacity="0.3"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="10" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+</defs>
+<path d="M9 43A15 2.8 0 1 0 39 43A15 2.8 0 1 0 9 43Z" fill="url(#sh)"/>
+<path d="M39.46 22.42A15.5 15.5 0 1 1 17.7 9.34L15.74 4.96L29.83 14.17L23.02 21.31L21.56 18.02A6 6 0 1 0 29.99 23.08A4.75 4.75 0 0 1 39.46 22.42Z" fill="url(#body)"/>
+<path d="M39.46 22.42A15.5 15.5 0 1 1 17.7 9.34L15.74 4.96L29.83 14.17L23.02 21.31L21.56 18.02A6 6 0 1 0 29.99 23.08A4.75 4.75 0 0 1 39.46 22.42Z" fill="url(#tube)" stroke="#9c3006" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M9.71 24A14.3 14.3 0 0 1 17.51 10.76L18.2 13.45A11.6 11.6 0 0 0 12.43 22.69Z" fill="url(#gl)"/>
+<path d="M17.4 6.9L27.6 13.9L20.3 11.4Z" fill="#fff" fill-opacity="0.8"/>
+<path d="M33 34.22A14 14 0 0 1 18.08 36.19L19.69 35.34A12.6 12.6 0 0 0 31.23 33.82Z" fill="#fff" fill-opacity="0.3"/>
+</svg>

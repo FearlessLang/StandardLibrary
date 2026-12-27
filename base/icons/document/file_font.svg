@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="ground"><stop offset="0" stop-color="#101828" stop-opacity="0.55"/><stop offset="0.6" stop-color="#101828" stop-opacity="0.25"/><stop offset="1" stop-color="#101828" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="14" y1="3" x2="32" y2="43"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#f1f7ff"/><stop offset="1" stop-color="#bcd6f5"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="43"><stop offset="0" stop-color="#4f86cc"/><stop offset="1" stop-color="#1f4a8c"/></linearGradient>
+<linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="30.2" y1="13.8" x2="35.4" y2="8.6"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#e3eefc"/><stop offset="1" stop-color="#8fb4e4"/></linearGradient>
+<radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="33.6" cy="11.6" r="7.4"><stop offset="0.4" stop-color="#1f4a8c" stop-opacity="0.4"/><stop offset="0.68" stop-color="#1f4a8c" stop-opacity="0.15"/><stop offset="1" stop-color="#1f4a8c" stop-opacity="0"/></radialGradient>
+<linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="37"><stop offset="0" stop-color="#ff7d5e"/><stop offset="0.45" stop-color="#ef3038"/><stop offset="1" stop-color="#b80c2c"/></linearGradient>
+<linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="37"><stop offset="0" stop-color="#ffe9de"/><stop offset="0.6" stop-color="#ffb0a2"/><stop offset="1" stop-color="#f57a76"/></linearGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="28"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/></linearGradient>
+<clipPath id="sheet"><path d="M9 3.5H29.5L40.5 14.5V41.5Q40.5 43 39 43H9Q7.5 43 7.5 41.5V5Q7.5 3.5 9 3.5Z"/></clipPath>
+<clipPath id="letter"><path clip-rule="evenodd" d="M22.9 10.4H25.6L33.5 32.4C34.2 34.3 34.9 35 36.8 35.2V36.8H23.9V35.2C27 35.1 27.8 34.5 27.2 32.7L26 29.2H18.4L17.3 32.6C16.7 34.5 17.4 35.1 20 35.2V36.8H11.6V35.2C13.4 34.9 14.2 34.3 14.9 32.4ZM22.2 18L19.2 27.1H25.3Z"/></clipPath>
+</defs>
+<path d="M3 43.2A21 3.7 0 1 0 45 43.2A21 3.7 0 1 0 3 43.2Z" fill="url(#ground)"/>
+<path d="M9 3.5H29.5L40.5 14.5V41.5Q40.5 43 39 43H9Q7.5 43 7.5 41.5V5Q7.5 3.5 9 3.5Z" fill="url(#paper)"/>
+<g clip-path="url(#sheet)">
+<path d="M8 10.4H40M8 36.8H40" fill="none" stroke="#58adf5" stroke-width="0.8"/>
+<path d="M24 3H41V20H24Z" fill="url(#shade)"/>
+<path d="M39.2 14V41.7H8.8V4.8H30" fill="none" stroke="#ffffff" stroke-width="1"/>
+</g>
+<path d="M9 3.5H29.5L40.5 14.5V41.5Q40.5 43 39 43H9Q7.5 43 7.5 41.5V5Q7.5 3.5 9 3.5Z" fill="none" stroke="url(#edge)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M29.5 3.5C30.9 6.9 31 10.4 29.9 14.1C33.6 13 37.1 13.1 40.5 14.5Z" fill="url(#fold)" stroke="url(#edge)" stroke-width="1.4" stroke-linejoin="round"/>
+<path transform="translate(0.7 0.9)" d="M22.9 10.4H25.6L33.5 32.4C34.2 34.3 34.9 35 36.8 35.2V36.8H23.9V35.2C27 35.1 27.8 34.5 27.2 32.7L26 29.2H18.4L17.3 32.6C16.7 34.5 17.4 35.1 20 35.2V36.8H11.6V35.2C13.4 34.9 14.2 34.3 14.9 32.4ZM22.2 18L19.2 27.1H25.3Z" fill="#1f3a70" fill-opacity="0.24" fill-rule="evenodd" stroke="#1f3a70" stroke-opacity="0.16" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M22.9 10.4H25.6L33.5 32.4C34.2 34.3 34.9 35 36.8 35.2V36.8H23.9V35.2C27 35.1 27.8 34.5 27.2 32.7L26 29.2H18.4L17.3 32.6C16.7 34.5 17.4 35.1 20 35.2V36.8H11.6V35.2C13.4 34.9 14.2 34.3 14.9 32.4ZM22.2 18L19.2 27.1H25.3Z" fill="none" stroke="#840b1f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M22.9 10.4H25.6L33.5 32.4C34.2 34.3 34.9 35 36.8 35.2V36.8H23.9V35.2C27 35.1 27.8 34.5 27.2 32.7L26 29.2H18.4L17.3 32.6C16.7 34.5 17.4 35.1 20 35.2V36.8H11.6V35.2C13.4 34.9 14.2 34.3 14.9 32.4ZM22.2 18L19.2 27.1H25.3Z" fill="url(#shine)" fill-rule="evenodd"/>
+<g clip-path="url(#letter)"><path transform="translate(0.55 0.5)" d="M22.9 10.4H25.6L33.5 32.4C34.2 34.3 34.9 35 36.8 35.2V36.8H23.9V35.2C27 35.1 27.8 34.5 27.2 32.7L26 29.2H18.4L17.3 32.6C16.7 34.5 17.4 35.1 20 35.2V36.8H11.6V35.2C13.4 34.9 14.2 34.3 14.9 32.4ZM22.2 18L19.2 27.1H25.3Z" fill="url(#ink)" fill-rule="evenodd"/><path d="M10 9H36V20.5Q24 21.5 10 30Z" fill="url(#gloss)"/></g>
+</svg>

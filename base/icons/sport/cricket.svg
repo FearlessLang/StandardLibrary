@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9be35a"/>
+      <stop offset="0.6" stop-color="#4fb32c"/>
+      <stop offset="1" stop-color="#2a7a1c"/>
+    </linearGradient>
+    <linearGradient id="stump" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b07838"/>
+      <stop offset="0.35" stop-color="#f6dca4"/>
+      <stop offset="0.7" stop-color="#d9a85c"/>
+      <stop offset="1" stop-color="#8e5a26"/>
+    </linearGradient>
+    <linearGradient id="bail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e0"/>
+      <stop offset="1" stop-color="#c8904c"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8a75e"/>
+      <stop offset="0.3" stop-color="#fdeec6"/>
+      <stop offset="0.75" stop-color="#f1d290"/>
+      <stop offset="1" stop-color="#c48a44"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d4fa8"/>
+      <stop offset="0.4" stop-color="#4aa8ff"/>
+      <stop offset="1" stop-color="#0b3a85"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ff8a74"/>
+      <stop offset="0.35" stop-color="#e8212b"/>
+      <stop offset="0.8" stop-color="#a50f1c"/>
+      <stop offset="1" stop-color="#6a0812"/>
+    </radialGradient>
+  </defs>
+  <path d="M2 41.5 A21 5.2 0 0 0 44 41.5 A21 5.2 0 0 0 2 41.5 Z" fill="url(#grass)" stroke="#2f7a1e" stroke-width="0.6"/>
+  <path d="M5 41.6 C14 40.4 30 40.4 41 41.6" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.9"/>
+  <path d="M6 39.6 l0.6 -1.8 l0.5 1.6 M38 39.4 l0.5 -1.9 l0.6 1.8 M28 45 l0.4 -1.5 l0.5 1.4" fill="none" stroke="#b9f080" stroke-width="0.5" stroke-linecap="round"/>
+  <g stroke="#7a4a1e" stroke-width="0.5">
+    <rect x="12.4" y="8.5" width="3.2" height="32" rx="1.3" fill="url(#stump)"/>
+    <rect x="18.4" y="8.5" width="3.2" height="32" rx="1.3" fill="url(#stump)"/>
+    <rect x="24.4" y="8.5" width="3.2" height="32" rx="1.3" fill="url(#stump)"/>
+  </g>
+  <path d="M12.6 13.5 H15.4 M18.6 13.5 H21.4 M24.6 13.5 H27.4" stroke="#e2262c" stroke-width="1.3"/>
+  <path d="M12.6 15.3 H15.4 M18.6 15.3 H21.4 M24.6 15.3 H27.4" stroke="#1f6fe0" stroke-width="0.9"/>
+  <path d="M13 7.4 H21 C21.6 7.4 21.8 8.6 21 8.6 H13 C12.2 8.6 12.4 7.4 13 7.4 Z M15.5 7.2 V8.8" fill="url(#bail)" stroke="#7a4a1e" stroke-width="0.45"/>
+  <g transform="rotate(-28 29 4.6)">
+    <path d="M25 4 H33 C33.6 4 33.8 5.2 33 5.2 H25 C24.2 5.2 24.4 4 25 4 Z M30.5 3.8 V5.4" fill="url(#bail)" stroke="#7a4a1e" stroke-width="0.45"/>
+  </g>
+  <path d="M22.4 7.6 l1.6 -1.2 M23 9.6 l1.9 -0.3 M21.8 5.6 l0.6 -1.7" stroke="#ffb31e" stroke-width="0.7" stroke-linecap="round"/>
+  <g transform="translate(23 26) rotate(40)">
+    <path d="M-2.4 -9.4 C-3.6 -9 -4.6 -8.4 -4.6 -6.8 L-4.6 14.6 C-4.6 17 -3.4 17.6 0 17.6 C3.4 17.6 4.6 17 4.6 14.6 L4.6 -6.8 C4.6 -8.4 3.6 -9 2.4 -9.4 Z" fill="#9a6428" transform="translate(0.9 0.5)"/>
+    <path d="M-2.4 -9.4 C-3.6 -9 -4.6 -8.4 -4.6 -6.8 L-4.6 14.6 C-4.6 17 -3.4 17.6 0 17.6 C3.4 17.6 4.6 17 4.6 14.6 L4.6 -6.8 C4.6 -8.4 3.6 -9 2.4 -9.4 Z" fill="url(#blade)" stroke="#8a5622" stroke-width="0.55"/>
+    <path d="M-1.4 -9.4 L0 -4.2 L1.4 -9.4" fill="#c79552" stroke="#8a5622" stroke-width="0.45" stroke-linejoin="round"/>
+    <path d="M-2.4 -2 V15 M2.6 -1 V14.4 M0.2 1 V16.2" fill="none" stroke="#d4a462" stroke-width="0.35" opacity="0.8"/>
+    <path d="M-3.4 -6 V12.8" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+    <path d="M-4.4 13.6 H4.4" stroke="#8a5622" stroke-width="0.4" opacity="0.6"/>
+    <rect x="-1.5" y="-12" width="3" height="3" fill="#e8c58a" stroke="#8a5622" stroke-width="0.4"/>
+    <path d="M-1.5 -11 H1.5 M-1.5 -10 H1.5" stroke="#5a3414" stroke-width="0.35"/>
+    <rect x="-1.9" y="-24.6" width="3.8" height="12.8" rx="1.3" fill="url(#grip)" stroke="#0a2c66" stroke-width="0.45"/>
+    <path d="M-1.9 -22.4 L1.9 -23.6 M-1.9 -19.8 L1.9 -21 M-1.9 -17.2 L1.9 -18.4 M-1.9 -14.6 L1.9 -15.8" stroke="#ffd23a" stroke-width="0.6"/>
+    <path d="M-1.9 -25.2 C-1.9 -26.4 1.9 -26.4 1.9 -25.2 L1.9 -24.2 H-1.9 Z" fill="#ffb31e" stroke="#9a5a10" stroke-width="0.4"/>
+    <path d="M-0.9 -23.6 V-13" stroke="#cfe9ff" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <circle cx="37" cy="34" r="7.4" fill="url(#ball)" stroke="#5a0610" stroke-width="0.6"/>
+  <path d="M32.2 28.6 C36.4 31.6 38.6 35.6 39.6 40.9" fill="none" stroke="#f6e2b0" stroke-width="0.5"/>
+  <path d="M33.7 27.4 C37.9 30.4 40.3 34.4 41.4 39.8" fill="none" stroke="#f6e2b0" stroke-width="0.5"/>
+  <path d="M33 28.9 l0.7 -1 M34.4 29.9 l0.8 -0.9 M35.7 31.1 l0.8 -0.9 M36.8 32.5 l0.9 -0.7 M37.8 34 l0.9 -0.6 M38.6 35.6 l1 -0.5 M39.2 37.2 l1 -0.4 M39.6 38.9 l1.1 -0.3" stroke="#ffffff" stroke-width="0.45" stroke-linecap="round"/>
+  <path d="M32.6 31.4 C33.4 29.4 35 28.2 36.8 27.9" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+</svg>

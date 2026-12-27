@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f4f6f8"/><stop offset="1" stop-color="#d6dce3"/></linearGradient>
+<linearGradient id="flap" gradientUnits="userSpaceOnUse" x1="34" y1="9" x2="30" y2="13"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3cad2"/></linearGradient>
+<linearGradient id="fsh" gradientUnits="userSpaceOnUse" x1="31" y1="12" x2="28.5" y2="14.5"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="green" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#d8f5a2"/><stop offset="0.5" stop-color="#40c057"/><stop offset="1" stop-color="#2b8a3e"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="bsh"><stop offset="0.75" stop-color="#000" stop-opacity="0.28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M8 42.6A16 3.6 0 1 0 40 42.6A16 3.6 0 1 0 8 42.6Z" fill="url(#sh)"/>
+<path d="M10.5 4.5H29.5L38.5 13.5V41.5H10.5Z" fill="url(#paper)" stroke="#868e96" stroke-linejoin="round"/>
+<path d="M11.5 40.5V5.5H29.1" fill="none" stroke="#fff" stroke-linejoin="round"/>
+<path d="M28.5 5.5V14.5H38V13.5H29.5V4.5Z" fill="url(#fsh)"/>
+<path d="M29.5 4.5V13.5H38.5Z" fill="url(#flap)" stroke="#868e96" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="14" y="12" width="11" height="1.8" rx="0.9" fill="#339af0"/>
+<g fill="#b4bcc4">
+<rect x="14" y="16.5" width="19" height="1.6" rx="0.8"/><rect x="14" y="20.5" width="21" height="1.6" rx="0.8"/><rect x="14" y="24.5" width="16" height="1.6" rx="0.8"/><rect x="14" y="28.5" width="9" height="1.6" rx="0.8"/>
+</g>
+<circle cx="33.5" cy="36" r="9.5" fill="url(#bsh)"/>
+<circle cx="33" cy="35" r="8" fill="url(#green)" stroke="#1b5e20"/>
+<path d="M26.3 34.1C26.3 30.3 29.3 27.4 33 27.4C36.7 27.4 39.7 30.3 39.7 34.1C37.4 32.6 35.2 32.1 33 32.1C30.8 32.1 28.6 32.6 26.3 34.1Z" fill="url(#gl)"/>
+<path d="M33 31.1V39.7M28.7 35.4H37.3" stroke="#1b5e20" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M33 30.5V39.1M28.7 34.8H37.3" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

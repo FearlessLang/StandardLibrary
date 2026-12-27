@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="top" x1="0" y1="9" x2="0" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6d49a"/>
+      <stop offset="1" stop-color="#e2ac62"/>
+    </linearGradient>
+    <linearGradient id="left" x1="6" y1="16" x2="24" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dfa458"/>
+      <stop offset="1" stop-color="#c0823c"/>
+    </linearGradient>
+    <linearGradient id="right" x1="24" y1="16" x2="42" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9783a"/>
+      <stop offset="1" stop-color="#94592a"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="11" x2="0" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8dc9e"/>
+      <stop offset="1" stop-color="#dcaa5c"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 40.5 A17 4.5 0 0 0 41 40.5 A17 4.5 0 0 0 7 40.5 Z" fill="#000" opacity="0.16"/>
+  <path d="M6 16 L24 23 L24 43 L6 36 Z" fill="url(#left)"/>
+  <path d="M24 23 L42 16 L42 36 L24 43 Z" fill="url(#right)"/>
+  <path d="M6 16 L24 9 L42 16 L24 23 Z" fill="url(#top)"/>
+  <path d="M15 12.5 L33 19.5" stroke="#a86d32" stroke-width="0.8" fill="none"/>
+  <path d="M7 16.4 L24 9.8 L24 9 L6 16 Z" fill="#fff4dc" opacity="0.7"/>
+  <path d="M24 23.6 L24 42.4" stroke="#f0c07c" stroke-width="0.7" opacity="0.8"/>
+  <path d="M7 17.2 L23.3 23.5 L23.3 25 L7 18.7 Z" fill="#f1c27c" opacity="0.5"/>
+  <path d="M10.4 23.9 L19.6 27.5 L19.6 34.4 L10.4 30.8 Z" fill="#fbf6ea" stroke="#9a6a3a" stroke-width="0.5"/>
+  <path d="M11.8 25.9 L16.8 27.8 M11.8 27.7 L18.2 30.2 M11.8 29.5 L16.2 31.2" stroke="#6b84a8" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+  <path d="M12.84 13.34 L17.16 11.66 L35.16 18.66 L35.16 29.6 L34.1 28.9 L33 29.9 L31.9 29.2 L30.84 30.3 L30.84 20.34 Z" fill="url(#tape)" stroke="#9c6a2a" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M14.2 12.8 L16.2 12 L33.6 18.8 L33.6 28 L32.4 28.6 L32.4 19.6 Z" fill="#fffaf0" opacity="0.55"/>
+  <path d="M30.84 20.34 L35.16 18.66" stroke="#c99a52" stroke-width="0.5" fill="none"/>
+  <path d="M6 16 L24 9 L42 16 L42 36 L24 43 L6 36 Z M6 16 L24 23 L42 16 M24 23 L24 43" fill="none" stroke="#6e4218" stroke-width="1" stroke-linejoin="round"/>
+</svg>

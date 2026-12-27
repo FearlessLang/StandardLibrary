@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" y1="-8.6" x2="0" y2="8.6">
+      <stop offset="0" stop-color="#ff7a6a"/>
+      <stop offset="0.45" stop-color="#e2262c"/>
+      <stop offset="1" stop-color="#8a0c18"/>
+    </linearGradient>
+    <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f4f1ea"/>
+      <stop offset="1" stop-color="#b9b3a6"/>
+    </linearGradient>
+    <linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="-7.6" x2="0" y2="-2.4">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M6,41.6 A18,2.8 0 0 1 42,41.6 A18,2.8 0 0 1 6,41.6 Z" fill="url(#shadow)"/>
+  <g transform="translate(24,22.6) rotate(-38) scale(1.12)">
+    <path d="M-1,-7.9 L11,-7.9 A7.9,7.9 0 0 1 11,7.9 L-1,7.9 Z" fill="url(#white)" stroke="#5a5448" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M1.6,-8.6 L-10.6,-8.6 A8.6,8.6 0 0 0 -10.6,8.6 L1.6,8.6 Z" fill="url(#red)" stroke="#5c0812" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M1.6,-8.6 L1.6,8.6" stroke="#ff9a8c" stroke-width="0.7" stroke-opacity="0.8"/>
+    <path d="M-0.2,-8.2 L-0.2,8.2" stroke="#7a0c18" stroke-width="0.6" stroke-opacity="0.7"/>
+    <path d="M-11,-7.2 L-2,-7.2 Q-1.2,-7.2 -1.2,-6.4 L-1.2,-4.6 Q-1.2,-3.6 -2.2,-3.6 L-12.6,-3.6 Q-15.2,-3.6 -14.6,-5.2 Q-13.4,-7.2 -11,-7.2 Z" fill="url(#gloss)"/>
+    <path d="M4,-6.6 L11,-6.6 Q14.2,-6.6 15.4,-4.4 Q15.8,-3.4 14.6,-3.4 L4.2,-3.4 Q3.2,-3.4 3.2,-4.4 L3.2,-5.8 Q3.2,-6.6 4,-6.6 Z" fill="url(#gloss)"/>
+    <path d="M-15.4,2.4 Q-14.2,6 -10.6,6.6 L-4,6.6" fill="none" stroke="#ff8a7a" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.6"/>
+  </g>
+</svg>

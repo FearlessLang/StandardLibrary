@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="0.5" stop-color="#4dabf7"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4263eb"/><stop offset="1" stop-color="#1c2a7a"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#adb5bd"/></linearGradient>
+<linearGradient id="crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f59f00"/></linearGradient>
+<linearGradient id="crownside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08c00"/><stop offset="1" stop-color="#a35200"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#868e96"/><stop offset="1" stop-color="#343a40"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#fcc419"/></linearGradient>
+<linearGradient id="spire" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8f9fa"/><stop offset="1" stop-color="#868e96"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M7 43.2A17 3 0 1 0 41 43.2A17 3 0 1 0 7 43.2Z" fill="url(#sh)"/>
+<path d="M27 16L33 14V42.2L27 43Z" fill="url(#side)"/>
+<path d="M27 18.5L33 16.61M27 21L33 19.22M27 23.5L33 21.83M27 26L33 24.44M27 28.5L33 27.06M27 31L33 29.67M27 33.5L33 32.28M27 36L33 34.89M29 15.33V42.73M31 14.67V42.47" stroke="#91a7ff" stroke-opacity="0.6" stroke-width="0.6"/>
+<path d="M14 16H27V43H14Z" fill="url(#front)"/>
+<path d="M14 18.5H27M14 21H27M14 23.5H27M14 26H27M14 28.5H27M14 31H27M14 33.5H27M14 36H27" stroke="#1864ab" stroke-opacity="0.75" stroke-width="0.7"/>
+<path d="M17.25 16V39M20.5 16V39M23.75 16V39" stroke="#e7f5ff" stroke-opacity="0.75" stroke-width="0.7"/>
+<path d="M17.6 23.85H20.15V26.65H17.6ZM24.1 31.35H26.65V33.15H24.1ZM14.35 28.85H16.9V30.65H14.35Z" fill="#ffe066" fill-opacity="0.9"/>
+<path d="M14.6 16.6V38.4" stroke="#fff" stroke-opacity="0.85" stroke-linecap="round"/>
+<path d="M14.5 30L21 16.5H24.5L14.5 37Z" fill="url(#gloss)"/>
+<path d="M14 39H27V43H14Z" fill="url(#base)"/>
+<path d="M27 39L33 38.02V42.2L27 43Z" fill="#212529"/>
+<path d="M18 43V40.6A0.7 0.7 0 0 1 18.7 39.9H22.3A0.7 0.7 0 0 1 23 40.6V43Z" fill="url(#door)" stroke="#a35200" stroke-width="0.5"/>
+<path d="M20.5 40V43" stroke="#a35200" stroke-width="0.5"/>
+<path d="M14 16L20 14H33L27 16Z" fill="url(#roof)"/>
+<path d="M14 16H27V17.4H14Z" fill="url(#crown)"/>
+<path d="M27 16L33 14V15.4L27 17.4Z" fill="url(#crownside)"/>
+<path d="M25 9L30 7.33V13.67L25 15.4Z" fill="url(#side)"/>
+<path d="M25 11.5L30 9.83M25 14L30 12.33M27.5 8.17V14.5" stroke="#91a7ff" stroke-opacity="0.6" stroke-width="0.6"/>
+<path d="M16 9H25V15.4H16Z" fill="url(#front)"/>
+<path d="M16 11.5H25M16 14H25" stroke="#1864ab" stroke-opacity="0.75" stroke-width="0.7"/>
+<path d="M19 9V15.4M22 9V15.4" stroke="#e7f5ff" stroke-opacity="0.75" stroke-width="0.7"/>
+<path d="M16 9L21 7.33H30L25 9Z" fill="url(#crown)"/>
+<path d="M16 9H25V10.2H16Z" fill="url(#crown)"/>
+<path d="M25 9L30 7.33V8.53L25 10.2Z" fill="url(#crownside)"/>
+<path d="M22.4 8.4L23 2.2L23.6 8.4Z" fill="url(#spire)" stroke="#495057" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M23 3A0.9 0.9 0 1 0 23 1.2A0.9 0.9 0 1 0 23 3Z" fill="#fa5252"/>
+<path d="M14 43V16L20 14H33V42.2L27 43Z M27 16V43 M16 15.6V9L21 7.33H30V13.8 M25 15.6V9L30 7.33 M16 9H25" fill="none" stroke="#0b2a5b" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

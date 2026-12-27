@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d96a3"/>
+      <stop offset="0.25" stop-color="#e4e8ee"/>
+      <stop offset="0.55" stop-color="#a8b0bc"/>
+      <stop offset="1" stop-color="#5a6370"/>
+    </linearGradient>
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6a7380"/>
+      <stop offset="0.35" stop-color="#d6dbe2"/>
+      <stop offset="1" stop-color="#4a525e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8ff"/>
+      <stop offset="1" stop-color="#c8d8ec"/>
+    </linearGradient>
+    <linearGradient id="slot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a414c"/>
+      <stop offset="1" stop-color="#5c6572"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#c4ccd8"/>
+      <stop offset="1" stop-color="#7a8698"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a5a"/>
+      <stop offset="1" stop-color="#c0201a"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2a0"/>
+      <stop offset="0.5" stop-color="#f2c234"/>
+      <stop offset="1" stop-color="#b47a10"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M12 44.5 A12 2.4 0 0 1 36 44.5 A12 2.4 0 0 1 12 44.5 Z" fill="url(#shadow)"/>
+  <path d="M17.5 44.6 Q17.5 42.4 20 42.4 H28 Q30.5 42.4 30.5 44.6 Z" fill="url(#pole)" stroke="#2c323c" stroke-width="0.8" stroke-linejoin="round"/>
+  <rect x="21.8" y="29" width="4.4" height="13.8" fill="url(#pole)" stroke="#2c323c" stroke-width="0.8"/>
+  <path d="M19.5 29.4 H28.5 L27.4 32 H20.6 Z" fill="url(#pole)" stroke="#2c323c" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M12.5 26.5 V14 A11.5 10.5 0 0 1 35.5 14 V26.5 Q35.5 29.8 32.2 29.8 H15.8 Q12.5 29.8 12.5 26.5 Z" fill="url(#body)" stroke="#2c323c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M14.2 24 V14.2 A9.8 9 0 0 1 21 5.6" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1" stroke-linecap="round"/>
+  <path d="M15.6 18.6 V14 A8.4 8.2 0 0 1 32.4 14 V18.6 Z" fill="#3a414c" stroke="#2c323c" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M16.6 18 V14.2 A7.4 7.2 0 0 1 31.4 14.2 V18 Z" fill="url(#glass)"/>
+  <path d="M18.6 16.4 A5.4 5.4 0 0 1 29.4 16.4" fill="none" stroke="#3cb04a" stroke-width="1.6"/>
+  <path d="M26.8 11.8 A5.4 5.4 0 0 1 29.4 16.4" fill="none" stroke="#f0a020" stroke-width="1.6"/>
+  <path d="M24 17.4 L21.2 9.8 L23.6 9.2 Z" fill="url(#flag)" stroke="#7a1410" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M22.6 17.4 A1.4 1.4 0 0 1 25.4 17.4 Z" fill="#3a414c"/>
+  <path d="M17.2 14.6 A7 6.6 0 0 1 22 8.2" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="18.2" y="21" width="11.6" height="6" rx="1.4" fill="url(#plate)" stroke="#2c323c" stroke-width="0.7"/>
+  <rect x="20.6" y="24.4" width="6.8" height="1.6" rx="0.8" fill="url(#slot)" stroke="#1e232a" stroke-width="0.5"/>
+  <path d="M21.5 25.1 A2.5 2.5 0 0 1 26.5 25.1 Z" fill="url(#coin)" stroke="#8a5a08" stroke-width="0.45"/>
+  <path d="M22.6 25.1 A1.4 1.4 0 0 1 25.4 25.1" fill="none" stroke="#b47a10" stroke-width="0.4"/>
+  <path d="M19 21.8 H21.4 M26.6 21.8 H29" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.5"/>
+  <path d="M33.4 22.6 H37 Q38.2 22.6 38.2 23.8 V25.2 Q38.2 26.4 37 26.4 H33.4 Z" fill="url(#pole)" stroke="#2c323c" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

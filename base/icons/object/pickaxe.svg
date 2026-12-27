@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="21.4" y1="0" x2="26.6" y2="0"><stop offset="0" stop-color="#ffcf94"/><stop offset="0.35" stop-color="#dc8642"/><stop offset="1" stop-color="#76360f"/></linearGradient>
+<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="8.5" x2="0" y2="16.5"><stop offset="0" stop-color="#eef4ff"/><stop offset="0.55" stop-color="#93a6cf"/><stop offset="1" stop-color="#4f6290"/></linearGradient>
+<linearGradient id="collar" gradientUnits="userSpaceOnUse" x1="19.2" y1="0" x2="28.8" y2="0"><stop offset="0" stop-color="#c7d3ee"/><stop offset="0.4" stop-color="#6879a6"/><stop offset="1" stop-color="#28324f"/></linearGradient>
+<linearGradient id="leather" gradientUnits="userSpaceOnUse" x1="20.9" y1="0" x2="27.1" y2="0"><stop offset="0" stop-color="#f08a5d"/><stop offset="0.4" stop-color="#b03c20"/><stop offset="1" stop-color="#55150a"/></linearGradient>
+<linearGradient id="rope" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="23"><stop offset="0" stop-color="#fbe4a8"/><stop offset="1" stop-color="#b57d34"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d3c0"/><stop offset="0.5" stop-color="#a48a73"/><stop offset="1" stop-color="#5e4838"/></linearGradient>
+<radialGradient id="rivet" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="#fff4d6"/><stop offset="0.45" stop-color="#f5a04a"/><stop offset="1" stop-color="#8a3a0c"/></radialGradient>
+</defs>
+<path d="M7 43.8A18 2.6 0 1 0 43 43.8A18 2.6 0 1 0 7 43.8Z" fill="url(#sh)"/>
+<g transform="rotate(45 24 24)">
+<path d="M21.4 5.4Q24 4 26.6 5.4L26.4 32H21.6Z" fill="url(#wood)" stroke="#4a210a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M22.4 7L22.6 31" stroke="#fff" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M24.8 20.5Q25.2 25 24.7 30M25.6 22L25.7 27.5" stroke="#7a3a12" stroke-opacity="0.7" stroke-width="0.45" stroke-linecap="round" fill="none"/>
+<path d="M23.3 26.2A0.75 1.1 0 1 0 24.8 26.2A0.75 1.1 0 1 0 23.3 26.2Z" fill="#9a4a18" stroke="#5c2a0c" stroke-width="0.35"/>
+<path d="M24 4.7V6.8" stroke="#3a1a08" stroke-width="0.7"/>
+<path d="M4.6 21C6.2 17.6 8.4 15.6 9.4 14.6C12.2 11.7 17.4 9 24 8.6C33.5 9.2 39 12 44 15.4L42.6 21C40.4 19.4 37.8 18.2 35.8 17.5C32.4 16.3 27.5 16.2 24 16.2C16.5 16.4 9.8 17.8 4.6 21Z" fill="url(#steel)"/>
+<path d="M4.6 21C9 16.2 14.5 13 19.6 12.4V16.3C15 16.6 9.6 18 4.6 21Z" fill="#1c2638" fill-opacity="0.42"/>
+<path d="M28.4 12.4C33 12.6 38 14.6 43.3 18.2L42.6 21C40.4 19.4 37.8 18.2 35.8 17.5C32.4 16.3 29.5 16.25 28.4 16.25Z" fill="#1c2638" fill-opacity="0.42"/>
+<path d="M44 15.4L42.6 21L41.2 20L42.5 14.5Z" fill="#f4f8fc"/>
+<path d="M4.6 21C6.2 17.6 8.4 15.6 9.4 14.6C12.2 11.7 17.4 9 24 8.6C33.5 9.2 39 12 44 15.4L42.6 21C40.4 19.4 37.8 18.2 35.8 17.5C32.4 16.3 27.5 16.2 24 16.2C16.5 16.4 9.8 17.8 4.6 21Z" fill="none" stroke="#1f2633" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M10.4 13.8C12.6 11.8 15.4 10.3 19.2 9.6M28.8 9.6C33.6 10.2 37.6 12 41.6 14.6" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M6 20C8 17.6 10.4 15.6 13 14.2" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.5" stroke-linecap="round"/>
+<path d="M12.4 14.2L14.4 12.9M15 13.4L15.9 12.8M32 11.6L34.2 12M35.2 13.2L36.4 13.7" stroke="#fff" stroke-opacity="0.6" stroke-width="0.4" stroke-linecap="round"/>
+<path d="M19.2 6.6H28.8Q28.4 12.3 28.8 18H19.2Q19.6 12.3 19.2 6.6Z" fill="url(#collar)" stroke="#1f2633" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20 8.2H28M20 16.4H28" stroke="#1f2633" stroke-opacity="0.6" stroke-width="0.5"/>
+<path d="M20.1 7.4H27.8" stroke="#fff" stroke-opacity="0.8" stroke-width="0.5" stroke-linecap="round"/>
+<path d="M20.5 9.2Q20.3 12.3 20.5 15.4" stroke="#fff" stroke-opacity="0.55" stroke-width="0.5" stroke-linecap="round" fill="none"/>
+<path d="M21.4 12.3A1.15 1.15 0 1 0 23.7 12.3A1.15 1.15 0 1 0 21.4 12.3Z" fill="url(#rivet)" stroke="#4a1e06" stroke-width="0.45"/>
+<path d="M24.3 12.3A1.15 1.15 0 1 0 26.6 12.3A1.15 1.15 0 1 0 24.3 12.3Z" fill="url(#rivet)" stroke="#4a1e06" stroke-width="0.45"/>
+<path d="M21.2 18.9L26.8 19.9M21.2 20.5L26.8 21.5M21.2 22.1L26.8 23.1" stroke="#5a3510" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M21.2 18.9L26.8 19.9M21.2 20.5L26.8 21.5M21.2 22.1L26.8 23.1" stroke="url(#rope)" stroke-width="1" stroke-linecap="round"/>
+<rect x="20.9" y="31.4" width="6.2" height="10.8" rx="1.3" fill="url(#leather)" stroke="#3a0e05" stroke-width="0.8"/>
+<path d="M21 33.7L27 32.4M21 35.8L27 34.5M21 37.9L27 36.6M21 40L27 38.7" stroke="#3a0e05" stroke-width="0.55"/>
+<path d="M21.6 34.3L24.4 33.7M21.6 36.4L24.4 35.8M21.6 38.5L24.4 37.9M21.6 40.6L24.4 40" stroke="#ffd2b8" stroke-opacity="0.7" stroke-width="0.45" stroke-linecap="round"/>
+<path d="M20.7 42.2H27.3V44.4Q27.3 46.4 24 46.4Q20.7 46.4 20.7 44.4Z" fill="url(#collar)" stroke="#1f2633" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M21.6 43.1H25.6" stroke="#fff" stroke-opacity="0.75" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<path d="M38.4 37.8L41.2 36.6L42.2 39.1L39.6 40.4Z" fill="url(#stone)" stroke="#3b2c20" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M39.3 38.1L40.9 37.4L41.3 38.4Z" fill="#fff" fill-opacity="0.55"/>
+<path d="M42.8 37.2L44.9 36.6L45.2 38.6L43.3 39.2Z" fill="url(#stone)" stroke="#3b2c20" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M43.6 37.6L44.6 37.3L44.7 38.2Z" fill="#ffd43b" stroke="#e67700" stroke-width="0.3" stroke-linejoin="round"/>
+<path d="M41 41.4L42.6 40.8L43.1 42.3L41.5 42.9Z" fill="url(#stone)" stroke="#3b2c20" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M41.8 31.2L42.35 33L44.2 33.5L42.35 34L41.8 35.8L41.25 34L39.4 33.5L41.25 33Z" fill="#fff9db" stroke="#f59f00" stroke-width="0.5" stroke-linejoin="round"/>
+</svg>

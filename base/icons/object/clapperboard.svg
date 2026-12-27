@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6270"/><stop offset="0.45" stop-color="#30353d"/><stop offset="1" stop-color="#17191d"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dadf"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="play" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="0.5" stop-color="#ff922b"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+<radialGradient id="bolt" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="1" stop-color="#6c757d"/></radialGradient>
+</defs>
+<path d="M5 42.5A19 3.8 0 1 0 43 42.5A19 3.8 0 1 0 5 42.5Z" fill="url(#sh)"/>
+<rect x="6.5" y="18.5" width="35" height="23" rx="2" fill="url(#board)" stroke="#000" stroke-width="0.9"/>
+<rect x="7.4" y="19.4" width="33.2" height="21.2" rx="1.3" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="0.8"/>
+<path d="M10 28.5H18M10 32.5H16M10 36.5H19" stroke="#ced4da" stroke-opacity="0.75" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M7.4 23.5H40.6V29Q24 25.5 7.4 30.5Z" fill="url(#gloss)" fill-opacity="0.22"/>
+<path d="M24.8 26.43Q24 26 24 27V38Q24 39 24.8 38.57L35.21 32.93Q36 32.5 35.21 32.07Z" fill="url(#play)" stroke="#8a3104" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M25 27.8V32.5L33.6 32.4Z" fill="url(#gloss)" fill-opacity="0.85"/>
+<rect x="6.5" y="18.5" width="35" height="5" rx="1" fill="url(#bar)"/>
+<path d="M9 18.5H12.5L10.5 23.5H7Z" fill="#f03e3e"/>
+<path d="M16 18.5H19.5L17.5 23.5H14Z" fill="#ff922b"/>
+<path d="M23 18.5H26.5L24.5 23.5H21Z" fill="#fcc419"/>
+<path d="M30 18.5H33.5L31.5 23.5H28Z" fill="#40c057"/>
+<path d="M37 18.5H40.5L38.5 23.5H35Z" fill="#339af0"/>
+<rect x="6.9" y="18.9" width="34.2" height="2" rx="0.6" fill="url(#gloss)"/>
+<rect x="6.5" y="18.5" width="35" height="5" rx="1" fill="none" stroke="#212529" stroke-width="0.8"/>
+<g transform="rotate(-14 7 18)">
+<rect x="6.5" y="12.5" width="35" height="5" rx="1" fill="url(#bar)"/>
+<path d="M8.5 12.5H12L14 17.5H10.5Z" fill="#339af0"/>
+<path d="M15.5 12.5H19L21 17.5H17.5Z" fill="#40c057"/>
+<path d="M22.5 12.5H26L28 17.5H24.5Z" fill="#fcc419"/>
+<path d="M29.5 12.5H33L35 17.5H31.5Z" fill="#ff922b"/>
+<path d="M36.5 12.5H40L41.5 16.25V17.5H38.5Z" fill="#f03e3e"/>
+<rect x="6.9" y="12.9" width="34.2" height="2" rx="0.6" fill="url(#gloss)"/>
+<rect x="6.5" y="12.5" width="35" height="5" rx="1" fill="none" stroke="#212529" stroke-width="0.8"/>
+</g>
+<circle cx="8" cy="18" r="1.7" fill="url(#bolt)" stroke="#212529" stroke-width="0.7"/>
+</svg>

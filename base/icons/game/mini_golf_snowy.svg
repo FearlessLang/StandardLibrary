@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="soil" x1="0" y1="28" x2="0" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b0712c"/><stop offset="1" stop-color="#6b3f12"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="25" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f2f8ff"/><stop offset="1" stop-color="#b8d2ef"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="27" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1c2124"/><stop offset="1" stop-color="#4a3018"/></linearGradient>
+<linearGradient id="leaf" x1="30" y1="4" x2="36" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b5f05a"/><stop offset="1" stop-color="#4e9a06"/></linearGradient>
+<linearGradient id="pole" x1="27.2" y1="0" x2="28.8" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c8f27a"/><stop offset="1" stop-color="#5a9e12"/></linearGradient>
+<radialGradient id="ball" cx="13.3" cy="22.6" r="4.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a8a"/><stop offset="0.55" stop-color="#e53b2a"/><stop offset="1" stop-color="#a11a10"/></radialGradient>
+</defs>
+<path d="M5 43A19 2.6 0 1 0 43 43A19 2.6 0 1 0 5 43Z" fill="url(#sh)"/>
+<path d="M5 31Q5 28 8 28H40Q43 28 43 31V40Q43 43 40 43H8Q5 43 5 40Z" fill="url(#soil)" stroke="#5c3a06" stroke-linejoin="round"/>
+<path d="M6 33V39.5Q6 42 8.5 42H39.5Q42 42 42 39.5V33" fill="none" stroke="#fff" stroke-opacity="0.22"/>
+<path d="M25 27.5V35.5Q25 37.5 27 37.5H29Q31 37.5 31 35.5V27.5Z" fill="url(#cup)"/>
+<path d="M5 33V29C5 26.5 6.5 25.5 9 25.5C11.5 25.5 12.5 27.2 14.5 27.2C16.5 27.2 17.5 25.5 20 25.5C22.5 25.5 24 26.5 25 27.5V32.4C23 33.4 20 32.2 17 33C13 34.2 9 32.4 5 33Z" fill="url(#snow)" stroke="#7d9fc4" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M31 27.5C32 26.5 33.5 25.5 36.5 25.5C40 25.5 43 26.5 43 29V33C40 32.4 37 34 34 33C33 32.7 32 32.6 31 32.6Z" fill="url(#snow)" stroke="#7d9fc4" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M27.2 37.5V4.8H28.8V37.5Z" fill="url(#pole)" stroke="#3a7004" stroke-width="0.6"/>
+<path d="M28.7 5C32 2.8 38 3.2 42 8C38 11.5 32 11.5 28.7 10Z" fill="url(#leaf)" stroke="#3a7004" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M29 7.5C33 6.8 37 7 41 8" fill="none" stroke="#3a7004" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M11.3 24.2A3.2 3.2 0 1 0 17.7 24.2A3.2 3.2 0 1 0 11.3 24.2Z" fill="url(#ball)" stroke="#7a130b" stroke-width="0.7"/>
+<path d="M12.7 22.9A1.2 0.85 0 1 0 15.1 22.9A1.2 0.85 0 1 0 12.7 22.9Z" fill="#fff" fill-opacity="0.85"/>
+<path d="M9 9V15M6.4 10.5L11.6 13.5M6.4 13.5L11.6 10.5M17 15.5V19.5M15.3 16.5L18.7 18.5M15.3 18.5L18.7 16.5" fill="none" stroke="#8fb8e6" stroke-width="1" stroke-linecap="round"/>
+<path d="M9.3 38A1.1 0.75 0 1 0 11.5 38A1.1 0.75 0 1 0 9.3 38ZM17.8 40.3A0.9 0.6 0 1 0 19.6 40.3A0.9 0.6 0 1 0 17.8 40.3ZM35.8 38.3A1.1 0.75 0 1 0 38 38.3A1.1 0.75 0 1 0 35.8 38.3Z" fill="#5a3410"/>
+</svg>

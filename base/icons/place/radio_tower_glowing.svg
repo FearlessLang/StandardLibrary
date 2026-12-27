@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="steel" x1="13.5" y1="0" x2="34.5" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#748ffc"/><stop offset="0.42" stop-color="#c5d0ff"/><stop offset="1" stop-color="#5c7cfa"/></linearGradient>
+<linearGradient id="wave" x1="0" y1="3" x2="0" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff0f6"/><stop offset="0.5" stop-color="#fcc2d7"/><stop offset="1" stop-color="#f783ac"/></linearGradient>
+<radialGradient id="halo" cx="24" cy="11.5" r="9" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#ffe066" stop-opacity="0.9"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient>
+<radialGradient id="orb" cx="22.6" cy="10" r="5.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.2" stop-color="#fff3bf"/><stop offset="0.6" stop-color="#ffd43b"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+</defs>
+<path d="M8 42.5A16 2.6 0 1 0 40 42.5A16 2.6 0 1 0 8 42.5Z" fill="url(#sh)"/>
+<path d="M17.79 6.82A8 8 0 0 0 17.79 16.18M30.21 6.82A8 8 0 0 1 30.21 16.18" fill="none" stroke="#d6336c" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M17.79 6.82A8 8 0 0 0 17.79 16.18M30.21 6.82A8 8 0 0 1 30.21 16.18" fill="none" stroke="url(#wave)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M12.67 3.27A14 14 0 0 0 12.67 19.73M35.33 3.27A14 14 0 0 1 35.33 19.73" fill="none" stroke="#e64980" stroke-width="2.9" stroke-linecap="round"/>
+<path d="M12.67 3.27A14 14 0 0 0 12.67 19.73M35.33 3.27A14 14 0 0 1 35.33 19.73" fill="none" stroke="url(#wave)" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M20.06 25H27.94M15.94 36H32.06M20.06 25L32.06 36M27.94 25L15.94 36" fill="none" stroke="#364fc7" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M20.06 25H27.94M15.94 36H32.06M20.06 25L32.06 36M27.94 25L15.94 36" fill="none" stroke="url(#steel)" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M13.5 42.5L24 14.5L34.5 42.5" fill="none" stroke="#364fc7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 42.5L24 14.5L34.5 42.5" fill="none" stroke="url(#steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.95 17.3L14.55 39.7" fill="none" stroke="#fff" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+<path d="M15 11.5A9 9 0 1 0 33 11.5A9 9 0 1 0 15 11.5Z" fill="url(#halo)"/>
+<path d="M20 11.5A4 4 0 1 0 28 11.5A4 4 0 1 0 20 11.5Z" fill="url(#orb)" stroke="#c77700" stroke-width="0.9"/>
+</svg>

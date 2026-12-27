@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a62e0"/><stop offset="0.45" stop-color="#30257a"/><stop offset="1" stop-color="#110b2e"/></linearGradient>
+<linearGradient id="tail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5040aa"/><stop offset="1" stop-color="#140e34"/></linearGradient>
+<linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c050b4"/><stop offset="1" stop-color="#3a1c5c"/></linearGradient>
+<radialGradient id="eye" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#fffcb4"/><stop offset="0.5" stop-color="#d2f53a"/><stop offset="1" stop-color="#3e9a18"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M8 43.4A18 2.8 0 1 0 44 43.4A18 2.8 0 1 0 8 43.4Z" fill="url(#sh)"/>
+<path d="M33.5 41C39.5 42 43.6 38.4 43.4 32.6C43.2 28.4 41 25.2 38.4 24C37 23.4 36.2 24.8 37.2 25.8C39.6 27.6 40.6 30 40.4 32.8C40.2 36.6 37.6 38.6 34 38.6Z" fill="url(#tail)" stroke="#0a0620" stroke-linejoin="round"/>
+<path d="M12.5 42.4C11.6 36 13.6 29.8 19.2 25.4C16.4 24 14.6 21.4 14.6 18.4C14.6 16 15.2 14 16.2 12.4L15.4 3L21.4 8.2C23.2 7.7 24.8 7.7 26.6 8.2L32.6 3L31.8 12.4C32.8 14 33.4 16 33.4 18.4C33.4 21.4 31.6 24 28.8 25.4C34.4 29.8 36.4 36 35.5 42.4C29.5 43.4 18.5 43.4 12.5 42.4Z" fill="url(#fur)" stroke="#0a0620" stroke-linejoin="round"/>
+<path d="M16.6 5.6L20.2 8.8C18.8 9.4 17.8 10.4 17.2 11.6Z" fill="url(#ear)"/>
+<path d="M31.4 5.6L27.8 8.8C29.2 9.4 30.2 10.4 30.8 11.6Z" fill="url(#ear)"/>
+<path d="M17.2 16C18.4 14.4 21.6 14.4 22.8 17.4C20.8 18.8 18.2 18.4 17.2 16Z" fill="url(#eye)" stroke="#0a0620" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M30.8 16C29.6 14.4 26.4 14.4 25.2 17.4C27.2 18.8 29.8 18.4 30.8 16Z" fill="url(#eye)" stroke="#0a0620" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M20.2 14.6C19.6 15.5 19.6 17 20.2 18.1C20.8 17 20.8 15.5 20.2 14.6Z" fill="#0a0620"/>
+<path d="M27.8 14.6C27.2 15.5 27.2 17 27.8 18.1C28.4 17 28.4 15.5 27.8 14.6Z" fill="#0a0620"/>
+<path d="M23 20.4L25 20.4L24 21.5Z" fill="#c070c4"/>
+<path d="M24 21.5V22.1M22.9 22.2C23.4 22.8 23.8 22.7 24 22.1C24.2 22.7 24.6 22.8 25.1 22.2" fill="none" stroke="#0a0620" stroke-opacity="0.6" stroke-width="0.45" stroke-linecap="round"/>
+<path d="M18.2 15.9A0.55 0.45 0 1 0 19.3 15.9A0.55 0.45 0 1 0 18.2 15.9Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M25.8 15.9A0.55 0.45 0 1 0 26.9 15.9A0.55 0.45 0 1 0 25.8 15.9Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M24 32.4C24.2 35.6 24.2 39 23.8 42.6" fill="none" stroke="#0a0620" stroke-opacity="0.7" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M19.6 42.6C19.8 41.2 21.8 40.6 23.9 41.6M24.1 41.6C26.2 40.6 28.2 41.2 28.4 42.6" fill="none" stroke="#0a0620" stroke-opacity="0.6" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M15.8 14.6C16.2 12 17.6 10.6 20.4 9.6C18.4 11.2 17 12.6 15.8 14.6Z" fill="url(#gl)"/>
+<path d="M13.8 37.4C13.8 32 16 28 19.8 25.6C17.8 29 16.4 32.6 13.8 37.4Z" fill="url(#gl)"/>
+<path d="M32.8 14.4C33.2 16.6 32.8 20.2 30.6 22.6" fill="none" stroke="#a796ff" stroke-opacity="0.6" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M30.2 26.4C33.2 29.4 35 34 34.6 39.8" fill="none" stroke="#a796ff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M42.4 31C42.2 28.4 41 26.4 39.4 25.2" fill="none" stroke="#a796ff" stroke-opacity="0.5" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M40.5 6C40.8 8.3 41.2 8.7 43.5 9C41.2 9.3 40.8 9.7 40.5 12C40.2 9.7 39.8 9.3 37.5 9C39.8 8.7 40.2 8.3 40.5 6Z" fill="#ffd23c"/>
+<path d="M36.6 2.6C36.8 3.6 37 3.8 38 4C37 4.2 36.8 4.4 36.6 5.4C36.4 4.4 36.2 4.2 35.2 4C36.2 3.8 36.4 3.6 36.6 2.6Z" fill="#ffd23c"/>
+</svg>

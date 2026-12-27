@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="wool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#e4f1ff"/><stop offset="0.8" stop-color="#a9cdf4"/><stop offset="1" stop-color="#7aa6dc"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d7394"/><stop offset="0.5" stop-color="#4a4160"/><stop offset="1" stop-color="#231c33"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a6082"/><stop offset="1" stop-color="#2a2238"/></linearGradient>
+<linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6082"/><stop offset="1" stop-color="#2e263e"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M6 43.4A19 2.6 0 1 0 44 43.4A19 2.6 0 1 0 6 43.4Z" fill="url(#sh)"/>
+<path d="M21.2 31V40.6C21.2 41.6 23.6 41.6 23.6 40.6V31Z" fill="url(#leg)" stroke="#170f22" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M36.2 31V40.6C36.2 41.6 38.6 41.6 38.6 40.6V31Z" fill="url(#leg)" stroke="#170f22" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M16.6 31V42C16.6 43.2 19.4 43.2 19.4 42V31Z" fill="url(#leg)" stroke="#170f22" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M31.6 31V42C31.6 43.2 34.4 43.2 34.4 42V31Z" fill="url(#leg)" stroke="#170f22" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M16.6 40.6H19.4V42C19.4 43.2 16.6 43.2 16.6 42Z" fill="#170f22"/>
+<path d="M31.6 40.6H34.4V42C34.4 43.2 31.6 43.2 31.6 42Z" fill="#170f22"/>
+<path d="M14 32A4.6 4.6 0 0 1 12.6 23.4A6.2 6.2 0 0 1 20.4 14.6A7 7 0 0 1 32.4 12.6A6.2 6.2 0 0 1 41.2 18.8A5.4 5.4 0 0 1 42.6 28.4A4.6 4.6 0 0 1 37.4 34A5.2 3.4 0 0 1 28.2 34.8A5.2 3.4 0 0 1 19.2 34.2A3.8 3 0 0 1 14 32Z" fill="url(#wool)" stroke="#45679c" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.6 23.6A2.8 2.8 0 0 1 46 25.2A2.6 2.6 0 0 1 42.4 28.4" fill="url(#wool)" stroke="#45679c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M14.6 18.8A5 5 0 0 1 20.4 15.4M21.4 14.2A6.4 6.4 0 0 1 31.6 13.4M33.2 13.4A5.4 5.4 0 0 1 40 18.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M22.6 15.6C25.4 14.2 29.4 14.4 31.6 16C28.4 15.8 25.4 16.4 22.6 18.4Z" fill="url(#gl)"/>
+<path d="M20.8 22.4A3.6 3.6 0 0 1 26.6 20.8M28.6 23.4A3.4 3.4 0 0 1 34 22.4" fill="none" stroke="#9cbfe8" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M18.4 29.2A3.4 3.4 0 0 1 23.8 28.4M26.8 30A3.6 3.6 0 0 1 32.6 29.4M35.4 28.8A3 3 0 0 1 39.6 27" fill="none" stroke="#7fa7da" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M13.4 20.6C16.6 18.6 20.4 18.4 22.6 20C20.6 22.4 16.6 23 13.4 20.6Z" fill="url(#ear)" stroke="#170f22" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M15.4 19.4C14.2 17 10.4 16.6 7.2 18.4C4 20.2 2.6 24.4 3.4 27.6C4 30.4 6.6 31.8 9.4 31.2C12.4 30.6 14.6 28 15.8 24.8C16.4 22.8 16.2 20.8 15.4 19.4Z" fill="url(#face)" stroke="#170f22" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M7 18.6A2.6 2.6 0 0 1 10.6 15.2A2.8 2.8 0 0 1 15.4 16A2.4 2.4 0 0 1 16.4 20.2A3 2 0 0 1 11.6 20.6A3 2 0 0 1 7 18.6Z" fill="url(#wool)" stroke="#45679c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M8.6 17.4A1.8 1.8 0 0 1 11.2 16.2M12 15.8A2 2 0 0 1 14.6 16.6" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M7.4 22.6A2 2.2 0 1 0 11.4 22.6A2 2.2 0 1 0 7.4 22.6Z" fill="#fff" stroke="#170f22" stroke-width="0.5"/>
+<path d="M8.2 23A1.25 1.45 0 1 0 10.7 23A1.25 1.45 0 1 0 8.2 23Z" fill="#170f22"/>
+<path d="M9.4 22.2A0.5 0.5 0 1 0 10.4 22.2A0.5 0.5 0 1 0 9.4 22.2Z" fill="#fff"/>
+<path d="M4.4 27.4C4.8 27 5.4 27 5.8 27.4" fill="none" stroke="#170f22" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M5.4 29.4C6.4 30 7.6 29.8 8.4 29" fill="none" stroke="#170f22" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M5 22.4C5.4 20.6 6.4 19.4 7.8 18.8C6.8 20 6 21.2 5 22.4Z" fill="url(#gl)"/>
+</svg>

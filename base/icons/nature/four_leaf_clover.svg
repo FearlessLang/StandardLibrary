@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="leaf" cx="0" cy="-12" r="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8f06a"/>
+      <stop offset="0.45" stop-color="#5cc93a"/>
+      <stop offset="1" stop-color="#1f8a2a"/>
+    </radialGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fcf3e"/>
+      <stop offset="1" stop-color="#2a7f24"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="24" cy="44" r="16" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 0.18 0 36.1)">
+      <stop offset="0" stop-color="#000" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M8 44 A16 3 0 0 1 40 44 A16 3 0 0 1 8 44 Z" fill="url(#shadow)"/>
+  <path d="M22.5 22 C26 27 30 32 37.5 41.5" fill="none" stroke="#1d5e1a" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M22.5 22 C26 27 30 32 37.5 41.5" fill="none" stroke="url(#stem)" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(22.5 21) rotate(-12)">
+    <g>
+      <path d="M0 0.5 C-2.5 -2.5 -9 -5.5 -9 -12 C-9 -16.8 -3.2 -18.6 0 -13.6 C3.2 -18.6 9 -16.8 9 -12 C9 -5.5 2.5 -2.5 0 0.5 Z" fill="url(#leaf)" stroke="#185f1c" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M0 -1.5 L0 -12.5" stroke="#2f8f2a" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+      <path d="M-4.6 -10.2 L0 -7 L4.6 -10.2" fill="none" stroke="#e9ffd0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <path d="M-7 -12.6 C-7 -15 -4.6 -16 -2.8 -14.4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+    </g>
+    <g transform="rotate(90)">
+      <path d="M0 0.5 C-2.5 -2.5 -9 -5.5 -9 -12 C-9 -16.8 -3.2 -18.6 0 -13.6 C3.2 -18.6 9 -16.8 9 -12 C9 -5.5 2.5 -2.5 0 0.5 Z" fill="url(#leaf)" stroke="#185f1c" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M0 -1.5 L0 -12.5" stroke="#2f8f2a" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+      <path d="M-4.6 -10.2 L0 -7 L4.6 -10.2" fill="none" stroke="#e9ffd0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    </g>
+    <g transform="rotate(180)">
+      <path d="M0 0.5 C-2.5 -2.5 -9 -5.5 -9 -12 C-9 -16.8 -3.2 -18.6 0 -13.6 C3.2 -18.6 9 -16.8 9 -12 C9 -5.5 2.5 -2.5 0 0.5 Z" fill="url(#leaf)" stroke="#185f1c" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M0 -1.5 L0 -12.5" stroke="#2f8f2a" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+      <path d="M-4.6 -10.2 L0 -7 L4.6 -10.2" fill="none" stroke="#e9ffd0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    </g>
+    <g transform="rotate(270)">
+      <path d="M0 0.5 C-2.5 -2.5 -9 -5.5 -9 -12 C-9 -16.8 -3.2 -18.6 0 -13.6 C3.2 -18.6 9 -16.8 9 -12 C9 -5.5 2.5 -2.5 0 0.5 Z" fill="url(#leaf)" stroke="#185f1c" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M0 -1.5 L0 -12.5" stroke="#2f8f2a" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+      <path d="M-4.6 -10.2 L0 -7 L4.6 -10.2" fill="none" stroke="#e9ffd0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <path d="M7 -12.6 C7 -15 4.6 -16 2.8 -14.4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+    </g>
+    <path d="M-1.6 0 A1.6 1.6 0 0 1 1.6 0 A1.6 1.6 0 0 1 -1.6 0 Z" fill="#3fa62f" stroke="#185f1c" stroke-width="0.7"/>
+  </g>
+</svg>

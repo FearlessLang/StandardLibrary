@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="face" gradientUnits="userSpaceOnUse" cx="19" cy="14" r="28"><stop offset="0" stop-color="#fff3a0"/><stop offset="0.35" stop-color="#ffd83a"/><stop offset="0.8" stop-color="#f5a800"/><stop offset="1" stop-color="#d97a00"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="eye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3410"/><stop offset="1" stop-color="#2a1606"/></linearGradient>
+<linearGradient id="mouth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a08"/><stop offset="1" stop-color="#3a1804"/></linearGradient>
+</defs>
+<path d="M9 43.8A15 3 0 1 0 39 43.8A15 3 0 1 0 9 43.8Z" fill="url(#sh)"/>
+<path d="M43.5 23.5A19.5 19.5 0 1 1 4.5 23.5A19.5 19.5 0 1 1 43.5 23.5Z" fill="url(#face)" stroke="#a35a00" stroke-width="1"/>
+<path d="M42.3 23.5A18.3 18.3 0 1 1 5.7 23.5A18.3 18.3 0 1 1 42.3 23.5Z" fill="none" stroke="#fff6b8" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M8.5 19.5C9.5 10.5 16 5.6 24 5.6C32 5.6 38.5 10.5 39.5 19.5C33 16.8 15 16.8 8.5 19.5Z" fill="url(#gloss)"/>
+<path d="M12.6 16.6Q16.6 15.6 20.4 12.4" fill="none" stroke="#7a4208" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M35.4 16.6Q31.4 15.6 27.6 12.4" fill="none" stroke="#7a4208" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M20.1 22A2.7 3.9 0 1 1 14.7 22A2.7 3.9 0 1 1 20.1 22Z" fill="url(#eye)"/>
+<path d="M33.3 22A2.7 3.9 0 1 1 27.9 22A2.7 3.9 0 1 1 33.3 22Z" fill="url(#eye)"/>
+<path d="M18.5 20A1 1.4 0 1 1 16.5 20A1 1.4 0 1 1 18.5 20Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M31.7 20A1 1.4 0 1 1 29.7 20A1 1.4 0 1 1 31.7 20Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M15.2 35.4C17.2 31.8 20.2 30.2 24 30.2C27.8 30.2 30.8 31.8 32.8 35.4C33.1 36.1 32.4 36.7 31.7 36.2C29.5 34.4 27 33.4 24 33.4C21 33.4 18.5 34.4 16.3 36.2C15.6 36.7 14.9 36.1 15.2 35.4Z" fill="url(#mouth)" stroke="#4a2208" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M18.8 32.2C20.3 31.3 22 30.9 24 30.9C26 30.9 27.7 31.3 29.2 32.2" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff27a"/>
+      <stop offset="0.5" stop-color="#ffd21a"/>
+      <stop offset="1" stop-color="#f0a800"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe866"/>
+      <stop offset="1" stop-color="#d98e00"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+  <rect x="9.4" y="9.4" width="30" height="30" rx="3.2" transform="translate(0 1.4) rotate(45 24 24)" fill="#000000" opacity="0.22"/>
+  <rect x="9" y="9" width="30" height="30" rx="3.2" transform="rotate(45 24 24)" fill="url(#rim)" stroke="#8a5a00" stroke-width="0.9"/>
+  <rect x="11" y="11" width="26" height="26" rx="2.2" transform="rotate(45 24 24)" fill="url(#face)" stroke="url(#ink)" stroke-width="2.1"/>
+  <g transform="translate(24 20) scale(0.92) rotate(-10) translate(-24 -19)">
+    <g fill="url(#ink)">
+      <path d="M18.6 18.4 L20.6 13.4 Q21 12.6 21.9 12.6 H26.1 Q27 12.6 27.4 13.4 L29.4 18.4 H31 Q32.2 18.4 32.2 19.6 V24.2 Q32.2 25 31.4 25 H16.6 Q15.8 25 15.8 24.2 V19.6 Q15.8 18.4 17 18.4 Z"/>
+      <path d="M16.8 24.4 H20 V27.2 Q20 27.8 19.4 27.8 H17.4 Q16.8 27.8 16.8 27.2 Z"/>
+      <path d="M28 24.4 H31.2 V27.2 Q31.2 27.8 30.6 27.8 H28.6 Q28 27.8 28 27.2 Z"/>
+    </g>
+    <path d="M20.6 17.8 L21.9 14.2 H26.1 L27.4 17.8 Z" fill="#ffd21a"/>
+    <path d="M17.2 20.2 H20.2 V21.8 H17.2 Z M27.8 20.2 H30.8 V21.8 H27.8 Z" fill="#ffd21a"/>
+  </g>
+  <g fill="none" stroke="url(#ink)" stroke-width="1.5" stroke-linecap="round">
+    <path d="M19.6 28.4 C16.4 31.8 29.6 32 27.2 36.8"/>
+    <path d="M28.4 26.8 C31.6 30.6 18.4 31.8 20.8 36.8"/>
+  </g>
+  <path d="M24 5.8 L37.2 19 Q30 16.6 24 21 Q18 16.6 10.8 19 Z" fill="url(#gloss)" opacity="0.6"/>
+</svg>

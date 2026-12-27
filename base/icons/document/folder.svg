@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="0.5" stop-color="#fab005"/><stop offset="1" stop-color="#e8890c"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f2a04" stop-opacity="0"/><stop offset="1" stop-color="#7f2a04" stop-opacity="0.45"/></linearGradient>
+</defs>
+<path d="M4 42.5A20 3.8 0 1 0 44 42.5A20 3.8 0 1 0 4 42.5Z" fill="url(#sh)"/>
+<path d="M5 12.5Q5 9.5 8 9.5H16.3Q17.6 9.5 18.5 10.5L20 12.1Q20.8 13 22 13H40Q43 13 43 16V38Q43 40.5 40.5 40.5H7.5Q5 40.5 5 38Z" fill="url(#back)" stroke="#7f2a04" stroke-linejoin="round"/>
+<path d="M6 13Q6 10.5 8.2 10.5H16.1Q17.1 10.5 17.8 11.3L19.3 12.9Q20.3 14 21.8 14H39.8Q42 14 42 16.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/>
+<g transform="rotate(-4 24 22)">
+<rect x="10" y="15" width="27" height="14" fill="#fff" stroke="#adb5bd" stroke-width="0.6"/>
+</g>
+<g transform="rotate(2.5 24 22)">
+<rect x="11.5" y="14.2" width="25" height="14" fill="#f1f8ff" stroke="#91c4f2" stroke-width="0.6"/>
+<path d="M14 17H30M14 19H33M14 21H27" stroke="#74a9d8" stroke-width="0.8" stroke-linecap="round"/>
+</g>
+<path d="M5.5 17H42.5V21.5H5.5Z" fill="url(#deep)"/>
+<path d="M4.5 23Q4.6 21 6.5 21H41.5Q43.5 21 43.4 23L42.5 38.3Q42.3 40.5 40 40.5H8Q5.7 40.5 5.5 38.3Z" fill="url(#front)" stroke="#8a4b00" stroke-linejoin="round"/>
+<path d="M6 23.2Q6.1 22.1 7.3 22.1H40.7Q41.9 22.1 41.9 23.2L41.6 29.2Q24 26.8 6.3 29.2Z" fill="url(#gloss)"/>
+<path d="M6.6 37.6Q6.8 39.4 8.4 39.4H39.6Q41.2 39.4 41.4 37.6" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/>
+</svg>

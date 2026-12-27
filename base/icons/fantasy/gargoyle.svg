@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<linearGradient id="ledgeTop" x1="0" y1="35.5" x2="0" y2="39.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff1d6"/><stop offset="1" stop-color="#dcb67a"/></linearGradient>
+<linearGradient id="ledgeFront" x1="0" y1="39" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9a961"/><stop offset="0.6" stop-color="#b07a36"/><stop offset="1" stop-color="#7a4f1c"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="6" x2="0" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8e9ab8"/><stop offset="0.6" stop-color="#5a6688"/><stop offset="1" stop-color="#3b4462"/></linearGradient>
+<radialGradient id="stone" cx="22" cy="22" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e3e8f2"/><stop offset="0.45" stop-color="#a3adc4"/><stop offset="1" stop-color="#5a6584"/></radialGradient>
+<radialGradient id="headG" cx="22" cy="12.5" r="9.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eef2f9"/><stop offset="0.5" stop-color="#a9b3c9"/><stop offset="1" stop-color="#5d6887"/></radialGradient>
+<linearGradient id="horn" x1="0" y1="3" x2="0" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#b9965e"/></linearGradient>
+<radialGradient id="eye" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#fff9db"/><stop offset="0.5" stop-color="#ffd43b"/><stop offset="1" stop-color="#e67700"/></radialGradient>
+</defs>
+<path d="M19 25L13 14Q9 9 3 7Q4.5 11 4 15.5Q7 14.8 8.5 18Q11 17.3 12 21.5Q15 20.8 16.5 26.5Z" fill="url(#wing)" stroke="#2b3150" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M29 25L35 14Q39 9 45 7Q43.5 11 44 15.5Q41 14.8 39.5 18Q37 17.3 36 21.5Q33 20.8 31.5 26.5Z" fill="url(#wing)" stroke="#2b3150" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M13 14L4.6 15.2M13 14L8.6 17.6M13 14L12 21.2M35 14L43.4 15.2M35 14L39.4 17.6M35 14L36 21.2" fill="none" stroke="#2b3150" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M18.5 23.5L12.8 13.6Q9 9.4 4 7.8M29.5 23.5L35.2 13.6Q39 9.4 44 7.8" fill="none" stroke="#c5cde0" stroke-width="0.6" stroke-linecap="round" opacity="0.8"/>
+<path d="M5 35.5H43L46 39H2Z" fill="url(#ledgeTop)" stroke="#8a5a20" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M2 39H46V43.5Q46 45.5 44 45.5H4Q2 45.5 2 43.5Z" fill="url(#ledgeFront)" stroke="#6b4316" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M2.6 39.7H45.4" stroke="#f3d79e" stroke-width="0.6" opacity="0.8"/>
+<path d="M14 39.4V45M26 39.4V45M38 39.4V45" stroke="#7a4f1c" stroke-width="0.6" opacity="0.7"/>
+<path d="M17 36.5Q14 28 18 23Q24 19.5 30 23Q34 28 31 36.5Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M11 33Q10.5 26.5 15.5 26Q20 26.5 20 32Q19.5 36.5 15 36.5Q11.5 36 11 33Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8"/>
+<path d="M37 33Q37.5 26.5 32.5 26Q28 26.5 28 32Q28.5 36.5 33 36.5Q36.5 36 37 33Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8"/>
+<path d="M9.8 38.2Q10 34.6 13.8 34.4Q17.6 34.6 17.6 38.2Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M38.2 38.2Q38 34.6 34.2 34.4Q30.4 34.6 30.4 38.2Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M10.2 38L10.6 39.8L11.8 38ZM12.8 38L13.4 39.9L14.6 38ZM15.6 38L16.4 39.8L17.4 38ZM37.8 38L37.4 39.8L36.2 38ZM35.2 38L34.6 39.9L33.4 38ZM32.4 38L31.6 39.8L30.6 38Z" fill="#f1ead8" stroke="#353d5c" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M22.6 28.4Q24 27 25.4 28.4M22.4 31.6Q24 30.2 25.6 31.6M22.6 34.8Q24 33.4 25.4 34.8" fill="none" stroke="#5a6584" stroke-width="0.5" opacity="0.8"/>
+<path d="M19.2 24.5Q17 30 18.4 37H21.8Q20.8 30.5 22.4 26Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M28.8 24.5Q31 30 29.6 37H26.2Q27.2 30.5 25.6 26Z" fill="url(#stone)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M17.8 37.4L18.2 39.2L19.2 37.4ZM20 37.4L20.6 39.3L21.6 37.4ZM30.2 37.4L29.8 39.2L28.8 37.4ZM28 37.4L27.4 39.3L26.4 37.4Z" fill="#f1ead8" stroke="#353d5c" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M19.5 12Q15.2 9 15.8 3.4Q19.4 7.4 23 10.6Z" fill="url(#horn)" stroke="#5e4520" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M28.5 12Q32.8 9 32.2 3.4Q28.6 7.4 25 10.6Z" fill="url(#horn)" stroke="#5e4520" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M18.6 13.4L11.8 10.6L17.8 18.4Z" fill="url(#headG)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M29.4 13.4L36.2 10.6L30.2 18.4Z" fill="url(#headG)" stroke="#353d5c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M17.3 16.6A6.7 6.4 0 1 1 30.7 16.6A6.7 6.4 0 1 1 17.3 16.6Z" fill="url(#headG)" stroke="#353d5c" stroke-width="0.8"/>
+<path d="M19.2 12.6Q21.6 10.2 24 10.4Q21 11.4 19.8 13.6Z" fill="#ffffff" opacity="0.6"/>
+<path d="M19 14.6Q21.6 12.8 23.6 15Q24 14.4 24.4 15Q26.4 12.8 29 14.6Q27 16.6 24 16.1Q21 16.6 19 14.6Z" fill="#4a5374"/>
+<path d="M20.2 16.2Q21.6 15.1 23 16.3Q21.6 17.8 20.2 16.2Z" fill="url(#eye)" stroke="#5e3a07" stroke-width="0.4"/>
+<path d="M27.8 16.2Q26.4 15.1 25 16.3Q26.4 17.8 27.8 16.2Z" fill="url(#eye)" stroke="#5e3a07" stroke-width="0.4"/>
+<path d="M22.2 18.4Q24 17.4 25.8 18.4Q25.4 19.6 24 19.6Q22.6 19.6 22.2 18.4Z" fill="#c9d0e0" stroke="#353d5c" stroke-width="0.5"/>
+<path d="M23.2 18.7H23.4M24.6 18.7H24.8" stroke="#353d5c" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M19.8 20Q24 23.6 28.2 20Q24 21.4 19.8 20Z" fill="#2b3150" stroke="#2b3150" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M21.2 20.7L21.8 22.1L22.4 21ZM26.8 20.7L26.2 22.1L25.6 21Z" fill="#ffffff"/>
+<path d="M20.5 25Q24 23.6 27.5 25" fill="none" stroke="#e9edf5" stroke-width="0.6" opacity="0.7"/>
+</svg>

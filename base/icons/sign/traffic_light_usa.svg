@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="sign" gradientUnits="userSpaceOnUse" x1="8.5" y1="8.5" x2="39.5" y2="39.5">
+      <stop offset="0" stop-color="#fff27a"/>
+      <stop offset="0.45" stop-color="#ffd21a"/>
+      <stop offset="1" stop-color="#f0a800"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="8.5" y1="8.5" x2="39.5" y2="39.5">
+      <stop offset="0" stop-color="#c98a00"/>
+      <stop offset="1" stop-color="#7a4c00"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a4f55"/>
+      <stop offset="0.5" stop-color="#1e2226"/>
+      <stop offset="1" stop-color="#0b0d0f"/>
+    </linearGradient>
+    <radialGradient id="red" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffb0a0"/>
+      <stop offset="0.45" stop-color="#ff3b22"/>
+      <stop offset="1" stop-color="#a80e00"/>
+    </radialGradient>
+    <radialGradient id="yel" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff6b0"/>
+      <stop offset="0.45" stop-color="#ffc400"/>
+      <stop offset="1" stop-color="#c07000"/>
+    </radialGradient>
+    <radialGradient id="grn" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#c8ffc0"/>
+      <stop offset="0.45" stop-color="#2ed14a"/>
+      <stop offset="1" stop-color="#0a7a20"/>
+    </radialGradient>
+    <linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="8.5" y1="8.5" x2="24" y2="24">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="9" y="10" width="31" height="31" rx="3.2" transform="rotate(45 24.5 25.5)" fill="#000000" opacity="0.18"/>
+  <rect x="8.5" y="8.5" width="31" height="31" rx="3.2" transform="rotate(45 24 24)" fill="url(#sign)" stroke="url(#edge)" stroke-width="1"/>
+  <rect x="11.2" y="11.2" width="25.6" height="25.6" rx="2" transform="rotate(45 24 24)" fill="none" stroke="#141414" stroke-width="1.7"/>
+  <path d="M24 3.6 L13.8 13.8 Q24 16 34.2 13.8 Z" fill="url(#gloss)" opacity="0.8"/>
+  <rect x="20.3" y="12.6" width="7.4" height="22.8" rx="2.2" fill="url(#body)" stroke="#000000" stroke-width="0.6"/>
+  <circle cx="24" cy="16.8" r="2.45" fill="#000000"/>
+  <circle cx="24" cy="24" r="2.45" fill="#000000"/>
+  <circle cx="24" cy="31.2" r="2.45" fill="#000000"/>
+  <circle cx="24" cy="16.8" r="2.15" fill="url(#red)"/>
+  <circle cx="24" cy="24" r="2.15" fill="url(#yel)"/>
+  <circle cx="24" cy="31.2" r="2.15" fill="url(#grn)"/>
+  <circle cx="23.3" cy="16.1" r="0.6" fill="#ffffff" opacity="0.8"/>
+  <circle cx="23.3" cy="23.3" r="0.6" fill="#ffffff" opacity="0.8"/>
+  <circle cx="23.3" cy="30.5" r="0.6" fill="#ffffff" opacity="0.8"/>
+  <path d="M21.2 13.6 Q24 12.9 26.8 13.6" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-linecap="round" opacity="0.35"/>
+</svg>

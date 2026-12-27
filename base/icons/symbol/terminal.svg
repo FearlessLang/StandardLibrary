@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74b4ff"/><stop offset="0.45" stop-color="#2f7fe0"/><stop offset="1" stop-color="#1a4c96"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="screen" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#1f5168"/><stop offset="0.6" stop-color="#0d2533"/><stop offset="1" stop-color="#050d14"/></radialGradient>
+<linearGradient id="glare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0.02"/></linearGradient>
+<radialGradient id="curglow"><stop offset="0" stop-color="#ffb03b" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb03b" stop-opacity="0"/></radialGradient>
+<radialGradient id="promptglow"><stop offset="0" stop-color="#7dffb0" stop-opacity="0.4"/><stop offset="1" stop-color="#7dffb0" stop-opacity="0"/></radialGradient>
+<radialGradient id="led"><stop offset="0" stop-color="#e6ffb8"/><stop offset="0.6" stop-color="#7ee03a"/><stop offset="1" stop-color="#3a8f12"/></radialGradient>
+<radialGradient id="ledglow"><stop offset="0" stop-color="#a8ff6a" stop-opacity="0.7"/><stop offset="1" stop-color="#a8ff6a" stop-opacity="0"/></radialGradient>
+<linearGradient id="button" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc979"/><stop offset="1" stop-color="#f07c12"/></linearGradient>
+</defs>
+<path d="M1.5 42.3A22.5 4.2 0 1 0 46.5 42.3A22.5 4.2 0 1 0 1.5 42.3Z" fill="url(#shadow)"/>
+<rect x="2.5" y="6" width="43" height="37" rx="4" fill="#173f7d" stroke="#0f2f5f"/>
+<rect x="2.5" y="4.5" width="43" height="37" rx="4" fill="url(#body)" stroke="#143e7a"/>
+<path d="M6.5 5H41.5Q45 5 45 8.5V17Q24 13 3 17V8.5Q3 5 6.5 5Z" fill="url(#gloss)"/>
+<rect x="3.5" y="5.5" width="41" height="35" rx="3" fill="none" stroke="#fff" stroke-opacity="0.4"/>
+<path d="M8.6 35.6H39.4" stroke="#fff" stroke-opacity="0.35"/>
+<rect x="6.5" y="8.5" width="35" height="26" rx="2.2" fill="url(#screen)" stroke="#0a1a26"/>
+<path d="M7 11.5H41M7 13.5H41M7 15.5H41M7 17.5H41M7 19.5H41M7 21.5H41M7 23.5H41M7 25.5H41M7 27.5H41M7 29.5H41M7 31.5H41" stroke="#000" stroke-opacity="0.16"/>
+<rect x="10" y="12.1" width="6" height="1.8" rx="0.9" fill="#5fd3ff"/>
+<rect x="17" y="12.1" width="4" height="1.8" rx="0.9" fill="#ffd43b"/>
+<rect x="22" y="12.1" width="8" height="1.8" rx="0.9" fill="#ff6b9a"/>
+<rect x="12" y="16.1" width="5" height="1.8" rx="0.9" fill="#b197fc"/>
+<rect x="18" y="16.1" width="9" height="1.8" rx="0.9" fill="#8ce99a"/>
+<rect x="6.5" y="19" width="14" height="13" fill="url(#promptglow)"/>
+<rect x="15" y="25" width="14" height="8.4" fill="url(#curglow)"/>
+<path d="M10.5 21.5L16 25.5L10.5 29.5" fill="none" stroke="#6dfaa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 21.5L16 25.5L10.5 29.5" fill="none" stroke="#d2ffe4" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18.5" y="28" width="7" height="2.4" rx="0.6" fill="#ffb03b"/>
+<path d="M9 9.5H39Q40.5 9.5 40.5 11V14.5C30 15 19 16.5 7.5 20.5V11Q7.5 9.5 9 9.5Z" fill="url(#glare)"/>
+<rect x="7.5" y="9.5" width="33" height="24" rx="1.5" fill="none" stroke="#5fd3ff" stroke-opacity="0.22" stroke-width="0.8"/>
+<path d="M9 37.4V39M11 37.4V39M13 37.4V39M15 37.4V39" stroke="#0f3366" stroke-width="1" stroke-linecap="round"/>
+<path d="M9 38.6V39.6M11 38.6V39.6M13 38.6V39.6M15 38.6V39.6" stroke="#fff" stroke-opacity="0.25" stroke-width="1" stroke-linecap="round"/>
+<circle cx="38.5" cy="38.2" r="2.8" fill="url(#ledglow)"/>
+<circle cx="38.5" cy="38.2" r="1.2" fill="url(#led)"/>
+<rect x="29.5" y="37" width="5.5" height="2.4" rx="1.2" fill="url(#button)" stroke="#a24f05" stroke-width="0.6"/>
+</svg>

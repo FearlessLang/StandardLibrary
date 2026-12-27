@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="32" cy="36" r="13"><stop offset="0" stop-color="#ffe066" stop-opacity="0.9"/><stop offset="0.45" stop-color="#ffa94d" stop-opacity="0.45"/><stop offset="1" stop-color="#ff922b" stop-opacity="0"/></radialGradient>
+<radialGradient id="ball" gradientUnits="userSpaceOnUse" cx="30.5" cy="34" r="6.5"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#fff9db"/><stop offset="0.85" stop-color="#ffd43b"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+<linearGradient id="shaft" gradientUnits="userSpaceOnUse" x1="20" y1="18" x2="26" y2="24"><stop offset="0" stop-color="#74c0fc"/><stop offset="0.5" stop-color="#1c7ed6"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+<linearGradient id="grip" gradientUnits="userSpaceOnUse" x1="33" y1="8" x2="38" y2="13"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>
+</defs>
+<path d="M8 44A14 2.4 0 1 0 36 44A14 2.4 0 1 0 8 44Z" fill="url(#sh)"/>
+<path d="M19 36A13 13 0 1 0 45 36A13 13 0 1 0 19 36Z" fill="url(#halo)"/>
+<path d="M38.3 2.6A2.2 2.2 0 0 1 41.7 5.4L19.4 33.5Q15.6 38.4 16.3 39.6Q17.4 40.6 19 37.2A3.1 3.1 0 0 1 24 40.8Q18.5 47.3 12 44.8Q6.6 41.6 14.6 29.5Z" fill="url(#shaft)" stroke="#0b3d6e" stroke-width="1.6" stroke-linejoin="round"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38.6 4.6L15.6 32Q12.6 36 12.8 38.8" stroke="#d0ebff" stroke-width="1.1" stroke-opacity="0.8"/>
+<path d="M40 4L33 12.4" stroke="#6b0f0f" stroke-width="6.2"/>
+<path d="M40 4L33 12.4" stroke="url(#grip)" stroke-width="4.4"/>
+<path d="M34.6 7.6L38.4 10.4M36.4 5.4L40 8.2" stroke="#7a1414" stroke-width="0.9" stroke-opacity="0.7"/>
+</g>
+<path d="M25.5 36A6 6 0 1 0 37.5 36A6 6 0 1 0 25.5 36Z" fill="url(#ball)" stroke="#e67700" stroke-width="0.8"/>
+<path d="M28 33.2Q30.5 31 33.5 31.6Q31 32.4 29.4 34.6Z" fill="#fff" fill-opacity="0.9"/>
+<g fill="#ffd43b" stroke="#f59f00" stroke-width="0.4" stroke-linejoin="round"><path d="M40 24l0.7 1.8 1.8 0.7-1.8 0.7-0.7 1.8-0.7-1.8-1.8-0.7 1.8-0.7z"/><path d="M43 31l0.5 1.2 1.2 0.5-1.2 0.5-0.5 1.2-0.5-1.2-1.2-0.5 1.2-0.5z"/></g>
+</svg>

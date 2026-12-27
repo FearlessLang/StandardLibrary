@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74b4ff"/><stop offset="1" stop-color="#1a4c96"/></linearGradient>
+<radialGradient id="skin" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffe6cf"/><stop offset="1" stop-color="#eba16b"/></radialGradient>
+<linearGradient id="neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47444"/><stop offset="0.55" stop-color="#e59b66"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a65a30"/><stop offset="1" stop-color="#5c2e10"/></linearGradient>
+<linearGradient id="collar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4dde8"/></linearGradient>
+</defs>
+<path d="M8 42.8A16 3.4 0 1 0 40 42.8A16 3.4 0 1 0 8 42.8Z" fill="url(#sh)"/>
+<path d="M20.8 19L27.2 19L27.2 29L24 34L20.8 29Z" fill="url(#neck)" stroke="#a0643c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M7.5 42.5C7.5 35.5 9.5 31.8 14 30C16.2 29.1 18.2 28.5 20 27.6L24 33.8L28 27.6C29.8 28.5 31.8 29.1 34 30C38.5 31.8 40.5 35.5 40.5 42.5Z" fill="url(#shirt)" stroke="#143e7a" stroke-linejoin="round"/>
+<path d="M20.6 25.4C21.6 28.4 22.6 31 23.8 33.6L20 34.3C19.2 32 18.4 30 17.6 28.2C18.4 27 19.4 26 20.6 25.4Z" fill="url(#collar)" stroke="#7d90a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M27.4 25.4C26.4 28.4 25.4 31 24.2 33.6L28 34.3C28.8 32 29.6 30 30.4 28.2C29.6 27 28.6 26 27.4 25.4Z" fill="url(#collar)" stroke="#7d90a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M24 34.2L24 39.6" stroke="#143e7a" stroke-opacity="0.45" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<circle cx="24" cy="36" r="0.75" fill="#dfeeff" stroke="#143e7a" stroke-width="0.4"/>
+<circle cx="24" cy="38.6" r="0.75" fill="#dfeeff" stroke="#143e7a" stroke-width="0.4"/>
+<path d="M10 39C10.4 35 12 32.5 15.5 31" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path d="M16.9 13C14.6 12.6 13.9 14.6 14.3 16.3C14.7 18 15.8 18.8 17.1 18.4Z" fill="#eba16b" stroke="#a0643c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M31.1 13C33.4 12.6 34.1 14.6 33.7 16.3C33.3 18 32.2 18.8 30.9 18.4Z" fill="#eba16b" stroke="#a0643c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M16.3 14.6C15.4 14.4 15 15.4 15.4 16.6" stroke="#a0643c" stroke-width="0.5" fill="none" stroke-linecap="round"/>
+<path d="M31.7 14.6C32.6 14.4 33 15.4 32.6 16.6" stroke="#a0643c" stroke-width="0.5" fill="none" stroke-linecap="round"/>
+<path d="M16.2 14C16.2 9 19.5 6.2 24 6.2C28.5 6.2 31.8 9 31.8 14C31.8 19.5 28.5 23.6 24 23.6C19.5 23.6 16.2 19.5 16.2 14Z" fill="url(#skin)" stroke="#a0643c" stroke-width="0.8"/>
+<path d="M15.9 16C15 10.4 18.4 4.6 24.4 4.6C30.4 4.6 33.2 9.4 32.2 16C31.8 14.2 31.2 12.9 30.3 12C26.8 13.4 22.2 12.6 20 9.8C18 10.8 16.6 13 15.9 16Z" fill="url(#hair)" stroke="#4a2508" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M20.6 10.4C22.8 11.8 26.2 12.2 28.8 11.4" stroke="#4a2508" stroke-opacity="0.5" stroke-width="0.5" fill="none" stroke-linecap="round"/>
+<path d="M18.4 8.6C20.4 6.6 24 5.9 27.6 6.7C25 7 22 7.7 19.6 9.6Z" fill="#e0a070" fill-opacity="0.8"/>
+<path d="M17.6 12.8C17.1 15.6 17.6 18.3 19.6 20.4C18.8 18 18.5 15.4 18.9 12.6C18.5 12.2 17.9 12.3 17.6 12.8Z" fill="#fff" fill-opacity="0.45"/>
+</svg>

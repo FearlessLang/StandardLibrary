@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="beam" x1="11" y1="0" x2="0.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3a0" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#ffd640" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffaa10" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="beamCore" x1="11" y1="0" x2="1.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="23" x2="0" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fa3ff"/>
+      <stop offset="0.45" stop-color="#1f6fe0"/>
+      <stop offset="1" stop-color="#0d3a8c"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="16" x2="0" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8ecff"/>
+      <stop offset="1" stop-color="#7fbaff"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="22" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d7680"/>
+      <stop offset="0.25" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#b3bcc6"/>
+      <stop offset="0.8" stop-color="#e3e8ee"/>
+      <stop offset="1" stop-color="#5d6670"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="10.3" cy="27.5" r="5.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#fffbd6"/>
+      <stop offset="0.75" stop-color="#f5c84a"/>
+      <stop offset="1" stop-color="#4a5a70"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="23" x2="0" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="28" cy="41" r="18" gradientTransform="matrix(1 0 0 0.16 0 34.4)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M10 41 A18 2.9 0 0 1 46 41 A18 2.9 0 0 1 10 41 Z" fill="url(#shadow)"/>
+  <path d="M11 23 L0.5 6 L0.5 42 L11 35 Z" fill="url(#beam)"/>
+  <path d="M11 25.5 L1.5 16 L1.5 32 L11 32.5 Z" fill="url(#beamCore)"/>
+  <path d="M22 37 L22 40 L25.5 40 L25.5 37 Z M39 37 L39 40 L42.5 40 L42.5 37 Z" fill="#26303a"/>
+  <path d="M19.5 23 L23 16.5 L43 16.5 L45.5 23 Z" fill="url(#top)" stroke="#0b2d6e" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M19.5 23 L45.5 23 L45.5 36.5 A2 2 0 0 1 43.5 38.5 L21.5 38.5 A2 2 0 0 1 19.5 36.5 Z" fill="url(#front)" stroke="#0b2d6e" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M20.5 24 L44.5 24 L44.5 28 C36 26.5 28 26.8 20.5 28.5 Z" fill="url(#gloss)"/>
+  <path d="M30.5 17.8 L36.5 17.8 L37.3 21.5 L29.7 21.5 Z" fill="#2a5fb8" stroke="#0b2d6e" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M31 19.2 L36 19.2" stroke="#ffffff" stroke-width="0.5" opacity="0.7"/>
+  <g stroke="#082a66" stroke-width="1.1" stroke-linecap="round">
+    <path d="M33 28.5 L43 28.5"/>
+    <path d="M33 31 L43 31"/>
+    <path d="M33 33.5 L43 33.5"/>
+  </g>
+  <g stroke="#7fc0ff" stroke-width="0.4" stroke-linecap="round">
+    <path d="M33 29.2 L43 29.2"/>
+    <path d="M33 31.7 L43 31.7"/>
+    <path d="M33 34.2 L43 34.2"/>
+  </g>
+  <path d="M28.6 35.5 A1.1 1.1 0 1 0 30.8 35.5 A1.1 1.1 0 1 0 28.6 35.5 Z" fill="#6dff7a" stroke="#0b5a1c" stroke-width="0.4"/>
+  <path d="M10.5 23 L21 23 L21 35 L10.5 35 Z" fill="url(#chrome)" stroke="#3f4850" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M17 23 L17 35 M14 23 L14 35" stroke="#5d6670" stroke-width="0.5"/>
+  <path d="M8.2 29 A2.6 6.2 0 1 0 13.4 29 A2.6 6.2 0 1 0 8.2 29 Z" fill="#2b323a" stroke="#3f4850" stroke-width="0.7"/>
+  <path d="M8.8 29 A1.9 5.2 0 1 0 12.6 29 A1.9 5.2 0 1 0 8.8 29 Z" fill="url(#glass)" stroke="#5a3a06" stroke-width="0.4"/>
+  <path d="M9.9 25.6 C10.3 24.4 11 24.2 11.2 25 C11 26 10.6 27 10.1 27.5 Z" fill="#ffffff" opacity="0.95"/>
+</svg>

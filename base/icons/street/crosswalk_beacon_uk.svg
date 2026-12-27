@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="halo" cx="24" cy="12.5" r="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd23a" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#ffb000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff9a00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="globe" cx="21" cy="9" r="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6b0"/>
+      <stop offset="0.35" stop-color="#ffc21a"/>
+      <stop offset="0.8" stop-color="#f08a00"/>
+      <stop offset="1" stop-color="#c65d00"/>
+    </radialGradient>
+    <linearGradient id="white" x1="19.5" y1="0" x2="28.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c9ccd2"/>
+      <stop offset="0.35" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9ea3ab"/>
+    </linearGradient>
+    <linearGradient id="black" x1="19.5" y1="0" x2="28.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a2d33"/>
+      <stop offset="0.35" stop-color="#5a5f68"/>
+      <stop offset="1" stop-color="#0d0e11"/>
+    </linearGradient>
+    <linearGradient id="base" x1="17" y1="0" x2="31" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c1e22"/>
+      <stop offset="0.35" stop-color="#555a63"/>
+      <stop offset="1" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="4" x2="0" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="12.5" r="15" fill="url(#halo)"/>
+  <g stroke="#ffb300" stroke-width="1.6" stroke-linecap="round" opacity="0.9">
+    <path d="M24 2.6 V1.2"/>
+    <path d="M10.5 6 L8.6 4.9"/>
+    <path d="M37.5 6 L39.4 4.9"/>
+    <path d="M9.4 14.5 L7.2 14.9"/>
+    <path d="M38.6 14.5 L40.8 14.9"/>
+  </g>
+  <path d="M17 46.5 h14 l-1.4-4 h-11.2 z" fill="url(#base)" stroke="#000" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M19.5 42.5 h9 v-22 h-9 z" fill="url(#white)" stroke="#2a2d33" stroke-width="0.8"/>
+  <path d="M19.5 42.5 h9 v-3.7 h-9 z M19.5 35.1 h9 v-3.7 h-9 z M19.5 27.7 h9 v-3.7 h-9 z" fill="url(#black)"/>
+  <path d="M19.5 42.5 h9 v-22 h-9 z" fill="none" stroke="#1a1c20" stroke-width="0.8"/>
+  <path d="M18.5 21.6 h11 v-2 h-11 z" fill="url(#black)" stroke="#000" stroke-width="0.6"/>
+  <circle cx="24" cy="12" r="8.4" fill="url(#globe)" stroke="#a04a00" stroke-width="0.9"/>
+  <path d="M18.2 9.5 A6.2 4.2 0 0 1 29.8 9.5 A6.4 2.6 0 0 0 18.2 9.5 z" fill="url(#shine)"/>
+  <path d="M17.5 15 A7 7 0 0 0 30.5 15" fill="none" stroke="#ffe07a" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+</svg>

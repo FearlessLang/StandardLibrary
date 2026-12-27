@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<linearGradient id="sand" x1="0" y1="35" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff0c4"/><stop offset="0.5" stop-color="#f6d999"/><stop offset="1" stop-color="#dcae62"/></linearGradient>
+<radialGradient id="shade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19 40) scale(16 3)"><stop offset="0.3" stop-color="#5c300a" stop-opacity="0.7"/><stop offset="1" stop-color="#6b3c10" stop-opacity="0"/></radialGradient>
+<linearGradient id="dome" x1="12" y1="28" x2="19" y2="41" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3fb3c0"/><stop offset="0.5" stop-color="#1b7f99"/><stop offset="1" stop-color="#0d4a66"/></linearGradient>
+<linearGradient id="rim" x1="8" y1="11" x2="24" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9f8ec"/><stop offset="0.45" stop-color="#6fd3d4"/><stop offset="1" stop-color="#2b98ae"/></linearGradient>
+<linearGradient id="in" x1="11" y1="13" x2="19" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#08324a"/><stop offset="0.55" stop-color="#115571"/><stop offset="1" stop-color="#1f7a93"/></linearGradient>
+<linearGradient id="abd" x1="26" y1="11" x2="31" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5ebe2"/><stop offset="0.5" stop-color="#57c3ca"/><stop offset="1" stop-color="#2589a0"/></linearGradient>
+<linearGradient id="gill" x1="24" y1="13" x2="29" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd9c9"/><stop offset="0.5" stop-color="#fb9f8e"/><stop offset="1" stop-color="#e0675f"/></linearGradient>
+<linearGradient id="thigh" x1="0" y1="12" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#ffc65e"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="10" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd071"/><stop offset="1" stop-color="#fb9a2b"/></linearGradient>
+<linearGradient id="tail" x1="35" y1="18" x2="43" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9f8ec"/><stop offset="1" stop-color="#5cc6cd"/></linearGradient>
+</defs>
+<path d="M1.6 41.2C1.6 38.6 6.4 37.3 13 36.5C20 35.6 30 35.5 36.6 36.4C42.6 37.1 47 38.7 47 41.2C47 43.9 40 45.7 24.6 45.7C9 45.7 1.6 43.9 1.6 41.2Z" fill="url(#sand)" stroke="#c1914a" stroke-width="0.9"/>
+<path d="M3 40A16 3 0 1 0 35 40A16 3 0 1 0 3 40Z" fill="url(#shade)"/>
+<path d="M9 43.3Q13 42.2 17.4 43.4M27.6 43.6Q32 42.4 36.4 43.2" fill="none" stroke="#c99a50" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M40.3 41.1A2.6 0.95 0 1 0 45.5 41.1A2.6 0.95 0 1 0 40.3 41.1Z" fill="#8f5a22"/>
+<g stroke="#0b3a4c" stroke-width="1" stroke-linejoin="round">
+<path d="M33.82 15.33C40.4 14.6 43 26.6 43.3 41.5C40.6 33 38.8 26 35.1 18.67Z" fill="url(#tail)"/>
+<path d="M34.53 17.18C39 20 41.6 29.6 43.3 41.5C40.6 33 38.8 26 35.1 18.67Z" fill="#1f86a0" stroke="none"/>
+<path d="M33.82 15.33C40.4 14.6 43 26.6 43.3 41.5C40.6 33 38.8 26 35.1 18.67Z" fill="none"/>
+<path d="M2.4 29.2C5.39 36.98 13.09 42.09 23.1 38.25C30.1 35.56 34.68 31.04 35.69 26.19C30.62 27.93 26.51 28.44 23.62 27.64L14.91 24.4Z" fill="url(#dome)"/>
+<path d="M17.71 16.74L21.71 15.2Q22.57 14.07 24.57 13.1L24.36 14.8L24.48 14.75Q25.34 13.62 27.34 12.64L27.13 14.34L27.25 14.3Q28.11 13.17 30.1 12.19L29.9 13.89L30.02 13.84Q30.88 12.72 32.87 11.74L32.66 13.44L35.4 12.71Q34.93 16.71 37.96 19.37L35.44 20.66L36.73 21.78Q34.59 22.39 33.2 22.13L33.08 22.18L34.37 23.3Q32.23 23.91 30.84 23.65L30.72 23.69L32.01 24.82Q29.87 25.43 28.48 25.16L28.36 25.21L29.65 26.33Q27.51 26.94 26.12 26.68L22.12 28.22Z" fill="url(#abd)"/>
+</g>
+<path d="M19.21 16.16C20.82 13.63 23.47 11.55 29.15 9.16C23.3 8.86 17.83 10.32 12.61 12.43C3.93 15.97 0.05 23.09 2.4 29.2C4.75 35.31 12.38 38.01 21.21 34.83C26.5 32.91 31.54 30.33 35.69 26.19C30.62 27.93 26.51 28.44 23.62 27.64L19.16 22.77Z" fill="url(#rim)" stroke="#0b3a4c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M18.28 16.73C18.68 15.52 19.14 14.49 19.61 13.46C17.32 13.49 15.5 13.97 13.54 14.84C6.6 17.71 3.68 23.19 5.53 28C7.38 32.81 13.21 34.93 20.29 32.42C22.32 31.75 24 30.89 25.72 29.38C24.69 28.93 23.65 28.48 22.55 27.84L21.16 22Z" fill="url(#in)" stroke="#0f5068" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M4.98 31.82C0.87 25.96 3.42 16.91 13.4 12.98C16.4 11.82 19.26 11.05 22.01 10.73C19.51 11.69 16.72 12.66 13.75 13.9C5.28 17.26 2.1 25.06 4.98 31.82Z" fill="#fbfffd" fill-opacity="0.92"/>
+<path d="M12.28 38.47C15.63 38.99 19.6 38.11 24.21 35.91" fill="none" stroke="#8fe6e4" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.6"/>
+<g fill="url(#gill)" stroke="#a23c36" stroke-width="0.6" stroke-linejoin="round">
+<path d="M28.82 16.51C31.41 14.66 33.13 15.02 32.87 16.23Q32.94 17.16 32.17 17.77Q33.16 17.71 33.73 18.45C34.72 19.18 33.69 20.59 30.52 20.95Z" />
+<path d="M26.4 16.93C29.2 14.88 30.96 15.37 30.79 16.77Q30.92 17.87 30.17 18.54Q31.18 18.54 31.81 19.44C32.88 20.37 31.9 21.91 28.44 22.26Z" />
+<path d="M23.85 17.4C26.86 15.14 28.68 15.77 28.57 17.37Q28.77 18.63 28.05 19.36Q29.07 19.41 29.77 20.48C30.92 21.6 29.98 23.28 26.24 23.62Z" />
+<path d="M21.08 18.04C24.43 15.54 26.29 16.28 26.25 18.05Q26.5 19.45 25.79 20.22Q26.84 20.32 27.59 21.53C28.8 22.81 27.91 24.61 23.75 25Z" />
+<path d="M16.93 19.2C22 15.94 23.91 16.8 23.93 18.73Q24.23 20.27 23.54 21.08Q24.6 21.23 25.41 22.58C26.68 24.02 25.84 25.94 19.89 26.9Z" />
+</g>
+<g stroke="#7a2c08" stroke-width="0.55" stroke-linejoin="round">
+<path d="M3.97 21.95Q2.71 21.4 1.52 22.45L2.72 22.73L1.72 23.45Q3.23 23.95 4.17 22.96Z" fill="#ff9a2e"/>
+<path d="M6.71 21.12Q5.29 21.25 3.96 21.88L4.19 23.04Q5.65 23.12 7.01 22.71Z" fill="url(#leg)"/>
+<path d="M12.41 23.89Q10.13 21.91 7.28 21.07L6.44 22.77Q8.82 24.54 11.77 25.17Z" fill="url(#thigh)"/>
+<path d="M6.5 18.72Q5.82 17.71 4.51 18.16L5.27 18.91L4.24 19.15Q5.12 20.21 6.22 19.71Z" fill="#ff9a2e"/>
+<path d="M8.84 19.08Q7.75 18.62 6.52 18.64L6.2 19.78Q7.23 20.45 8.4 20.63Z" fill="url(#leg)"/>
+<path d="M13.6 23.63Q11.88 20.93 9.28 19.17L7.96 20.54Q9.84 23.06 12.61 24.66Z" fill="url(#thigh)"/>
+<path d="M11.04 16.44Q11.35 15.43 10.23 15.11L10.16 15.97L9.35 15.64Q9.13 16.78 10.16 16.97Z" fill="#ff9a2e"/>
+<path d="M12.21 17.81Q11.87 16.97 11.1 16.4L10.1 17.01Q10.25 17.96 10.83 18.64Z" fill="url(#leg)"/>
+<path d="M14.76 23.45Q14.15 20.36 12.38 17.82L10.66 18.63Q11.49 21.61 13.47 24.05Z" fill="url(#thigh)"/>
+<path d="M15.9 15.12Q16.91 14.54 16.48 13.3L15.73 13.96L15.5 12.98Q14.43 13.75 14.92 14.81Z" fill="#ff9a2e"/>
+<path d="M15.52 17.29Q15.99 16.29 15.97 15.14L14.84 14.79Q14.17 15.72 13.98 16.8Z" fill="url(#leg)"/>
+<path d="M15.84 23.32Q16.41 20.12 15.7 16.99L13.81 17.1Q13.47 20.29 14.42 23.4Z" fill="url(#thigh)"/>
+<path d="M21.3 14.49Q22.83 14.17 23.54 12.49L22.19 13L22.86 11.72Q21.1 12.23 20.62 13.72Z" fill="#ff9a2e"/>
+<path d="M18.96 16.98Q20.33 15.95 21.35 14.54L20.57 13.66Q19.06 14.53 17.89 15.78Z" fill="url(#leg)"/>
+<path d="M16.82 23.21Q18.68 20.16 19.32 16.69L17.53 16.07Q15.89 19.2 15.47 22.74Z" fill="url(#thigh)"/>
+<path d="M6.89 29.18Q5.52 29.61 5.22 31.24L6.37 30.64L6.02 31.89Q7.54 31.25 7.68 29.83Z" fill="#ff9a2e"/>
+<path d="M8.51 26.61Q7.47 27.72 6.82 29.14L7.75 29.87Q8.97 28.89 9.79 27.6Z" fill="url(#leg)"/>
+<path d="M11.97 24.57Q9.98 24.88 8.66 26.3L9.64 27.92Q11.51 27.4 12.71 25.79Z" fill="url(#thigh)"/>
+<path d="M10.46 30.16Q9.39 31.07 9.77 32.65L10.57 31.67L10.76 32.93Q11.9 31.77 11.45 30.43Z" fill="#ff9a2e"/>
+<path d="M10.94 27.21Q10.42 28.61 10.39 30.15L11.53 30.45Q12.26 29.1 12.5 27.62Z" fill="url(#leg)"/>
+<path d="M12.75 24.41Q11.29 25.32 10.91 26.91L12.53 27.91Q13.79 26.88 13.96 25.17Z" fill="url(#thigh)"/>
+<path d="M15.02 29.5Q14.53 30.73 15.63 31.79L15.85 30.63L16.62 31.53Q17.05 30.07 16.01 29.24Z" fill="#ff9a2e"/>
+<path d="M14.03 26.91Q14.25 28.28 14.95 29.52L16.09 29.21Q16.08 27.79 15.59 26.5Z" fill="url(#leg)"/>
+<path d="M13.67 24.53Q13.14 25.83 13.88 26.89L15.74 26.53Q16.03 25.27 15.06 24.26Z" fill="url(#thigh)"/>
+<path d="M19.64 27.92Q19.94 29.29 21.51 29.69L21.02 28.52L22.22 28.95Q21.73 27.4 20.35 27.18Z" fill="#ff9a2e"/>
+<path d="M17.29 26.06Q18.26 27.2 19.58 27.97L20.4 27.13Q19.58 25.83 18.41 24.9Z" fill="url(#leg)"/>
+<path d="M15.01 24.62Q15.86 26.01 17.36 26.3L18.33 24.66Q17.37 23.48 15.74 23.4Z" fill="url(#thigh)"/>
+<path d="M24.3 25.16Q25.5 26.3 27.43 26.01L26.16 25.13L27.7 25.02Q26.19 23.79 24.57 24.17Z" fill="#ff9a2e"/>
+<path d="M20.65 24.41Q22.39 25.06 24.27 25.23L24.6 24.1Q22.92 23.23 21.1 22.85Z" fill="url(#leg)"/>
+<path d="M16.39 24.33Q18.63 25.1 20.87 24.58L20.87 22.68Q18.63 22.15 16.39 22.91Z" fill="url(#thigh)"/>
+</g>
+<g fill="none" stroke="#ffffff" stroke-width="0.45" stroke-linecap="round" stroke-opacity="0.8">
+<path d="M10.33 23.33L8.27 22.24"/>
+<path d="M11.29 22.8L9.46 21.13"/>
+<path d="M12.92 21.88L11.83 19.7"/>
+<path d="M14.71 21.11L14.5 18.58"/>
+<path d="M16.7 20.51L17.55 17.85"/>
+</g>
+<path d="M10.46 25.53Q13.61 23.26 17.72 22.74Q14.32 25.11 10.46 25.53Z" fill="#8a3a10"/>
+<path d="M40.2 41.2C41 41.9 42 41.7 42.9 41.9C43.9 42.1 44.8 41.9 45.6 41.2C45.5 42.6 44.5 43.4 42.9 43.4C41.3 43.4 40.3 42.6 40.2 41.2Z" fill="#fff0c8"/>
+</svg>

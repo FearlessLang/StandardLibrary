@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="body" x1="9" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a2f7a"/>
+      <stop offset="0.15" stop-color="#3058c8"/>
+      <stop offset="0.4" stop-color="#5b88f0"/>
+      <stop offset="0.7" stop-color="#2f56c4"/>
+      <stop offset="1" stop-color="#152766"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="22" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset="1" stop-color="#e3d8be"/>
+    </linearGradient>
+    <linearGradient id="band" x1="12" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8a1c"/>
+      <stop offset="0.5" stop-color="#ffc23a"/>
+      <stop offset="1" stop-color="#f26a12"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="7" x2="0" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.45" stop-color="#f2c23c"/>
+      <stop offset="1" stop-color="#a8701a"/>
+    </linearGradient>
+    <linearGradient id="slider" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c858f"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9aa3ad"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="4" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="24" cy="44" r="17" gradientTransform="matrix(1 0 0 0.16 0 36.96)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M7 44 A17 2.7 0 0 1 41 44 A17 2.7 0 0 1 7 44 Z" fill="url(#shadow)"/>
+  <path d="M11.5 4 L30.5 4 L38.5 12 L38.5 41.5 Q38.5 43.5 36.5 43.5 L11.5 43.5 Q9.5 43.5 9.5 41.5 L9.5 30 L8.4 29 L8.4 19 L9.5 18 L9.5 6 Q9.5 4 11.5 4 Z" fill="url(#body)" stroke="#0e1a4a" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12 5.3 L30 5.3 L37.2 12.5 L37.2 41 Q37.2 42.2 36 42.2 L12 42.2 Q10.8 42.2 10.8 41 L10.8 6.5 Q10.8 5.3 12 5.3 Z" fill="none" stroke="#9fbcff" stroke-width="0.5" opacity="0.6"/>
+  <path d="M12.5 7 L29.4 7 L35.6 13.2 L35.6 16 L12.5 16 Z" fill="#0d1840" opacity="0.55"/>
+  <g stroke="#6b4208" stroke-width="0.35">
+    <rect x="13.3" y="8" width="2.2" height="7.2" rx="0.5" fill="url(#gold)"/>
+    <rect x="16.3" y="8" width="2.2" height="7.2" rx="0.5" fill="url(#gold)"/>
+    <rect x="19.3" y="8" width="2.2" height="7.2" rx="0.5" fill="url(#gold)"/>
+    <rect x="22.3" y="8" width="2.2" height="7.2" rx="0.5" fill="url(#gold)"/>
+    <rect x="25.3" y="8" width="2.2" height="7.2" rx="0.5" fill="url(#gold)"/>
+    <rect x="28.3" y="8.5" width="2.2" height="6.7" rx="0.5" fill="url(#gold)"/>
+    <path d="M31.3 10.4 L33.5 12.6 L33.5 14.7 Q33.5 15.2 33 15.2 L31.8 15.2 Q31.3 15.2 31.3 14.7 Z" fill="url(#gold)"/>
+  </g>
+  <path d="M8.4 19 L9.5 18 L11.6 18.6 L11.6 29.4 L9.5 30 L8.4 29 Z" fill="#0b1438" opacity="0.8"/>
+  <rect x="7.6" y="19.2" width="3.6" height="4.4" rx="0.8" fill="url(#slider)" stroke="#4a525c" stroke-width="0.4"/>
+  <rect x="12.8" y="21" width="22.6" height="19.4" rx="1.4" fill="url(#label)" stroke="#8c7d5c" stroke-width="0.5"/>
+  <rect x="12.8" y="21" width="22.6" height="5.4" rx="1.4" fill="url(#band)"/>
+  <rect x="12.8" y="24" width="22.6" height="2.4" fill="url(#band)"/>
+  <path d="M14 22.2 L34 22.2" stroke="#ffffff" stroke-width="0.7" opacity="0.55" stroke-linecap="round"/>
+  <g stroke="#b8a98a" stroke-width="1" stroke-linecap="round">
+    <path d="M15.5 30 L32.5 30"/>
+    <path d="M15.5 33.3 L29 33.3"/>
+    <path d="M15.5 36.6 L25 36.6"/>
+  </g>
+  <path d="M11.2 5.6 L30 5.6 L37 12.6 L37 18 C28 17 18 19.5 11.2 23 Z" fill="url(#gloss)"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a6470"/><stop offset="0.35" stop-color="#f4f7fa"/><stop offset="0.6" stop-color="#b9c2cc"/><stop offset="1" stop-color="#4a525c"/></linearGradient>
+<radialGradient id="ball" gradientUnits="userSpaceOnUse" cx="9" cy="3.6" r="3.6"><stop offset="0" stop-color="#fff8c0"/><stop offset="0.4" stop-color="#ffd23a"/><stop offset="1" stop-color="#c07800"/></radialGradient>
+<linearGradient id="cloth" gradientUnits="userSpaceOnUse" x1="11" y1="0" x2="43" y2="0"><stop offset="0" stop-color="#c8141e"/><stop offset="0.14" stop-color="#ff5c4c"/><stop offset="0.4" stop-color="#9a0a16"/><stop offset="0.6" stop-color="#ff4a3c"/><stop offset="0.8" stop-color="#d81c24"/><stop offset="1" stop-color="#ee3a30"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa4ae"/><stop offset="1" stop-color="#4a525c"/></linearGradient>
+</defs>
+<path d="M3 44.2A9 2.2 0 1 0 21 44.2A9 2.2 0 1 0 3 44.2Z" fill="url(#sh)"/>
+<path d="M11 7.5C17 2.5 23 11.5 29 9.2C34 7.2 38 4.6 43.4 8.4C44.4 15 42.6 21.5 43.4 28.6C38 25 34 27.6 29 29.6C23 32 17 22.8 11 27.5Z" fill="url(#cloth)" stroke="#7a0810" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M12 8.6C17 4.3 22.5 12.4 29 10.3C33.5 8.6 37.5 6.2 42.3 9.4L42.4 13.6C37.5 10.8 33.5 13 29 14.8C22.5 17 17 8.8 12 13Z" fill="url(#gloss)"/>
+<path d="M12.2 26C17 22.4 22 29.8 29 28C33.5 26.5 37.5 24.4 42 27" fill="none" stroke="#5a0008" stroke-opacity="0.35" stroke-width="1" stroke-linecap="round"/>
+<path d="M8.4 5.5L11.6 5.5L11.6 43L8.4 43Z" fill="url(#pole)" stroke="#3a424c" stroke-width="0.6"/>
+<path d="M6 42.6Q6 41.4 7.4 41.4L12.6 41.4Q14 41.4 14 42.6L14 44Q14 45 12.6 45L7.4 45Q6 45 6 44Z" fill="url(#base)" stroke="#3a424c" stroke-width="0.6"/>
+<path d="M12.7 4.2A2.7 2.7 0 1 1 7.3 4.2A2.7 2.7 0 1 1 12.7 4.2Z" fill="url(#ball)" stroke="#8a5200" stroke-width="0.6"/>
+<path d="M10 3.1A0.9 0.7 0 1 1 8.2 3.1A0.9 0.7 0 1 1 10 3.1Z" fill="#fff" fill-opacity="0.85"/>
+</svg>

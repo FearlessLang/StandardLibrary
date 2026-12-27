@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="37" x2="0" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e4e6e1"/>
+      <stop offset="1" stop-color="#a9aea6"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="10" x2="0" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4f7fa"/>
+      <stop offset="0.45" stop-color="#b3bcc6"/>
+      <stop offset="1" stop-color="#6d7884"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="22" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6a4d"/>
+      <stop offset="1" stop-color="#c41d12"/>
+    </linearGradient>
+    <linearGradient id="tyre" x1="0" y1="27" x2="0" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4b4f55"/>
+      <stop offset="1" stop-color="#16181b"/>
+    </linearGradient>
+  </defs>
+  <path d="M2.5 39.5 Q2.5 37.5 4.5 37.5 H43.5 Q45.5 37.5 45.5 39.5 V42.5 Q45.5 44.5 43.5 44.5 H4.5 Q2.5 44.5 2.5 42.5 Z" fill="url(#ground)" stroke="#7d8379" stroke-width="0.8"/>
+  <path d="M3 40.2 H45" stroke="#ffffff" stroke-opacity="0.6" stroke-width="0.6"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M4.5 40 V15.5 A4.5 4.5 0 0 1 13.5 15.5 V40" stroke="#4a535d" stroke-width="3.4"/>
+    <path d="M4.5 40 V15.5 A4.5 4.5 0 0 1 13.5 15.5 V40" stroke="url(#steel)" stroke-width="2.2"/>
+    <path d="M4.1 38 V15.5 A4.9 4.9 0 0 1 7.5 11" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.7"/>
+    <path d="M19.5 40 V15.5 A4.5 4.5 0 0 1 28.5 15.5 V40" stroke="#4a535d" stroke-width="3.4"/>
+    <path d="M19.5 40 V15.5 A4.5 4.5 0 0 1 28.5 15.5 V40" stroke="url(#steel)" stroke-width="2.2"/>
+    <path d="M19.1 38 V15.5 A4.9 4.9 0 0 1 22.5 11" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.7"/>
+    <path d="M34.5 40 V15.5 A4.5 4.5 0 0 1 43.5 15.5 V40" stroke="#4a535d" stroke-width="3.4"/>
+    <path d="M34.5 40 V15.5 A4.5 4.5 0 0 1 43.5 15.5 V40" stroke="url(#steel)" stroke-width="2.2"/>
+    <path d="M34.1 38 V15.5 A4.9 4.9 0 0 1 37.5 11" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.7"/>
+  </g>
+  <g fill="#5d666f">
+    <path d="M2.8 40 H6.2 V41.4 H2.8 Z M11.8 40 H15.2 V41.4 H11.8 Z M17.8 40 H21.2 V41.4 H17.8 Z M26.8 40 H30.2 V41.4 H26.8 Z M32.8 40 H36.2 V41.4 H32.8 Z M41.8 40 H45.2 V41.4 H41.8 Z"/>
+  </g>
+  <g transform="translate(24 40) scale(1.25) translate(-24 -40)">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16" cy="34" r="6" stroke="url(#tyre)" stroke-width="1.9"/>
+    <circle cx="32" cy="34" r="6" stroke="url(#tyre)" stroke-width="1.9"/>
+    <circle cx="16" cy="34" r="4.8" stroke="#d6dce2" stroke-width="0.6"/>
+    <circle cx="32" cy="34" r="4.8" stroke="#d6dce2" stroke-width="0.6"/>
+    <path d="M16 29.2 V38.8 M11.2 34 H20.8 M12.6 30.6 L19.4 37.4 M19.4 30.6 L12.6 37.4 M32 29.2 V38.8 M27.2 34 H36.8 M28.6 30.6 L35.4 37.4 M35.4 30.6 L28.6 37.4" stroke="#aeb6bf" stroke-width="0.35"/>
+    <path d="M16 34 L23 34.5 L21 26 Z" stroke="#7a0f09" stroke-width="2.1"/>
+    <path d="M21 26 L30 26 L23 34.5" stroke="#7a0f09" stroke-width="2.1"/>
+    <path d="M16 34 L23 34.5 L21 26 Z" stroke="url(#frame)" stroke-width="1.3"/>
+    <path d="M21 26 L30 26 L23 34.5" stroke="url(#frame)" stroke-width="1.3"/>
+    <path d="M29.6 24.2 L32 34" stroke="#3c4148" stroke-width="1.3"/>
+    <path d="M29.6 24.2 L30.4 27.5" stroke="#7a0f09" stroke-width="2.1"/>
+    <path d="M29.6 24.2 L30.4 27.5" stroke="url(#frame)" stroke-width="1.3"/>
+    <path d="M20.6 23.6 L21.2 26.4" stroke="#6f7780" stroke-width="1"/>
+    <path d="M29.5 24.2 L29 22.6 Q28.8 21.8 27.6 22.2" stroke="#2c3036" stroke-width="1.1"/>
+    <path d="M21.2 26.6 L21.6 26.6" stroke="#ffffff" stroke-opacity="0.6" stroke-width="0.4"/>
+  </g>
+  <circle cx="16" cy="34" r="0.9" fill="#8a939c" stroke="#4a535d" stroke-width="0.35"/>
+  <circle cx="32" cy="34" r="0.9" fill="#8a939c" stroke="#4a535d" stroke-width="0.35"/>
+  <path d="M18.2 23.3 Q20.4 22.3 22.8 22.9 Q23.1 23.7 22 23.9 Q20 24.3 18.6 24.1 Q17.9 23.8 18.2 23.3 Z" fill="#2a2d32"/>
+  <circle cx="23" cy="34.5" r="1.6" fill="#c9d0d7" stroke="#4a535d" stroke-width="0.5"/>
+  <path d="M23 34.5 L24.6 37" stroke="#3c4148" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M23.8 37 H25.6" stroke="#2a2d32" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M21.6 26.4 L29 26.4" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.35"/>
+  </g>
+</svg>

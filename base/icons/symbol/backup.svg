@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#63e6be"/><stop offset="0.45" stop-color="#20a99a"/><stop offset="1" stop-color="#0b6e7d"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="38" y2="42"><stop offset="0" stop-color="#d0ebff"/><stop offset="0.45" stop-color="#74c0fc"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+<linearGradient id="ringHi" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M8 43A16 3.2 0 1 0 40 43A16 3.2 0 1 0 8 43Z" fill="url(#sh)"/>
+<path d="M8.726 8.726L11.272 11.272A18 18 0 1 1 6.613 28.659A2 2 0 0 1 10.477 27.623A14 14 0 1 0 14.101 14.101L15.373 15.373L7.666 18.414Z" fill="url(#ring)" stroke="#1b4f8a" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M15.7 9.624A16.6 16.6 0 0 1 39.045 16.985" fill="none" stroke="url(#ringHi)" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="19" y="19" width="14.5" height="14.5" rx="3.5" fill="#96f2d7" stroke="#0c8599"/>
+<path d="M20 22.5A2.5 2.5 0 0 1 22.5 20H30A2.5 2.5 0 0 1 32.5 22.5V24Q26 26 20 24Z" fill="#fff" fill-opacity="0.45"/>
+<rect x="15.5" y="15.5" width="14.5" height="14.5" rx="3.5" fill="#0b3d5c" fill-opacity="0.25" transform="translate(0.5 0.8)"/>
+<rect x="15.5" y="15.5" width="14.5" height="14.5" rx="3.5" fill="url(#teal)" stroke="#0a5560"/>
+<path d="M16.5 19.3A2.8 2.8 0 0 1 19.3 16.5H26.2A2.8 2.8 0 0 1 29 19.3V21.5Q22.75 24 16.5 21.5Z" fill="url(#gloss)"/>
+<path d="M19.1 21.2H26.4M19.1 24H26.4M19.1 26.8H23" fill="none" stroke="#e6fcf5" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

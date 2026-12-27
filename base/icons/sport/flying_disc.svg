@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7ac0"/>
+      <stop offset="0.55" stop-color="#f0287f"/>
+      <stop offset="1" stop-color="#c0105c"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a0636"/>
+      <stop offset="0.45" stop-color="#b8104f"/>
+      <stop offset="1" stop-color="#6a052e"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff27a"/>
+      <stop offset="1" stop-color="#ffb000"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M13,43.5 A13,2.6 0 0 1 39,43.5 A13,2.6 0 0 1 13,43.5 Z" fill="#000000" fill-opacity="0.16"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2.4">
+    <path d="M2.5,29 L9,27.6" stroke="#25b7f0"/>
+    <path d="M4,34.5 L11.5,32.4" stroke="#ffc21a"/>
+    <path d="M7.5,39.5 L14,37.2" stroke="#3ccf6a"/>
+  </g>
+  <g transform="rotate(-16 27 22)">
+    <path d="M10,22 L10,24.6 A17,6.8 0 0 0 44,24.6 L44,22 A17,6.8 0 0 1 10,22 Z" fill="url(#rim)" stroke="#5a0428" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M10,22 A17,6.8 0 0 1 44,22 A17,6.8 0 0 1 10,22 Z" fill="url(#top)" stroke="#5a0428" stroke-width="0.8"/>
+    <path d="M14.5,21.6 A12.5,4.6 0 0 1 39.5,21.6 A12.5,4.6 0 0 1 14.5,21.6 Z M17.2,21.6 A9.8,3.4 0 0 0 36.8,21.6 A9.8,3.4 0 0 0 17.2,21.6 Z" fill="url(#band)"/>
+    <path d="M21,21.4 A6,1.9 0 0 1 33,21.4 A6,1.9 0 0 1 21,21.4 Z" fill="#ff5aa8" stroke="#ffffff" stroke-opacity="0.6" stroke-width="0.6"/>
+    <path d="M12.4,21 A15.5,5.6 0 0 1 33,15.6 A16,4.6 0 0 0 12.4,21 Z" fill="url(#shine)"/>
+    <path d="M11.4,23.9 A16,5.6 0 0 0 42.6,23.9" fill="none" stroke="#ff8cc6" stroke-opacity="0.7" stroke-width="0.7"/>
+  </g>
+  <path d="M38,5 L39.2,8 L42.4,8.2 L39.9,10.2 L40.8,13.3 L38,11.5 L35.2,13.3 L36.1,10.2 L33.6,8.2 L36.8,8 Z" fill="#ffd21f" stroke="#d98a00" stroke-width="0.6" stroke-linejoin="round"/>
+</svg>

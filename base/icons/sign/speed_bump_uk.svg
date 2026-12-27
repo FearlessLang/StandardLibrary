@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6a52"/>
+      <stop offset="0.5" stop-color="#e5281e"/>
+      <stop offset="1" stop-color="#a80f10"/>
+    </linearGradient>
+    <linearGradient id="white" x1="0.3" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f6f6f2"/>
+      <stop offset="1" stop-color="#d9dad6"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#0e0e0e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <polygon points="24,5 45.3,42.3 2.7,42.3" fill="#000000" opacity="0.18" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="24,3.6 45,40.6 3,40.6" fill="#7c0b0c" stroke="#7c0b0c" stroke-width="4.6" stroke-linejoin="round"/>
+  <polygon points="24,3.6 45,40.6 3,40.6" fill="url(#red)" stroke="url(#red)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22.3,3.4 Q24,1.9 25.7,3.4 L26.6,5 Q24,4 21.4,5 Z M21,5.8 L5.2,33.6 L7.2,33 L21.8,7.6 Z" fill="url(#shine)" opacity="0.8"/>
+  <polygon points="24,10.6 39.4,38 8.6,38" fill="#8f9290" stroke="#8f9290" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="24,10.6 39.4,38 8.6,38" fill="url(#white)" stroke="url(#white)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.4,35.4 L12.4,32.4 L16,32.4 C18.2,32.4 19.6,22.4 24,22.4 C28.4,22.4 29.8,32.4 32,32.4 L35.6,32.4 L35.6,35.4 Z" fill="url(#ink)" stroke="#0e0e0e" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M20,27.4 C21.3,24.8 22.6,23.7 24,23.7 C25.4,23.7 26.7,24.8 28,27.4" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round" opacity="0.3"/>
+</svg>

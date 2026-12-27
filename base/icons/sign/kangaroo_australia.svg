@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="shade"><stop offset="0" stop-color="#000" stop-opacity="0.42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="24" y1="2" x2="24" y2="44"><stop offset="0" stop-color="#ffec6e"/><stop offset="0.5" stop-color="#ffd01f"/><stop offset="1" stop-color="#f7a608"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="24" y1="1" x2="24" y2="45"><stop offset="0" stop-color="#bd7f06"/><stop offset="1" stop-color="#854d00"/></linearGradient>
+<linearGradient id="lip" gradientUnits="userSpaceOnUse" x1="24" y1="2" x2="24" y2="44"><stop offset="0" stop-color="#fffbd0"/><stop offset="0.5" stop-color="#ffe468"/><stop offset="1" stop-color="#ffc22e"/></linearGradient>
+<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="24" y1="4" x2="24" y2="42"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#080808"/></linearGradient>
+<linearGradient id="roo" gradientUnits="userSpaceOnUse" x1="84" y1="20" x2="100" y2="184"><stop offset="0" stop-color="#5a5a5a"/><stop offset="0.5" stop-color="#262626"/><stop offset="1" stop-color="#050505"/></linearGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="24" y1="4" x2="24" y2="21"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0.12"/></linearGradient>
+</defs>
+<path d="M7 44.2A17 2.7 0 1 0 41 44.2A17 2.7 0 1 0 7 44.2Z" fill="url(#shade)"/>
+<path d="M24 3.7L42.9 22.6L24 41.5L5.1 22.6Z" fill="url(#rim)" stroke="url(#rim)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M24 3.7L42.9 22.6L24 41.5L5.1 22.6Z" fill="url(#lip)" stroke="url(#lip)" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M24 3.9L42.7 22.6L24 41.3L5.3 22.6Z" fill="url(#face)" stroke="url(#face)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M24 4.1L36 16.1Q21 16.6 9.5 26.6L5.5 22.6Z" fill="url(#gloss)"/>
+<path d="M24 4.1L42.5 22.6L24 41.1L5.5 22.6Z" fill="none" stroke="url(#line)" stroke-width="1.6" stroke-linejoin="round"/>
+<path transform="translate(24 22.6) scale(0.148) translate(-103 -98.5)" d="M130 56C122 50 114 41 111 28C122 31 131 39 135 47C132 38 131 30 133 20C142 28 146 39 145 50C153 53 160 58 166 65C169 69 166 73 161 73C155 73 150 75 146 79C141 84 139 90 139 96C139 103 142 106 147 108C154 110 160 113 163 121C165 127 159 130 154 125C150 121 144 121 137 117C130 122 121 125 114 128C124 131 130 138 127 146C122 155 105 152 94 159C102 164 114 169 128 173C135 175 133 184 125 183C107 181 91 177 79 169C71 163 71 157 75 151C80 144 80 136 74 129C67 122 57 123 47 121C28 118 11 108 3 87C2 84 5 83 7 85C18 97 29 101 40 99C52 97 57 89 67 82.5C79 75 94 77 107 73C118 70 125 65 130 56Z" fill="url(#roo)"/>
+</svg>

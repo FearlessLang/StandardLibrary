@@ -80,7 +80,7 @@ final class Image$1c$0Instance implements Image$1c$0{
     checkPixels(w, h);
     return new Image$1c$0Instance(Sk.scaled(image, w, h));
   }
-  private static void checkPixels(int w, int h){
+  static void checkPixels(int w, int h){
     long pixels= (long)w*h;
     if (pixels > Scopes.maxImagePixels){ throw Util.detErr("image "+w+" x "+h+" has "+pixels+" pixels; it must have <= "+Scopes.maxImagePixels); }
   }
@@ -93,13 +93,13 @@ final class Image$1c$0Instance implements Image$1c$0{
   private static HeightNat$lg$0 height(int n){
     return (HeightNat$lg$0)HeightNat$lg$0.instance.read$$hash$1(Nat$c$0Instance.instance(n));
   }
-  private static int widthVal(Object o){
+  static int widthVal(Object o){
     return side(Util.natToLong(((WidthNat$as$0)o).read$get$0()), "image width");
   }
-  private static int heightVal(Object o){
+  static int heightVal(Object o){
     return side(Util.natToLong(((HeightNat$lg$0)o).read$get$0()), "image height");
   }
-  private static int side(long n, String what){
+  static int side(long n, String what){
     if (n == 0){ throw Util.detErr(what+" 0 is too small; it must be >= 1"); }
     return Scopes.extent(n, what);
   }

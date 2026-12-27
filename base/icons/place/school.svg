@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa67a"/><stop offset="0.5" stop-color="#f26d4c"/><stop offset="1" stop-color="#d2432c"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ea6c4e"/><stop offset="1" stop-color="#c03a26"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7db6f3"/><stop offset="0.5" stop-color="#3f7ccd"/><stop offset="1" stop-color="#25539c"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f8fdc"/><stop offset="0.36" stop-color="#93c8fa"/><stop offset="0.62" stop-color="#3f7ccd"/><stop offset="1" stop-color="#234f96"/></linearGradient>
+<linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#ecdcb8"/></linearGradient>
+<linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf4"/><stop offset="0.6" stop-color="#f8edd2"/><stop offset="1" stop-color="#dcc798"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f93d8"/><stop offset="1" stop-color="#a5defb"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f93e6"/><stop offset="1" stop-color="#1d4fa3"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc928"/><stop offset="0.32" stop-color="#fff3ac"/><stop offset="0.62" stop-color="#ffc21f"/><stop offset="1" stop-color="#df8a06"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#f3efe6"/><stop offset="0.36" stop-color="#d9d3c6"/><stop offset="1" stop-color="#bdb6a7"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14224a"/><stop offset="1" stop-color="#3a589c"/></linearGradient>
+<linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ddb60"/><stop offset="1" stop-color="#3da63c"/></linearGradient>
+<linearGradient id="bush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be368"/><stop offset="1" stop-color="#2f9436"/></linearGradient>
+<linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef7452"/><stop offset="0.35" stop-color="#ff9a70"/><stop offset="1" stop-color="#c63c28"/></linearGradient>
+<linearGradient id="barge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e2c0"/></linearGradient>
+</defs>
+<path d="M1.4 43A22.6 3.6 0 1 0 46.6 43A22.6 3.6 0 1 0 1.4 43Z" fill="url(#lawn)" stroke="#1f7a26" stroke-width="0.7"/>
+<path d="M4.4 42.6V27H43.6V42.6Z" fill="url(#wing)" stroke="#6e1a10" stroke-width="1" stroke-linejoin="round"/>
+<path d="M4.9 28.6H43.1V30.6H4.9Z" fill="#6e1a10" fill-opacity="0.4"/>
+<path d="M17.8 26V16H30.2V26Z" fill="url(#tower)" stroke="#6e1a10" stroke-width="1" stroke-linejoin="round"/>
+<path d="M18.3 16.6H29.7V18.1H18.3Z" fill="#6e1a10" fill-opacity="0.4"/>
+<path d="M1.8 28.9L6 21.6H42L46.2 28.9Z" fill="url(#roof)" stroke="#15356e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M6.7 22.6H17.4M41.3 22.6H30.6" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M5.5 31.9H12.3V39.3H5.5ZM42.5 31.9H35.7V39.3H42.5Z" fill="url(#trim)" stroke="#7d2013" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M6.4 32.8H8.5V35.2H6.4ZM9.3 32.8H11.4V35.2H9.3ZM6.4 36H8.5V38.4H6.4ZM9.3 36H11.4V38.4H9.3ZM36.6 32.8H38.7V35.2H36.6ZM39.5 32.8H41.6V35.2H39.5ZM36.6 36H38.7V38.4H36.6ZM39.5 36H41.6V38.4H39.5Z" fill="url(#glass)"/>
+<path d="M17.8 8H30.2V16H17.8Z" fill="url(#post)" stroke="#6b5530" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M19.1 15.6V12.6A4.9 4.2 0 0 1 28.9 12.6V15.6Z" fill="url(#dark)"/>
+<path d="M18.2 8.3H29.8V9.3H18.2Z" fill="#6b5530" fill-opacity="0.35"/>
+<path d="M22.9 13.7A1.1 1.1 0 0 0 25.1 13.7Z" fill="#c27808" stroke="#8a4b00" stroke-width="0.5"/>
+<path d="M20.4 13.7C22 12.7 21.2 9.7 24 9.7C26.8 9.7 26 12.7 27.6 13.7Z" fill="url(#gold)" stroke="#8a4b00" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M16.4 15.2H31.6V16.9H16.4Z" fill="url(#trim)" stroke="#6b5530" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M15.2 8.4Q20.2 5.7 24 2.2Q27.8 5.7 32.8 8.4Z" fill="url(#cap)" stroke="#15356e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M22.6 4.6Q20.6 6.2 18.2 7.6" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M22.8 2.2A1.2 1.2 0 1 0 25.2 2.2A1.2 1.2 0 1 0 22.8 2.2Z" fill="url(#gold)" stroke="#8a4b00" stroke-width="0.6"/>
+<path d="M14 42.6V28L24 20.6L34 28V42.6Z" fill="url(#wall)" stroke="#6e1a10" stroke-width="1" stroke-linejoin="round"/>
+<path d="M14.5 32V30.2L24 23.2L33.5 30.2V32L24 25Z" fill="#6e1a10" fill-opacity="0.28"/>
+<path d="M24 18.9L37.2 28.6L35.5 30.9L24 22.4L12.5 30.9L10.8 28.6Z" fill="url(#barge)" stroke="#6e1a10" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M20.7 28.3A3.3 3.3 0 1 0 27.3 28.3A3.3 3.3 0 1 0 20.7 28.3Z" fill="url(#gold)" stroke="#8a4b00" stroke-width="0.7"/>
+<path d="M21.5 28.3A2.5 2.5 0 1 0 26.5 28.3A2.5 2.5 0 1 0 21.5 28.3Z" fill="#fffef8"/>
+<path d="M24 26.6V28.3L25.2 29.1" fill="none" stroke="#2b2b33" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.4 41.8V37A4.6 4.4 0 0 1 28.6 37V41.8Z" fill="url(#trim)" stroke="#6e1a10" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20.6 36.2A3.4 2.7 0 0 1 27.4 36.2Z" fill="url(#glass)"/>
+<path d="M20.6 41.8V36.9H27.4V41.8Z" fill="url(#door)"/>
+<path d="M24 36.9V41.8" stroke="#12305f" stroke-width="0.7"/>
+<path d="M23 38.9V40M25 38.9V40" stroke="#ffd23c" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M3 44.2C1.6 42.9 2.4 41.3 4 41.3C4.3 39.8 6.7 39.3 7.8 40.7C9.2 39.9 11 40.6 11.2 41.9C12.8 41.7 13.9 43 12.9 44.2Z" fill="url(#bush)" stroke="#1f7a26" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M45 44.2C46.4 42.9 45.6 41.3 44 41.3C43.7 39.8 41.3 39.3 40.2 40.7C38.8 39.9 37 40.6 36.8 41.9C35.2 41.7 34.1 43 35.1 44.2Z" fill="url(#bush)" stroke="#1f7a26" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M17.8 41.6H30.2V43.4H17.8Z" fill="url(#stone)" stroke="#6b655a" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M16 43.4H32V45.4H16Z" fill="url(#stone)" stroke="#6b655a" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

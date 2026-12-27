@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="steel" x1="0" y1="3" x2="0" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f8f9fa"/><stop offset="0.3" stop-color="#ced4da"/><stop offset="0.55" stop-color="#e9ecef"/><stop offset="1" stop-color="#6c757d"/></linearGradient>
+<linearGradient id="well" x1="0" y1="7" x2="0" y2="39" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#212529"/><stop offset="1" stop-color="#6c757d"/></linearGradient>
+<linearGradient id="side" x1="0" y1="30" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c22a1b"/><stop offset="1" stop-color="#6e0f0a"/></linearGradient>
+<radialGradient id="face" cx="19" cy="11" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc061"/><stop offset="0.3" stop-color="#ff7a2e"/><stop offset="0.72" stop-color="#e5361f"/><stop offset="1" stop-color="#a51b13"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="9" x2="0" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="8" x2="0" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffd8a8" stop-opacity="0.45"/></linearGradient>
+</defs>
+<path d="M4 42.5A20 3.6 0 1 0 44 42.5A20 3.6 0 1 0 4 42.5Z" fill="url(#sh)"/>
+<rect x="3.5" y="3.5" width="41" height="38.5" rx="7" fill="url(#steel)" stroke="#495057"/>
+<rect x="4.5" y="4.5" width="39" height="36.5" rx="6.2" fill="none" stroke="#fff" stroke-opacity="0.7"/>
+<rect x="7.5" y="7" width="33" height="32" rx="5" fill="url(#well)"/>
+<rect x="9" y="10" width="30" height="28" rx="4.3" fill="url(#side)" stroke="#5a0b07"/>
+<rect x="9" y="7.6" width="30" height="27.4" rx="4.3" fill="url(#face)" stroke="#7a1209"/>
+<path d="M11.5 12.4Q11.5 9.6 14.3 9.6H33.7Q36.5 9.6 36.5 12.4V18.4Q24 15.8 11.5 21.4Z" fill="url(#gl)"/>
+<rect x="10" y="8.6" width="28" height="25.4" rx="3.5" fill="none" stroke="url(#rim)" stroke-width="0.8"/>
+</svg>

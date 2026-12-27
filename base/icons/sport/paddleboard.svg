@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ae6f4"/>
+      <stop offset="1" stop-color="#1a8fc4"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb36b"/>
+      <stop offset="0.5" stop-color="#ff6a3d"/>
+      <stop offset="1" stop-color="#d9381e"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff07a"/>
+      <stop offset="1" stop-color="#f0a800"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a8cff"/>
+      <stop offset="1" stop-color="#1d3a9e"/>
+    </linearGradient>
+  </defs>
+  <path d="M3,34 C3,29 13,26 24,26 C35,26 45,29 45,34 C45,39 35,42 24,42 C13,42 3,39 3,34 Z" fill="url(#water)"/>
+  <path d="M7,36.5 C11,34.5 15,38.5 19,36.5 C23,34.5 27,38.5 31,36.5 C35,34.5 38,37.5 41,36" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+  <g transform="translate(24,26) rotate(-35)">
+    <path d="M-21,-3.5 C-21,-6 -19.5,-6.5 -16,-6.5 L4,-6.5 C15,-6.5 22.5,-4 22.5,0 C22.5,4 15,6.5 4,6.5 L-16,6.5 C-19.5,6.5 -21,6 -21,3.5 Z" fill="url(#board)" stroke="#9e2412" stroke-width="0.8"/>
+    <path d="M-19,-0.9 L15,-0.9 C17.5,-0.7 19.5,-0.4 20.5,0 C19.5,0.4 17.5,0.7 15,0.9 L-19,0.9 Z" fill="#ffffff" opacity="0.95"/>
+    <path d="M-13,-4.4 L-3,-4.4 C-2.2,-4.4 -1.8,-4 -1.8,-3.2 L-1.8,3.2 C-1.8,4 -2.2,4.4 -3,4.4 L-13,4.4 C-13.8,4.4 -14.2,4 -14.2,3.2 L-14.2,-3.2 C-14.2,-4 -13.8,-4.4 -13,-4.4 Z" fill="#3a4658" stroke="#232b36" stroke-width="0.5"/>
+    <path d="M-11,-3.4 L-11,3.4 M-8,-3.4 L-8,3.4 M-5,-3.4 L-5,3.4" fill="none" stroke="#5c6b80" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M-17,-5.4 L4,-5.4 C13,-5.4 19,-4 21,-1.8" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <g transform="translate(23,21) rotate(50)">
+    <rect x="-20" y="-1.1" width="29" height="2.2" rx="1.1" fill="url(#shaft)"/>
+    <rect x="-22.5" y="-4.2" width="3" height="8.4" rx="1.5" fill="url(#shaft)"/>
+    <path d="M7,-1.2 L11,-3.4 L21,-3.6 C22.4,-3.6 23,-2.8 23,-1.6 L23,1.6 C23,2.8 22.4,3.6 21,3.6 L11,3.4 L7,1.2 Z" fill="url(#blade)" stroke="#b07200" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M10.5,-0 L21.5,0" fill="none" stroke="#c98a00" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+    <path d="M12,-2.4 L21,-2.6" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

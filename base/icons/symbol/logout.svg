@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="5" x2="0" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="1" stop-color="#868e96"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="7.5" x2="0" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f2366"/><stop offset="0.55" stop-color="#5f4bc4"/><stop offset="1" stop-color="#f7b39a"/></linearGradient>
+<linearGradient id="door" x1="9.5" y1="0" x2="18" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1971c2"/><stop offset="1" stop-color="#74c0fc"/></linearGradient>
+<linearGradient id="arrow" x1="0" y1="14" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e6fcf5"/><stop offset="0.45" stop-color="#63e6be"/><stop offset="1" stop-color="#0ca678"/></linearGradient>
+</defs>
+<path d="M5 42.5A19 3.6 0 1 0 43 42.5A19 3.6 0 1 0 5 42.5Z" fill="url(#sh)"/>
+<path d="M7 42.5V7A2 2 0 0 1 9 5H27A2 2 0 0 1 29 7V42.5H26.5V7.5H9.5V42.5Z" fill="url(#frame)" stroke="#495057" stroke-linejoin="round"/>
+<rect x="9.5" y="7.5" width="17" height="35" fill="url(#sky)"/>
+<path d="M22.4 10.2L22.85 11.75L24.4 12.2L22.85 12.65L22.4 14.2L21.95 12.65L20.4 12.2L21.95 11.75Z" fill="#fff9db"/>
+<path d="M24.6 16.2A0.5 0.5 0 1 0 24.6 17.2A0.5 0.5 0 1 0 24.6 16.2Z" fill="#fff9db" fill-opacity="0.8"/>
+<path d="M9.5 7.5L17.5 4.8L18.8 5.3V44.7L17.5 45.2L9.5 42.5Z" fill="url(#door)" stroke="#1864ab" stroke-linejoin="round"/>
+<path d="M17.5 4.8L18.8 5.3V44.7L17.5 45.2Z" fill="#1c7ed6"/>
+<path d="M17.5 4.8V45.2" fill="none" stroke="#1864ab" stroke-width="0.8"/>
+<path d="M11 9L16.3 7.2" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.8"/>
+<path d="M15.4 23.2A1 1.2 0 1 0 15.4 25.6A1 1.2 0 1 0 15.4 23.2Z" fill="#fcc419" stroke="#a6730b" stroke-width="0.45"/>
+<path d="M15.1 23.9A0.35 0.4 0 1 0 15.1 24.7A0.35 0.4 0 1 0 15.1 23.9Z" fill="#fff9db"/>
+<path d="M21 20.5H33.5V14L43.5 24L33.5 34V27.5H21A1.5 1.5 0 0 1 19.5 26V22A1.5 1.5 0 0 1 21 20.5Z" fill="url(#arrow)" stroke="#087f5b" stroke-linejoin="round"/>
+<path d="M21 21.8H34.5M34.8 17.3L40 22.5" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.9"/>
+</svg>

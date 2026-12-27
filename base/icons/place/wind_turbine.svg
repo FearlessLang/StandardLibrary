@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9d3df"/>
+      <stop offset="0.35" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9aa8b9"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#eef2f7"/>
+      <stop offset="1" stop-color="#a9b6c6"/>
+    </linearGradient>
+    <linearGradient id="nacelle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e3e9f0"/>
+      <stop offset="1" stop-color="#93a2b5"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6b5a"/>
+      <stop offset="1" stop-color="#c62a1e"/>
+    </linearGradient>
+    <radialGradient id="hub" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#dfe6ee"/>
+      <stop offset="1" stop-color="#7f8fa4"/>
+    </radialGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9be15d"/>
+      <stop offset="1" stop-color="#3f9a1f"/>
+    </linearGradient>
+  </defs>
+  <path d="M10,44.5 C10,40.8 16,39.6 24,39.6 C32,39.6 38,40.8 38,44.5 Z" fill="url(#grass)" stroke="#2f7a16" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M15,42.2 C18,41.2 21,40.9 24,40.9" fill="none" stroke="#d4f7a8" stroke-width="0.7" stroke-linecap="round" opacity="0.8"/>
+  <path d="M23.3,20 L26.7,20 L28.1,42 L21.9,42 Z" fill="url(#tower)" stroke="#5a6778" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24.2,21 L23.3,41" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" opacity="0.9"/>
+  <path d="M21.9,42 L28.1,42 L28.4,43.5 L21.6,43.5 Z" fill="#8a97a8" stroke="#5a6778" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M22,17.4 L28.6,17.7 C30.2,17.8 30.8,18.7 30.8,19.6 C30.8,20.5 30.2,21.4 28.6,21.5 L22,21.7 Z" fill="url(#nacelle)" stroke="#5a6778" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M23,18.3 L28.6,18.5" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round"/>
+  <g transform="translate(21.5,19.5)" stroke="#5a6778" stroke-width="0.8" stroke-linejoin="round">
+    <path transform="rotate(-12)" d="M-1.6,-1.6 C-3.4,-6 -2.9,-11 -0.9,-16 Q0,-17 0.9,-16 C1.9,-11 1.9,-6 1.6,-1.6 Z" fill="url(#blade)"/>
+    <path transform="rotate(108)" d="M-1.6,-1.6 C-3.4,-6 -2.9,-11 -0.9,-16 Q0,-17 0.9,-16 C1.9,-11 1.9,-6 1.6,-1.6 Z" fill="url(#blade)"/>
+    <path transform="rotate(228)" d="M-1.6,-1.6 C-3.4,-6 -2.9,-11 -0.9,-16 Q0,-17 0.9,-16 C1.9,-11 1.9,-6 1.6,-1.6 Z" fill="url(#blade)"/>
+    <path transform="rotate(-12)" d="M-2.11,-12.26 C-1.81,-13.5 -1.4,-14.75 -0.9,-16 Q0,-17 0.9,-16 C1.15,-14.75 1.34,-13.5 1.47,-12.24 Z" fill="url(#tip)"/>
+    <path transform="rotate(108)" d="M-2.11,-12.26 C-1.81,-13.5 -1.4,-14.75 -0.9,-16 Q0,-17 0.9,-16 C1.15,-14.75 1.34,-13.5 1.47,-12.24 Z" fill="url(#tip)"/>
+    <path transform="rotate(228)" d="M-2.11,-12.26 C-1.81,-13.5 -1.4,-14.75 -0.9,-16 Q0,-17 0.9,-16 C1.15,-14.75 1.34,-13.5 1.47,-12.24 Z" fill="url(#tip)"/>
+    <path d="M-2.9,0 A2.9,2.9 0 1 1 2.9,0 A2.9,2.9 0 1 1 -2.9,0 Z" fill="url(#hub)"/>
+    <path d="M-1.5,-0.9 A0.9,0.6 0 1 1 0.3,-0.9 A0.9,0.6 0 1 1 -1.5,-0.9 Z" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>
