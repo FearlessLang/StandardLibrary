@@ -224,13 +224,14 @@ _CallsOfBy: { #(sys: mut System, f: read F[Nat]): List[Nat] -> Block#
   .do{Block#(f#, Void)}
   .return{r.consume}
   }
-TestRevCallsTests: Test {::
+TestKeyCallsTests: Test {::
   .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](7).flow.max(_LoggedBy).size}).assertEq({::}, Lists#[Nat](7))}
   .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](7).flow.min(_LoggedBy).size}).assertEq({::}, Lists#[Nat](7))}
   .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.max(_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
   .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.min(_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
   .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.sort(_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
   .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.sort(Rev#_LoggedBy).size}).assertEq({::}, Lists#[Nat](3,2,1))}
+  .checkWithSys{sys -> _CallsOfBy#(sys, {Lists#[Nat](3,2,1).flow.max(_LoggedBy.view(F[read Nat,read Nat]{::})).size}).assertEq({::}, Lists#[Nat](3,2,1))}
   }
 
 TestOrderByAndFlowsTests: Test {::
@@ -339,7 +340,7 @@ TestComparators: Test {::
   .test TestListOpsTests
   .test TestOrderBasicsTests
   .test TestOrderByAndFlowsTests
-  .test TestRevCallsTests
+  .test TestKeyCallsTests
   .test TestMapsAndSetsTests
   .test TestOrderingCollectionsTests
   }

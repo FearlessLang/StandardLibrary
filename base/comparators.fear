@@ -57,8 +57,7 @@ OrderBy[T,K]: {                       /// order values of T by a component/key K
   .then[K0](next: OrderBy[T,K0]): OrderBy[T] ->
     {t0,t1 -> this#t0 <=> (this#t1) && {next#t0 <=> (next#t1)}};
 
-  .view[A](f: F[read A,read T]): OrderBy[A] ->       /// contramap: order A by mapping into T
-    {a0,a1 -> this#(f#a0) <=> (this#(f#a1))};
+  .view[A](f: F[read A,read T]): OrderBy[A,K] -> {a -> this#(f#a)};       /// contramap: order A by mapping into T
   }
 
 OrderBy[T]: OrderBy[T,T] {           /// produces an ordering via .cmp
