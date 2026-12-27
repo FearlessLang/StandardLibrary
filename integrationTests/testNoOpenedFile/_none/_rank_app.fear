@@ -7,5 +7,5 @@ NoOpenedFileTests: UnitTests{::
 
 NoOpenedFile: Test{::
   .checkWithSys{s -> s.inputCursor#.isSome.assertFalse}
-  .checkWithSys{s -> s.inputCursor.next#.isSome.assertFalse}
+  .checkWithSys{s -> base.Block#.let c= {s.inputCursor} .do{c.next} .return{c#.isSome.assertFalse}}
   }

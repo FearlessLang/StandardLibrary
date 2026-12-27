@@ -267,6 +267,37 @@ FloatIEEEPowTests: Test {::
   .check{(-2.0) .ieeePow(0.5) .isNaN .assertTrue}
   }
 
+FloatPowTests: Test {::
+  .check{+2.0 ** +10.0 .assertEq +1024.0}
+  .check{+10.0 ** +15.0 .assertEq +1000000000000000.0}
+  .check{+1.5 ** +3.0 .assertEq +3.375}
+  .check{-1.5 ** +3.0 .assertEq -3.375}
+  .check{-1.5 ** +2.0 .assertEq +2.25}
+  .check{+2.0 ** -3.0 .assertEq +0.125}
+  .check{+6561.0 ** +0.375 .assertEq +27.0}
+  .check{+10.0 ** +22.0 .assertEq +10000000000000000000000.0}
+  .check{(0 =~~= 19).flow.all{k -> +10.0 ** (k.softFloat) == (10 ** k .softFloat)}.assertTrue}
+  .check{+2.0 ** +1023.0 * +2.0 .assertEq(Math.inf)}
+  .check{+2.0 ** +1024.0 .assertEq(Math.inf)}
+  .check{-2.0 ** +1025.0 .assertEq(Math.negInf)}
+  .check{+2.0 ** -1074.0 .assertEq(+0.0 .getSucc)}
+  .check{+0.0 .getSucc ** +0.5 .assertEq(+2.0 ** -537.0)}
+  .check{+2.0 ** -1076.0 .isPosZero .assertTrue}
+  .check{-2.0 ** -1077.0 .isNegZero .assertTrue}
+  .check{+1.0 ** (Math.inf) .isNaN .assertTrue}
+  .check{-2.0 ** +0.5 .isNaN .assertTrue}
+  .check{(Math.negZero) ** -3.0 .assertEq(Math.negInf)}
+  .check{(Math.negZero) ** -2251799813685248.5 .assertEq(Math.inf)}
+  .check{+0.999999760491388soft ** -2866814174.5492473soft .assertEq +1.5783949532217046E298soft}
+  .check{+2.9soft ** +3.0 .assertEq +24.389soft}
+  }
+_Cube: { #: Float -> +2.9soft ** +3.0 }
+FloatPowOneResultTests: Test {::
+  .check{Block#
+    .let first= {_Cube#}
+    .return{(0 =~~= 100_000).flow.all{_ -> _Cube#.ieeeEq(first)}.assertTrue}
+    }
+  }
 TestFloat: Test {::
   .test FloatArithTests
   .test FloatRoundTests
@@ -279,4 +310,6 @@ TestFloat: Test {::
   .test FloatSoftLiteralTests
   .test FloatSignNumTests
   .test FloatIEEEPowTests
+  .test FloatPowTests
+  .test FloatPowOneResultTests
   }
