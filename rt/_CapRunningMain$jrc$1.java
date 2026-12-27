@@ -14,7 +14,9 @@ public final class _CapRunningMain$jrc$1 implements CapRunningMain$jrc$1{
   private final Thread out;
   private final Thread err;
   private final StringBuilder tail= new StringBuilder();
-  private volatile boolean surelyTerminated;
+  private boolean settled= false;
+  private Object result;
+  private Error failure;
   _CapRunningMain$jrc$1(String name, String names, Optional<String> arg){
     this.name= name;
     var marker= _CapProcess$18g$0.marker();
@@ -35,38 +37,42 @@ public final class _CapRunningMain$jrc$1 implements CapRunningMain$jrc$1{
   private static final Cleaner dropped= Cleaner.create();
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$$hash$0(){ return p.isAlive() ? optEmpty() : optSome(outcome()); }
   @Override public Object mut$await$0(){
-    running("await");
     try{ p.waitFor(); }
     catch (InterruptedException e){ throw interrupted(); }
-    return ended();
+    return outcome();
   }
   @Override public Object mut$awaitUpTo$1(Object time){
-    running("awaitUpTo");
     boolean done;
     long t= natToLong(((Duration$ao$0)time).read$get$0());
     try{ done= p.waitFor(t < 0 ? Long.MAX_VALUE : t, TimeUnit.MICROSECONDS); }
     catch (InterruptedException e){ throw interrupted(); }
     if (!done){ return optEmpty(); }
-    return optSome(ended());
+    return optSome(outcome());
   }
   @Override public Object mut$terminate$0(){
-    running("terminate");
-    if (!p.isAlive()){ ended(); return Void$o$0.instance; }
+    if (!p.isAlive()){ return Void$o$0.instance; }
     p.toHandle().destroyForcibly();
     try{ p.waitFor(); }
     catch (InterruptedException e){ throw interrupted(); }
     joined();
     return Void$o$0.instance;
   }
-  private void running(String m){
-    if (surelyTerminated){ throw detErr("CapRunningMain."+m+" was called on a surely terminated CapRunningMain."); }
+  ///The result of the main, or the error that the main threw: the same at every call.
+  private Object outcome(){
+    if (!settled){
+      try{ result = ended(); }
+      catch (Error e){ failure = e; }
+      settled = true;
+    }
+    if (failure != null){ throw failure; }
+    return result;
   }
   private void joined(){
     try{ out.join(); err.join(); }
     catch (InterruptedException e){ throw interrupted(); }
     finally{
-      surelyTerminated = true;
       try{ p.getOutputStream().close(); }
       catch (IOException _){}
     }
