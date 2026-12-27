@@ -2,9 +2,7 @@
 ///The object capability to send Messages to the Fearless manager running this program.
 ///Each method sends the Message written in its documentation, in the notation of the design of the Fearless manager, as the program fearlessMessage does when started with that Message as its one argument.
 ///``name`` and ``data`` are ProjectNames: the Target of the Message is ``"Name(" name ")"``.
-///``path`` is the bytes that the Base16 of the Message encodes:
-///on Windows the UTF-16 code units of the path, little endian (`UStr.utf16Le`);
-///on the other systems the bytes of the path, most often its UTF-8 encoding (`UStr.utf8`).
+///``path`` is the path that the Base16 of the Message encodes: an absolute path of this system, other than the root of a drive.
 ///``main``, ``type`` and each attenuator are TypeNames; ``package`` is a PackageName.
 ///Arguments that do not make a Message are a deterministic error, and no Message is sent.
 ///A method returns when the answer of the Message ends; an `Info` result is the Info of that answer.
@@ -16,15 +14,15 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
   ///``"EditMetadata " Info``
   mut .editMetadata(metadata: Info): Void;
   ///``"EditMetadata " Base16``
-  mut .editMetadataFile(path: List[Byte]): Void;
+  mut .editMetadataFile(path: FsPath): Void;
   ///``"Names"``
   mut .names: Info;
   ///``"Register " Base16``
-  mut .register(path: List[Byte]): Void;
+  mut .register(path: FsPath): Void;
   ///``"Forget " Target``
   mut .forget(name: Str): Void;
   ///``"Forget " Base16``
-  mut .forgetPath(path: List[Byte]): Void;
+  mut .forgetPath(path: FsPath): Void;
   ///``"Kind " Target " idle"``
   mut .kindIdle(name: Str): Void;
   ///``"Kind " Target " code"``
@@ -42,11 +40,11 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
   ///``"Run " Target " " TypeName " NoFile"``
   mut .run(name: Str, main: Str): Void;
   ///``"Run " Target " " TypeName " " Base16``
-  mut .run(name: Str, main: Str, path: List[Byte]): Void;
+  mut .run(name: Str, main: Str, path: FsPath): Void;
   ///``"Terminate " Target``
   mut .terminate(name: Str): Void;
   ///``"Terminate " Base16``
-  mut .terminatePath(path: List[Byte]): Void;
+  mut .terminatePath(path: FsPath): Void;
   ///``"DeleteCache " Target``
   mut .deleteCache(name: Str): Void;
   ///``"Packages " Target``
@@ -54,7 +52,7 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
   ///``"PackageInfo " Target " " PackageName``
   mut .packageInfo(name: Str, package: Str): Info;
   ///``"Open " Base16``
-  mut .open(path: List[Byte]): Void;
+  mut .open(path: FsPath): Void;
   ///``"RefreshCache"``
   mut .refreshCache: Void;
   ///``"Quit"``
