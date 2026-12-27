@@ -72,7 +72,11 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   @Override public Object mut$close$0(){ return this; }
   @Override public Object mut$screenWidth$0(){ return Scopes.w(screen().width); }
   @Override public Object mut$screenHeight$0(){ return Scopes.h(screen().height); }
-  private static java.awt.Rectangle screen(){ return GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getBounds(); }
+  private static void needsScreen(){ if (GraphicsEnvironment.isHeadless()){ throw Util.nonDetErr("This system has no screen."); } }
+  private static java.awt.Rectangle screen(){
+    needsScreen();
+    return GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getBounds();
+  }
   @Override public Object mut$uName$1(Object u){
     var s= Scopes.ustr(u);
     var b= Scopes.newline(s);
@@ -115,7 +119,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   }
   @Override public Object mut$run$1(Object o){
     var f= (Consumer$ao$1) o;
-    if (GraphicsEnvironment.isHeadless()){ throw Util.nonDetErr("This system has no screen, so no window can open."); }
+    needsScreen();
     if (SwingUtilities.isEventDispatchThread()){
       throw new IllegalStateException("FluentGUI.run must not be called from the EDT");
     }
