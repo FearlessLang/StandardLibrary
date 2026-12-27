@@ -32,7 +32,6 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -48,8 +47,6 @@ final class DataFiles{
   static final Map<String,Path> locks= linked("fearlessDataLock.");
   private static final Map<Path,FileChannel> channels= new ConcurrentHashMap<>();
   private static final Object gate= new Object();
-  private static final ReentrantLock one= new ReentrantLock();
-  private static final InheritableThreadLocal<Boolean> insideLocked= new InheritableThreadLocal<>();
   static final String heldKey= "fearlessDataHeld";
   private static final String inherited= System.getProperty(heldKey);
   private static Map<Path,Boolean> current= inherited == null ? null : heldBy(inherited);
@@ -136,12 +133,11 @@ final class DataFiles{
   private static Path inner(Path lock){ return lock.resolveSibling(lock.getFileName().toString().replace(".lock", "_inner.lock")); }
   static Object locked(Object reads, Object edits, Supplier<Object> f){
     if (inherited != null){ throw detErr("sys.locked is called by a process started while the function of a sys.locked runs."); }
-    if (insideLocked.get() != null){ throw detErr("sys.locked is called inside the function of another sys.locked."); }
+    if (locked()){ throw detErr("sys.locked is called inside the function of another sys.locked."); }
     var want= new TreeMap<Path,Hold>();
     var types= new ArrayList<String>();
     List$o$1Instance.asJava(reads).forEach(d -> hold(want, types, root("data project", d), false));
     List$o$1Instance.asJava(edits).forEach(d -> hold(want, types, root("dataEdit project", d), true));
-    one.lock();
     var taken= new ArrayList<FileLock>();
     try{
       synchronized (gate){
@@ -149,15 +145,12 @@ final class DataFiles{
         current = want.values().stream().collect(Collectors.toMap(h -> h.root().lock(), Hold::edit));
         held = String.join(",", types);
       }
-      insideLocked.set(true);
       return f.get();
     }
     catch (IOException e){ throw nonDetErr("The locks of sys.locked cannot be taken: "+e.getClass().getSimpleName()); }
     finally{
-      insideLocked.remove();
       awaitGroup();
       synchronized (gate){ current = null; held = null; taken.forEach(DataFiles::release); }
-      one.unlock();
     }
   }
   private static void hold(TreeMap<Path,Hold> want, ArrayList<String> types, Root r, boolean edit){
