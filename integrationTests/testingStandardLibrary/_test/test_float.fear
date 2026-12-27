@@ -74,8 +74,8 @@ FloatPredTests: Test {::
 
 FloatIeeeTests: Test {::
   .check{+0.0.ieeeEq(Math.negZero) .assertEq True}
-  .check{+0.0.ieeeSameBits(Math.negZero) .assertEq False}
-  .check{+0.0.ieeeSameBits(-0.0) .assertEq True}
+  .check{Math.negZero .ieeeStr .assertEq "-0.0"}
+  .check{-0.0.ieeeStr .assertEq "0.0"}
   .check{Math.nan .ieeeEq(Math.nan) .assertEq False}
   .check{+5.0.ieeeRemainder+2.0 .assertEq +1.0}
   .check{+7.0.ieeeRemainder+2.0 .assertEq -1.0}
