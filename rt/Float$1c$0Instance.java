@@ -258,7 +258,6 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   @Override public Object imm$isNegInfinity$0(){ return bool(val == Double.NEGATIVE_INFINITY); }
   @Override public Object imm$isNegZero$0(){ return bool(isNegZero(val)); }
   @Override public Object imm$isPosZero$0(){ return bool(isPosZero(val)); }
-  @Override public Object imm$ieeeSameBits$1(Object p0){ return bool(bits(val) == bits(f(p0))); }
   @Override public Object imm$ieeeStr$0(){ return Str$c$0Instance.instance(Double.toString(val)); }
   @Override public Object imm$ieeeRemainder$1(Object p0){ return instance(Math.IEEEremainder(val, f(p0))); }
   /* IEEE standard - note we don't have signalling NaN (I believe all NaN's are quiet NaN's in Java)
