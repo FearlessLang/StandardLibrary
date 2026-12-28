@@ -350,11 +350,11 @@ final class LockTable{
   static boolean take(BooleanSupplier passed, long id, Locks wanted, boolean lambda){ return until(passed, id, wanted, t -> t.take(id, wanted, lambda)); }
   static boolean awaitEnd(BooleanSupplier passed, long id, long number, BooleanSupplier over){ return until(passed, id, new Child(number), t -> t.ended(number, over)); }
   static void release(long id){
-    try{ with(t -> { t.drop(id); return true; }); }
-    catch (Throwable t){
-      System.err.println("The locks of this program cannot be released: "+t);
-      Runtime.getRuntime().halt(121);
+    for (var i= 0; i < 2; i += 1){
+      try{ with(t -> { t.drop(id); return true; }); return; }
+      catch (Throwable _){ reserve = null; }
     }
+    Runtime.getRuntime().halt(121);
   }
   static void waitForEvent(long id){ with(t -> { t.waitFor(id, new Event(), false); return true; }); }
   static void event(long id, boolean came){
