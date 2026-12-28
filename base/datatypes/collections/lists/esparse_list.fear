@@ -173,10 +173,7 @@ ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
   mut .getSeqFlow: mut Flow[E] -> this.tryGetSeqFlow!;
   /// `this.tryGetSeqFlow` returns `.ok` of `this.getSeqFlow`, or the error info of `this.getSeqFlow` iff there are holes.
   /// Drains ``this`` only when returning `.ok`.
-  mut .tryGetSeqFlow: mut Action[mut Flow[E]] -> this.isFull .if{
-    .then -> Actions.ok(this.flatSeqFlow);
-    .else -> Actions.msg("ESparseList.getSeqFlow: " + (this.numHoles) + " of the " + (this.capacity) + " indices are holes; fill the holes first");
-    };
+  mut .tryGetSeqFlow: mut Action[mut Flow[E]] -> _IfFull#(this, "getSeqFlow", {this.flatSeqFlow});
   /// ``this.seqFlow`` returns ``.some`` of `ESparseList.flatSeqFlow` if there are no holes, ``.empty`` otherwise.
   /// Drains ``this`` only when returning ``.some``.
   mut .seqFlow: mut Opt[mut Flow[E]] -> this.tryGetSeqFlow.ok;
@@ -185,10 +182,7 @@ ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
   mut .getFlow(mode: FlowMode[E]): mut Flow[E] -> this.tryGetFlow(mode)!;
   /// ``this.tryGetFlow mode`` returns `.ok` of ``this.getFlow mode``, or the error info of ``this.getFlow mode`` iff there are holes.
   /// Drains ``this`` only when returning `.ok`.
-  mut .tryGetFlow(mode: FlowMode[E]): mut Action[mut Flow[E]] -> this.isFull .if{
-    .then -> Actions.ok(this.flatFlow(mode));
-    .else -> Actions.msg("ESparseList.getFlow: " + (this.numHoles) + " of the " + (this.capacity) + " indices are holes; fill the holes first");
-    };
+  mut .tryGetFlow(mode: FlowMode[E]): mut Action[mut Flow[E]] -> _IfFull#(this, "getFlow", {this.flatFlow(mode)});
   /// ``this.flow mode`` returns ``.some`` of ``this.flatFlow mode`` if there are no holes, ``.empty`` otherwise.
   /// Drains ``this`` only when returning ``.some``.
   mut .flow(mode: FlowMode[E]): mut Opt[mut Flow[E]] -> this.tryGetFlow(mode).ok;
@@ -203,12 +197,13 @@ ESparseList[E:*]: Sealed, _EditableList[E, ESparseList[E]] {
   mut .getEList: mut EList[E] -> this.tryGetEList!;
   /// `this.tryGetEList` returns `.ok` of `this.getEList`, or the error info of `this.getEList` iff there are holes.
   /// Drains ``this`` only when returning `.ok`.
-  mut .tryGetEList: mut Action[mut EList[E]] -> this.isFull .if{
-    .then -> Actions.ok(this.flatSeqFlow.eList);
-    .else -> Actions.msg("ESparseList.getEList: " + (this.numHoles) + " of the " + (this.capacity) + " indices are holes; fill the holes first");
-    };
+  mut .tryGetEList: mut Action[mut EList[E]] -> _IfFull#(this, "getEList", {this.flatSeqFlow.eList});
   /// ``this.eList`` returns ``.some`` of `ESparseList.getEList` if there are no holes, ``.empty`` otherwise.
   /// Drains ``this`` only when returning ``.some``.
   //> .check{ESparseLists.backedWithArray[Nat] 2 .set(0, 1).eList .isEmpty .assertTrue}
   mut .eList: mut Opt[mut EList[E]] -> this.tryGetEList.ok;
   }
+_IfFull: { #[E:*,R:*](l: mut ESparseList[E], m: Str, f: mut MF[R]): mut Action[R] -> l.isFull ?{
+  .then -> Actions.ok(f#);
+  .else -> Actions.msg("ESparseList."+m+": "+(l.numHoles)+" of the "+(l.capacity)+" indices are holes; fill the holes first")
+  } }

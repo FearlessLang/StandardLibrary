@@ -184,12 +184,8 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
   private void put(long i, Object e){ if (in(i)){ s.put(i, e); } }
   private static long next(SparseStore s, long i, int d){ return Long.compareUnsigned(i, s.cap()) < 0 ? s.next(i, d) : -1; }
   private static LongStream present(SparseStore s){ return LongStream.iterate(next(s, 0, 1), i -> i != -1, i -> next(s, i + 1, 1)); }
-  private long firstWhere(Object f){
-    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (test(f, i)){ return i; } }
-    return -1;
-  }
-  private long lastWhere(Object f){
-    for (long i= next(s, s.cap() - 1, -1); i != -1; i = next(s, i - 1, -1)){ if (test(f, i)){ return i; } }
+  private long where(Object f, int d){
+    for (long i= next(s, d > 0 ? 0 : s.cap() - 1, d); i != -1; i = next(s, i + d, d)){ if (test(f, i)){ return i; } }
     return -1;
   }
   private SparseStore drain(){
@@ -224,15 +220,9 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     s.put(j, e);
     return this;
   }
-  @Override public Object mut$all$1(Object p0){
-    for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (!test(p0, i)){ return bool(false); } }
-    return bool(true);
-  }
-  @Override public Object mut$any$1(Object p0){ return bool(firstWhere(p0) != -1); }
-  @Override public Object mut$none$1(Object p0){ return bool(firstWhere(p0) == -1); }
   private static Object optIndex(long i){ return i == -1 ? optEmpty() : optSome(nat(i)); }
-  @Override public Object mut$firstIndexWhere$1(Object p0){ return optIndex(firstWhere(p0)); }
-  @Override public Object mut$lastIndexWhere$1(Object p0){ return optIndex(lastWhere(p0)); }
+  @Override public Object mut$firstIndexWhere$1(Object p0){ return optIndex(where(p0, 1)); }
+  @Override public Object mut$lastIndexWhere$1(Object p0){ return optIndex(where(p0, -1)); }
   @Override public Object mut$indicesWhere$1(Object p0){
     var res= new ArrayList<Object>();
     for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (test(p0, i)){ res.add(nat(i)); } }
@@ -242,8 +232,8 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     for (long i= next(s, 0, 1); i != -1; i = next(s, i + 1, 1)){ if (test(p0, i)){ put(i, null); } }
     return this;
   }
-  @Override public Object mut$removeFirstWhere$1(Object p0){ put(firstWhere(p0), null); return this; }
-  @Override public Object mut$removeLastWhere$1(Object p0){ put(lastWhere(p0), null); return this; }
+  @Override public Object mut$removeFirstWhere$1(Object p0){ put(where(p0, 1), null); return this; }
+  @Override public Object mut$removeLastWhere$1(Object p0){ put(where(p0, -1), null); return this; }
   @Override public Object mut$removeAll$1(Object p0){
     var l= (EList$1k$1)p0;
     long n= Nat$c$0Instance.unwrap(l.read$size$0());

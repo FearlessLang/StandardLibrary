@@ -66,12 +66,8 @@ final class EList$1k$1Instance implements EList$1k$1{
   private boolean in(int i){ return i >= 0 && i < xs.size(); }
   private void set(int i, Object e){ if (in(i)){ xs.set(i, e); } }
   private void remove(int i){ if (in(i)){ xs.remove(i); } }
-  private int firstWhere(Object f){
-    for (int i= 0; in(i); i += 1){ if (test(f, xs.get(i))){ return i; } }
-    return -1;
-  }
-  private int lastWhere(Object f){
-    for (int i= xs.size() - 1; in(i); i -= 1){ if (test(f, xs.get(i))){ return i; } }
+  private int where(Object f, int d){
+    for (int i= d > 0 ? 0 : xs.size() - 1; in(i); i += d){ if (test(f, xs.get(i))){ return i; } }
     return -1;
   }
   private static Object optIndex(int i){ return i == -1 ? optEmpty() : optSome(Nat$c$0Instance.instance(i)); }
@@ -104,8 +100,8 @@ final class EList$1k$1Instance implements EList$1k$1{
     finally{ xs = g.close(); }
     return this;
   }
-  @Override public Object mut$removeFirstWhere$1(Object p0){ remove(firstWhere(p0)); return this; }
-  @Override public Object mut$removeLastWhere$1(Object p0){ remove(lastWhere(p0)); return this; }
+  @Override public Object mut$removeFirstWhere$1(Object p0){ remove(where(p0, 1)); return this; }
+  @Override public Object mut$removeLastWhere$1(Object p0){ remove(where(p0, -1)); return this; }
   @Override public Object mut$removeAll$1(Object p0){
     var is= ((EList$1k$1Instance) p0).xs.stream().map(i -> idx("removeAll", i)).sorted(Collections.reverseOrder()).toList();
     for (int k= 1; k < is.size(); k += 1){
@@ -130,14 +126,8 @@ final class EList$1k$1Instance implements EList$1k$1{
     return this;
   }
   @Override public Object mut$shallowClone$0(){ return new EList$1k$1Instance(new ArrayList<>(xs)); }
-  @Override public Object mut$all$1(Object p0){
-    for (int i= 0; in(i); i += 1){ if (!test(p0, xs.get(i))){ return bool(false); } }
-    return bool(true);
-  }
-  @Override public Object mut$any$1(Object p0){ return bool(firstWhere(p0) != -1); }
-  @Override public Object mut$none$1(Object p0){ return bool(firstWhere(p0) == -1); }
-  @Override public Object mut$firstIndexWhere$1(Object p0){ return optIndex(firstWhere(p0)); }
-  @Override public Object mut$lastIndexWhere$1(Object p0){ return optIndex(lastWhere(p0)); }
+  @Override public Object mut$firstIndexWhere$1(Object p0){ return optIndex(where(p0, 1)); }
+  @Override public Object mut$lastIndexWhere$1(Object p0){ return optIndex(where(p0, -1)); }
   @Override public Object mut$indicesWhere$1(Object p0){
     var res= new ArrayList<Object>();
     for (int i= 0; in(i); i += 1){ if (test(p0, xs.get(i))){ res.add(Nat$c$0Instance.instance(i)); } }
