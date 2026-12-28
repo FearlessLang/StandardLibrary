@@ -16,6 +16,31 @@ SvgMix:{ #(acc: Nat, b: Byte): Nat -> (acc * 257 + (b.nat)).getRem 1000003; }
 SvgSum:{ #(i: base.Image): Nat -> (+0 =~~ +48).flow.flatMap[Color]{y -> (+0 =~~ +48).flow.map{x -> i.color(X#x, Y#y)}.list}
   .fold({0}, {acc, c -> SvgMix#(SvgMix#(SvgMix#(SvgMix#(acc, c.red.get), c.green.get), c.blue.get), c.alpha.get)}); }
 GuiSvgTests: Test {::
+  .check{base.Svgs#(SvgText#"").width.assertEq(Width#96)}
+  .check{base.Svgs#(SvgText#"").height.assertEq(Height#48)}
+  .check{SvgTiny#.width.assertEq(Width#1)}
+  .check{SvgTiny#.height.assertEq(Height#3)}
+  .check{SvgPainted#(Width#96, Height#48, {g -> g.image(SvgBox#)}, {p -> p#(+15, +24) + (p#(+16, +24)) + (p#(+47, +24)) + (p#(+48, +24))}).assertEq "-kk-"}
+  .check{SvgPainted#(Width#960, Height#480, {g -> g.image(SvgBox#, Width#960, Height#480)}, {p -> p#(+159, +240) + (p#(+160, +240)) + (p#(+479, +240)) + (p#(+480, +240))}).assertEq "-kk-"}
+  .check{SvgPainted#(Width#96, Height#96, {g -> g.image(SvgBox#, Width#96, Height#96)}, {p -> p#(+24, +15) + (p#(+24, +16)) + (p#(+24, +79)) + (p#(+24, +80))}).assertEq "-kk-"}
+  .check{SvgPainted#(Width#96, Height#48, {g -> Block#(g.image(SvgBox#, Width#24, Height#12), g.position(X#(+48), Y#(+0)).image(SvgBox#, Width#48, Height#24))}, {p -> p#(+3, +6) + (p#(+4, +6)) + (p#(+55, +12)) + (p#(+56, +12))}).assertEq "-k-k"}
+  .check{SvgPainted#(Width#4096, Height#2048, {g -> g.image(SvgBox#, Width#4096, Height#2048)}, {p -> p#(+600, +1000) + (p#(+1000, +1000)) + (p#(+2200, +1000))}).assertEq "-k-"}
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.content.pane{:: .picture{p -> Error.msg(PictureSize#(p.image(SvgBox#)))}}}}).run{
+      .ok _ -> Error.msg "The picture always stops the Gui before its window is shown";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[108] Height[60]"}}.assertTrue{i};
+      }}
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.content.pane{:: .picture{p -> Error.msg(PictureSize#(p.image(SvgBox#).height(96)))}}}}).run{
+      .ok _ -> Error.msg "The picture always stops the Gui before its window is shown";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[180] Height[96]"}}.assertTrue{i};
+      }}
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(SvgBox#).content.pane{::}}}).run{
+      .ok _ -> Error.msg "An icon that is not square always stops the Gui";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "Frame.icon is given an SVG with a viewBox of 96 x 48: the icon of a window is square"}}.assertTrue{i};
+      }}
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(base.IconsAnimalKiwiSleeping.consumeSvg "svgIcon").content.pane{:: .label{l -> Error.msg "after the icon"}}}}).run{
+      .ok _ -> Error.msg "The label always stops the Gui before its window is shown";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "after the icon"}}.assertTrue{i};
+      }}
   .check{SvgRow#("<rect x='16' y='8' width='32' height='32'/>", +24).assertEq "--kkkk------"}
   .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='#f00'/>", +24).assertEq "--rrrr------"}
   .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='#ff0000'/>", +4).assertEq "------------"}
@@ -130,6 +155,13 @@ GuiSvgErrorTests: Test {::
   .checkDetErr({::.isMsg{:: == (`The SVG element "<svg>" at line 1, column 1 needs the attribute "viewBox".`)}}, {base.Svgs#("<svg xmlns='http://www.w3.org/2000/svg'/>".u)})
   .checkDetErr({::.isMsg{:: == (`The value "0 0 0 9" of the attribute "viewBox" of the SVG element "<svg>" at line 1, column 1 is not accepted.` | `The accepted values are: four numbers, where the last two are more than 0.`)}}, {base.Svgs#("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 0 9'/>".u)})
   .checkDetErr({::.isMsg{:: == (`The XML at line 1, column 1 is not accepted: an SVG image of Fearless has no DOCTYPE and no processing instruction.`)}}, {base.Svgs#("<!DOCTYPE svg><svg/>".u)})
+  }
+SvgBox:{ #: base.Svg -> base.Svgs#(SvgText#"<rect x='16' y='8' width='32' height='32'/>"); }
+SvgTiny:{ #: base.Svg -> base.Svgs#("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 0.2 2.6'/>".u); }
+SvgLetterAt:{ #(x: Int, y: Int): Str }
+SvgPainted:{ #(w: Width, h: Height, painter: base.Painter, f: F[SvgLetterAt, Str]): Str -> Block#
+  .let i= {base.Images#(w, h, Color.transparent).paint painter}
+  .return{f#{x, y -> SvgLetter#(i.color(X#x, Y#y))}}
   }
 SvgGradient:{ #(kind: Str, attributes: Str, opacity: Str): Str ->
   "<"+kind+" id='l' "+attributes+"><stop offset='0.5' stop-color='#f00' stop-opacity='"+opacity+"'/><stop offset='0.5' stop-color='#00f'/></"+kind+"><rect x='16' y='8' width='64' height='32' fill='url(#l)'/>"; }
