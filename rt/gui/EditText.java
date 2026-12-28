@@ -157,19 +157,22 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   @Override public Object mut$caret$1(Object p){ return onEdt(() -> caretPainter = (CaretPainter$4sg$0) p); }
 
   void program(int at, int end, String s, int c, int a){
-    var removed= buf.substring(at, end);
-    int caretBefore= caret;
-    int anchorBefore= anchor;
-    buf.replace(at, end, s);
-    caret = snap(Math.min(c, buf.length()));
-    anchor = snap(Math.min(a, buf.length()));
-    var step= new Step(at, removed, s, caretBefore, anchorBefore, caret, anchor);
+    var step= replace(at, end, s, c, a);
     moved();
     redo.clear();
     if (clearsUndo){ undo.clear(); }
     else{ undo.add(step); }
     committed = null;
+  }
+  Step replace(int a, int b, String s, int c, int an){
+    var removed= buf.substring(a, b);
+    int caretBefore= caret;
+    int anchorBefore= anchor;
+    buf.replace(a, b, s);
+    caret = snap(Math.min(c, buf.length()));
+    anchor = snap(Math.min(an, buf.length()));
     dirty = true;
+    return new Step(a, removed, s, caretBefore, anchorBefore, caret, anchor);
   }
 
   int lineHeight(){ return (int) Math.max(1, textSettings.lineHeight()); }
@@ -253,10 +256,9 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     }
     return lo;
   }
-  int lineOf(int off){ return find(VLine::start, off); }
   int lineAt(int y){ return find(VLine::y, y); }
   int caretLine(){
-    int i= lineOf(caret);
+    int i= find(VLine::start, caret);
     return up && i > 0 && lines.get(i - 1).end() == caret ? i - 1 : i;
   }
   int endOf(VLine v){ return v.wrapped() ? Sk.trimmed(buf, v.start(), v.end()) : v.end(); }
@@ -373,23 +375,17 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     return new Change(start, stop, res, start + res.offsetByCodePoints(0, keep));
   }
   boolean edit(Change ch){
-    var removed= buf.substring(ch.start(), ch.stop());
-    if (removed.equals(ch.text())){ moveTo(snap(ch.caret()), false); return false; }
-    int caretBefore= caret;
-    int anchorBefore= anchor;
-    apply(ch.start(), ch.stop(), ch.text(), ch.caret(), ch.caret());
-    undo.add(new Step(ch.start(), removed, ch.text(), caretBefore, anchorBefore, caret, anchor));
+    if (buf.substring(ch.start(), ch.stop()).equals(ch.text())){ moveTo(snap(ch.caret()), false); return false; }
+    undo.add(apply(ch.start(), ch.stop(), ch.text(), ch.caret(), ch.caret()));
     redo.clear();
     return true;
   }
-  void apply(int a, int b, String s, int c, int an){
+  Step apply(int a, int b, String s, int c, int an){
     if (committed == null){ committed = buf.toString(); }
-    buf.replace(a, b, s);
-    caret = snap(c);
-    anchor = snap(an);
-    dirty = true;
+    var res= replace(a, b, s, c, an);
     layout();
     moveTo(caret, true);
+    return res;
   }
   boolean undo(){
     if (!editable || undo.isEmpty()){ return false; }
@@ -405,13 +401,9 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     undo.add(st);
     return true;
   }
-  Req backspace(){
+  Req erase(int to){
     if (caret != anchor){ return new Req(selA(), selB(), ""); }
-    return caret == 0 ? null : new Req(prev(caret), caret, "");
-  }
-  Req delete(){
-    if (caret != anchor){ return new Req(selA(), selB(), ""); }
-    return caret == buf.length() ? null : new Req(caret, next(caret), "");
+    return caret == to ? null : new Req(Math.min(caret, to), Math.max(caret, to), "");
   }
   void copy(){
     if (caret == anchor){ return; }
@@ -450,7 +442,6 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   private void move(Runnable onEdt){ submit(() -> { onEdt.run(); return null; }); }
   void input(String s){ change(() -> new Req(selA(), selB(), s)); }
   void press(Point p, boolean extend){ move(() -> pointTo(p.x, p.y, extend)); }
-  void drag(Point p){ move(() -> pointTo(p.x, p.y, true)); }
   void step(int dx, int dy){ move(dy != 0 ? () -> vertical(dy, true) : () -> horizontal(dx > 0, true)); }
   void commit(){
     submit(() -> {
@@ -473,8 +464,8 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
       case VK_PAGE_DOWN -> { return acrossLines(() -> vertical(page(), shift)); }
       case VK_HOME -> move(() -> home(ctrl, shift));
       case VK_END -> move(() -> end(ctrl, shift));
-      case VK_BACK_SPACE -> change(this::backspace);
-      case VK_DELETE -> change(this::delete);
+      case VK_BACK_SPACE -> change(() -> erase(prev(caret)));
+      case VK_DELETE -> change(() -> erase(next(caret)));
       case VK_TAB -> frame.tab(shift);
       case VK_ENTER -> enter(shift, ctrl);
       case VK_A -> { return command(e, () -> move(this::selectAll)); }

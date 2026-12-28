@@ -244,7 +244,7 @@ final class SkMouse{
     edgeOf = a;
     edgeX = a.barBottom() ? past(p.x, a.scrollX, a.viewW()) : 0;
     edgeY = a.barRight() ? past(p.y, a.scrollY, a.viewH()) : 0;
-    if (edgeX == 0 && edgeY == 0){ edge.stop(); a.drag(p); return; }
+    if (edgeX == 0 && edgeY == 0){ edge.stop(); a.press(p, true); return; }
     if (!edge.isRunning()){ edge.start(); }
   }
   private void edgeStep(){
