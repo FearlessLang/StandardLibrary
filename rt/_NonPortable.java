@@ -12,10 +12,14 @@ import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -23,6 +27,7 @@ import java.util.stream.Stream;
 final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
   private interface Op<T>{ Object apply(T path) throws IOException; }
   private static final Infos$1c$0 infos= Infos$1c$0.instance;
+  private static final DateTimeFormatter utc= DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSSSSSSSS'Z'", Locale.ROOT).withZone(ZoneOffset.UTC);
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
   @Override public Object mut$windows$0(){ return on("Windows", "windows"); }
@@ -44,12 +49,16 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     });
   }
   @Override public Object mut$info$1(Object path){
-    return act(path, "file", "read", p -> info(WindowsInfo.of(p)), _ -> { throw nonDetErr("The .info of an FsPath is not available yet on this system."); });
+    return act(path, "file", "read", p -> info(WindowsInfo.of(p)), p -> {
+      if (!runsOn("Mac")){ throw nonDetErr("The .info of an FsPath is not available yet on this system."); }
+      return info(MacOsInfo.of(p));
+    });
   }
   private Object on(String os, String method){
-    if (System.getProperty("os.name").startsWith(os)){ return this; }
+    if (runsOn(os)){ return this; }
     throw nonDetErr("CapNonPortable."+method+": this program runs on another system.");
   }
+  private static boolean runsOn(String os){ return System.getProperty("os.name").startsWith(os); }
   private static Object act(Object path, String kind, String done, Op<String> onWindows, Op<Path> elsewhere){
     try{
       if (isWindows()){ return onWindows.apply(windowsText(path).filter(WindowsFile::isPath).orElseThrow(() -> notOfThisSystem(path))); }
@@ -65,6 +74,8 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   private static Object fsPath(byte[] bs){ return FsPaths$5s$0.instance.imm$fromBytes$1(bytes(bs)); }
   static String str(String windowsPath){ return toS(fsPath(textUnits(windowsPath))); }
+  static String str(Path path){ return toS(fsPath(units(path))); }
+  static String time(long seconds, long nanos){ return utc.format(Instant.ofEpochSecond(seconds, nanos)); }
   private static Object paths(Stream<byte[]> all){ return List$o$1Instance.wrap(all.map(_NonPortable::fsPath).sorted(Comparator.comparing(Util::toS)).toList()); }
   private static Object info(Map<String,Object> keys){
     return sum(keys.entrySet().stream().map(e -> infos.imm$map$2(Str$c$0Instance.instance(e.getKey()), value(e.getValue()))));
@@ -79,8 +90,8 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     res.asCharBuffer().put(path);
     return res.array();
   }
-  private static byte[] units(Path path){
-    return URLDecoder.decode(path.toUri().getRawPath().replaceFirst("/$", "").replace("+", "%2B"), ISO_8859_1).getBytes(ISO_8859_1);
+  static byte[] units(Path path){
+    return URLDecoder.decode(path.toUri().getRawPath().replaceFirst("(?<=.)/$", "").replace("+", "%2B"), ISO_8859_1).getBytes(ISO_8859_1);
   }
   private static byte[] raw(Object path){ return Byte$o$0Instance.unwrapAll(((FsPath$2w$0)path).imm$bytes$0()); }
   private static Optional<String> windowsText(Object path){
@@ -91,6 +102,6 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     try{ if (isWindows()){ return windowsText(path).map(Path::of); } }
     catch (InvalidPathException _){ return Optional.empty(); }
     var bs= raw(path);
-    return bs[0] != '/' ? Optional.empty() : Optional.of(Path.of(URI.create("file:///"+HexFormat.of().withPrefix("%").formatHex(bs, 1, bs.length))));
+    return bs[0] != '/' ? Optional.empty() : Optional.of(Path.of(URI.create("file:///"+HexFormat.of().withPrefix("%").formatHex(bs, 1, bs.length).replaceFirst("(%2f)+$", ""))));
   }
 }

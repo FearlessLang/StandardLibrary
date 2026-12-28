@@ -66,8 +66,15 @@ _SvgRead:{ #(path: Str, text: UStr): Svg -> _Magic!; }
 ///There is no text and no style sheet; ``viewBox`` is needed, and the ``width`` and ``height`` of the element ``svg`` are ignored.
 Svgs:{ #(text: UStr): Svg -> _SvgRead#("", text); }
 //@Group "graphics"
-///A picture with no pixels: it is drawn again, sharp, at each size asked.
-Svg: Sealed {
+///What `Graphics.image`, `Picture.image` and `Frame.icon` show: an `Image` or an `Svg`.
+Drawable: Sealed {
+  read .width: WidthNat;
+  read .height: HeightNat;
+  }
+//@Group "graphics"
+///A picture with no pixels: it is drawn again, sharp, at each size asked, and at the size it has on the screen.
+///``.width`` and ``.height`` are those of the ``viewBox``, each rounded, and at least 1.
+Svg: Sealed, Drawable {
   ///The picture in the middle of a transparent image of ``width`` x ``height`` pixels, as large as it fits with its proportions.
   ///The sizes accepted are those of `Images`.
   .image(width: WidthNat, height: HeightNat): Image;
@@ -75,9 +82,7 @@ Svg: Sealed {
   .imageToWidth(width: Nat): Image;
   }
 //@Group "graphics"
-Image: Sealed {
-  read .width: WidthNat;
-  read .height: HeightNat;
+Image: Sealed, Drawable {
   .scale(width: WidthNat, height: HeightNat): Image;
   .scaleToWidth'(width: WidthNat): Image;
   .scaleToHeight'(height: HeightNat): Image;

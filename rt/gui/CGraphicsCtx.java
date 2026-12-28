@@ -95,12 +95,7 @@ class CGraphicsCtx implements Graphics$ao$0{
     return Rect.makeXYWH(x, y, Scopes.extent((WidthNat$as$0) w, what + " width"), Scopes.extent((HeightNat$lg$0) h, what + " height"));
   }
   @Override public Object mut$image$3(Object image, Object w, Object h){
-    var img= ((Image$1c$0Instance) image).image;
-    var to= reach(shapeRect(w, h, "image"));
-    var k= new Sk.Kept();
-    Sk.image(cv, img, k, to, to);
-    if (k.image != img){ k.image.close(); }
-    k.paint.close();
+    ((Drawn) image).draw(cv, reach(shapeRect(w, h, "image")));
     return this;
   }
   @Override public Object mut$textHeight$p1$1(Object h){
