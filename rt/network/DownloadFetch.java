@@ -61,10 +61,7 @@ final class DownloadFetch{
     if (bad.isPresent()){ throw downloadFailed(text, String.format(Locale.ROOT, "the Location of the redirect holds the byte %02X, which is not a character of Str; the characters of Str are .u`000A` and .u`0020` to .u`007E`", bad.getAsInt())); }
     var ls= Str$c$0Instance.instance(location);
     try{ return follower.mut$$hash$2(url, ls); }
-    catch (Deterministic d){
-      d.i= (Info$o$0) d.i.imm$$plus$1(Infos$1c$0.instance.imm$map$4(Str$c$0Instance.instance("from"), Str$c$0Instance.instance(text), Str$c$0Instance.instance("location"), ls));
-      throw d;
-    }
+    catch (Deterministic d){ throw d.plus(Infos$1c$0.instance.imm$map$4(Str$c$0Instance.instance("from"), Str$c$0Instance.instance(text), Str$c$0Instance.instance("location"), ls)); }
   }
 
   static HttpResponse<InputStream> send(String url){
