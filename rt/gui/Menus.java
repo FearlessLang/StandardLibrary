@@ -177,7 +177,7 @@ final class SkMenus{
     if (!it.enabled){ return; }
     if (it.submenu == null){
       close(0);
-      if (it.action != null){ frame.guiRun.queue.submit(it.action); }
+      if (it.action != null){ frame.guiRun.queue.submit(it.action::mut$$hash$0); }
       return;
     }
     boolean was= open.size() > k + 1 && open.get(k + 1).from() == i;

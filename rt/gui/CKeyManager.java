@@ -15,25 +15,22 @@ final class CKeyManager implements Keys$o$0{
 
   CKeyManager(_Frame frame){ this.frame= frame; }
 
-  MF$7$1 task(int eventKey, List<CKeyAction> keyActions){
+  Runnable task(int eventKey, List<CKeyAction> keyActions){
     var elapsed= frame.elapsed;
     var panelWidth= w(frame.top.component.getWidth());
     var panelHeight= h(frame.top.component.getHeight());
 
-    return new MF$7$1(){
-      @Override public Object mut$$hash$0(){
-        var actions= new ArrayList<Consumer$ao$1>();
-        KeyStroke$m8$0 key= null;
-        for (var ka : keyActions){
-          var k= ka.match.stream().filter(m -> _KeyNames$b4$0.codes.get(((Str$c$0Instance)m.read$get$0()).val()) == eventKey).findFirst().orElse(null);
-          if (k == null){ continue; }
-          if (key == null){ key = k; }
-          actions.addAll(ka.actions);
-        }
-        var ctx= new CKeyCtx(elapsed, frame, panelWidth, panelHeight, key);
-        for (var a : actions){ a.mut$accept$1(ctx); }
-        return Void$o$0.instance;
+    return () -> {
+      var actions= new ArrayList<Consumer$ao$1>();
+      KeyStroke$m8$0 key= null;
+      for (var ka : keyActions){
+        var k= ka.match.stream().filter(m -> _KeyNames$b4$0.codes.get(((Str$c$0Instance)m.read$get$0()).val()) == eventKey).findFirst().orElse(null);
+        if (k == null){ continue; }
+        if (key == null){ key = k; }
+        actions.addAll(ka.actions);
       }
+      var ctx= new CKeyCtx(elapsed, panelWidth, panelHeight, key);
+      for (var a : actions){ a.mut$accept$1(ctx); }
     };
   }
 
@@ -69,7 +66,6 @@ final class CKeyAction implements KeyAction$m8$0{
 
 record CKeyCtx(
   Instant$5c$0 elapsed,
-  _Frame frame,
   WidthNat$as$0 panelWidth,
   HeightNat$lg$0 panelHeight,
   KeyStroke$m8$0 keyStroke

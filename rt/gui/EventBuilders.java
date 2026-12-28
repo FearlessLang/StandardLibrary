@@ -307,7 +307,7 @@ final class SkMouse extends MouseAdapter{
       if (!inside(t, p)){ continue; }
       if (t instanceof _Button b){
         if (b.action == null){ continue; }// nothing reaches the programmer: bubble
-        frame.guiRun.queue.submit(whileShown(b, b.action));
+        frame.guiRun.queue.submit(whileShown(b, b.action::mut$$hash$0));
         return;
       }
       if (t instanceof _Sections s && s.click(local(s, p))){ return; }
@@ -323,11 +323,10 @@ final class SkMouse extends MouseAdapter{
     for (var t : chainOf(from)){
       if (t.contextMenu == null || !inside(t, p)){ continue; }
       var s= t.contextMenu;
-      frame.guiRun.queue.submit(whileShown(t, new MF$7$1(){ @Override public Object mut$$hash$0(){
+      frame.guiRun.queue.submit(whileShown(t, () -> {
         var m= CMenu.build(s);
         frame.changeOnEdt(() -> frame.menus.show(m, new Rectangle(p.x, p.y, 0, 0)));
-        return Void$o$0.instance;
-      }}));
+      }));
       return;
     }
   }
@@ -335,7 +334,7 @@ final class SkMouse extends MouseAdapter{
   private void updateHover(Point p){ hoverTo(chainOf(deepestAt(p))); }
 
   private void hoverTo(List<AWidget> now){
-    var tasks= new ArrayList<MF$7$1>();
+    var tasks= new ArrayList<Runnable>();
     for (var t : hover){// exits, deepest first
       if (now.contains(t)){ continue; }
       handlers(t, Exited, at, tasks);
@@ -355,13 +354,13 @@ final class SkMouse extends MouseAdapter{
   }
 
   private boolean fire(AWidget t, MouseKind kind, Point p){
-    var tasks= new ArrayList<MF$7$1>();
+    var tasks= new ArrayList<Runnable>();
     handlers(t, kind, p, tasks);
     frame.guiRun.queue.submitAll(tasks);
     return !tasks.isEmpty();
   }
 
-  private void handlers(AWidget t, MouseKind kind, Point p, ArrayList<MF$7$1> tasks){
+  private void handlers(AWidget t, MouseKind kind, Point p, ArrayList<Runnable> tasks){
     var h= t.handlers.get(kind);
     if (h == null){ return; }
     var q= SwingUtilities.convertPoint(top(), p, t.component);
@@ -370,22 +369,10 @@ final class SkMouse extends MouseAdapter{
     var elapsed= frame.elapsed;
     var w= Scopes.w(t.component.getWidth());
     var ht= Scopes.h(t.component.getHeight());
-    tasks.add(whileShown(t, new MF$7$1(){
-      @Override public Object mut$$hash$0(){
-        h.mut$$hash$5(x, y, elapsed, w, ht);
-        return Void$o$0.instance;
-      }
-    }));
+    tasks.add(whileShown(t, () -> h.mut$$hash$5(x, y, elapsed, w, ht)));
   }
 
-  static MF$7$1 whileShown(AWidget t, MF$7$1 r){
-    return new MF$7$1(){
-      @Override public Object mut$$hash$0(){
-        if (!t.frame.onEdtAndWait(t::canChange)){ return Void$o$0.instance; }
-        return r.mut$$hash$0();
-      }
-    };
-  }
+  static Runnable whileShown(AWidget t, Runnable r){ return () -> { if (t.frame.onEdtAndWait(t::canChange)){ r.run(); } }; }
 
   private SkComponent top(){ return frame.top.component; }
 

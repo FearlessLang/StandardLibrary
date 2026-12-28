@@ -848,7 +848,7 @@ final class _Frame implements Frame$1c$0{
   private long startNanos= System.nanoTime();// re-based in start(): game time zero = warmup end
   private int fps= 30;
   private long modelPeriodNs;
-  private ArrayList<MF$7$1> modelTickActions= new ArrayList<>();// live, EDT confined
+  private ArrayList<Runnable> modelTickActions= new ArrayList<>();// live, EDT confined
   float opacity= 1f;
   java.awt.image.BufferedImage icon= _FluentGUI.defaultAwtIcon();
   private String title= "";
@@ -1090,19 +1090,18 @@ final class _Frame implements Frame$1c$0{
 
   String windowTitle(){ return title.isEmpty() ? gui.name : gui.name + "    " + title; }
   void closeRequest(){
-    guiRun.queue.submit(new MF$7$1(){ @Override public Object mut$$hash$0(){
-      if (onClose == null){ return mut$close$0(); }
-      return onClose.mut$$hash$0();
-    }});
+    guiRun.queue.submit(() -> {
+      if (onClose == null){ mut$close$0(); return; }
+      onClose.mut$$hash$0();
+    });
   }
   void resizeRequest(double aspect){
     var r= new CResizeRequest(elapsed, Float$1c$0Instance.instance(aspect), w(canvasW), h(canvasH));
     if (pendingRequest.getAndSet(r) != null){ return; }
-    guiRun.queue.submit(new MF$7$1(){ @Override public Object mut$$hash$0(){
+    guiRun.queue.submit(() -> {
       var q= pendingRequest.getAndSet(null);
       if (onResize != null){ onResize.mut$accept$1(q); }
-      return Void$o$0.instance;
-    }});
+    });
   }
   @Override public Object mut$virtualPixelSpace$2(Object w, Object h){
     int ww= extent((WidthNat$as$0) w, "virtual pixel space width");
@@ -1190,7 +1189,7 @@ final class _Frame implements Frame$1c$0{
   @Override public Object mut$modelFps$2(Object f, Object scope){
     requireOpen();
     long nn= fpsOf(f, "modelFps");
-    var actions= new ArrayList<MF$7$1>();
+    var actions= new ArrayList<Runnable>();
     var b= new ModelFps$as$0(){
       boolean installed;
       @Override public Object mut$action$1(Object r){
@@ -1200,7 +1199,7 @@ final class _Frame implements Frame$1c$0{
             throw Util.detErr("This ModelFps was replaced by a later .modelFps, so an action set now would never run");
           }
           actions.clear();
-          actions.add((MF$7$1) r);
+          actions.add(((MF$7$1) r)::mut$$hash$0);
         });
         return this;
       }

@@ -142,10 +142,7 @@ final class _Sections extends AContainer implements Sections$ao$0{
     return true;
   }
   void handle(SectionHandler$j0g$0 h, Section s){
-    var self= this;
-    frame.guiRun.queue.submit(SkMouse.whileShown(s.title, new MF$7$1(){ @Override public Object mut$$hash$0(){
-      return h.mut$$hash$2(self, frame.onEdtAndWait(() -> n(sections.indexOf(s))));
-    }}));
+    frame.guiRun.queue.submit(SkMouse.whileShown(s.title, () -> h.mut$$hash$2(this, frame.onEdtAndWait(() -> n(sections.indexOf(s))))));
   }
   void expand(Section s){
     if (s == expanded){ return; }

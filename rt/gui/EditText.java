@@ -431,20 +431,15 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   Fire fired(boolean changed){ return changed && onEdit != null ? new Fire(onEdit, event()) : null; }
 
   private void submit(Supplier<Fire> onEdt){
-    frame.guiRun.queue.submit(new MF$7$1(){ @Override public Object mut$$hash$0(){
-      if (!frame.onEdtAndWait(() -> canChange())){ return Void$o$0.instance; }
-      fire(frame.changeOnEdt(() -> { layout(); return shown(onEdt.get()); }));
-      return Void$o$0.instance;
-    }});
+    frame.guiRun.queue.submit(SkMouse.whileShown(this, () -> fire(frame.changeOnEdt(() -> { layout(); return shown(onEdt.get()); }))));
   }
   private void change(Supplier<Req> onEdt){
-    frame.guiRun.queue.submit(new MF$7$1(){ @Override public Object mut$$hash$0(){
+    frame.guiRun.queue.submit(() -> {
       var q= frame.onEdtAndWait(() -> canChange() && editable ? onEdt.get() : null);
-      if (q == null){ return Void$o$0.instance; }
+      if (q == null){ return; }
       var ch= clean(q.a(), q.b(), q.s());
       fire(frame.changeOnEdt(() -> { layout(); return shown(fired(edit(ch))); }));
-      return Void$o$0.instance;
-    }});
+    });
   }
   private Fire shown(Fire f){
     if (frame.focus == this){ frame.scrollToShow(this, caretRect()); }

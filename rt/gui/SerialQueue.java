@@ -6,7 +6,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
-record SerialQueue(BlockingQueue<MF$7$1> q, AtomicBoolean midTask){
+record SerialQueue(BlockingQueue<Runnable> q, AtomicBoolean midTask){
   public SerialQueue(Consumer<Throwable> onError){
     this(new LinkedBlockingQueue<>(), new AtomicBoolean());
     var t= new Thread(() -> runLoop(q, midTask), "GuiToMain");
@@ -16,28 +16,25 @@ record SerialQueue(BlockingQueue<MF$7$1> q, AtomicBoolean midTask){
       });
     t.start();
   }
-  public void submit(MF$7$1 r){ synchronized (q){q.add(r);} } //synchronized needed to cooperate with the closeThen lock; q.add is synchronizing on another lock internally
-  public void submitAll(List<MF$7$1> rs){
+  public void submit(Runnable r){ synchronized (q){q.add(r);} } //synchronized needed to cooperate with the closeThen lock; q.add is synchronizing on another lock internally
+  public void submitAll(List<Runnable> rs){
     if (rs.isEmpty()){ return; }
     var all= List.copyOf(rs);
-    submit(new MF$7$1(){ @Override public Object mut$$hash$0(){
-      for (var r : all){ r.mut$$hash$0(); }
-      return Void$o$0.instance;
-    }});
+    submit(() -> all.forEach(Runnable::run));
   }
 
   public void closeThen(Runnable then){//synchronized needed to make sure poison is on top
     synchronized (q){
       q.clear();
-      q.add(new MF$7$1(){ @Override public Object mut$$hash$0(){
+      q.add(() -> {
         then.run();
         throw new Poison();
-      }});//Correctly still accepting tasks, they will be ignored. Explicitly modelling 'ended' status not needed
+      });//Correctly still accepting tasks, they will be ignored. Explicitly modelling 'ended' status not needed
     }
   }
-  private static void runLoop(BlockingQueue<MF$7$1> q, AtomicBoolean midTask){
+  private static void runLoop(BlockingQueue<Runnable> q, AtomicBoolean midTask){
     while (true){
-      try{ q.take().mut$$hash$0();  } 
+      try{ q.take().run();  } 
       catch (InterruptedException e){ Thread.currentThread().interrupt(); throw new Error(e); }
       finally{ midTask.set(false); }
     }
