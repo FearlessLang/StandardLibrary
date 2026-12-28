@@ -49,7 +49,6 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
   static int cmp(Num$c$0Instance a, Num$c$0Instance b){
     return a.numerator.multiply(b.denominator).compareTo(b.numerator.multiply(a.denominator));
   }
-  private static boolean lt(Num$c$0Instance a, Num$c$0Instance b){ return cmp(a, b) < 0; }
   private static boolean le(Num$c$0Instance a, Num$c$0Instance b){ return cmp(a, b) <= 0; }
   private static BigInteger trunc0Z(BigInteger n, BigInteger d){ return n.divide(d); }
   private static BigInteger floorZ(BigInteger n, BigInteger d){
