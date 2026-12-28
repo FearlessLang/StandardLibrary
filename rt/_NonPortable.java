@@ -15,11 +15,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HexFormat;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
   private interface Op<T>{ Object apply(T path) throws IOException; }
+  private static final Infos$1c$0 infos= Infos$1c$0.instance;
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
   @Override public Object mut$windows$0(){ return on("Windows", "windows"); }
@@ -40,6 +43,9 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
       try (var ps= Files.list(p)){ return paths(ps.map(_NonPortable::units)); }
     });
   }
+  @Override public Object mut$info$1(Object path){
+    return act(path, "file", "read", p -> info(WindowsInfo.of(p)), _ -> { throw nonDetErr("The .info of an FsPath is not available yet on this system."); });
+  }
   private Object on(String os, String method){
     if (System.getProperty("os.name").startsWith(os)){ return this; }
     throw nonDetErr("CapNonPortable."+method+": this program runs on another system.");
@@ -57,9 +63,17 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
     return List$o$1Instance.wrap(res);
   }
-  private static Object paths(Stream<byte[]> all){
-    return List$o$1Instance.wrap(all.map(p -> FsPaths$5s$0.instance.imm$fromBytes$1(bytes(p))).sorted(Comparator.comparing(Util::toS)).toList());
+  private static Object fsPath(byte[] bs){ return FsPaths$5s$0.instance.imm$fromBytes$1(bytes(bs)); }
+  static String str(String windowsPath){ return toS(fsPath(textUnits(windowsPath))); }
+  private static Object paths(Stream<byte[]> all){ return List$o$1Instance.wrap(all.map(_NonPortable::fsPath).sorted(Comparator.comparing(Util::toS)).toList()); }
+  private static Object info(Map<String,Object> keys){
+    return sum(keys.entrySet().stream().map(e -> infos.imm$map$2(Str$c$0Instance.instance(e.getKey()), value(e.getValue()))));
   }
+  private static Object value(Object v){
+    if (v instanceof String s){ return infos.imm$msg$1(Str$c$0Instance.instance(s)); }
+    return sum(((List<?>)v).stream().map(e -> infos.imm$list$1(value(e))));
+  }
+  private static Object sum(Stream<Object> all){ return all.reduce((a, b) -> ((Info$o$0)a).imm$$plus$1(b)).orElseThrow(); }
   private static byte[] textUnits(String path){
     var res= ByteBuffer.allocate(2*path.length()).order(ByteOrder.LITTLE_ENDIAN);
     res.asCharBuffer().put(path);

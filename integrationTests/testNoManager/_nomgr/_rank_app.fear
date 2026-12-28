@@ -10,6 +10,7 @@ NoManagerTests: UnitTests{::
   .test NonPortableFiles
   .test NonPortableNames
   .test NonPortableList
+  .test NonPortableInfo
   }
 
 NoManagerMessages: Test{::
@@ -140,4 +141,50 @@ NonPortableList: Test{::
     .do{root.revoke}
     .return{base.Block#(files.list(At#(s, "path.bin")), base.Void)}
     })
+  }
+
+Key: { #(i: base.Info, key: base.Str): base.Str -> i.getMap.opt key .match{.some v -> v.getMsg; .empty -> "absent"} }
+OnWindows: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.windows, base.Void)}) == 1 }
+
+NonPortableInfo: Test{::
+  .checkWithSys{s -> base.Block#
+    .if{OnWindows#s.not} .return{base.Void}
+    .let i= {Files#s.dataRead.info(Child#(s, "in"))}
+    .do{Key#(i, "kind").assertEq "file"}
+    .do{Key#(i, "size").assertEq "1"}
+    .do{Key#(i, "lastModifiedTime").assertEq "2001-02-03T04:05:06.700000000Z"}
+    .do{Key#(i, "hardLinks").assertEq "2"}
+    .do{Key#(i, "target").assertEq "absent"}
+    .do{i.getMap.get "attributes" .getList.flow.any{a -> a.getMsg == "ARCHIVE"}.assertTrue}
+    .do{Key#(i, "fileId").assertEq(Key#(Files#s.dataEdit.info(Child#(s, "in_again")), "fileId"))}
+    .return{(Key#(i, "fileId") == (Key#(Files#s.dataRead.info(Child#(s, "in.")), "fileId"))).assertFalse}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnWindows#s.not} .return{base.Void}
+    .do{Key#(Files#s.dataRead.info(At#(s, "root.bin")), "kind").assertEq "folder"}
+    .let i= {Files#s.dataRead.info(Child#(s, "deep"))}
+    .do{Key#(i, "kind").assertEq "folder"}
+    .return{Key#(i, "size").assertEq "absent"}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnWindows#s.not} .return{base.Void}
+    .let deep= {Child#(s, "deep").bytes}
+    .let folder= {Files#s.dataRead.info(Child#(s, "to_real"))}
+    .do{Key#(folder, "kind").assertEq "link"}
+    .do{Key#(folder, "reparseTag").assertEq "A0000003"}
+    .do{Key#(folder, "target").assertEq(Inside#(deep, "real").str)}
+    .let file= {Files#s.dataRead.info(Inside#(Child#(s, "to_real").bytes, "to_in"))}
+    .do{Key#(file, "kind").assertEq "link"}
+    .do{Key#(file, "reparseTag").assertEq "A000000C"}
+    .do{Key#(file, "target").assertEq(Inside#(deep, "in").str)}
+    .return{Key#(Files#s.dataRead.info(Child#(s, "to_root")), "target").endsWith `:\none"` .assertTrue}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnWindows#s.not} .return{base.Void}
+    .let none= {Child#(s, "none")}
+    .return{s.try#(s.iso.close, {t -> base.Block#
+      .openIso u = t
+      .return{Files#u.dataRead.info none}
+      }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be read: NoSuchFileException."}}}
+    }
   }
