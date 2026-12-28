@@ -167,83 +167,31 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
     return !Double.isInfinite(x) && Float$1c$0Instance.numExactFinite(x).equals(this);
   }
   public boolean isInteger(){ return this.denominator.equals(one); }
-  public boolean isIntegerInRange(BigInteger min, BigInteger max){
-    return this.isInteger() && this.numerator.compareTo(min) >= 0 && this.numerator.compareTo(max) <= 0;
-  }
   @Override public Object imm$isInteger$0(){ return bool(this.isInteger()); }
-  @Override public Object imm$int$0(){
-    // A num can be converted into an int if it an integer in [minInt, maxInt];
-    if (this.isIntegerInRange(minInt, maxInt)){return optSome(Int$c$0Instance.instance(this.numerator.longValue()));}
-    return optEmpty();
-  }
-  @Override public Object imm$nat$0(){
-    if (this.isIntegerInRange(zero, maxNat)){
-      // Numbers larger than Long.MAX_VALUE overflow and thus end up as the correct unsigned value.
-      return optSome(Nat$c$0Instance.instance(this.numerator.longValue()));
-    }
-    return optEmpty();
-  }
-  @Override public Object imm$byte$0(){
-    if (this.isIntegerInRange(zero, maxByte)){return optSome(Byte$o$0Instance.instance(this.numerator.byteValue()));}
-    return optEmpty();
-  }
-  @Override public Object imm$float$0(){
-    double x= nearestDouble();
-    if (!isExact(x)){ return optEmpty(); }
-    return optSome(Float$1c$0Instance.instance(x));
-  }
-  private boolean outOfRange(BigInteger min, BigInteger max){ return numerator.compareTo(min) < 0 || numerator.compareTo(max) > 0; }
-  private String notInteger(String m, String to){ return "Num."+m+": cannot convert Num " + this.asString() + " to "+to+" as the denominator is not 1."; }
-  private String notInRange(String m, String to, BigInteger min, BigInteger max){ return "Num."+m+": cannot convert Num " + this.asString() + " to "+to+" as the numerator is not in the range ["+min+", "+max+"]"; }
-  @Override public Object imm$getInt$0(){
-    if (!isInteger()){ throw nonDetErr(notInteger("getInt", "Int")); }
+  private String not(String to, BigInteger min, BigInteger max){
+    if (!isInteger()){ return "Num.get"+to+": cannot convert Num "+asString()+" to "+to+" as the denominator is not 1."; }
     // We know the denominator must be one.
-    if (outOfRange(minInt, maxInt)){ throw nonDetErr(notInRange("getInt", "Int", minInt, maxInt)); }
-    return Int$c$0Instance.instance(this.numerator.longValue());
+    if (numerator.compareTo(min) >= 0 && numerator.compareTo(max) <= 0){ return null; }
+    return "Num.get"+to+": cannot convert Num "+asString()+" to "+to+" as the numerator is not in the range ["+min+", "+max+"]";
   }
-  @Override public Object imm$tryGetInt$0(){
-    if (!isInteger()){ return fail(notInteger("getInt", "Int")); }
-    if (outOfRange(minInt, maxInt)){ return fail(notInRange("getInt", "Int", minInt, maxInt)); }
-    return ok(Int$c$0Instance.instance(this.numerator.longValue()));
-  }
+  // A num can be converted into an int if it an integer in [minInt, maxInt];
+  @Override public Object imm$int$0(){ return optUnless(not("Int", minInt, maxInt), Int$c$0Instance.instance(numerator.longValue())); }
+  @Override public Object imm$getInt$0(){ return getUnless(not("Int", minInt, maxInt), Int$c$0Instance.instance(numerator.longValue())); }
+  @Override public Object imm$tryGetInt$0(){ return tryUnless(not("Int", minInt, maxInt), Int$c$0Instance.instance(numerator.longValue())); }
 
-  @Override public Object imm$getNat$0(){
-    if (!isInteger()){ throw nonDetErr(notInteger("getNat", "Nat")); }
-    if (outOfRange(zero, maxNat)){ throw nonDetErr(notInRange("getNat", "Nat", zero, maxNat)); }
-    return Nat$c$0Instance.instance(this.numerator.longValue());
-  }
-  @Override public Object imm$tryGetNat$0(){
-    if (!isInteger()){ return fail(notInteger("getNat", "Nat")); }
-    if (outOfRange(zero, maxNat)){ return fail(notInRange("getNat", "Nat", zero, maxNat)); }
-    return ok(Nat$c$0Instance.instance(this.numerator.longValue()));
-  }
+  // Numbers larger than Long.MAX_VALUE overflow and thus end up as the correct unsigned value.
+  @Override public Object imm$nat$0(){ return optUnless(not("Nat", zero, maxNat), Nat$c$0Instance.instance(numerator.longValue())); }
+  @Override public Object imm$getNat$0(){ return getUnless(not("Nat", zero, maxNat), Nat$c$0Instance.instance(numerator.longValue())); }
+  @Override public Object imm$tryGetNat$0(){ return tryUnless(not("Nat", zero, maxNat), Nat$c$0Instance.instance(numerator.longValue())); }
 
+  @Override public Object imm$byte$0(){ return optUnless(not("Byte", zero, maxByte), Byte$o$0Instance.instance(numerator.byteValue())); }
+  @Override public Object imm$getByte$0(){ return getUnless(not("Byte", zero, maxByte), Byte$o$0Instance.instance(numerator.byteValue())); }
+  @Override public Object imm$tryGetByte$0(){ return tryUnless(not("Byte", zero, maxByte), Byte$o$0Instance.instance(numerator.byteValue())); }
 
-  @Override public Object imm$getByte$0(){
-    if (!isInteger()){ throw nonDetErr(notInteger("getByte", "Byte")); }
-    if (outOfRange(zero, maxByte)){ throw nonDetErr(notInRange("getByte", "Byte", zero, maxByte)); }
-    return Byte$o$0Instance.instance(this.numerator.byteValue());
-  }
-  @Override public Object imm$tryGetByte$0(){
-    if (!isInteger()){ return fail(notInteger("getByte", "Byte")); }
-    if (outOfRange(zero, maxByte)){ return fail(notInRange("getByte", "Byte", zero, maxByte)); }
-    return ok(Byte$o$0Instance.instance(this.numerator.byteValue()));
-  }
-
-  @Override public Object imm$getFloat$0(){
-    double x= nearestDouble();
-    if (!isExact(x)){
-      throw nonDetErr("Num.getFloat: cannot convert Num "+read$str$0()+" to Float as it is not exactly representable as a Float");
-    }
-    return Float$1c$0Instance.instance(x);
-  }
-  @Override public Object imm$tryGetFloat$0(){
-    double x= nearestDouble();
-    if (!isExact(x)){
-      return fail("Num.getFloat: cannot convert Num "+read$str$0()+" to Float as it is not exactly representable as a Float");
-    }
-    return ok(Float$1c$0Instance.instance(x));
-  }
+  private String notFloat(double x){ return isExact(x) ? null : "Num.getFloat: cannot convert Num "+asString()+" to Float as it is not exactly representable as a Float"; }
+  @Override public Object imm$float$0(){ var x= nearestDouble(); return optUnless(notFloat(x), Float$1c$0Instance.instance(x)); }
+  @Override public Object imm$getFloat$0(){ var x= nearestDouble(); return getUnless(notFloat(x), Float$1c$0Instance.instance(x)); }
+  @Override public Object imm$tryGetFloat$0(){ var x= nearestDouble(); return tryUnless(notFloat(x), Float$1c$0Instance.instance(x)); }
 
   @Override public Object imm$softInt$0(){
     var z= trunc0Z(numerator, denominator);

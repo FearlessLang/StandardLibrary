@@ -33,42 +33,18 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
      return ((Float$1c$0Instance) p0).val;
   }
 
-  @Override public Object imm$getSucc$0(){
-    if (Double.isNaN(val)){
-      throw nonDetErr("Float.getSucc: NaN does not have a successor");
-    }
-    if (val == Double.POSITIVE_INFINITY){
-      throw nonDetErr("Float.getSucc: Math.inf does not have a successor");
-    }
-    return Float$1c$0Instance.instance(Math.nextUp(val));
+  private String noSucc(){
+    if (Double.isNaN(val)){ return "Float.getSucc: NaN does not have a successor"; }
+    return val == Double.POSITIVE_INFINITY ? "Float.getSucc: Math.inf does not have a successor" : null;
   }
-  @Override public Object imm$tryGetSucc$0(){
-    if (Double.isNaN(val)){
-      return fail("Float.getSucc: NaN does not have a successor");
-    }
-    if (val == Double.POSITIVE_INFINITY){
-      return fail("Float.getSucc: Math.inf does not have a successor");
-    }
-    return ok(Float$1c$0Instance.instance(Math.nextUp(val)));
+  @Override public Object imm$getSucc$0(){ return getUnless(noSucc(), instance(Math.nextUp(val))); }
+  @Override public Object imm$tryGetSucc$0(){ return tryUnless(noSucc(), instance(Math.nextUp(val))); }
+  private String noPred(){
+    if (Double.isNaN(val)){ return "Float.getPred: NaN does not have a predecessor"; }
+    return val == Double.NEGATIVE_INFINITY ? "Float.getPred: Math.negInf does not have a predecessor" : null;
   }
-  @Override public Object imm$getPred$0(){
-    if (Double.isNaN(val)){
-      throw nonDetErr("Float.getPred: NaN does not have a predecessor");
-    }
-    if (val == Double.NEGATIVE_INFINITY){
-      throw nonDetErr("Float.getPred: Math.negInf does not have a predecessor");
-    }
-    return Float$1c$0Instance.instance(Math.nextDown(val));
-  }
-  @Override public Object imm$tryGetPred$0(){
-    if (Double.isNaN(val)){
-      return fail("Float.getPred: NaN does not have a predecessor");
-    }
-    if (val == Double.NEGATIVE_INFINITY){
-      return fail("Float.getPred: Math.negInf does not have a predecessor");
-    }
-    return ok(Float$1c$0Instance.instance(Math.nextDown(val)));
-  }
+  @Override public Object imm$getPred$0(){ return getUnless(noPred(), instance(Math.nextDown(val))); }
+  @Override public Object imm$tryGetPred$0(){ return tryUnless(noPred(), instance(Math.nextDown(val))); }
 
   @Override public Object imm$signOrNaN$0(){
     return Float$1c$0Instance.instance(Math.signum(this.val));
@@ -122,21 +98,6 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
     return optSome(numExactFinite(val));
   }
 
-  @Override public Object imm$int$0(){
-    if (!isIntegral(val)){ return optEmpty(); }
-    if (val < -0x1p63 || val >= 0x1p63){ return optEmpty(); }
-    return optSome(Int$c$0Instance.instance((long)val));
-  }
-  @Override public Object imm$nat$0(){
-    if (!isIntegral(val)){ return optEmpty(); }
-    if (val < 0.0d || val >= 0x1p64){ return optEmpty(); }
-    return optSome(Nat$c$0Instance.instance(natBits(val)));
-  }
-  @Override public Object imm$byte$0(){
-    if (!isIntegral(val)){ return optEmpty(); }
-    if (val < 0.0d || val > 255.0d){ return optEmpty(); }
-    return optSome(Byte$o$0Instance.instance((byte)((int)val)));
-  }
 
   @Override public Object imm$tryGetNum$0(){
     if (Double.isNaN(val) || Double.isInfinite(val)){
@@ -145,74 +106,30 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
     return ok(numExactFinite(val));
   }
 
-  @Override public Object imm$getInt$0(){
-    if (!isIntegral(val)){
-      throw nonDetErr("Float.getInt: cannot convert non-integral Float " + val + " to Int");
-    }
-    if (val < -0x1p63 || val >= 0x1p63){
-      throw nonDetErr("Float.getInt: cannot convert Float " + val + " to Int: out of Int range");
-    }
-    return Int$c$0Instance.instance((long)val);
+  private String notInt(){
+    if (!isIntegral(val)){ return "Float.getInt: cannot convert non-integral Float "+val+" to Int"; }
+    return val >= -0x1p63 && val < 0x1p63 ? null : "Float.getInt: cannot convert Float "+val+" to Int: out of Int range";
   }
-  @Override public Object imm$tryGetInt$0(){
-    if (!isIntegral(val)){
-      return fail("Float.getInt: cannot convert non-integral Float " + val + " to Int");
-    }
-    if (val < -0x1p63 || val >= 0x1p63){
-      return fail("Float.getInt: cannot convert Float " + val + " to Int: out of Int range");
-    }
-    return ok(Int$c$0Instance.instance((long)val));
-  }
+  @Override public Object imm$int$0(){ return optUnless(notInt(), Int$c$0Instance.instance((long)val)); }
+  @Override public Object imm$getInt$0(){ return getUnless(notInt(), Int$c$0Instance.instance((long)val)); }
+  @Override public Object imm$tryGetInt$0(){ return tryUnless(notInt(), Int$c$0Instance.instance((long)val)); }
 
-  @Override public Object imm$getNat$0(){
-    if (!isIntegral(val)){
-      throw nonDetErr("Float.getNat: cannot convert non-integral Float " + val + " to Nat");
-    }
-    if (val < 0.0d){
-      throw nonDetErr("Float.getNat: cannot convert negative Float " + val + " to Nat");
-    }
-    if (val >= 0x1p64){
-      throw nonDetErr("Float.getNat: cannot convert Float " + val + " to Nat: out of Nat range");
-    }
-    return Nat$c$0Instance.instance(natBits(val));
+  private String notNat(){
+    if (!isIntegral(val)){ return "Float.getNat: cannot convert non-integral Float "+val+" to Nat"; }
+    if (val < 0.0d){ return "Float.getNat: cannot convert negative Float "+val+" to Nat"; }
+    return val < 0x1p64 ? null : "Float.getNat: cannot convert Float "+val+" to Nat: out of Nat range";
   }
-  @Override public Object imm$tryGetNat$0(){
-    if (!isIntegral(val)){
-      return fail("Float.getNat: cannot convert non-integral Float " + val + " to Nat");
-    }
-    if (val < 0.0d){
-      return fail("Float.getNat: cannot convert negative Float " + val + " to Nat");
-    }
-    if (val >= 0x1p64){
-      return fail("Float.getNat: cannot convert Float " + val + " to Nat: out of Nat range");
-    }
-    return ok(Nat$c$0Instance.instance(natBits(val)));
-  }
+  @Override public Object imm$nat$0(){ return optUnless(notNat(), Nat$c$0Instance.instance(natBits(val))); }
+  @Override public Object imm$getNat$0(){ return getUnless(notNat(), Nat$c$0Instance.instance(natBits(val))); }
+  @Override public Object imm$tryGetNat$0(){ return tryUnless(notNat(), Nat$c$0Instance.instance(natBits(val))); }
 
-  @Override public Object imm$getByte$0(){
-    if (!isIntegral(val)){
-      throw nonDetErr("Float.getByte: cannot convert non-integral Float " + val + " to Byte");
-    }
-    if (val < 0.0d){
-      throw nonDetErr("Float.getByte: cannot convert to Byte " + val + " is less than 0");
-    }
-    if (val > 255.0d){
-      throw nonDetErr("Float.getByte: cannot convert to Byte " + val + " is greater than 255");
-    }
-    return Byte$o$0Instance.instance((byte)((int)val));
+  private String notByte(){
+    if (!isIntegral(val)){ return "Float.getByte: cannot convert non-integral Float "+val+" to Byte"; }
+    return val >= 0.0d && val <= 255.0d ? null : "Float.getByte: cannot convert to Byte "+val+(val < 0.0d ? " is less than 0" : " is greater than 255");
   }
-  @Override public Object imm$tryGetByte$0(){
-    if (!isIntegral(val)){
-      return fail("Float.getByte: cannot convert non-integral Float " + val + " to Byte");
-    }
-    if (val < 0.0d){
-      return fail("Float.getByte: cannot convert to Byte " + val + " is less than 0");
-    }
-    if (val > 255.0d){
-      return fail("Float.getByte: cannot convert to Byte " + val + " is greater than 255");
-    }
-    return ok(Byte$o$0Instance.instance((byte)((int)val)));
-  }
+  @Override public Object imm$byte$0(){ return optUnless(notByte(), Byte$o$0Instance.instance((byte)((int)val))); }
+  @Override public Object imm$getByte$0(){ return getUnless(notByte(), Byte$o$0Instance.instance((byte)((int)val))); }
+  @Override public Object imm$tryGetByte$0(){ return tryUnless(notByte(), Byte$o$0Instance.instance((byte)((int)val))); }
 
   @Override public Object imm$$plus$1(Object p0){ return instance(val + f(p0)); }
   @Override public Object imm$$dash$1(Object p0){ return instance(val - f(p0)); }

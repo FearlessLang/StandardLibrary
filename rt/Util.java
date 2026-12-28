@@ -83,6 +83,9 @@ public final class Util{
   }
   public static Object ok(Object x){ return Actions$5c$0.instance.imm$ok$1(x); }
   public static Object fail(String msg){ return Actions$5c$0.instance.imm$msg$1(new Str$c$0Instance(msg)); }
+  static Object optUnless(String bad, Object res){ return bad == null ? optSome(res) : optEmpty(); }
+  static Object getUnless(String bad, Object res){ if (bad == null){ return res; } throw nonDetErr(bad); }
+  static Object tryUnless(String bad, Object res){ return bad == null ? ok(res) : fail(bad); }
   public static Object info(Object i){ return Actions$5c$0.instance.imm$info$1(i); }
   public static Action$2o$1 once(Supplier<Object> outcome){
     var res= new Action$2o$1(){

@@ -63,64 +63,18 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
   @Override public Object imm$softFloat$0(){ return Float$1c$0Instance.instance((double)val); }
   @Override public Object imm$softSqrt$0(){ return Float$1c$0Instance.instance(Math.sqrt((double)val)); }
   @Override public Object imm$num$0(){ return Num$c$0Instance.instance(BigInteger.valueOf(val), BigInteger.ONE); }
-  @Override public Object imm$nat$0(){ return val < 0 ? optEmpty() : optSome(Nat$c$0Instance.instance(val)); }
-  @Override public Object imm$byte$0(){ return (val < 0 || val > 255) ? optEmpty() : optSome(Byte$o$0Instance.instance((byte)val)); }
-  @Override public Object imm$float$0(){
-    if (canSafelyConvertToDouble(val)){
-      return optSome(Float$1c$0Instance.instance((double) val));
-    }
-    return optEmpty();
-  }
-  @Override public Object imm$getNat$0(){
-    if (val < 0){
-      throw nonDetErr("Int.getNat: cannot convert negative Int "+val+" to Nat");
-    }
-    return Nat$c$0Instance.instance(val);
-  }
-  @Override public Object imm$tryGetNat$0(){
-    if (val < 0){
-      return fail("Int.getNat: cannot convert negative Int "+val+" to Nat");
-    }
-    return ok(Nat$c$0Instance.instance(val));
-  }
-  @Override public Object imm$getByte$0(){
-    if (val < 0){
-      throw nonDetErr("Int.getByte: cannot convert to Byte "+val+" is less than 0");
-    }
-    if (val > 255){
-      throw nonDetErr("Int.getByte: cannot convert to Byte "+val+" is greater than 255");
-    }
-    return Byte$o$0Instance.instance((byte)val);
-  }
-  @Override public Object imm$tryGetByte$0(){
-    if (val < 0){
-      return fail("Int.getByte: cannot convert to Byte "+val+" is less than 0");
-    }
-    if (val > 255){
-      return fail("Int.getByte: cannot convert to Byte "+val+" is greater than 255");
-    }
-    return ok(Byte$o$0Instance.instance((byte)val));
-  }
-  @Override public Object imm$getFloat$0(){
-    if (canSafelyConvertToDouble(val)){
-      return Float$1c$0Instance.instance((double) val);
-    }
-    throw nonDetErr(
-  "Int.getFloat: cannot convert to Float "
-        + val
-        + " without losing precision"
-    );
-  }
-  @Override public Object imm$tryGetFloat$0(){
-    if (canSafelyConvertToDouble(val)){
-      return ok(Float$1c$0Instance.instance((double) val));
-    }
-    return fail(
-  "Int.getFloat: cannot convert to Float "
-        + val
-        + " without losing precision"
-    );
-  }
+  private String notNat(){ return val >= 0 ? null : "Int.getNat: cannot convert negative Int "+val+" to Nat"; }
+  @Override public Object imm$nat$0(){ return optUnless(notNat(), Nat$c$0Instance.instance(val)); }
+  @Override public Object imm$getNat$0(){ return getUnless(notNat(), Nat$c$0Instance.instance(val)); }
+  @Override public Object imm$tryGetNat$0(){ return tryUnless(notNat(), Nat$c$0Instance.instance(val)); }
+  private String notByte(){ return val >= 0 && val <= 255 ? null : "Int.getByte: cannot convert to Byte "+val+(val < 0 ? " is less than 0" : " is greater than 255"); }
+  @Override public Object imm$byte$0(){ return optUnless(notByte(), Byte$o$0Instance.instance((byte)val)); }
+  @Override public Object imm$getByte$0(){ return getUnless(notByte(), Byte$o$0Instance.instance((byte)val)); }
+  @Override public Object imm$tryGetByte$0(){ return tryUnless(notByte(), Byte$o$0Instance.instance((byte)val)); }
+  private String notFloat(){ return canSafelyConvertToDouble(val) ? null : "Int.getFloat: cannot convert to Float "+val+" without losing precision"; }
+  @Override public Object imm$float$0(){ return optUnless(notFloat(), Float$1c$0Instance.instance((double)val)); }
+  @Override public Object imm$getFloat$0(){ return getUnless(notFloat(), Float$1c$0Instance.instance((double)val)); }
+  @Override public Object imm$tryGetFloat$0(){ return tryUnless(notFloat(), Float$1c$0Instance.instance((double)val)); }
   @Override public Object imm$$plus$1(Object p0){
     try{ return instance(Math.addExact(val, unwrap(p0))); }
     catch (ArithmeticException e){ throw outOfRange("+", val, ""+unwrap(p0), unwrap(p0) > 0); }
