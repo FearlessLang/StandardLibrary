@@ -40,8 +40,10 @@ final class WindowsFile{
   private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
   private static final MethodHandle makeFolder= call("CreateDirectoryW", JAVA_INT, ADDRESS, ADDRESS);
+  private static final MethodHandle copy= call("CopyFileW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
   private static final MethodHandle move= call("MoveFileExW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
   private static final MethodHandle delete= call("DeleteFileW", JAVA_INT, ADDRESS);
+  private static final MethodHandle finalPath= call("GetFinalPathNameByHandleW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT);
   private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
   private static final MethodHandle findFirst= call("FindFirstFileW", ADDRESS, ADDRESS, ADDRESS);
   private static final MethodHandle findNext= call("FindNextFileW", JAVA_INT, ADDRESS, ADDRESS);
@@ -71,14 +73,34 @@ final class WindowsFile{
   }
   static String makeFolder(String path) throws IOException{ return change(path, (arena, state) -> (int)makeFolder.invokeExact(state, wide(arena, exact(path)), NULL)); }
   static String replace(String path, byte[] content) throws IOException{
-    var file= clean(path);
+    var file= real(path);
+    use(file, 0x40000000, 3, 0, (_, _, _) -> file);
     var tmp= file.substring(0, file.lastIndexOf('\\')+1)+"."+UUID.randomUUID()+".tmp";
-    write(tmp, content);
-    try{ return change(path, (arena, state) -> (int)move.invokeExact(state, wide(arena, exact(tmp)), wide(arena, exact(path)), 1)); }
-    catch (IOException e){
-      change(tmp, (arena, state) -> (int)delete.invokeExact(state, wide(arena, exact(tmp))));
-      throw e;
+    try{
+      change(file, (arena, state) -> (int)copy.invokeExact(state, wide(arena, exact(file)), wide(arena, exact(tmp)), 1));
+      write(tmp, content);
+      return change(file, (arena, state) -> (int)move.invokeExact(state, wide(arena, exact(tmp)), wide(arena, exact(file)), 1));
     }
+    finally{
+      change(tmp, (arena, state) -> {
+        var _= (int)delete.invokeExact(state, wide(arena, exact(tmp)));
+        return 1;
+      });
+    }
+  }
+  static String real(String path) throws IOException{
+    return use(path, 0, 3, 0x02000000, (arena, state, file) -> {
+      var to= arena.allocate(JAVA_CHAR, 32768);
+      var length= (int)finalPath.invokeExact(state, file, to, 32768, 0);
+      check(path, state, length);
+      return shown(new String(to.asSlice(0, 2L*length).toArray(JAVA_CHAR)));
+    });
+  }
+  /// Windows gives these paths after "\??\" or "\\?\".
+  static String shown(String path){
+    var res= path.substring(4);
+    if (res.startsWith("UNC\\")){ return "\\\\"+res.substring(4); }
+    return res.startsWith(":", 1) ? res : "\\\\?\\"+res;
   }
   private static String change(String path, Change change) throws IOException{
     try (var arena= Arena.ofConfined()){

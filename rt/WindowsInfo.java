@@ -25,7 +25,6 @@ final class WindowsInfo{
   private static final int junction= 0xA0000003;
   private static final MethodHandle getInfo= WindowsFile.call("GetFileInformationByHandleEx", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT);
   private static final MethodHandle control= WindowsFile.call("DeviceIoControl", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
-  private static final MethodHandle finalPath= WindowsFile.call("GetFinalPathNameByHandleW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT);
   private static final List<String> attributeNames= List.of(
     "READONLY", "HIDDEN", "SYSTEM", "00000008", "DIRECTORY", "ARCHIVE", "DEVICE", "NORMAL",
     "TEMPORARY", "SPARSE_FILE", "REPARSE_POINT", "COMPRESSED", "OFFLINE", "NOT_CONTENT_INDEXED", "ENCRYPTED", "INTEGRITY_STREAM",
@@ -90,21 +89,9 @@ final class WindowsInfo{
     WindowsFile.check(path, state, (int)control.invokeExact(state, file, 0x000900A8, NULL, 0, data, 16384, arena.allocate(JAVA_INT), NULL));
     var symbolic= data.get(JAVA_INT, 0) == symbolicLink;
     var text= text(data.asSlice((symbolic ? 20 : 16)+data.get(JAVA_CHAR, 8), data.get(JAVA_CHAR, 10)));
-    if (!symbolic || data.get(JAVA_INT, 16) == 0){ return shown(text); }
-    var name= WindowsFile.use(path+"\\..", 0, 3, openFolder, (_, _, folder) -> {
-      var to= arena.allocate(JAVA_CHAR, 32768);
-      var length= (int)finalPath.invokeExact(state, folder, to, 32768, 0);
-      WindowsFile.check(path, state, length);
-      return to.asSlice(0, 2L*length);
-    });
-    var folder= shown(text(name));
+    if (!symbolic || data.get(JAVA_INT, 16) == 0){ return WindowsFile.shown(text); }
+    var folder= WindowsFile.real(path+"\\..");
     return WindowsFile.clean(text.startsWith("\\") ? WindowsFile.root(folder)+text : folder+"\\"+text);
   }
   private static String text(MemorySegment units){ return new String(units.toArray(JAVA_CHAR)); }
-  /// Windows gives these paths after "\??\" or "\\?\".
-  private static String shown(String path){
-    var res= path.substring(4);
-    if (res.startsWith("UNC\\")){ return "\\\\"+res.substring(4); }
-    return res.startsWith(":", 1) ? res : "\\\\?\\"+res;
-  }
 }

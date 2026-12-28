@@ -187,6 +187,27 @@ NonPortableZip: Test{::
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "", "none.txt"), base.Void)}
     })
+  .checkNonDetErrWithSys({::.isMsg{::.contains `The file "none.txt" inside the zip file with path `}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "", "none.txt"), base.Void)}
+    })
+  .checkWithSys{s -> base.Block#
+    .let cut= {Child#(s, "cut.zip")}
+    .let bytes= {Files#s.dataRead.readBytes(Child#(s, "files.zip"))}
+    .return{Files#s.dataEdit.writeBytes(cut, bytes.subList(0, bytes.size - 30))}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: ZipException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "cut.zip"), "", "d.txt", {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "files.zip"), "", "a", {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "files.zip"), "", "a/b.txt/c.txt", {})}
+    })
   .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: ZipException."}}, {t -> base.Block#
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "in."), "", "a"), base.Void)}
