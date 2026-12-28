@@ -3,7 +3,7 @@ use base.Debug as Debug;
 use base.WidthNat as WidthNat;
 use base.HeightNat as HeightNat;
 
-Pointer: Main{ sys -> sys.gui.startUndecorated(+0.125).run{f -> f
+Pointer: Main{ sys -> sys.gui.startUndecorated(+0.25).run{f -> f
   .title "GuiPointer: the pane prints where the pointer is"
   .virtualPixelSpace(WidthNat#400, HeightNat#200)
   .content.pane{:: .mouse{::
