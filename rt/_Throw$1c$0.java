@@ -7,12 +7,10 @@ import java.util.regex.Pattern;
 
 public interface _Throw$1c$0{
   default Object imm$deterministic$1(Object p0){
-    var this$= this;
     var info$= (Info$o$0)p0;
     throw Util.deterministic(info$);//.read$str$0().toString());
   }
   default Object imm$nonDeterministic$1(Object p0){
-    var this$= this;
     var info$= (Info$o$0)p0;
     throw Util.nonDeterministic(info$);//throw new Error(info$.read$str$0().toString());
   }

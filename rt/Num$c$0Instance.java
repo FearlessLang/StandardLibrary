@@ -49,7 +49,6 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
   static int cmp(Num$c$0Instance a, Num$c$0Instance b){
     return a.numerator.multiply(b.denominator).compareTo(b.numerator.multiply(a.denominator));
   }
-  private static boolean lt(Num$c$0Instance a, Num$c$0Instance b){ return cmp(a, b) < 0; }
   private static boolean le(Num$c$0Instance a, Num$c$0Instance b){ return cmp(a, b) <= 0; }
   private static BigInteger floorZ(BigInteger n, BigInteger d){
     var qr= n.divideAndRemainder(d);
@@ -86,9 +85,7 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
     catch (ArithmeticException e){ throw nonDetErr("Num**: overflow, "+asString()+" ** "+exponent+" is too large to be represented"); }
   }
   private Object starStar(long exponent){
-    if (exponent == 0){return NumCache.get(1);}
-    if (exponent == 1){return this;}
-    if (exponent > 0){
+    if (exponent >= 0){
       return Num$c$0Instance.instance(
               pow(numerator, exponent), pow(denominator, exponent)
       );

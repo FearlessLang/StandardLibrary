@@ -29,7 +29,6 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
   public static Int$c$0 instance(long val){ return IntCache.getInt(val); }
 
   static long unwrap(Object o){ return ((Int$c$0Instance)o).val; }
-  private static long unsignedLongFromNat(Object o){ return ((Nat$c$0Instance)o).val(); }
 
 
   private static Error outOfRange(String op, long a, String b, boolean over){
@@ -79,7 +78,7 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
     catch (ArithmeticException e){ throw outOfRange("-", val, ""+unwrap(p0), unwrap(p0) < 0); }
   }
   @Override public Object imm$$slash$1(Object p0){
-    long d= Nat$c$0Instance.unwrap(p0);
+    long d= natToLong(p0);
     if (d == 0L){
       throw nonDetErr("Int/: d==0");
     }
@@ -90,7 +89,7 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
   }
   @Override public Object imm$$star$1(Object p0){ return instance(mulChecked(val, unwrap(p0))); }
   @Override public Object imm$$star_star$1(Object p0){
-    long power= unsignedLongFromNat(p0);
+    long power= natToLong(p0);
     if (power == 0){ return Int$c$0Instance.instance(1); }
     if (power == 1 || this.val == 1 || this.val == 0){ return this; }
     long result= 1, base= val;
@@ -102,7 +101,7 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
         base = Math.multiplyExact(base, base);
       }
     }
-    catch (ArithmeticException e){ throw outOfRange("**", val, Long.toUnsignedString(unsignedLongFromNat(p0)), val > 0 || (unsignedLongFromNat(p0) & 1) == 0); }
+    catch (ArithmeticException e){ throw outOfRange("**", val, Long.toUnsignedString(natToLong(p0)), val > 0 || (natToLong(p0) & 1) == 0); }
   }
 
   @Override public Object imm$abs$0(){
@@ -124,22 +123,22 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
     return val == Long.MIN_VALUE && d == Long.MIN_VALUE ? -1L : 0L;
   }
   @Override public Object imm$getTruncDiv$1(Object p0){
-    long d= unsignedLongFromNat(p0);
+    long d= natToLong(p0);
     if (d == 0L){ throw nonDetErr("Int.getTruncDiv: d==0"); }
     return instance(truncDiv(val, d));
   }
   @Override public Object imm$tryGetTruncDiv$1(Object p0){
-    long d= unsignedLongFromNat(p0);
+    long d= natToLong(p0);
     if (d == 0L){ return fail("Int.getTruncDiv: d==0"); }
     return ok(instance(truncDiv(val, d)));
   }
   @Override public Object imm$getRem$1(Object p0){
-    long d= unsignedLongFromNat(p0);
+    long d= natToLong(p0);
     if (d == 0L){ throw nonDetErr("Int.getRem: d==0"); }
     return instance(val - truncDiv(val, d) * d);
   }
   @Override public Object imm$tryGetRem$1(Object p0){
-    long d= unsignedLongFromNat(p0);
+    long d= natToLong(p0);
     if (d == 0L){ return fail("Int.getRem: d==0"); }
     return ok(instance(val - truncDiv(val, d) * d));
   }
@@ -155,17 +154,17 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
     return r == 0 ? 0 : len - r;
   }
   @Override public Object imm$getWrapIndex$1(Object p0){
-    long len= unsignedLongFromNat(p0);
+    long len= natToLong(p0);
     if (len == 0L){ throw nonDetErr("Int.getWrapIndex: len==0"); }
     return Nat$c$0Instance.instance(wrap(val, len));
   }
   @Override public Object imm$tryGetWrapIndex$1(Object p0){
-    long len= unsignedLongFromNat(p0);
+    long len= natToLong(p0);
     if (len == 0L){ return fail("Int.getWrapIndex: len==0"); }
     return ok(Nat$c$0Instance.instance(wrap(val, len)));
   }
   @Override public Object imm$wrapIndex$1(Object p0){
-    long len= unsignedLongFromNat(p0);
+    long len= natToLong(p0);
     if (len == 0L){ return optEmpty(); }
     return optSome(Nat$c$0Instance.instance(wrap(val, len)));
   }
@@ -182,8 +181,8 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
     if (x == 0){ throw nonDetErr("Int.aluRem: x==0"); }
     return instance(val % x);
   }
-  @Override public Object imm$aluShiftLeft$1(Object p0){ return instance(val << (unsignedLongFromNat(p0))); }
-  @Override public Object imm$aluShiftRight$1(Object p0){ return instance(val >> (unsignedLongFromNat(p0))); }
+  @Override public Object imm$aluShiftLeft$1(Object p0){ return instance(val << (natToLong(p0))); }
+  @Override public Object imm$aluShiftRight$1(Object p0){ return instance(val >> (natToLong(p0))); }
 
   @Override public Object imm$aluXor$1(Object p0){ return instance(val ^ unwrap(p0)); }
   @Override public Object imm$aluAnd$1(Object p0){ return instance(val & unwrap(p0)); }

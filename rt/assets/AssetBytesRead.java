@@ -20,8 +20,6 @@ import static _base.Util.*;
 final class AssetBytesRead{
   static String str(Object o){ return ((Str$c$0Instance)o).val(); }
 
-  static long nat(Object o){ return ((Nat$c$0Instance)o).val(); }
-
   static byte[] bytes(Object path, Object diskPath, Object zipSteps, Object zipEntry){ return bytes(str(path), str(diskPath), str(zipSteps), str(zipEntry)); }
   static byte[] bytes(String path, String diskPath, String zipSteps, String zipEntry){
     checkAutoloaded(path, diskPath, zipSteps, zipEntry);

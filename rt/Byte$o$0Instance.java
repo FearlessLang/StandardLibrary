@@ -48,7 +48,6 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
   private static int u8(byte b){ return Byte.toUnsignedInt(b); }
   private static int u8(Object o){ return u8(((Byte$o$0Instance)o).val); }
   private static byte b(Object o){ return ((Byte$o$0Instance)o).val; }
-  private static long natBits(Object o){ return ((Nat$c$0Instance)o).val(); }
 
   private static Error overflow(String op, byte a, byte b){
     return nonDetErr("Byte"+op+": overflow, "+u8(a)+" "+op+" "+u8(b)+" is greater than Math.maxByte (255)");
@@ -82,7 +81,7 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
   @Override public Object imm$$dash$1(Object p0){ return instance(subChecked(val, b(p0))); }
   @Override public Object imm$$star$1(Object p0){ return instance(mulChecked(val, b(p0))); }
   @Override public Object imm$$star_star$1(Object p0){
-    long power= natBits(p0);
+    long power= natToLong(p0);
     if (power == 0){ return Byte$o$0Instance.instance((byte) 1); }
     if (power == 1 || this.val == 1 || this.val == 0){ return this; }
     int result= 1, base= u8(val);
@@ -94,14 +93,14 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
         base = powMul(base, base);
       }
     }
-    catch (ArithmeticException e){ throw nonDetErr("Byte**: overflow, "+u8(val)+" ** "+Long.toUnsignedString(natBits(p0))+" is greater than Math.maxByte (255)"); }
+    catch (ArithmeticException e){ throw nonDetErr("Byte**: overflow, "+u8(val)+" ** "+Long.toUnsignedString(natToLong(p0))+" is greater than Math.maxByte (255)"); }
   }
   private static int powMul(int a, int b){
     if (a * b > 255){ throw new ArithmeticException(); }
     return a * b;
   }
   @Override public Object imm$$slash$1(Object p0){
-    long d= Nat$c$0Instance.unwrap(p0);
+    long d= natToLong(p0);
     if (d == 0L){
       throw nonDetErr("Byte/: x==0");
     }
@@ -111,13 +110,13 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
     );
   }
   @Override public Object imm$getTruncDiv$1(Object p0){
-    long d= natBits(p0);
+    long d= natToLong(p0);
 
     if (d == 0L){ throw nonDetErr("Byte.getTruncDiv: d==0"); }
     return instance((byte)Long.divideUnsigned(u8(val), d));
   }
   @Override public Object imm$tryGetTruncDiv$1(Object p0){
-    long d= natBits(p0);
+    long d= natToLong(p0);
 
     if (d == 0L){ return fail("Byte.getTruncDiv: d==0"); }
     return ok(instance((byte)Long.divideUnsigned(u8(val), d)));
@@ -125,12 +124,12 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
   /// for a % b = c, c <= a.
   /// Therefore it is safe to cast this % nat to byte
   @Override public Object imm$getRem$1(Object p0){
-    long d= Nat$c$0Instance.unwrap(p0);
+    long d= natToLong(p0);
     if (d == 0){ throw nonDetErr("Byte.getRem: d==0"); }
     return instance((byte) Long.remainderUnsigned(Byte.toUnsignedLong(val), d));
   }
   @Override public Object imm$tryGetRem$1(Object p0){
-    long d= Nat$c$0Instance.unwrap(p0);
+    long d= natToLong(p0);
     if (d == 0){ return fail("Byte.getRem: d==0"); }
     return ok(instance((byte) Long.remainderUnsigned(Byte.toUnsignedLong(val), d)));
   }
@@ -164,11 +163,11 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
     return instance((byte)(u8(val) % d));
   }
   @Override public Object imm$aluShiftLeft$1(Object p0){
-    long sh= natBits(p0) & 7; // Byte is u8, effective shift = bits & 7 (NOT Java's &31).
+    long sh= natToLong(p0) & 7; // Byte is u8, effective shift = bits & 7 (NOT Java's &31).
     return instance((byte)((u8(val) << sh)));
   }
   @Override public Object imm$aluShiftRight$1(Object p0){
-    long sh= natBits(p0) & 7;
+    long sh= natToLong(p0) & 7;
     return instance((byte)(u8(val) >>> sh));
   }
   @Override public Object imm$aluXor$1(Object p0){ return instance((byte)(val ^ b(p0))); }

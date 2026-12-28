@@ -108,8 +108,6 @@ public record Str$c$0Instance(String val) implements Str$c$0,Norm$o$1{
     + "(?:[eE][+-]?[0-9](?:[0-9_]*[0-9])?)?(?:soft)?");
   static final Pattern optionallySignedRational= Pattern.compile(
     "[+-]?(?:[0-9](?:[0-9_]*[0-9])?(?:\\.[0-9](?:[0-9_]*[0-9])?)?)/(?:[0-9](?:[0-9_]*[0-9])?(?:\\.[0-9](?:[0-9_]*[0-9])?)?)");
-  static final long maxNatU= -1;
-  static final long maxByteU= 255L;
   @Override public Object imm$tryGetInt$0(){
     if (!signedInt.matcher(val).matches()){
       return fail("Str.getInt: cannot convert String \""+val+"\" to Int. \n"
@@ -158,18 +156,10 @@ public record Str$c$0Instance(String val) implements Str$c$0,Norm$o$1{
     }
     return new Str$c$0Instance(val.substring((int)from, (int)to));
   }
-  @Override public Object imm$replaceSimultaneousOrdered$1(Object p1){
-    if (!(p1 instanceof List$o$1Instance repl)){ return this; }
-    @SuppressWarnings("unchecked")
-    String res= Replacements.replaceSimultaneousOrdered((List<Str$c$0Instance>)(Object)repl.val(), val);
-    return new Str$c$0Instance(res);
-  }
-  @Override public Object imm$replaceSimultaneous$1(Object p1){
-    if (!(p1 instanceof List$o$1Instance repl)){ return this; }
-    @SuppressWarnings("unchecked")
-    String res= Replacements.replaceSimultaneous((List<Str$c$0Instance>)(Object)repl.val(), val);
-    return new Str$c$0Instance(res);
-  }
+  @SuppressWarnings("unchecked")
+  private static List<Str$c$0Instance> rules(Object list){ return (List<Str$c$0Instance>)(Object)List$o$1Instance.asJava(list); }
+  @Override public Object imm$replaceSimultaneousOrdered$1(Object p1){ return instance(Replacements.replaceSimultaneousOrdered(rules(p1), val)); }
+  @Override public Object imm$replaceSimultaneous$1(Object p1){ return instance(Replacements.replaceSimultaneous(rules(p1), val)); }
   static final Pattern ieeeFloatText= Pattern.compile(
     "(?:NaN|[+-]?Infinity|[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)");
   @Override public Object imm$tryGetIeeeFloat$0(){
