@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="23"><stop offset="0" stop-color="#ced4da"/><stop offset="0.75" stop-color="#868e96"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+<linearGradient id="steelHi" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="23"><stop offset="0" stop-color="#f8f9fa"/><stop offset="1" stop-color="#b4a58a"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="0.4" stop-color="#fcc419"/><stop offset="0.8" stop-color="#f59f00"/><stop offset="1" stop-color="#d27400"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3e00" stop-opacity="0.3"/><stop offset="0.18" stop-color="#7a3e00" stop-opacity="0"/><stop offset="0.82" stop-color="#7a3e00" stop-opacity="0"/><stop offset="1" stop-color="#7a3e00" stop-opacity="0.3"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+<radialGradient id="plate" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#e67700"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#3b3f44"/></linearGradient>
+</defs>
+<path d="M8 42.6A16 3.6 0 1 0 40 42.6A16 3.6 0 1 0 8 42.6Z" fill="url(#sh)"/>
+<path d="M15 23V15A9 9 0 0 1 33 15V23" stroke="#3d434a" stroke-width="6" fill="none"/>
+<path d="M15 23V15A9 9 0 0 1 33 15V23" stroke="url(#steel)" stroke-width="4.2" fill="none"/>
+<path d="M14.5 23V15A9 9 0 0 1 32.5 15V23" stroke="url(#steelHi)" stroke-width="2" fill="none" transform="translate(0 -0.4)"/>
+<path d="M14 23V15A9 9 0 0 1 32 15V23" stroke="#fff" stroke-width="0.9" fill="none" transform="translate(0 -0.7)"/>
+<rect x="9" y="21" width="30" height="20.5" rx="3.5" fill="url(#gold)"/>
+<rect x="9" y="21" width="30" height="20.5" rx="3.5" fill="url(#side)" stroke="#8a4b00"/>
+<rect x="10" y="22" width="28" height="18.5" rx="2.6" fill="none" stroke="url(#rim)"/>
+<path d="M10.6 25A2.4 2.4 0 0 1 13 22.6H35A2.4 2.4 0 0 1 37.4 25V29Q24 31.5 10.6 29Z" fill="url(#gloss)"/>
+<path d="M12.5 39.5H35.5" stroke="#ffd43b" stroke-opacity="0.6" stroke-linecap="round"/>
+<path d="M29.1 31A5.1 5.1 0 1 1 18.9 31A5.1 5.1 0 1 1 29.1 31Z" fill="#fff3bf" fill-opacity="0.8" transform="translate(0 0.6)"/>
+<path d="M29.1 31A5.1 5.1 0 1 1 18.9 31A5.1 5.1 0 1 1 29.1 31Z" fill="url(#plate)" stroke="#b35c00" stroke-width="0.6"/>
+<path d="M24 27A2.3 2.3 0 0 0 22.85 31.29L22 34.9H26L25.15 31.29A2.3 2.3 0 0 0 24 27Z" fill="#ffd43b" transform="translate(0 0.6)"/>
+<path d="M24 27A2.3 2.3 0 0 0 22.85 31.29L22 34.9H26L25.15 31.29A2.3 2.3 0 0 0 24 27Z" fill="url(#hole)"/>
+</svg>

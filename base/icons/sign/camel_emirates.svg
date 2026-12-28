@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a5e"/>
+      <stop offset="0.5" stop-color="#e3261c"/>
+      <stop offset="1" stop-color="#a30d0e"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0.35" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f6f7f9"/>
+      <stop offset="1" stop-color="#d8dce3"/>
+    </linearGradient>
+    <linearGradient id="hide" x1="0.2" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#4a4440"/>
+      <stop offset="0.5" stop-color="#1c1917"/>
+      <stop offset="1" stop-color="#0c0a09"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <polygon points="24,5.2 45.4,42.6 2.6,42.6" fill="#000000" opacity="0.2" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="24,3.4 45,40.4 3,40.4" fill="#760a0b" stroke="#760a0b" stroke-width="4.8" stroke-linejoin="round"/>
+  <polygon points="24,3.4 45,40.4 3,40.4" fill="url(#rim)" stroke="url(#rim)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M21.2,5.6 Q24,1.8 26.8,5.6 L26.2,6.6 Q24,4.8 21.8,6.6 Z M20.6,7 L5.4,33.6 L7.4,33 L21.6,8.6 Z" fill="url(#gloss)" opacity="0.85"/>
+  <polygon points="24,8.6 40.6,37.8 7.4,37.8" fill="#760a0b" stroke="#760a0b" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="24,8.6 40.6,37.8 7.4,37.8" fill="url(#face)" stroke="url(#face)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M22.6,11.8 Q24,9.8 25.4,11.8 L26.4,13.4 Q24,12.4 21.6,13.4 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M15.3,25 C15.3,24.2 15.9,23.7 16.8,23.5 C17.6,23.3 18.4,23.2 19,23.2 L19.3,22.4 L19.8,23.3 C20.4,23.6 20.6,24.4 21,25.2 C21.5,26.2 22.2,26.8 23,26.6 C23.6,23.2 25.4,20.8 27.4,20.8 C29.6,20.8 30.4,23.6 32,24.8 C33.4,25.8 34.2,26.6 34.2,28.2 C34.2,29.6 33.4,30.4 32.2,30.6 C29,31.2 25.4,31.2 23.2,30.8 C22,30.6 21.2,29.8 20.8,28.6 C20.4,27.4 19.8,26.4 19,25.8 C18.4,25.4 17.6,25.6 17,25.8 C16.4,26 15.6,25.8 15.3,25 Z" fill="url(#hide)"/>
+  <g fill="none" stroke="#161311" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33.8,26.6 C34.5,27.4 34.6,28.6 34.4,30.2" stroke-width="0.7"/>
+    <path d="M22.2,30 L21,33.4 L19.8,36.3 L19.2,36.4" stroke-width="1.4"/>
+    <path d="M23.6,30.2 L24.2,33.4 L24.4,36.3 L23.8,36.4" stroke-width="1.4"/>
+    <path d="M29.8,30.4 L29.4,33.4 L29.6,36.3 L29,36.4" stroke-width="1.4"/>
+    <path d="M32.4,29.8 L32.8,33.2 L34.2,36.3 L33.6,36.4" stroke-width="1.4"/>
+  </g>
+  <path d="M24.6,23.6 C25.4,22 26.6,21.5 27.8,21.6" fill="none" stroke="#7a726b" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

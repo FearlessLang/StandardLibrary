@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<linearGradient id="body" x1="31" y1="8" x2="26" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f1f5fc"/><stop offset="0.4" stop-color="#c6d1e4"/><stop offset="0.8" stop-color="#94a5c5"/><stop offset="1" stop-color="#7e90b5"/></linearGradient>
+<linearGradient id="belly" x1="29" y1="18" x2="29.4" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f6f9ff"/><stop offset="1" stop-color="#b4c6e6"/></linearGradient>
+<linearGradient id="mask" x1="38" y1="13.6" x2="37" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5b6b9e"/><stop offset="0.45" stop-color="#36426f"/><stop offset="1" stop-color="#1f284a"/></linearGradient>
+<linearGradient id="fin" x1="17" y1="4" x2="20.6" y2="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7f90bd"/><stop offset="0.45" stop-color="#46558a"/><stop offset="1" stop-color="#2a3560"/></linearGradient>
+<linearGradient id="flip" x1="32.6" y1="21.4" x2="30.6" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#303b66" stop-opacity="0"/><stop offset="0.3" stop-color="#3b487a"/><stop offset="0.6" stop-color="#4f5f94"/><stop offset="1" stop-color="#8293c1"/></linearGradient>
+<linearGradient id="edge" x1="32" y1="21.4" x2="32" y2="24.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b2444" stop-opacity="0"/><stop offset="1" stop-color="#1b2444"/></linearGradient>
+<linearGradient id="tail" x1="16.4" y1="17" x2="7.4" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a466f" stop-opacity="0"/><stop offset="0.42" stop-color="#3f4c78"/><stop offset="0.66" stop-color="#5a6c9d"/><stop offset="1" stop-color="#2b355e"/></linearGradient>
+<linearGradient id="gloss" x1="30" y1="10" x2="29" y2="15" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="36" x2="0" y2="46.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a6ebff"/><stop offset="0.4" stop-color="#58caf3"/><stop offset="0.7" stop-color="#2fa3e0"/><stop offset="1" stop-color="#1673bf"/></linearGradient>
+<clipPath id="bc"><path d="M46 20.6C46.2 19.2 45.3 18.1 43.9 17C41.9 15.4 40.1 13 37.4 11.2C34.7 9.4 31.6 8.4 28.6 8.4C26.2 8.4 24.6 6.5 22.7 4.8C20.5 2.8 16.9 2.6 15.8 5.1C15 7 16 8.8 16.8 10.4C17.5 11.8 17.2 13.2 16 14.5C13.6 17.4 11.8 20.4 10.6 23.4C9.8 25.4 8 25.9 6 26.7C3.4 27.7 1.5 29.6 1.3 33C3.2 31.3 5 31.7 6.7 32C7.9 32.2 8.8 31.9 9.3 31.4C9.2 32.8 9.5 34.1 10.2 35.2C11 36.5 12.4 37 12.8 38.8C15.8 35.6 15.8 31.2 12.9 27.6C13 25.4 15 23.2 18.2 22.9C22.2 22.5 25.6 25.5 30.4 25.9C35.4 26.3 40.2 25.8 43.3 23.7C45 22.6 45.8 21.8 46 20.6Z"/></clipPath>
+</defs>
+<path d="M2.2 43C5.6 42.8 7 40.2 11.4 39.6C10.8 40.8 12.2 41.8 14.6 41.8C18.6 41.8 20.2 37.8 25.6 37.2C24.4 39 26 41.2 28.8 41.2C33 41.2 33.8 35.8 40.2 35C38.6 37.2 39.6 41.6 45.8 43C44 45.2 36 46.5 24 46.5C12 46.5 4 45.3 2.2 43Z" fill="url(#sea)" stroke="#0f5796" stroke-width="1" stroke-linejoin="round"/>
+<path d="M5.4 43C7.4 42.4 8.2 41.2 9.8 40.6M17.2 42.6C20.4 41.8 21.2 39.2 23.8 38.4M31 42.2C34.6 41.2 34.8 37.8 38.2 36.4" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M12 44.4C15 45 19 45 22 44.4M27.6 44.4C30.6 44.7 34.4 44.5 37.4 43.8" fill="none" stroke="#bdf0ff" stroke-opacity="0.7" stroke-width="0.8" stroke-linecap="round"/>
+<g transform="rotate(-6 24 22) translate(0 -0.8)">
+<path d="M46 20.6C46.2 19.2 45.3 18.1 43.9 17C41.9 15.4 40.1 13 37.4 11.2C34.7 9.4 31.6 8.4 28.6 8.4C26.2 8.4 24.6 6.5 22.7 4.8C20.5 2.8 16.9 2.6 15.8 5.1C15 7 16 8.8 16.8 10.4C17.5 11.8 17.2 13.2 16 14.5C13.6 17.4 11.8 20.4 10.6 23.4C9.8 25.4 8 25.9 6 26.7C3.4 27.7 1.5 29.6 1.3 33C3.2 31.3 5 31.7 6.7 32C7.9 32.2 8.8 31.9 9.3 31.4C9.2 32.8 9.5 34.1 10.2 35.2C11 36.5 12.4 37 12.8 38.8C15.8 35.6 15.8 31.2 12.9 27.6C13 25.4 15 23.2 18.2 22.9C22.2 22.5 25.6 25.5 30.4 25.9C35.4 26.3 40.2 25.8 43.3 23.7C45 22.6 45.8 21.8 46 20.6Z" fill="url(#body)"/>
+<g clip-path="url(#bc)">
+<path d="M0 12L28 14L28 40L0 40Z" fill="url(#tail)"/>
+<path d="M36 16.6C28.6 19 21.4 15.8 14.4 20.2C18.4 19.2 21.4 19.8 22.8 21.6C23.8 22.8 24 24.4 23.8 27L30 31L47 31L47 19Z" fill="url(#belly)"/>
+<path d="M47 21.8C44 23.2 41.8 22.8 39.8 21.6C38 22.6 37 24.4 37 28L28.4 28C29.2 25.6 29.4 24 29.3 22.4C29.2 19 30.6 16.4 33.4 15C37.2 13.1 41.4 15.4 47 18Z" fill="url(#mask)"/>
+<path d="M31 8.2C25.6 8.8 20.4 11 16 15.2L10 10L12 1L28 1Z" fill="url(#fin)"/>
+<path d="M16.4 17C19.2 13.6 23.2 10.8 28.4 10.3C32.4 10 36 11.2 38.6 13.6C34.6 12.2 29.8 12 25 13.2C21.6 14 18.8 15.2 16.4 17Z" fill="url(#gloss)"/>
+<path d="M16.7 7.5C15.8 5.2 17.2 4.2 19.2 4.6C21.4 5.1 23 6.8 24.5 8.2C22.2 6.7 19.2 6 16.7 7.5Z" fill="#fff" fill-opacity="0.35"/>
+<path d="M2.3 31.2C3 29 5 28 8 27C7 29.2 4.4 29.6 2.3 31.2Z" fill="#fff" fill-opacity="0.28"/>
+</g>
+<path d="M46 20.6C46.2 19.2 45.3 18.1 43.9 17C41.9 15.4 40.1 13 37.4 11.2C34.7 9.4 31.6 8.4 28.6 8.4C26.2 8.4 24.6 6.5 22.7 4.8C20.5 2.8 16.9 2.6 15.8 5.1C15 7 16 8.8 16.8 10.4C17.5 11.8 17.2 13.2 16 14.5C13.6 17.4 11.8 20.4 10.6 23.4C9.8 25.4 8 25.9 6 26.7C3.4 27.7 1.5 29.6 1.3 33C3.2 31.3 5 31.7 6.7 32C7.9 32.2 8.8 31.9 9.3 31.4C9.2 32.8 9.5 34.1 10.2 35.2C11 36.5 12.4 37 12.8 38.8C15.8 35.6 15.8 31.2 12.9 27.6C13 25.4 15 23.2 18.2 22.9C22.2 22.5 25.6 25.5 30.4 25.9C35.4 26.3 40.2 25.8 43.3 23.7C45 22.6 45.8 21.8 46 20.6Z" fill="none" stroke="#1b2444" stroke-width="1" stroke-linejoin="round"/>
+<path d="M35.6 21C36.2 25.4 33.6 30 29.7 32.2C27.7 33.3 25.9 32.2 26.5 30.2C27.2 27.9 29.2 26.4 29.7 23.8C29.8 23 29.8 22 29.7 21" fill="url(#flip)" stroke="url(#edge)" stroke-width="1" stroke-linejoin="round"/>
+<path d="M45 22.3C43.2 22.9 41.4 22.6 40 21.7C39.3 21.2 38.9 20.7 38.7 20.1" fill="none" stroke="#1b2444" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M36.4 17.8A1.4 1.4 0 1 0 39.2 17.8A1.4 1.4 0 1 0 36.4 17.8Z" fill="#070a18" stroke="#8ea2cf" stroke-width="0.45"/>
+<path d="M37.7 17.3A0.6 0.6 0 1 0 38.9 17.3A0.6 0.6 0 1 0 37.7 17.3Z" fill="#fff"/>
+</g>
+</svg>

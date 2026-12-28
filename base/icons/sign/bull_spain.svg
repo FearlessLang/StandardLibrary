@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="0.5" stop-color="#e03131"/><stop offset="1" stop-color="#a51111"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f8f9fa"/><stop offset="1" stop-color="#dde2e7"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b3b"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+</defs>
+<path d="M5 43.4A19 3 0 1 0 43 43.4A19 3 0 1 0 5 43.4Z" fill="url(#sh)"/>
+<path d="M24 5.2L44 40.6L4 40.6Z" fill="#7a0c0c" stroke="#7a0c0c" stroke-width="5.4" stroke-linejoin="round"/>
+<path d="M24 5.2L44 40.6L4 40.6Z" fill="url(#red)" stroke="url(#red)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M24 5.2L14.2 22.6Q24 17.6 33.8 22.6Z" fill="url(#gl)" stroke="url(#gl)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M24 12.4L38.6 37.6L9.4 37.6Z" fill="#8f1212" stroke="#8f1212" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M24 12.4L38.6 37.6L9.4 37.6Z" fill="url(#face)" stroke="url(#face)" stroke-width="0.8" stroke-linejoin="round"/>
+<g transform="translate(4 6.2) scale(0.86)">
+<path d="M19.6 20.2C21.6 19 24 19.4 26 21C28.6 21.6 31 22.4 32.4 23.6C33.6 24.4 34 25.8 33.8 27.4L34.6 29.8L36.4 34.8L34.8 35.2L32.6 31L33.4 35.1L31.8 35.3L30.4 31.2C27.8 31.8 24.8 32 22.4 31.4L20.4 35.2L18.8 35L20 30.8L19 30.4L17.2 34.8L15.6 34.4L17.2 29.8C16.4 30.4 15.8 31.2 15.2 32C14.4 33 13 32.8 12.8 31.8L13 29C13.6 25.6 16.4 21.6 19.6 20.2Z" fill="url(#mk)"/>
+<path d="M14 27.4C12.4 26.6 11.6 25.2 12 23.4C12.6 24.8 13.6 25.4 15.2 25.6ZM15.8 25.2C14.8 24.2 14.6 22.6 15.4 21.2C15.6 22.6 16.4 23.4 17.4 23.8Z" fill="url(#mk)"/>
+<path d="M33.6 24.6C35.6 24.2 36.6 22.6 36.2 20.8" fill="none" stroke="url(#mk)" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M36.2 20.8L35.4 19.4L37.2 20Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.7" stroke-linejoin="round"/>
+</g>
+</svg>

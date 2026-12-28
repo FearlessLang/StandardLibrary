@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="face" gradientUnits="userSpaceOnUse" cx="19" cy="14" r="28"><stop offset="0" stop-color="#fff3a0"/><stop offset="0.35" stop-color="#ffd83a"/><stop offset="0.8" stop-color="#f5a800"/><stop offset="1" stop-color="#d97a00"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="eye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3410"/><stop offset="1" stop-color="#2a1606"/></linearGradient>
+<linearGradient id="mouth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2208"/><stop offset="1" stop-color="#7a1e12"/></linearGradient>
+<radialGradient id="cheek"><stop offset="0" stop-color="#ff6b4a" stop-opacity="0.7"/><stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="tongue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+</defs>
+<path d="M9 43.8A15 3 0 1 0 39 43.8A15 3 0 1 0 9 43.8Z" fill="url(#sh)"/>
+<path d="M43.5 23.5A19.5 19.5 0 1 1 4.5 23.5A19.5 19.5 0 1 1 43.5 23.5Z" fill="url(#face)" stroke="#a35a00" stroke-width="1"/>
+<path d="M42.3 23.5A18.3 18.3 0 1 1 5.7 23.5A18.3 18.3 0 1 1 42.3 23.5Z" fill="none" stroke="#fff6b8" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M8.5 19.5C9.5 10.5 16 5.6 24 5.6C32 5.6 38.5 10.5 39.5 19.5C33 16.8 15 16.8 8.5 19.5Z" fill="url(#gloss)"/>
+<path d="M15.5 30.5A4.2 2.8 0 1 1 7.1 30.5A4.2 2.8 0 1 1 15.5 30.5Z" fill="url(#cheek)"/>
+<path d="M40.9 30.5A4.2 2.8 0 1 1 32.5 30.5A4.2 2.8 0 1 1 40.9 30.5Z" fill="url(#cheek)"/>
+<path d="M20.3 20A2.8 4.3 0 1 1 14.7 20A2.8 4.3 0 1 1 20.3 20Z" fill="url(#eye)"/>
+<path d="M33.3 20A2.8 4.3 0 1 1 27.7 20A2.8 4.3 0 1 1 33.3 20Z" fill="url(#eye)"/>
+<path d="M18.6 17.8A1.1 1.5 0 1 1 16.4 17.8A1.1 1.5 0 1 1 18.6 17.8Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M31.6 17.8A1.1 1.5 0 1 1 29.4 17.8A1.1 1.5 0 1 1 31.6 17.8Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M12.6 27.4C15 29.2 19 29.8 24 29.8C29 29.8 33 29.2 35.4 27.4C34.4 34.6 29.8 38.6 24 38.6C18.2 38.6 13.6 34.6 12.6 27.4Z" fill="url(#mouth)" stroke="#5a2a08" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M19 36C20.4 34.3 22.1 33.8 24 33.8C25.9 33.8 27.6 34.3 29 36C27.6 37.6 25.9 38.1 24 38.1C22.1 38.1 20.4 37.6 19 36Z" fill="url(#tongue)"/>
+<path d="M14.6 29.2C17 30.4 20.4 30.9 24 30.9C27.6 30.9 31 30.4 33.4 29.2L33.1 30.6C30.6 31.7 27.4 32.1 24 32.1C20.6 32.1 17.4 31.7 14.9 30.6Z" fill="#fff"/>
+<path d="M11.8 26.2Q12.6 27.6 13.6 27.9" fill="none" stroke="#a35a00" stroke-width="1" stroke-linecap="round"/>
+<path d="M36.2 26.2Q35.4 27.6 34.4 27.9" fill="none" stroke="#a35a00" stroke-width="1" stroke-linecap="round"/>
+</svg>

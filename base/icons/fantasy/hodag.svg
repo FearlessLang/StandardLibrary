@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="skin" cx="0.45" cy="0.3" r="0.8"><stop offset="0" stop-color="#b6ec5a"/><stop offset="0.55" stop-color="#5fb32a"/><stop offset="1" stop-color="#2c6a14"/></radialGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc02e"/><stop offset="1" stop-color="#2f6e16"/></linearGradient>
+<linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f59a"/><stop offset="1" stop-color="#a8cc4c"/></linearGradient>
+<linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9c99a"/></linearGradient>
+<linearGradient id="mouth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1424"/><stop offset="1" stop-color="#c8384a"/></linearGradient>
+<radialGradient id="eye" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff6a0"/><stop offset="0.6" stop-color="#f2c21c"/><stop offset="1" stop-color="#b87a08"/></radialGradient>
+</defs>
+<path d="M6 43A18 2.6 0 1 0 42 43A18 2.6 0 1 0 6 43Z" fill="url(#sh)"/>
+<path d="M9 27C4.6 27.4 2.4 30.6 3 35L5.6 34.6C5.4 31.6 6.6 30.2 9.6 30.2Z" fill="url(#skin)" stroke="#1f4a0e" stroke-linejoin="round"/>
+<path d="M1.6 33.6L7 33.2L4.8 39.4Z" fill="url(#bone)" stroke="#5a4a2a" stroke-linejoin="round"/>
+<path d="M9 23.6L10.4 16.2L13.4 21.6Z M13 20.4L15.6 12.6L18 19Z M17.4 18.4L20.4 10.4L22.6 17.6Z M22 17.4L25 9.8L27 17.4Z M26.4 17.8L29.2 11L30.8 18.6Z" fill="url(#bone)" stroke="#5a4a2a" stroke-linejoin="round" stroke-width="0.9"/>
+<path d="M10 34L9.6 41.4L14.4 41.4L15 34Z M27 34L26.8 41.4L31.6 41.4L31.8 33Z" fill="#2f6e16" stroke="#1f4a0e" stroke-linejoin="round"/>
+<path d="M7 28C7 21 13 17.4 21 17.4C28 17.4 33 19.4 35 23L35 33C31 36.6 25 37 18 37C11 37 7 34 7 28Z" fill="url(#skin)" stroke="#1f4a0e" stroke-linejoin="round"/>
+<path d="M11 33C15 35.4 25 35.6 32 33" fill="none" stroke="#e4f59a" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M13.6 35L13.2 42L18.2 42L18.6 35Z M30 34L30 42L35 42L35 33Z" fill="url(#leg)" stroke="#1f4a0e" stroke-linejoin="round"/>
+<path d="M13.2 42L18.2 42M30 42L35 42" stroke="#e8dcb0" stroke-width="1.2"/>
+<path d="M11 22C13 19.6 16.6 18.6 20 18.6" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M33 12.4C31.6 10.6 30.6 8 31 4.6C32.6 7 34.2 8.6 35.6 10.4Z M40.4 10.6C41.4 8.6 41.8 6.4 41.6 3.6C43.6 6 44 8.8 43.2 11.6Z" fill="url(#bone)" stroke="#5a4a2a" stroke-linejoin="round"/>
+<path d="M27.4 20.4C27.4 13.6 32 10 37.6 10C43.4 10 46.6 14 46.6 20.4C46.6 27.4 42.6 32 36.6 32C31 32 27.4 27.6 27.4 20.4Z" fill="url(#skin)" stroke="#1f4a0e" stroke-linejoin="round"/>
+<path d="M29.6 21.6C33 23.4 40 23.4 45.8 20.6C45.4 26.4 41.6 29.4 37 29.4C33 29.4 30.4 26.4 29.6 21.6Z" fill="url(#mouth)" stroke="#1f4a0e" stroke-linejoin="round"/>
+<path d="M30.4 22.4L31.8 25L32.8 22.9L34.2 25.4L35.4 23.2L36.8 25.6L38 23.3L39.4 25.4L40.6 23L42 25L43 22.3L44.2 24.2L45.4 21.2C40 23.4 34 23.6 30.4 22.4Z" fill="url(#bone)" stroke="#5a4a2a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M32.6 28.4L33.6 26.6L34.6 28.8Z M37 29.2L38.2 27.2L39.2 29.2Z M41.2 27.8L42.2 25.8L43 27.4Z" fill="url(#bone)" stroke="#5a4a2a" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M33.2 16A3.2 3.2 0 1 0 39.6 16A3.2 3.2 0 1 0 33.2 16Z" fill="url(#eye)" stroke="#1f4a0e"/>
+<path d="M36.2 13.6L36.2 18.4" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M34.2 15A1 1 0 1 0 35.4 15A1 1 0 1 0 34.2 15Z" fill="#ffffff"/>
+<path d="M43 16.6A0.8 0.8 0 1 0 44.6 16.6A0.8 0.8 0 1 0 43 16.6Z" fill="#1f4a0e"/>
+<path d="M32.4 12.6C34.6 11.2 38 11.2 40.4 13.2" fill="none" stroke="#1f4a0e" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M29.4 19.4C29.6 17 30.4 15 31.6 13.8" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

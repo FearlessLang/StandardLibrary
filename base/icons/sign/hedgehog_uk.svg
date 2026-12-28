@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6a52"/>
+      <stop offset="0.5" stop-color="#e5281e"/>
+      <stop offset="1" stop-color="#a80f10"/>
+    </linearGradient>
+    <linearGradient id="wht" x1="0.3" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f7f7f4"/>
+      <stop offset="1" stop-color="#d9dbe0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3632"/>
+      <stop offset="1" stop-color="#0e0c0b"/>
+    </linearGradient>
+  </defs>
+  <polygon points="24,5 45.3,42.3 2.7,42.3" fill="#000000" opacity="0.18" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="24,3.6 45,40.6 3,40.6" fill="#7c0b0c" stroke="#7c0b0c" stroke-width="4.6" stroke-linejoin="round"/>
+  <polygon points="24,3.6 45,40.6 3,40.6" fill="url(#red)" stroke="url(#red)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22.3,3.4 Q24,1.9 25.7,3.4 L26.6,5 Q24,4 21.4,5 Z M21,5.8 L5.2,33.6 L7.2,33 L21.8,7.6 Z" fill="url(#shine)" opacity="0.8"/>
+  <polygon points="24,10.6 39.4,38 8.6,38" fill="#9aa0aa" stroke="#9aa0aa" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="24,10.6 39.4,38 8.6,38" fill="url(#wht)" stroke="url(#wht)" stroke-width="1" stroke-linejoin="round"/>
+  <g transform="matrix(1.02 0 0 1.02 -0.9 -1.2)">
+    <path fill="url(#fur)" d="M12.6,33.1 C13.4,31.9 15.4,30.6 17.6,30.1 L17.1,27.5 L19.1,28.8 L18.6,26.1 L20.3,27.7 L20.3,25.0 L21.7,26.9 L22.2,24.2 L23.2,26.3 L24.3,23.7 L24.8,26.0 L26.3,23.7 L26.4,26.0 L28.4,24.0 L28.0,26.3 L30.4,24.7 L29.6,26.9 L32.2,25.7 L30.9,27.7 L33.7,27.1 L32.1,28.8 L35.0,28.7 L33.1,30.1 L35.9,30.5 L33.7,31.5 L36.4,32.4 L34.1,33.1 L35.5,34.1 L34.2,34.9 L32.2,35.2 L32.0,36.6 L29.8,36.6 L29.6,35.4 L21.8,35.4 L21.6,36.6 L19.4,36.6 L19.2,35.2 C17.4,35.0 15.6,34.4 14.4,33.9 C13.8,33.7 13.1,33.6 12.6,33.1 Z"/>
+    <path d="M11.8,33.1 A0.75,0.75 0 1 1 13.3,33.1 A0.75,0.75 0 1 1 11.8,33.1 Z" fill="#000000"/>
+    <path d="M15.5,32.2 A0.5,0.5 0 1 1 16.5,32.2 A0.5,0.5 0 1 1 15.5,32.2 Z" fill="#ffffff"/>
+  </g>
+</svg>

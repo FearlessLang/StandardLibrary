@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="cover" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#e05aa8"/><stop offset="0.4" stop-color="#a3287b"/><stop offset="1" stop-color="#560d44"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1a5c"/><stop offset="1" stop-color="#3f0832"/></linearGradient>
+<linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f0832" stop-opacity="0.6"/><stop offset="0.6" stop-color="#3f0832" stop-opacity="0.15"/><stop offset="1" stop-color="#3f0832" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b98a"/><stop offset="0.5" stop-color="#fff7e6"/><stop offset="1" stop-color="#e8cfa4"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="0.4" stop-color="#ffd43b"/><stop offset="0.8" stop-color="#f59f00"/><stop offset="1" stop-color="#c76a00"/></linearGradient>
+<linearGradient id="strap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b03a87"/><stop offset="1" stop-color="#5a0f47"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe066"/><stop offset="0.5" stop-color="#fab005"/><stop offset="1" stop-color="#e67700"/></linearGradient>
+</defs>
+<path d="M7 43.6A17 2.6 0 1 0 41 43.6A17 2.6 0 1 0 7 43.6Z" fill="url(#sh)"/>
+<rect x="11.5" y="5" width="27.4" height="37.6" rx="2.6" fill="url(#back)" stroke="#2e0524" stroke-width="0.8"/>
+<rect x="13.2" y="6.4" width="24.4" height="34.8" rx="1.4" fill="url(#page)" stroke="#a07a45" stroke-width="0.5"/>
+<path d="M35.8 9V38.6M36.8 9V38.6" stroke="#c9a46e" stroke-width="0.35"/>
+<path d="M18.4 40.6V46.4L20.2 44.8L22 46.4V40.6Z" fill="url(#ribbon)" stroke="#a35f00" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="9" y="4" width="26.4" height="38" rx="2.6" fill="url(#cover)" stroke="#2e0524" stroke-width="0.8"/>
+<path d="M9.5 6.5Q9.5 4.5 11.5 4.5H13.4V41.5H11.5Q9.5 41.5 9.5 39.5Z" fill="url(#spine)"/>
+<path d="M14 4.7V41.3" stroke="#ec8cc4" stroke-width="0.5" stroke-opacity="0.75"/>
+<path d="M14.6 4.7V41.3" stroke="#3f0832" stroke-width="0.4" stroke-opacity="0.6"/>
+<rect x="17" y="7.6" width="15" height="31" rx="1.2" fill="none" stroke="url(#gold)" stroke-width="0.7"/>
+<path d="M15.2 4.9H33.5Q35 4.9 35 6.4V14.5Q25 17.6 15.2 14.5Z" fill="url(#gloss)"/>
+<path d="M25 27.4H35V28.4H25Z" fill="#2e0524" fill-opacity="0.35"/>
+<path d="M26 19.8H39.6Q40.4 19.8 40.4 20.6V26Q40.4 26.8 39.6 26.8H26Z" fill="url(#strap)" stroke="#2e0524" stroke-width="0.6"/>
+<path d="M30.6 21H39.5M30.6 25.6H39.5" stroke="#ec8cc4" stroke-width="0.35" stroke-dasharray="0.9 0.6"/>
+<rect x="24" y="19.6" width="6.6" height="8.6" rx="1.6" fill="#2e0524" fill-opacity="0.35"/>
+<rect x="23.6" y="18.9" width="6.6" height="8.6" rx="1.6" fill="url(#gold)" stroke="#8a4b00" stroke-width="0.6"/>
+<rect x="24.35" y="19.6" width="5.1" height="2.8" rx="1" fill="#fff" fill-opacity="0.45"/>
+<path d="M26.9 21.5A1.2 1.2 0 0 0 26.32 23.75L25.95 25.7H27.85L27.48 23.75A1.2 1.2 0 0 0 26.9 21.5Z" fill="#4a1a00"/>
+</svg>

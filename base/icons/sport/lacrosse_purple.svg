@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="sh" cx="24" cy="43" r="16" gradientTransform="matrix(1 0 0 0.22 0 33.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1440" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#1a1440" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shaft" x1="22" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b1f4a"/>
+      <stop offset="0.45" stop-color="#4a56b8"/>
+      <stop offset="1" stop-color="#141638"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="15" y1="3" x2="32" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5fe2ff"/>
+      <stop offset="0.45" stop-color="#2fb7f0"/>
+      <stop offset="1" stop-color="#8a3cf0"/>
+    </linearGradient>
+    <linearGradient id="pocket" x1="16" y1="4" x2="30" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2fb7f0" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#8a3cf0" stop-opacity="0.3"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="27.4" cy="14.6" r="5.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6c8"/>
+      <stop offset="0.35" stop-color="#ffb02e"/>
+      <stop offset="1" stop-color="#ff3d6a"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="29" cy="16.4" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb02e" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ff3d6a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M8 43 A16 3.5 0 0 1 40 43 A16 3.5 0 0 1 8 43 Z" fill="url(#sh)"/>
+  <g transform="translate(-1 1) rotate(35 24 24)">
+    <rect x="22.1" y="22" width="3.8" height="24.5" rx="1.9" fill="url(#shaft)"/>
+    <rect x="23.5" y="25" width="1" height="16" rx="0.5" fill="#5ff0ff"/>
+    <rect x="21.6" y="40.6" width="4.8" height="6.4" rx="2.3" fill="#8a3cf0"/>
+    <rect x="22.4" y="41.4" width="1.1" height="4.8" rx="0.55" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M22.2 24 C20.5 20 17.5 15 16.6 10 C15.8 5.5 17.5 2.8 20.8 3.6 C22.5 4.1 25.5 4.1 27.2 3.6 C30.5 2.8 32.2 5.5 31.4 10 C30.5 15 27.5 20 25.8 24 Z" fill="url(#pocket)"/>
+    <g fill="none" stroke="#3a9be0" stroke-width="0.7" stroke-linecap="round">
+      <path d="M21.4 4.5 C20.8 11 21.8 18 23.4 22.5"/>
+      <path d="M26.6 4.5 C27.2 11 26.2 18 24.6 22.5"/>
+      <path d="M17.2 9.5 C21.5 11.6 26.5 11.6 30.8 9.5"/>
+      <path d="M18.6 16 C21.8 17.6 26.2 17.6 29.4 16"/>
+    </g>
+    <path d="M22.2 24 C20.5 20 17.5 15 16.6 10 C15.8 5.5 17.5 2.8 20.8 3.6 C22.5 4.1 25.5 4.1 27.2 3.6 C30.5 2.8 32.2 5.5 31.4 10 C30.5 15 27.5 20 25.8 24" fill="none" stroke="#2a3a9a" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M22.2 24 C20.5 20 17.5 15 16.6 10 C15.8 5.5 17.5 2.8 20.8 3.6 C22.5 4.1 25.5 4.1 27.2 3.6 C30.5 2.8 32.2 5.5 31.4 10 C30.5 15 27.5 20 25.8 24" fill="none" stroke="url(#frame)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M17.6 9.4 C17.2 6.2 18.4 4.6 20.6 4.8" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.9" stroke-linecap="round"/>
+    <rect x="21" y="21.8" width="6" height="3.2" rx="1.4" fill="#8a3cf0"/>
+    <rect x="21.8" y="22.3" width="4.4" height="0.8" rx="0.4" fill="#ffffff" fill-opacity="0.45"/>
+  </g>
+  <path d="M21.5 16.4 A7.5 7.5 0 0 1 36.5 16.4 A7.5 7.5 0 0 1 21.5 16.4 Z" fill="url(#glow)"/>
+  <path d="M24.7 16.4 A4.3 4.3 0 0 1 33.3 16.4 A4.3 4.3 0 0 1 24.7 16.4 Z" fill="url(#ball)"/>
+  <path d="M26.4 15.4 A2.7 2.7 0 0 1 29 13.4" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.85" stroke-linecap="round"/>
+</svg>

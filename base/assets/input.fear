@@ -44,6 +44,36 @@ ImageFile:{
     _ImageRead.consumeImage(requestId,this.path,this.diskPath,this.zipSteps,this.zipEntry,maxPixels);
   .consumeImage(requestId: Str): Image -> this.consumeImage(requestId, Math.maxNat);
   }
+
+//@Group `CapAssetRead`
+//@Group `Svg`
+SvgFile:{
+  .path: Str;
+  .diskPath: Str;
+  .zipSteps: Str;
+  .zipEntry: Str;
+  .originalFileName: Str;
+  .readSvg(cap: mut CapAssetRead, cleaner: F[UStr, mut UStrCleaner]): Svg ->
+    _SvgRead#(this.path, cap.readUStr(this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner));
+  .consumeSvg(requestId: Str, cleaner: F[UStr, mut UStrCleaner]): Svg ->
+    _SvgRead#(this.path, _TxtRead.consumeUStr(requestId,this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner));
+  .consumeSvg(requestId: Str): Svg -> this.consumeSvg(requestId, UStrCleaners.utf8);
+  }
+_SvgRead:{ #(path: Str, text: UStr): Svg -> _Magic!; }
+//@Group `Svg`
+///``Svgs#text`` reads an SVG picture.
+///It accepts a part of SVG 1.1 that looks the same on every machine: the error for any other text names what is not accepted, and lists what is.
+///There is no text and no style sheet; ``viewBox`` is needed, and the ``width`` and ``height`` of the element ``svg`` are ignored.
+Svgs:{ #(text: UStr): Svg -> _SvgRead#("", text); }
+//@Group "graphics"
+///A picture with no pixels: it is drawn again, sharp, at each size asked.
+Svg: Sealed {
+  ///The picture in the middle of a transparent image of ``width`` x ``height`` pixels, as large as it fits with its proportions.
+  ///The sizes accepted are those of `Images`.
+  .image(width: WidthNat, height: HeightNat): Image;
+  ///The picture ``width`` pixels wide, with the height that keeps its proportions.
+  .imageToWidth(width: Nat): Image;
+  }
 //@Group "graphics"
 Image: Sealed {
   read .width: WidthNat;

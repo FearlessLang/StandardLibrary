@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fff4e6"/><stop offset="0.4" stop-color="#ffc078"/><stop offset="1" stop-color="#ff922b"/></linearGradient>
+<linearGradient id="low" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#f76707"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="keel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a2900"/><stop offset="1" stop-color="#a63800"/></linearGradient>
+</defs>
+<path d="M10 43.2A16 2.6 0 1 0 42 43.2A16 2.6 0 1 0 10 43.2Z" fill="url(#sh)"/>
+<path d="M19 29.5L19 38.5L31 43Z" fill="url(#keel)"/>
+<path d="M43.5 5.5L19 29.5L31 43Z" fill="url(#low)"/>
+<path d="M43.5 5.5L4 24L19 29.5Z" fill="url(#top)"/>
+<path d="M41.8 8.4L21.5 28.8L23.4 31.4Z" fill="#fff" opacity="0.2"/>
+<path d="M20.2 31.2L20.2 37.2" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" opacity="0.25"/>
+<path d="M41 7.4L7.8 23.2" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
+<path d="M43.5 5.5L4 24L19 29.5L19 38.5L31 43Z" fill="none" stroke="#6b2400" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M43.5 5.5L19 29.5L31 43" fill="none" stroke="#6b2400" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

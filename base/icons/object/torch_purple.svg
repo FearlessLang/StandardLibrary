@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="26.5" cy="13.5" r="17"><stop offset="0" stop-color="#ffc2e2"/><stop offset="0.4" stop-color="#e5dbff" stop-opacity="0.7"/><stop offset="1" stop-color="#b197fc" stop-opacity="0"/></radialGradient>
+<linearGradient id="outer" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="22"><stop offset="0" stop-color="#9775fa"/><stop offset="0.45" stop-color="#f06595"/><stop offset="1" stop-color="#ff922b"/></linearGradient>
+<linearGradient id="inner" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="21"><stop offset="0" stop-color="#ffb3d9"/><stop offset="1" stop-color="#ffe8a3"/></linearGradient>
+<radialGradient id="core" gradientUnits="userSpaceOnUse" cx="26" cy="19" r="4"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff3bf"/></radialGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="19.5" y1="0" x2="24.5" y2="0"><stop offset="0" stop-color="#f0b58e"/><stop offset="0.4" stop-color="#c8774a"/><stop offset="1" stop-color="#7d3f22"/></linearGradient>
+<linearGradient id="iron" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="28" y2="0"><stop offset="0" stop-color="#c5cbff"/><stop offset="0.4" stop-color="#7c80c9"/><stop offset="1" stop-color="#3f4178"/></linearGradient>
+<linearGradient id="plate" gradientUnits="userSpaceOnUse" x1="6.5" y1="0" x2="12" y2="0"><stop offset="0" stop-color="#c5cbff"/><stop offset="0.45" stop-color="#7c80c9"/><stop offset="1" stop-color="#3f4178"/></linearGradient>
+<linearGradient id="arm" gradientUnits="userSpaceOnUse" x1="0" y1="30.6" x2="0" y2="33.2"><stop offset="0" stop-color="#b3b8f5"/><stop offset="1" stop-color="#4a4c86"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+</defs>
+<path d="M10 44.6A11 2 0 1 0 32 44.6A11 2 0 1 0 10 44.6Z" fill="url(#sh)"/>
+<path d="M9.5 13.5A17 17 0 1 0 43.5 13.5A17 17 0 1 0 9.5 13.5Z" fill="url(#halo)"/>
+<path d="M11 30.6H20V33.2H11Z" fill="url(#arm)" stroke="#2b2a4f" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="6.5" y="24.5" width="5.5" height="16" rx="1.8" fill="url(#plate)" stroke="#2b2a4f" stroke-width="0.8"/>
+<path d="M8 26.6V36" stroke="#fff" stroke-opacity="0.7" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="9.4" cy="27.4" r="0.85" fill="#2b2a4f"/>
+<circle cx="9.4" cy="37.6" r="0.85" fill="#2b2a4f"/>
+<path d="M27.5 2.5C26.5 6.5 33.5 10 33.5 15.5C33.5 19.4 30.2 22 26 22C21.8 22 18.5 19.4 18.5 15.5C18.5 10.5 24 8 27.5 2.5Z" fill="url(#outer)"/>
+<path d="M26.6 9C26.4 12 30.5 14 30.5 17C30.5 19.6 28.5 21 26 21C23.5 21 21.5 19.6 21.5 17C21.5 14 24.5 12 26.6 9Z" fill="url(#inner)"/>
+<path d="M26 14C27 15.8 28.6 17 28.6 18.6C28.6 20 27.4 20.8 26 20.8C24.6 20.8 23.4 20 23.4 18.6C23.4 17 25 15.8 26 14Z" fill="url(#core)"/>
+<path d="M25.4 6.2C22.6 9 20.2 11.6 20 15.4C20.6 12.4 22.6 9.6 25.4 6.2Z" fill="#fff" fill-opacity="0.6"/>
+<path d="M27.5 2.5C26.5 6.5 33.5 10 33.5 15.5C33.5 19.4 30.2 22 26 22C21.8 22 18.5 19.4 18.5 15.5C18.5 10.5 24 8 27.5 2.5Z" fill="none" stroke="#862e9c" stroke-width="0.8" stroke-linejoin="round"/>
+<g transform="rotate(18 22 32)">
+<path d="M19.4 24L24.6 24L23.5 42.5Q22 44.6 20.5 42.5Z" fill="url(#wood)" stroke="#5c2c14" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20.6 25.5L20.9 41.5" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M16 19H28L26.4 24Q22 26.2 17.6 24Z" fill="url(#iron)" stroke="#2b2a4f" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M16.9 19.8H27" stroke="#fff" stroke-opacity="0.75" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M17.8 21.4L18.6 23.6" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="18.4" y="30" width="7.2" height="3.4" rx="1" fill="url(#iron)" stroke="#2b2a4f" stroke-width="0.8"/>
+<path d="M19.4 31H24.6" stroke="#fff" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round"/>
+</g>
+<path d="M38 5L38.6 7.4L41 8L38.6 8.6L38 11L37.4 8.6L35 8L37.4 7.4Z" fill="#fff" stroke="#b197fc" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M15 4L15.45 5.55L17 6L15.45 6.45L15 8L14.55 6.45L13 6L14.55 5.55Z" fill="#fff" stroke="#f783ac" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="36.2" cy="17" r="0.8" fill="#fff" stroke="#f783ac" stroke-width="0.4"/>
+</svg>

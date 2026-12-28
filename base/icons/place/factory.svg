@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="shadow" cx="24" cy="42.6" r="22.5" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 0.15 0 37)">
+      <stop offset="0" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="0.7" stop-color="#000" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wall" x1="0" y1="20" x2="0" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe09a"/>
+      <stop offset="0.45" stop-color="#fdb34c"/>
+      <stop offset="1" stop-color="#ec8424"/>
+    </linearGradient>
+    <linearGradient id="roof0" x1="5" y1="16" x2="13" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8cc3ff"/>
+      <stop offset="0.5" stop-color="#4c8ce4"/>
+      <stop offset="1" stop-color="#2a62bb"/>
+    </linearGradient>
+    <linearGradient id="roof1" x1="15.6" y1="16" x2="23.6" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8cc3ff"/>
+      <stop offset="0.5" stop-color="#4c8ce4"/>
+      <stop offset="1" stop-color="#2a62bb"/>
+    </linearGradient>
+    <linearGradient id="roof2" x1="26.2" y1="16" x2="34.2" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8cc3ff"/>
+      <stop offset="0.5" stop-color="#4c8ce4"/>
+      <stop offset="1" stop-color="#2a62bb"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="17" x2="0" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4feff"/>
+      <stop offset="1" stop-color="#86d9f7"/>
+    </linearGradient>
+    <linearGradient id="pane" x1="0" y1="31" x2="0" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f86cc"/>
+      <stop offset="1" stop-color="#9fe3fb"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="32" x2="0" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6aa5ee"/>
+      <stop offset="1" stop-color="#2a5cab"/>
+    </linearGradient>
+    <linearGradient id="brick" x1="34" y1="0" x2="44" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d93a2c"/>
+      <stop offset="0.28" stop-color="#ff8069"/>
+      <stop offset="0.6" stop-color="#dc382b"/>
+      <stop offset="1" stop-color="#961a14"/>
+    </linearGradient>
+    <linearGradient id="band" x1="34" y1="0" x2="44" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ece6e4"/>
+      <stop offset="0.28" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#efe6e2"/>
+      <stop offset="1" stop-color="#b4a29e"/>
+    </linearGradient>
+    <linearGradient id="smoke" x1="29" y1="1.5" x2="31" y2="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f4f7fc"/>
+      <stop offset="1" stop-color="#b4c2da"/>
+    </linearGradient>
+  </defs>
+  <path d="M1.5 43.4A22.5 3.4 0 0 1 46.5 43.4A22.5 3.4 0 0 1 1.5 43.4Z" fill="url(#shadow)"/>
+  <path d="M2.1 18.8L7.3 15.9L18.6 24.94L13.4 27.84v1.6L2.1 20.4Z" fill="url(#roof0)" stroke="#173a72" stroke-linejoin="round"/>
+  <path d="M4.99 19.56L8.01 17.88L12.56 21.52L9.54 23.2Z" fill="url(#glass)" stroke="#173a72" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M7.26 21.38L10.28 19.7" stroke="#173a72" stroke-width="0.6"/>
+  <path d="M12.7 18.8L17.9 15.9L29.2 24.94L24 27.84v1.6L12.7 20.4Z" fill="url(#roof1)" stroke="#173a72" stroke-linejoin="round"/>
+  <path d="M15.59 19.56L18.61 17.88L23.16 21.52L20.14 23.2Z" fill="url(#glass)" stroke="#173a72" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M17.86 21.38L20.88 19.7" stroke="#173a72" stroke-width="0.6"/>
+  <path d="M23.3 18.8L28.5 15.9L41.1 25.98L35.9 28.88v1.6L23.3 20.4Z" fill="url(#roof2)" stroke="#173a72" stroke-linejoin="round"/>
+  <path d="M26.19 19.56L29.21 17.88L33.76 21.52L30.74 23.2Z" fill="url(#glass)" stroke="#173a72" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M28.46 21.38L31.48 19.7" stroke="#173a72" stroke-width="0.6"/>
+  <path d="M2.8 43V20L13.4 28.5V20L24 28.5V20L36 29.6V43Z" fill="url(#wall)" stroke="#6a2c06" stroke-linejoin="round"/>
+  <path d="M3.3 21.36L12.9 29.04L3.3 23.96ZM13.9 21.36L23.5 29.04L13.9 23.96ZM24.5 21.36L34.1 29.04L24.5 23.96Z" fill="#8a3a06" fill-opacity="0.28"/>
+  <path d="M3.3 40.9H35.5V42.5H3.3Z" fill="#b5560f"/>
+  <path d="M4.9 31.6H11.5V38.6H4.9ZM15.5 31.6H22.1V38.6H15.5Z" fill="url(#pane)" stroke="#6a2c06" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.2 32V38.2M5.3 35.1H11.1M18.8 32V38.2M15.9 35.1H21.7" stroke="#fff1d6" stroke-width="0.9"/>
+  <path d="M25.7 43V32H31.9V43Z" fill="url(#door)" stroke="#173a72" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M26.2 34.8H31.4M26.2 37.5H31.4M26.2 40.2H31.4" stroke="#173a72" stroke-width="0.6" stroke-opacity="0.75"/>
+  <path d="M2.1 18.8L13.4 27.84v1.6L2.1 20.4ZM12.7 18.8L24 27.84v1.6L12.7 20.4ZM23.3 18.8L35.9 28.88v1.6L23.3 20.4Z" fill="#2f66b8" stroke="#173a72" stroke-linejoin="round"/>
+  <path d="M12.9 27.44L2.76 19.11L7.43 16.85M23.5 27.44L13.36 19.11L18.03 16.85M35.4 28.48L23.96 19.11L28.63 16.85" fill="none" stroke="#b5d8ff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.6 13C35.4 24 34.9 34 33.6 43A5.4 1.4 0 0 0 44.4 43C43.1 34 42.6 24 42.4 13Z" fill="url(#brick)"/>
+  <path d="M35.5 17.8Q39 19.2 42.5 17.8L42.75 22.8Q39 24.3 35.25 22.8ZM34.95 28.2Q39 29.8 43.05 28.2L43.55 33.6Q39 35.3 34.45 33.6Z" fill="url(#band)"/>
+  <path d="M33.95 40.6Q39 42.5 44.05 40.6L44.4 43A5.4 1.4 0 0 1 33.6 43Z" fill="#5e0f0b" fill-opacity="0.45"/>
+  <path d="M35.6 13Q39 15.2 42.4 13L42.5 14.9Q39 16.3 35.5 14.9Z" fill="#5e0f0b" fill-opacity="0.4"/>
+  <path d="M35.6 13C35.4 24 34.9 34 33.6 43A5.4 1.4 0 0 0 44.4 43C43.1 34 42.6 24 42.4 13Z" fill="none" stroke="#5e0f0b" stroke-linejoin="round"/>
+  <path d="M34.5 11A4.5 1.5 0 0 1 43.5 11A4.5 1.5 0 0 1 34.5 11Z" fill="#3c0906" stroke="#5e0f0b"/>
+  <path d="M20.02 11.49A3.2 3.2 0 1 1 18.74 5.23A3.9 3.9 0 0 1 25.47 3.16A3.9 3.9 0 0 1 31.91 2.84A3.3 3.3 0 0 1 37.48 3.82A3.0 3.0 0 0 1 41.25 8.01A2.4 2.4 0 0 1 41.35 11.91A2.5 2.5 0 1 1 36.45 11.89A1.9 1.9 0 0 1 34.84 10.72A2.4 2.4 0 0 1 31.58 10.36A3.2 3.2 0 0 1 25.86 10.85A3.2 3.2 0 0 1 20.02 11.49Z" fill="url(#smoke)" stroke="#7c8aa4" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M20 11.2A3.6 3.6 0 0 0 25.2 8.2M26 11.3A3.8 3.8 0 0 0 31.4 8.2M32 10.2A3 3 0 0 0 35.8 7.4" fill="none" stroke="#a6b5d0" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M34.5 11A4.5 1.5 0 0 0 43.5 11V13.4A4.5 1.5 0 0 1 34.5 13.4Z" fill="url(#brick)" stroke="#5e0f0b" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="card" x1="9" y1="5" x2="39" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f4f5f7"/><stop offset="1" stop-color="#d5d9de"/></linearGradient>
+<linearGradient id="pig" x1="0" y1="14" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd6e4"/><stop offset="0.5" stop-color="#faa2c1"/><stop offset="1" stop-color="#e86a98"/></linearGradient>
+<linearGradient id="mask" x1="0" y1="16" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3b4a8c"/><stop offset="1" stop-color="#1b2150"/></linearGradient>
+</defs>
+<path d="M8 44A16 2.8 0 1 0 40 44A16 2.8 0 1 0 8 44Z" fill="url(#sh)"/>
+<path d="M12 5H36A3 3 0 0 1 39 8V40A3 3 0 0 1 36 43H12A3 3 0 0 1 9 40V8A3 3 0 0 1 12 5Z" fill="url(#card)" stroke="#7d858d" stroke-width="0.8"/>
+<path d="M12 6H36A2 2 0 0 1 38 8V40A2 2 0 0 1 36 42H12A2 2 0 0 1 10 40V8A2 2 0 0 1 12 6Z" fill="none" stroke="#fff" stroke-width="0.8"/>
+<path d="M11 8H13V9H14V8H16V10H15V11H14V12H13V11H12V10H11Z" fill="#e03131"/>
+<path d="M11 8H13V9H14V8H16V10H15V11H14V12H13V11H12V10H11Z" fill="#e03131" transform="rotate(180 24 24)"/>
+<path d="M15 14H21V16H23V18H25V16H27V14H33V16H35V24H33V26H31V28H29V30H27V32H25V34H23V32H21V30H19V28H17V26H15V24H13V16H15Z" fill="url(#pig)" stroke="#a61e4d" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M15 14H17V16H15ZM31 14H33V16H31Z" fill="#e8598d"/>
+<path d="M11 16H23V18H25V16H37V20H11ZM11 20H13V22H11Z" fill="url(#mask)"/>
+<path d="M17 16H21V20H17ZM27 16H31V20H27Z" fill="#fff"/>
+<path d="M19 16H21V20H19ZM29 16H31V20H29Z" fill="#111"/>
+<path d="M21 22H27V24H29V26H27V28H21V26H19V24H21Z" fill="#f06595"/>
+<path d="M21 22H23V24H21Z" fill="#ffb3cd"/>
+<path d="M21 24H23V26H21ZM25 24H27V26H25Z" fill="#a61e4d"/>
+</svg>

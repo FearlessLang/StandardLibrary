@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="wh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f1f3f5"/><stop offset="1" stop-color="#ced4da"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="0.5" stop-color="#e03131"/><stop offset="1" stop-color="#a51111"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#868e96"/><stop offset="0.4" stop-color="#f1f3f5"/><stop offset="1" stop-color="#495057"/></linearGradient>
+<linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c636a"/><stop offset="1" stop-color="#25292d"/></linearGradient>
+<linearGradient id="amb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="0.35" stop-color="#ffc21a"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+<linearGradient id="hous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c636a"/><stop offset="1" stop-color="#1b1e21"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd43b" stop-opacity="0.8"/><stop offset="0.5" stop-color="#ffa94d" stop-opacity="0.32"/><stop offset="1" stop-color="#ffa94d" stop-opacity="0"/></radialGradient>
+<clipPath id="bc"><path d="M5.5 17H42.5Q43.5 17 43.5 18V29Q43.5 30 42.5 30H5.5Q4.5 30 4.5 29V18Q4.5 17 5.5 17Z"/></clipPath>
+</defs>
+<path d="M3 42.5A21 3 0 1 0 45 42.5A21 3 0 1 0 3 42.5Z" fill="url(#sh)"/>
+<path d="M10.5 29V40M37.5 29V40" stroke="#343a40" stroke-width="4.2"/>
+<path d="M10.5 29V40M37.5 29V40" stroke="url(#leg)" stroke-width="3"/>
+<path d="M6.5 40.4Q6.5 39.2 7.7 39.2H13.3Q14.5 39.2 14.5 40.4V42H6.5ZM33.5 40.4Q33.5 39.2 34.7 39.2H40.3Q41.5 39.2 41.5 40.4V42H33.5Z" fill="url(#ft)" stroke="#16191c" stroke-width="0.6"/>
+<path d="M36.3 17V14H39.7V17Z" fill="url(#hous)"/>
+<path d="M5.5 16.2H42.5Q44.3 16.2 44.3 18V29Q44.3 30.8 42.5 30.8H5.5Q3.7 30.8 3.7 29V18Q3.7 16.2 5.5 16.2Z" fill="#5c1212"/>
+<g clip-path="url(#bc)">
+<path d="M4 17H44V30H4Z" fill="url(#wh)"/>
+<path d="M4 17H10L2.5 30H-3.5ZM16 17H22L14.5 30H8.5ZM28 17H34L26.5 30H20.5ZM40 17H46L38.5 30H32.5Z" fill="url(#red)"/>
+<path d="M4 17H44V22H4Z" fill="url(#gl)"/>
+</g>
+<path d="M38 0A9.5 9.5 0 1 0 38 19A9.5 9.5 0 1 0 38 0Z" fill="url(#glow)"/>
+<path d="M32.8 13.6Q32.8 12.4 34 12.4H42Q43.2 12.4 43.2 13.6V14.6Q43.2 15.6 42 15.6H34Q32.8 15.6 32.8 14.6Z" fill="url(#hous)"/>
+<path d="M33.4 12.5Q33.4 4.6 38 4.6Q42.6 4.6 42.6 12.5Z" fill="#a33b00"/>
+<path d="M34 12.5Q34 5.2 38 5.2Q42 5.2 42 12.5Z" fill="url(#amb)"/>
+<path d="M34.1 10H41.9M34.5 8H41.5" stroke="#c25400" stroke-width="0.45" stroke-opacity="0.6"/>
+<path d="M35.1 11.6Q35 7 37.3 6.1Q36.1 8 36.1 11.6Z" fill="#fff" fill-opacity="0.85"/>
+</svg>

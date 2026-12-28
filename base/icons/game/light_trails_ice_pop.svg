@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="shadow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="10"><stop offset="0" stop-color="#1a0f0a" stop-opacity="0.5"/><stop offset="0.5" stop-color="#1a0f0a" stop-opacity="0.22"/><stop offset="1" stop-color="#1a0f0a" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="-3" y1="0" x2="3" y2="0"><stop offset="0" stop-color="#ffe9bd"/><stop offset="0.45" stop-color="#f5cd8c"/><stop offset="1" stop-color="#d0954f"/></linearGradient>
+<linearGradient id="under" gradientUnits="userSpaceOnUse" x1="0" y1="12.6" x2="0" y2="16.6"><stop offset="0" stop-color="#6b3a12" stop-opacity="0.75"/><stop offset="1" stop-color="#6b3a12" stop-opacity="0"/></linearGradient>
+<radialGradient id="cream" gradientUnits="userSpaceOnUse" cx="16" cy="-19.6" r="14"><stop offset="0.7" stop-color="#ffffff"/><stop offset="0.86" stop-color="#fff6e2"/><stop offset="0.97" stop-color="#f0c684"/></radialGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="-9" y1="-19" x2="9" y2="13"><stop offset="0" stop-color="#e09560"/><stop offset="0.4" stop-color="#9c5630"/><stop offset="1" stop-color="#5c2c12"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="-7" y1="-19" x2="6" y2="11"><stop offset="0" stop-color="#a55c35"/><stop offset="0.4" stop-color="#5a2915"/><stop offset="1" stop-color="#351408"/></linearGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="-4" y1="-18" x2="-11" y2="-7"><stop offset="0" stop-color="#fff4e6" stop-opacity="0.95"/><stop offset="1" stop-color="#ffdcbc" stop-opacity="0.1"/></linearGradient>
+<radialGradient id="pink" gradientUnits="userSpaceOnUse" cx="-0.9" cy="-1.1" r="4.2"><stop offset="0" stop-color="#ffe0ee"/><stop offset="0.4" stop-color="#ff7cba"/><stop offset="1" stop-color="#dc1c73"/></radialGradient>
+<radialGradient id="mint" gradientUnits="userSpaceOnUse" cx="-0.9" cy="-1.1" r="4.2"><stop offset="0" stop-color="#e8fffa"/><stop offset="0.4" stop-color="#55f0d2"/><stop offset="1" stop-color="#0b9886"/></radialGradient>
+<clipPath id="shell"><path d="M2.73 -20.48 A6 6 0 0 0 3.9 -13.8 A6 6 0 0 0 7.6 -9 A6 6 0 0 0 14 -5.7 V6.8 C14 10.6 11.8 12.6 8 12.6 H-8 C-11.8 12.6 -14 10.6 -14 6.8 V-6.8 C-14 -15.4 -7.8 -20.7 0 -20.7 C0.94 -20.7 1.85 -20.62 2.73 -20.48 Z"/></clipPath>
+<clipPath id="inner"><path d="M0 -19 C7 -19 12.3 -14.4 12.3 -6.8 V6.4 C12.3 9.4 10.6 10.9 7.6 10.9 H-7.6 C-10.6 10.9 -12.3 9.4 -12.3 6.4 V-6.8 C-12.3 -14.4 -7 -19 0 -19 Z"/></clipPath>
+</defs>
+<path d="M-10 0 A10 10 0 1 0 10 0 A10 10 0 1 0 -10 0 Z" transform="translate(19.6 44.9) scale(1.2 0.22)" fill="url(#shadow)"/>
+<g transform="translate(24.6 23.8) rotate(14)">
+<path d="M-2.9 11 H2.9 V18.6 A2.9 2.9 0 0 1 -2.9 18.6 Z" fill="url(#wood)" stroke="#8a5423" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M-2.35 12.6 H2.35 V16.6 H-2.35 Z" fill="url(#under)"/>
+<path d="M0 -20.7 C2.5 -20.7 4.83 -20.16 6.85 -19.14 A3.3 3.3 0 0 0 9.1 -13.9 A3.2 3.2 0 0 0 13.48 -10.89 C13.82 -9.63 14 -8.26 14 -6.8 V6.8 C14 10.6 11.8 12.6 8 12.6 H-8 C-11.8 12.6 -14 10.6 -14 6.8 V-6.8 C-14 -15.4 -7.8 -20.7 0 -20.7 Z" fill="url(#cream)"/>
+<g clip-path="url(#shell)">
+<path d="M0 -20.7 C2.5 -20.7 4.83 -20.16 6.85 -19.14 A3.3 3.3 0 0 0 9.1 -13.9 A3.2 3.2 0 0 0 13.48 -10.89 C13.82 -9.63 14 -8.26 14 -6.8 V6.8 C14 10.6 11.8 12.6 8 12.6 H-8 C-11.8 12.6 -14 10.6 -14 6.8 V-6.8 C-14 -15.4 -7.8 -20.7 0 -20.7 Z" fill="url(#side)"/>
+<path d="M0 -19 C7 -19 12.3 -14.4 12.3 -6.8 V6.4 C12.3 9.4 10.6 10.9 7.6 10.9 H-7.6 C-10.6 10.9 -12.3 9.4 -12.3 6.4 V-6.8 C-12.3 -14.4 -7 -19 0 -19 Z" fill="url(#face)"/>
+<g clip-path="url(#inner)" fill="none" stroke-linejoin="round">
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="5.4" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="5" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="4.6" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="4.2" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="3.8" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="3.4" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff2f92" stroke-width="3" stroke-opacity="0.1"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#ff4a9c" stroke-width="2.6"/>
+<path d="M-9.1 12 V-8.5 H3 V2.7" stroke="#fff0f7" stroke-width="1.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="5.4" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="5" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="4.6" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="4.2" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="3.8" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="3.4" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#17e0bd" stroke-width="3" stroke-opacity="0.1"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#25dcbc" stroke-width="2.6"/>
+<path d="M9.1 -14 V7.9 H-3 V-3.3" stroke="#effffb" stroke-width="1.1"/>
+</g>
+<path d="M2.73 -20.48 A6 6 0 0 0 3.9 -13.8 A6 6 0 0 0 7.6 -9 A6 6 0 0 0 14 -5.7" fill="none" stroke="#c07a48" stroke-width="2.2"/>
+</g>
+<path d="M-11.2 -9.4 C-10.6 -14 -7.2 -17.4 -2 -17.9 C-5.4 -16.4 -7.9 -14.2 -9 -10.8 C-9.5 -9.3 -11.4 -8.2 -11.2 -9.4 Z" fill="url(#gloss)"/>
+<path d="M2.73 -20.48 A6 6 0 0 0 3.9 -13.8 A6 6 0 0 0 7.6 -9 A6 6 0 0 0 14 -5.7" fill="none" stroke="#4f240f" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M0 -20.7 C2.5 -20.7 4.83 -20.16 6.85 -19.14 A3.3 3.3 0 0 0 9.1 -13.9 A3.2 3.2 0 0 0 13.48 -10.89 C13.82 -9.63 14 -8.26 14 -6.8 V6.8 C14 10.6 11.8 12.6 8 12.6 H-8 C-11.8 12.6 -14 10.6 -14 6.8 V-6.8 C-14 -15.4 -7.8 -20.7 0 -20.7 Z" fill="none" stroke="#3a180a" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(3 2.7)">
+<circle r="2.55" fill="url(#pink)" stroke="#8f0a48" stroke-width="0.6"/>
+<path d="M-1.8 -0.8 C-1.6 -1.9 -0.6 -2.3 0.4 -2 C0.6 -1.2 -1 -0.1 -1.8 -0.8 Z" fill="#ffffff" fill-opacity="0.95"/>
+</g>
+<g transform="translate(-3 -3.3)">
+<circle r="2.55" fill="url(#mint)" stroke="#04645a" stroke-width="0.6"/>
+<path d="M-1.8 -0.8 C-1.6 -1.9 -0.6 -2.3 0.4 -2 C0.6 -1.2 -1 -0.1 -1.8 -0.8 Z" fill="#ffffff" fill-opacity="0.95"/>
+</g>
+</g>
+</svg>

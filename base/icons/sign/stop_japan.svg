@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="shadow" cx="24" cy="44.6" r="12" gradientTransform="matrix(1 0 0 0.2 0 35.7)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border" x1="0" y1="4" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f2f2f2"/>
+      <stop offset="1" stop-color="#c9c9c9"/>
+    </linearGradient>
+    <radialGradient id="red" cx="17" cy="10" r="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7468"/>
+      <stop offset="0.4" stop-color="#e8202a"/>
+      <stop offset="1" stop-color="#a00812"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="7" x2="0" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.05"/>
+    </linearGradient>
+    <clipPath id="face">
+      <path d="M6.42 7.4H41.58L24 37.84Z"/>
+    </clipPath>
+  </defs>
+  <path d="M12 44.6a12 2.4 0 1 0 24 0a12 2.4 0 1 0 -24 0z" fill="url(#shadow)"/>
+  <path d="M4 6H44L24 40.64Z" fill="#7e0a10" stroke="#7e0a10" stroke-width="5.4" stroke-linejoin="round"/>
+  <path d="M4 6H44L24 40.64Z" fill="url(#border)" stroke="url(#border)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M6.42 7.4H41.58L24 37.84Z" fill="url(#red)" stroke="url(#red)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M6.42 7.4H41.58L24 37.84Z" fill="none" stroke="#6e0208" stroke-opacity="0.45" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M5 6.4H43L36.2 18Q24 22.6 11.8 18Z" fill="url(#gloss)" clip-path="url(#face)"/>
+  <path d="M3.6 4.6H44.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round" stroke-opacity="0.9"/>
+</svg>

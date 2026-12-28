@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="hat" x1="0" y1="2" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f6cf8"/><stop offset="1" stop-color="#5b37c2"/></linearGradient>
+<linearGradient id="brim" x1="0" y1="36" x2="0" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7048e8"/><stop offset="1" stop-color="#3b1f8f"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="12" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffec99"/><stop offset="1" stop-color="#fcb000"/></linearGradient>
+<linearGradient id="cyan" x1="0" y1="24" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5f0f8"/><stop offset="1" stop-color="#22b8cf"/></linearGradient>
+</defs>
+<path d="M4 45A20 2.2 0 1 0 44 45A20 2.2 0 1 0 4 45Z" fill="url(#sh)"/>
+<path d="M6 36H42V38H46V42H42V44H6V42H2V38H6Z" fill="url(#brim)" stroke="#22105c"/>
+<path d="M6 36H42V38H46V40H2V38H6Z" fill="#9775fa" fill-opacity="0.55"/>
+<path d="M38 2H42V4H40V6H38V8H36V14H38V22H40V38H8V34H10V28H12V24H14V22H16V20H18V16H20V14H22V12H24V10H26V8H30V6H34V4H38Z" fill="url(#hat)"/>
+<path d="M38 2H42V4H38V6H34V8H30V10H26V12H24V14H22V16H20V20H18V22H16V24H14V28H12V34H10V38H8V34H10V28H12V24H14V22H16V20H18V16H20V14H22V12H24V10H26V8H30V6H34V4H38Z" fill="#fff" fill-opacity="0.4"/>
+<path d="M38 4H40V6H38V8H36V14H38V22H40V38H38V22H36V14H34V8H36V6H38Z" fill="#22105c" fill-opacity="0.3"/>
+<path d="M38 2H42V4H40V6H38V8H36V14H38V22H40V38H8V34H10V28H12V24H14V22H16V20H18V16H20V14H22V12H24V10H26V8H30V6H34V4H38Z" fill="none" stroke="#22105c"/>
+<path d="M8 36H40V38H8Z" fill="#ffd43b" stroke="#22105c"/>
+<path d="M24 12h2v2h-2zM32 12h2v2h-2zM26 14h2v2h-2zM30 14h2v2h-2zM28 16h2v2h-2zM26 18h2v2h-2zM30 18h2v2h-2zM24 20h2v2h-2zM32 20h2v2h-2z" fill="url(#gold)"/>
+<path d="M16 24h6v2h-6zM14 26h2v6h-2zM22 26h2v6h-2zM16 32h6v2h-6z" fill="url(#cyan)"/>
+</svg>

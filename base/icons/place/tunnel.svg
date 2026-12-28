@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ce99a"/><stop offset="0.45" stop-color="#40c057"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+<linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="con" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="1" stop-color="#868e96"/></linearGradient>
+<radialGradient id="hole" cx="0.5" cy="0.62" r="0.6"><stop offset="0" stop-color="#7a3d0a"/><stop offset="0.35" stop-color="#3a2410"/><stop offset="1" stop-color="#12141a"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd43b" stop-opacity="0.9"/><stop offset="0.4" stop-color="#fd7e14" stop-opacity="0.45"/><stop offset="1" stop-color="#fd7e14" stop-opacity="0"/></radialGradient>
+<radialGradient id="lamp" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff9db"/><stop offset="0.4" stop-color="#ffc078"/><stop offset="1" stop-color="#e8590c"/></radialGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#343a40"/><stop offset="1" stop-color="#495057"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3a1a"/><stop offset="1" stop-color="#2b2a2e"/></linearGradient>
+</defs>
+<path d="M3 45A21 2.6 0 1 0 45 45A21 2.6 0 1 0 3 45Z" fill="url(#sh)"/>
+<path d="M2.5 42C2.5 22 12 7.5 24 7.5C36 7.5 45.5 22 45.5 42Z" fill="#237032"/>
+<path d="M3.3 41.5C3.3 22.5 12.5 8.3 24 8.3C35.5 8.3 44.7 22.5 44.7 41.5Z" fill="url(#hill)"/>
+<path d="M8 22C11 14 17 9.5 24 9.5C31 9.5 37 14 40 22C34 16 14 16 8 22Z" fill="url(#hh)"/>
+<path d="M9 42.5V28A15 15 0 0 1 39 28V42.5Z" fill="#495057"/>
+<path d="M9.8 42.5V28A14.2 14.2 0 0 1 38.2 28V42.5Z" fill="url(#con)"/>
+<path d="M10.8 28A13.2 13.2 0 0 1 37.2 28" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="0.8"/>
+<path d="M14 42.5V29A10 10 0 0 1 34 29V42.5Z" fill="#343a40"/>
+<path d="M14.7 42.5V29A9.3 9.3 0 0 1 33.3 29V42.5Z" fill="url(#hole)"/>
+<path d="M14.7 42.5L22 34.6H26L33.3 42.5Z" fill="url(#floor)"/>
+<path d="M22 34.6V31.6A2 2 0 0 1 26 31.6V34.6Z" fill="#ffa94d"/>
+<path d="M24 25.5A7 7 0 1 0 24 39.5A7 7 0 1 0 24 25.5Z" fill="url(#glow)"/>
+<path d="M14.7 29L22 31.6" fill="none" stroke="#e8590c" stroke-opacity="0.5" stroke-width="0.4"/>
+<path d="M33.3 29L26 31.6" fill="none" stroke="#e8590c" stroke-opacity="0.5" stroke-width="0.4"/>
+<path d="M17 24.4A2.8 2.8 0 1 0 17 30A2.8 2.8 0 1 0 17 24.4Z" fill="url(#glow)"/>
+<path d="M31 24.4A2.8 2.8 0 1 0 31 30A2.8 2.8 0 1 0 31 24.4Z" fill="url(#glow)"/>
+<circle cx="17" cy="27.2" r="1.15" fill="url(#lamp)"/>
+<circle cx="31" cy="27.2" r="1.15" fill="url(#lamp)"/>
+<circle cx="19.3" cy="29.2" r="0.85" fill="url(#lamp)"/>
+<circle cx="28.7" cy="29.2" r="0.85" fill="url(#lamp)"/>
+<circle cx="20.9" cy="30.5" r="0.6" fill="url(#lamp)"/>
+<circle cx="27.1" cy="30.5" r="0.6" fill="url(#lamp)"/>
+<circle cx="22.1" cy="31.4" r="0.42" fill="url(#lamp)"/>
+<circle cx="25.9" cy="31.4" r="0.42" fill="url(#lamp)"/>
+<path d="M14.7 42.5L6 47H42L33.3 42.5Z" fill="url(#road)"/>
+<path d="M23.7 35H24.3L24.4 36.5H23.6ZM23.45 37.8H24.55L24.7 39.8H23.3ZM23.2 41.2H24.8L25.1 44.6H22.9Z" fill="#ffd43b"/>
+<path d="M14.7 42.5L6 47" fill="none" stroke="#f8f9fa" stroke-width="0.8"/>
+<path d="M33.3 42.5L42 47" fill="none" stroke="#f8f9fa" stroke-width="0.8"/>
+</svg>

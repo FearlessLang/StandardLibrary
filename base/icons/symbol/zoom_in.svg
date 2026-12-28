@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.6" stop-color="#000" stop-opacity="0.17"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="grip" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="4"><stop offset="0" stop-color="#ffb248"/><stop offset="0.3" stop-color="#ff9420"/><stop offset="0.68" stop-color="#ec660a"/><stop offset="0.88" stop-color="#c24c06"/><stop offset="1" stop-color="#d9620f"/></linearGradient>
+<linearGradient id="gripgloss" gradientUnits="userSpaceOnUse" x1="22.6" y1="0" x2="35" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="-3.8" x2="0" y2="3.8"><stop offset="0" stop-color="#b9c3cd"/><stop offset="0.28" stop-color="#ffffff"/><stop offset="0.6" stop-color="#a3afba"/><stop offset="1" stop-color="#566270"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="9" y1="5" x2="29" y2="32"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#dfe6ec"/><stop offset="0.62" stop-color="#98a5b2"/><stop offset="0.82" stop-color="#7b8793"/><stop offset="1" stop-color="#c3ccd5"/></linearGradient>
+<linearGradient id="bevel" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="28" y2="29"><stop offset="0" stop-color="#6d7a87"/><stop offset="0.5" stop-color="#b3bdc7"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="glass" gradientUnits="userSpaceOnUse" cx="19.8" cy="21" r="16.2"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#dcf4ff"/><stop offset="0.72" stop-color="#8fd2fd"/><stop offset="1" stop-color="#3a90ea"/></radialGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="10" y1="9.6" x2="15" y2="14.6"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.4"/></linearGradient>
+<linearGradient id="bounce" gradientUnits="userSpaceOnUse" x1="30.4" y1="20.5" x2="19.5" y2="30.2"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="plus" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="8"><stop offset="0" stop-color="#5ccf2c"/><stop offset="0.5" stop-color="#2bb028"/><stop offset="1" stop-color="#15882a"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="8"><stop offset="0" stop-color="#c8f78e"/><stop offset="1" stop-color="#4fcb35"/></linearGradient>
+</defs>
+<path d="M9.4 43.6A17.6 3.2 0 1 0 44.6 43.6A17.6 3.2 0 1 0 9.4 43.6Z" fill="url(#shadow)"/>
+<g transform="translate(18.8 18.4) rotate(45)">
+<path d="M14.5 -2.6H19.5V2.6H14.5Z" fill="url(#steel)" stroke="#36424e" stroke-width="1"/>
+<path d="M21 -3.4C24 -3.4 27.4 -4 31.4 -4C34.4 -4 36 -2.3 36 0C36 2.3 34.4 4 31.4 4C27.4 4 24 3.4 21 3.4Z" fill="url(#grip)" stroke="#7d2e04" stroke-width="1" stroke-linejoin="round"/>
+<path d="M22.4 -2.3C25.6 -2.4 28.6 -2.9 31.4 -2.9C33.4 -2.9 34.6 -2 34.9 -0.7C34 -1.4 32.8 -1.5 31.4 -1.4C28.4 -1.2 25.4 -0.9 22.4 -0.9Z" fill="url(#gripgloss)"/>
+<path d="M19.2 -3.9H21A0.8 0.8 0 0 1 21.8 -3.1V3.1A0.8 0.8 0 0 1 21 3.9H19.2A0.8 0.8 0 0 1 18.4 3.1V-3.1A0.8 0.8 0 0 1 19.2 -3.9Z" fill="url(#steel)" stroke="#36424e" stroke-width="1"/>
+</g>
+<circle cx="18.8" cy="18.4" r="15.7" fill="url(#rim)" stroke="#36424e" stroke-width="1"/>
+<circle cx="18.8" cy="18.4" r="13.7" fill="url(#bevel)"/>
+<circle cx="18.8" cy="18.4" r="13" fill="url(#glass)" stroke="#1c4f94" stroke-width="0.8"/>
+<path d="M7.1 20.6A11.9 11.9 0 0 1 21.4 6.8C14.4 8.2 9 13.2 7.1 20.6Z" fill="url(#gloss)"/>
+<path d="M29.8 21.9A11.5 11.5 0 0 1 20.6 29.8" stroke="url(#bounce)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<g transform="translate(18.8 18.4)">
+<path d="M-1.4 -8.2H1.4A1 1 0 0 1 2.4 -7.2V-2.4H7.2A1 1 0 0 1 8.2 -1.4V1.4A1 1 0 0 1 7.2 2.4H2.4V7.2A1 1 0 0 1 1.4 8.2H-1.4A1 1 0 0 1 -2.4 7.2V2.4H-7.2A1 1 0 0 1 -8.2 1.4V-1.4A1 1 0 0 1 -7.2 -2.4H-2.4V-7.2A1 1 0 0 1 -1.4 -8.2Z" fill="url(#edge)" stroke="#0a5220" stroke-width="1" stroke-linejoin="round"/>
+<path d="M-1.1 -7.2H1.1A0.3 0.3 0 0 1 1.4 -6.9V-1.4H6.9A0.3 0.3 0 0 1 7.2 -1.1V1.1A0.3 0.3 0 0 1 6.9 1.4H1.4V6.9A0.3 0.3 0 0 1 1.1 7.2H-1.1A0.3 0.3 0 0 1 -1.4 6.9V1.4H-6.9A0.3 0.3 0 0 1 -7.2 1.1V-1.1A0.3 0.3 0 0 1 -6.9 -1.4H-1.4V-6.9A0.3 0.3 0 0 1 -1.1 -7.2Z" fill="url(#plus)"/>
+</g>
+</svg>

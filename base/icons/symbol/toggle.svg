@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="11" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f8f9fa"/><stop offset="0.45" stop-color="#ced4da"/><stop offset="1" stop-color="#6c757d"/></linearGradient>
+<linearGradient id="track" x1="0" y1="14" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b7a2c"/><stop offset="0.35" stop-color="#3fb94f"/><stop offset="1" stop-color="#8ce36a"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="14" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="kshadow" cx="33.5" cy="26" r="11.5" gradientUnits="userSpaceOnUse"><stop offset="0.72" stop-color="#0b3d14" stop-opacity="0.7"/><stop offset="1" stop-color="#0b3d14" stop-opacity="0"/></radialGradient>
+<radialGradient id="knob" cx="31" cy="18" r="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eef1f4"/><stop offset="1" stop-color="#9aa3ad"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="15" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="tgl" x1="0" y1="15" x2="0" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M4 39A20 3.2 0 1 0 44 39A20 3.2 0 1 0 4 39Z" fill="url(#sh)"/>
+<rect x="2.5" y="12" width="43" height="26" rx="13" fill="#5c656e"/>
+<rect x="2.5" y="10.5" width="43" height="26" rx="13" fill="url(#frame)" stroke="#495057"/>
+<rect x="5" y="13" width="38" height="21" rx="10.5" fill="url(#track)" stroke="#145c22"/>
+<rect x="5" y="13" width="38" height="21" rx="10.5" fill="url(#inner)"/>
+<path d="M8 21Q8 15 15.5 15H30Q22 16.5 8 22Z" fill="url(#tgl)"/>
+<rect x="13.2" y="19" width="2.6" height="9.5" rx="1.3" fill="#fff" fill-opacity="0.92"/>
+<path d="M22 26A11.5 11.5 0 1 0 45 26A11.5 11.5 0 1 0 22 26Z" fill="url(#kshadow)"/>
+<path d="M24.6 23.5A9.4 9.4 0 1 0 43.4 23.5A9.4 9.4 0 1 0 24.6 23.5Z" fill="url(#knob)" stroke="#6c757d" stroke-width="0.9"/>
+<path d="M27 21.5Q28.5 15.6 34 15.6Q39.5 15.6 41 21.5Q34 19.5 27 21.5Z" fill="url(#gl)"/>
+<path d="M26 23.5A8 8 0 0 1 34 15.5" fill="none" stroke="#fff" stroke-width="0.7" stroke-opacity="0.8"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#3b2a6e" stop-opacity="0.35"/><stop offset="1" stop-color="#3b2a6e" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="15.5" y1="13" x2="32.5" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cdb8ff"/><stop offset="0.45" stop-color="#b08cff"/><stop offset="0.8" stop-color="#f59ad6"/><stop offset="1" stop-color="#ffb8c8"/></linearGradient>
+<linearGradient id="shade" x1="15.5" y1="0" x2="32.5" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="0.75" stop-color="#3a1f7a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f7a" stop-opacity="0.3"/></linearGradient>
+<linearGradient id="metal" x1="19" y1="0" x2="29" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7d86a0"/><stop offset="0.3" stop-color="#f6f8ff"/><stop offset="0.6" stop-color="#c6ccdc"/><stop offset="1" stop-color="#6a7390"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="14" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="led" cx="24" cy="19" r="3.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#9ff3ff"/><stop offset="0.6" stop-color="#7fd8ff" stop-opacity="0.5"/><stop offset="1" stop-color="#7fd8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="spark" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd1f0"/></radialGradient>
+</defs>
+<path d="M8 43.5A16 2.4 0 1 0 40 43.5A16 2.4 0 1 0 8 43.5Z" fill="url(#sh)"/>
+<g transform="translate(24 23.6) rotate(45) scale(1.08) translate(-24 -24)">
+<rect x="19" y="4" width="10" height="11" rx="1" fill="url(#metal)" stroke="#4a5170" stroke-width="0.8"/>
+<rect x="20.9" y="7" width="2.3" height="2.3" rx="0.3" fill="#3a405a"/>
+<rect x="24.8" y="7" width="2.3" height="2.3" rx="0.3" fill="#3a405a"/>
+<path d="M20 5.2H28" stroke="#fff" stroke-width="0.6" stroke-opacity="0.8" stroke-linecap="round"/>
+<rect x="15.5" y="13" width="17" height="30" rx="6" fill="url(#body)" stroke="#5a3a9e" stroke-width="0.9"/>
+<rect x="15.5" y="13" width="17" height="30" rx="6" fill="url(#shade)"/>
+<path d="M30.4 16.6C31 17.6 31.3 18.8 31.3 20.4V35.6C31.3 37.2 31 38.4 30.4 39.4" fill="none" stroke="#c6ecff" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M18 17.5C18 15.8 19 14.8 20.6 14.8C21.4 14.8 21.6 15.4 21.2 16C20.2 17.8 19.8 25 20.1 36C20.1 37.2 18.6 37.4 18.3 36.2C17.9 32 17.9 23 18 17.5Z" fill="url(#gloss)"/>
+<path d="M20.8 19A3.2 3.2 0 1 0 27.2 19A3.2 3.2 0 1 0 20.8 19Z" fill="url(#led)"/>
+<path d="M23 19A1 1 0 1 0 25 19A1 1 0 1 0 23 19Z" fill="#fff"/>
+<path d="M21.9 38.4A2.1 2.1 0 1 0 26.1 38.4A2.1 2.1 0 1 0 21.9 38.4Z" fill="#fde6f4" stroke="#6a3fae" stroke-width="0.9"/>
+<path d="M22.5 38.4A1.5 1.5 0 0 1 25.5 38.4" fill="none" stroke="#b86fc4" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round"/>
+</g>
+<path d="M9 9L9.8 11.2L12 12L9.8 12.8L9 15L8.2 12.8L6 12L8.2 11.2Z" fill="url(#spark)" stroke="#d68ad8" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M40.5 30L41 31.5L42.5 32L41 32.5L40.5 34L40 32.5L38.5 32L40 31.5Z" fill="url(#spark)" stroke="#8ab0e8" stroke-width="0.4" stroke-linejoin="round"/>
+</svg>

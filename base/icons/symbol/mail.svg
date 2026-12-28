@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e9f2"/></linearGradient>
+<linearGradient id="sideL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3deeb"/><stop offset="1" stop-color="#eef3f9"/></linearGradient>
+<linearGradient id="sideR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d3deeb"/><stop offset="1" stop-color="#eef3f9"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dbdff"/><stop offset="0.55" stop-color="#3c8cf0"/><stop offset="1" stop-color="#1f5fc4"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+<radialGradient id="seal" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffa0a0"/><stop offset="0.5" stop-color="#e8303a"/><stop offset="1" stop-color="#a00e18"/></radialGradient>
+<radialGradient id="sealIn" cx="0.6" cy="0.72" r="0.85"><stop offset="0" stop-color="#f4505a"/><stop offset="1" stop-color="#c01824"/></radialGradient>
+</defs>
+<path d="M4.5 42.8A19.5 3.6 0 1 0 43.5 42.8A19.5 3.6 0 1 0 4.5 42.8Z" fill="url(#sh)"/>
+<rect x="4.5" y="11.5" width="39" height="28" rx="2.5" fill="url(#paper)"/>
+<path d="M5 12V38.9L24 23Z" fill="url(#sideL)"/>
+<path d="M43 12V38.9L24 23Z" fill="url(#sideR)"/>
+<path d="M5.3 38.7L24 23L42.7 38.7" fill="none" stroke="#a7b5c6" stroke-width="0.8"/>
+<path d="M6 38.2L24 23.6L42 38.2" fill="none" stroke="#fff" stroke-width="0.6" stroke-opacity="0.8"/>
+<rect x="4.5" y="11.5" width="39" height="28" rx="2.5" fill="none" stroke="#526688"/>
+<rect x="5.5" y="12.5" width="37" height="26" rx="1.6" fill="none" stroke="#fff" stroke-opacity="0.75"/>
+<path d="M5.6 14.4L24 30.6L42.4 14.4" fill="none" stroke="#1b2f4d" stroke-opacity="0.13" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M7 11.5H41Q43.5 11.5 43.3 13.6L24 29.6L4.7 13.6Q4.5 11.5 7 11.5Z" fill="url(#flap)" stroke="#16427f" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M6.5 13.7L24 28.3L41.5 13.7" fill="none" stroke="#b5dbff" stroke-width="0.6" stroke-opacity="0.55" stroke-linejoin="round"/>
+<path d="M7.6 12.5H40.4Q41.7 12.5 41 13.3L34 19.2Q24 16.4 14 19.2L7 13.3Q6.3 12.5 7.6 12.5Z" fill="url(#gloss)"/>
+<path d="M28.78 28.4C28.83 28.91 28.65 29.56 28.37 29.99C28.09 30.43 27.48 30.66 27.1 31C26.73 31.35 26.49 31.71 26.11 32.05C25.73 32.4 25.31 32.95 24.83 33.09C24.34 33.23 23.7 33.07 23.21 32.9C22.71 32.73 22.32 32.35 21.87 32.09C21.42 31.82 20.87 31.68 20.51 31.33C20.14 30.98 19.78 30.46 19.67 29.98C19.57 29.49 19.82 28.9 19.88 28.4C19.93 27.9 19.94 27.47 20.01 26.95C20.08 26.43 20.01 25.72 20.29 25.28C20.56 24.85 21.16 24.51 21.66 24.35C22.16 24.19 22.77 24.36 23.28 24.33C23.8 24.29 24.25 24.13 24.75 24.14C25.26 24.15 25.89 24.13 26.32 24.38C26.75 24.62 27.04 25.18 27.33 25.61C27.61 26.04 27.79 26.47 28.04 26.93C28.28 27.4 28.72 27.89 28.78 28.4Z" fill="url(#seal)" stroke="#6a0a10" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M26.8 28.7A2.75 2.75 0 1 1 21.3 28.7A2.75 2.75 0 1 1 26.8 28.7Z" fill="url(#sealIn)" stroke="#8a0d16" stroke-width="0.45"/>
+<path d="M26.5 30.1A2.75 2.75 0 0 1 22.6 31.1" fill="none" stroke="#ffb0b0" stroke-width="0.5" stroke-opacity="0.85" stroke-linecap="round"/>
+<path d="M21.3 26.6A3.6 3.6 0 0 1 23.8 25" fill="none" stroke="#fff" stroke-width="0.75" stroke-opacity="0.9" stroke-linecap="round"/>
+</svg>

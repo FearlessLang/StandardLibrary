@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.5"/><stop offset="0.6" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="ball" gradientUnits="userSpaceOnUse" cx="24" cy="41" r="35"><stop offset="0" stop-color="#ffa8ec"/><stop offset="0.22" stop-color="#ea62f0"/><stop offset="0.52" stop-color="#a530e6"/><stop offset="1" stop-color="#5a1cba"/></radialGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="7" x2="0" y2="43"><stop offset="0" stop-color="#e2c8ff"/><stop offset="0.45" stop-color="#b566f5" stop-opacity="0.7"/><stop offset="1" stop-color="#ffc4f2"/></linearGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="24"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="39"><stop offset="0" stop-color="#fffdf0"/><stop offset="0.5" stop-color="#fff2a0"/><stop offset="1" stop-color="#ffc040"/></linearGradient>
+<linearGradient id="bolt" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="37"><stop offset="0" stop-color="#ffee7a"/><stop offset="0.4" stop-color="#ffcf1c"/><stop offset="1" stop-color="#ff9000"/></linearGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="41"><stop offset="0" stop-color="#ee8a00"/><stop offset="1" stop-color="#cc5200"/></linearGradient>
+<clipPath id="in"><circle cx="24" cy="25" r="17.6"/></clipPath>
+</defs>
+<path d="M8 44.6A16 2.4 0 1 0 40 44.6A16 2.4 0 1 0 8 44.6Z" fill="url(#sh)"/>
+<circle cx="24" cy="25" r="18.4" fill="url(#ball)" stroke="#360c7c" stroke-width="1.5"/>
+<circle cx="24" cy="25" r="17.1" fill="none" stroke="url(#rim)" stroke-width="1"/>
+<path d="M8.6 23.4A15.5 15.5 0 0 1 39.4 23.4C35 20.6 29.8 19.6 24 19.6S13 20.6 8.6 23.4Z" fill="url(#gloss)"/>
+<path d="M24 4.8L34.9 16.8L34.9 18.5L28.4 18.5L26.35 24.8L32.5 24.8L32.5 26.5L20.8 41.7L20.8 40L22.12 32.1L15.4 32.1L15.4 30.4L19.25 18.5L13.1 18.5L13.1 16.8Z" fill="#2e0a6b" fill-opacity="0.35" stroke="#2e0a6b" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round" clip-path="url(#in)"/>
+<path d="M24 2.8L34.9 14.8L34.9 16.5L28.4 16.5L26.35 22.8L32.5 22.8L32.5 24.5L20.8 39.7L20.8 38L22.12 30.1L15.4 30.1L15.4 28.4L19.25 16.5L13.1 16.5L13.1 14.8Z" fill="none" stroke="#7a2a00" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M24 2.8L34.9 14.8L34.9 16.5L28.4 16.5L26.35 22.8L32.5 22.8L32.5 24.5L20.8 39.7L20.8 38L22.12 30.1L15.4 30.1L15.4 28.4L19.25 16.5L13.1 16.5L13.1 14.8Z" fill="url(#side)" stroke="url(#side)" stroke-width="1" stroke-linejoin="round"/>
+<path d="M24 2.8L34.9 14.8L28.4 14.8L25.8 22.8L32.5 22.8L20.8 38L22.4 28.4L15.4 28.4L19.8 14.8L13.1 14.8Z" fill="url(#edge)" stroke="url(#edge)" stroke-width="1" stroke-linejoin="round"/>
+<path d="M24 3.69L33.54 14.2L27.96 14.2L24.97 23.4L31.28 23.4L21.79 35.74L23.11 27.8L16.22 27.8L20.62 14.2L14.46 14.2Z" fill="url(#bolt)"/>
+</svg>

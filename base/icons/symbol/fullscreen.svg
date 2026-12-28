@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="2" x2="0" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eef2f7"/>
+      <stop offset="0.5" stop-color="#b9c3cf"/>
+      <stop offset="1" stop-color="#7d8896"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5fc6ff"/>
+      <stop offset="0.5" stop-color="#2a7ee0"/>
+      <stop offset="1" stop-color="#173f9e"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="6" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="arrowTop" x1="0" y1="9.5" x2="0" y2="22.3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff59a"/>
+      <stop offset="0.45" stop-color="#ffc533"/>
+      <stop offset="1" stop-color="#f27d12"/>
+    </linearGradient>
+    <linearGradient id="arrowBot" x1="0" y1="25.7" x2="0" y2="38.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff59a"/>
+      <stop offset="0.45" stop-color="#ffc533"/>
+      <stop offset="1" stop-color="#f27d12"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="43" height="43" rx="6" fill="url(#bezel)" stroke="#4a5563" stroke-width="1"/>
+  <rect x="3.5" y="3.5" width="41" height="41" rx="5" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="6" y="6" width="36" height="36" rx="2.5" fill="url(#screen)" stroke="#0f2d6e" stroke-width="1"/>
+  <path d="M6.5,8.5 Q6.5,6.5 8.5,6.5 L41.5,6.5 L41.5,18 Q24,26 6.5,24 Z" fill="url(#gloss)"/>
+  <g stroke="#8a3e05" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M9.5,9.5 L21.5,9.5 L17.27,13.73 L22.27,18.73 L18.73,22.27 L13.73,17.27 L9.5,21.5 Z" fill="url(#arrowTop)"/>
+    <path d="M38.5,9.5 L26.5,9.5 L30.73,13.73 L25.73,18.73 L29.27,22.27 L34.27,17.27 L38.5,21.5 Z" fill="url(#arrowTop)"/>
+    <path d="M9.5,38.5 L21.5,38.5 L17.27,34.27 L22.27,29.27 L18.73,25.73 L13.73,30.73 L9.5,26.5 Z" fill="url(#arrowBot)"/>
+    <path d="M38.5,38.5 L26.5,38.5 L30.73,34.27 L25.73,29.27 L29.27,25.73 L34.27,30.73 L38.5,26.5 Z" fill="url(#arrowBot)"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1" stroke-linecap="round">
+    <path d="M10.9,19 L10.9,10.9 L19,10.9"/>
+    <path d="M29,10.9 L37.1,10.9"/>
+    <path d="M10.9,28.5 L10.9,35"/>
+  </g>
+</svg>

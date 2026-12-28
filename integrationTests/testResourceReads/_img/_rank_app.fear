@@ -15,6 +15,7 @@ Columns: { #(g: mut base.Graphics, x: base.Nat, step: base.Nat, end: base.Nat, h
 
 ResourceReadTests: UnitTests{::
   .test ImagesThatCanNotBeDecoded
+  .test SvgsThatAreNotAccepted
   .test ImagesTooLarge
   .test ImagesWithMorePixelsThanMaxPixels
   .test ResourcesThatCanNotBeRead
@@ -48,6 +49,14 @@ ImagesThatCanNotBeDecoded: Test{::
       |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
       )}}}
     }
+  }
+
+SvgsThatAreNotAccepted: Test{::
+  .checkDetErrWithSys({::.isMsg{:: == (
+     "Resource with path /_img/bad.svg"
+    |`The SVG element "<text>" at line 2, column 3 is not accepted inside "<svg>".`
+    |`The elements accepted inside "<svg>" are: "path", "rect", "circle", "polygon", "polyline", "g", "defs", "use", "clipPath", "linearGradient", "radialGradient".`
+    )}}, {t -> Bad.readSvg(t.assetRead, base.UStrCleaners.utf8)})
   }
 
 ImagesTooLarge: Test{::

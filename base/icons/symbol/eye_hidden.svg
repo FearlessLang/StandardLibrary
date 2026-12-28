@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="12" x2="0" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c3d2e6"/><stop offset="0.35" stop-color="#ffffff"/><stop offset="0.8" stop-color="#f2f6fb"/><stop offset="1" stop-color="#b3c4da"/></linearGradient>
+<radialGradient id="iris" cx="24" cy="27" r="11" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5ecff"/><stop offset="0.45" stop-color="#22b8cf"/><stop offset="0.8" stop-color="#1c7ed6"/><stop offset="1" stop-color="#1650a0"/></radialGradient>
+<radialGradient id="pupil" cx="23" cy="22" r="5.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a3f58"/><stop offset="1" stop-color="#0b0d18"/></radialGradient>
+<linearGradient id="red" x1="0" y1="8" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8787"/><stop offset="0.5" stop-color="#f03e3e"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>
+<clipPath id="eye"><path d="M3 24C10 10 38 10 45 24C38 38 10 38 3 24Z"/></clipPath>
+</defs>
+<path d="M11 42.5A13 2.6 0 1 0 37 42.5A13 2.6 0 1 0 11 42.5Z" fill="url(#sh)"/>
+<path d="M3 24C10 10 38 10 45 24C38 38 10 38 3 24Z" fill="url(#white)"/>
+<g clip-path="url(#eye)">
+<circle cx="24" cy="24" r="10" fill="url(#iris)" stroke="#0f3d7a" stroke-width="0.9"/>
+<circle cx="24" cy="24" r="4.6" fill="url(#pupil)"/>
+<path d="M3 24C10 10 38 10 45 24C38 16 10 16 3 24Z" fill="#5a6f8f" fill-opacity="0.25"/>
+</g>
+<path d="M28.8 19.2A2.3 1.7 -40 1 1 28.8 19.3Z" fill="#fff" fill-opacity="0.9"/>
+<circle cx="20.2" cy="28.4" r="1.1" fill="#fff" fill-opacity="0.7"/>
+<path d="M3 24C10 10 38 10 45 24C38 38 10 38 3 24Z" fill="none" stroke="#1a2440" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M9.5 9.5L38.5 38.5" stroke="#ffffff" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M9.5 9.5L38.5 38.5" stroke="#7a1010" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M9.5 9.5L38.5 38.5" stroke="url(#red)" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M10.4 9.8L37 36.4" stroke="#fff" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round"/>
+</svg>

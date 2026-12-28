@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="board" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ffd885"/><stop offset="0.4" stop-color="#fab005"/><stop offset="0.8" stop-color="#e8590c"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f4f6f9"/><stop offset="1" stop-color="#d7dde5"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#ced4da"/><stop offset="0.55" stop-color="#8f99a3"/><stop offset="1" stop-color="#e9ecef"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+</defs>
+<path d="M6 43.4A18 3.4 0 1 0 42 43.4A18 3.4 0 1 0 6 43.4Z" fill="url(#sh)"/>
+<rect x="7.5" y="7" width="27" height="35" rx="3.8" fill="url(#board)" stroke="#8a3200" stroke-width="0.8"/>
+<path d="M11.3 7.8H30.7Q33.7 7.8 33.7 10.8V19.5Q21 15.5 8.3 22V10.8Q8.3 7.8 11.3 7.8Z" fill="url(#gloss)"/>
+<rect x="8.35" y="7.85" width="25.3" height="33.3" rx="3" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.5"/>
+<g transform="rotate(7 29 30)">
+<rect x="19.1" y="17.3" width="20" height="25" rx="1.8" fill="#2a1200" fill-opacity="0.13"/>
+<rect x="19.6" y="17.8" width="20" height="25" rx="1.8" fill="#2a1200" fill-opacity="0.13"/>
+<rect x="18.5" y="16.5" width="20" height="25" rx="1.6" fill="url(#paper)" stroke="#8d94a3" stroke-width="0.6"/>
+<path d="M19.4 40.6V17.4H37.6" fill="none" stroke="#fff" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="22" y="21" width="9" height="2" rx="1" fill="url(#blue)"/>
+<g fill="#c3cad3"><rect x="22" y="25.6" width="13" height="1.5" rx="0.75"/><rect x="22" y="29.6" width="11" height="1.5" rx="0.75"/><rect x="22" y="33.6" width="13" height="1.5" rx="0.75"/></g>
+</g>
+<path d="M14.6 13.4H27.4Q28.4 13.4 28.1 12.4L27.8 11.6H14.2L13.9 12.4Q13.6 13.4 14.6 13.4Z" fill="#5a2000" fill-opacity="0.3"/>
+<path d="M14.5 12.6H27.5Q28.7 12.6 28.4 11.5L27.4 8.4Q27.1 7.6 26.2 7.6H15.8Q14.9 7.6 14.6 8.4L13.6 11.5Q13.3 12.6 14.5 12.6Z" fill="url(#chrome)" stroke="#4a5159" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M15.8 8.2H26.2" stroke="#fff" stroke-width="0.5" stroke-linecap="round"/>
+<path d="M17 7.6V6.2A4 4 0 0 1 25 6.2V7.6H23V6.4A2 2 0 0 0 19 6.4V7.6Z" fill="url(#chrome)" stroke="#495057" stroke-width="0.6" stroke-linejoin="round"/>
+</svg>

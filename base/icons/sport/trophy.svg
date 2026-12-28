@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b36b00"/><stop offset="0.35" stop-color="#ffe066"/><stop offset="0.6" stop-color="#fcc419"/><stop offset="1" stop-color="#a65f00"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a14"/><stop offset="1" stop-color="#4a2508"/></linearGradient>
+</defs>
+<path d="M10 42.6A14 3.6 0 1 0 38 42.6A14 3.6 0 1 0 10 42.6Z" fill="url(#sh)"/>
+<path d="M13.5 9.5H8.5C8.5 15.5 10 19.5 15 21M34.5 9.5H39.5C39.5 15.5 38 19.5 33 21" stroke="#8a4b00" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 9.5H8.5C8.5 15.5 10 19.5 15 21M34.5 9.5H39.5C39.5 15.5 38 19.5 33 21" stroke="#fcc419" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 6H35V14C35 22 30 27 24 27C18 27 13 22 13 14Z" fill="url(#cup)" stroke="#8a4b00" stroke-linejoin="round"/>
+<rect x="12" y="4.5" width="24" height="3" rx="1.5" fill="url(#cup)" stroke="#8a4b00" stroke-width="0.8"/>
+<path d="M24 11.1L25.12 13.96L28.18 14.14L25.81 16.09L26.59 19.06L24 17.4L21.41 19.06L22.19 16.09L19.82 14.14L22.88 13.96Z" fill="#fff3bf" stroke="#e67700" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M21.5 27H26.5L26 32H22Z" fill="url(#cup)" stroke="#8a4b00" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="16" y="31.5" width="16" height="3.5" rx="1" fill="url(#cup)" stroke="#8a4b00" stroke-width="0.8"/>
+<rect x="13.5" y="35" width="21" height="6.5" rx="1.5" fill="url(#base)" stroke="#2b1505"/>
+<rect x="19" y="36.9" width="10" height="2.7" rx="0.5" fill="#ffe066" stroke="#8a4b00" stroke-width="0.5"/>
+<path d="M16 8H18.8V14.5C18.8 18.5 19.8 21.5 21 23.5C18 22 16 18.5 16 14.5Z" fill="#fff" fill-opacity="0.55"/>
+</svg>

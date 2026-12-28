@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="rim" cx="18" cy="14" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8c0c9"/>
+      <stop offset="0.5" stop-color="#6d7884"/>
+      <stop offset="1" stop-color="#3a414a"/>
+    </radialGradient>
+    <radialGradient id="disc" cx="19" cy="16" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6c62"/>
+      <stop offset="0.6" stop-color="#4b403a"/>
+      <stop offset="1" stop-color="#2a2320"/>
+    </radialGradient>
+    <linearGradient id="rib" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9e0e7"/>
+      <stop offset="0.5" stop-color="#97a2ae"/>
+      <stop offset="1" stop-color="#5f6974"/>
+    </linearGradient>
+    <radialGradient id="boss" cx="22.6" cy="22.4" r="4.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6ebf0"/>
+      <stop offset="1" stop-color="#5c6670"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="4" x2="0" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M3.5 41a20.5 4.5 0 1 0 41 0a20.5 4.5 0 1 0 -41 0z" fill="#000" fill-opacity="0.18"/>
+  <circle cx="24" cy="23" r="21" fill="url(#rim)" stroke="#262b31" stroke-width="1"/>
+  <circle cx="24" cy="23" r="20" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
+  <circle cx="24" cy="23" r="17.2" fill="url(#disc)" stroke="#20252a" stroke-width="1"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#15191d" stroke-opacity="0.7" stroke-width="1.6" transform="translate(0.45 0.6)">
+      <circle cx="24" cy="23" r="15"/>
+      <circle cx="24" cy="23" r="10.4"/>
+      <circle cx="24" cy="23" r="5.8"/>
+      <path d="M24 17.2V12.6M24 28.8V33.4M18.2 23H13.6M29.8 23H34.4M19.9 18.9L16.65 15.65M28.1 27.1L31.35 30.35M28.1 18.9L31.35 15.65M19.9 27.1L16.65 30.35"/>
+      <path d="M24 12.6V8M24 33.4V38M13.6 23H9M34.4 23H39M16.65 15.65L13.4 12.4M31.35 30.35L34.6 33.6M31.35 15.65L34.6 12.4M16.65 30.35L13.4 33.6"/>
+      <path d="M20.02 13.39L18.26 9.14M27.98 32.61L29.74 36.86M27.98 13.39L29.74 9.14M20.02 32.61L18.26 36.86M14.39 19.02L10.14 17.26M33.61 26.98L37.86 28.74M33.61 19.02L37.86 17.26M14.39 26.98L10.14 28.74"/>
+    </g>
+    <g stroke="url(#rib)" stroke-width="1.5">
+      <circle cx="24" cy="23" r="15"/>
+      <circle cx="24" cy="23" r="10.4"/>
+      <circle cx="24" cy="23" r="5.8"/>
+      <path d="M24 17.2V12.6M24 28.8V33.4M18.2 23H13.6M29.8 23H34.4M19.9 18.9L16.65 15.65M28.1 27.1L31.35 30.35M28.1 18.9L31.35 15.65M19.9 27.1L16.65 30.35"/>
+      <path d="M24 12.6V8M24 33.4V38M13.6 23H9M34.4 23H39M16.65 15.65L13.4 12.4M31.35 30.35L34.6 33.6M31.35 15.65L34.6 12.4M16.65 30.35L13.4 33.6"/>
+      <path d="M20.02 13.39L18.26 9.14M27.98 32.61L29.74 36.86M27.98 13.39L29.74 9.14M20.02 32.61L18.26 36.86M14.39 19.02L10.14 17.26M33.61 26.98L37.86 28.74M33.61 19.02L37.86 17.26M14.39 26.98L10.14 28.74"/>
+    </g>
+  </g>
+  <circle cx="24" cy="23" r="3.6" fill="url(#boss)" stroke="#262b31" stroke-width="0.8"/>
+  <path d="M5.4 21a18.6 18.6 0 0 1 37.2 0a22 13 0 0 0 -37.2 0z" fill="url(#gloss)"/>
+</svg>

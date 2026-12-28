@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="post" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b7178"/>
+      <stop offset="0.45" stop-color="#d3d8de"/>
+      <stop offset="1" stop-color="#5a6067"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6a5c"/>
+      <stop offset="0.55" stop-color="#e01e1e"/>
+      <stop offset="1" stop-color="#a50d14"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6e9ee"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3d42"/>
+      <stop offset="1" stop-color="#0c0d0f"/>
+    </linearGradient>
+  </defs>
+  <rect x="22.2" y="38" width="3.6" height="9" rx="0.8" fill="url(#post)" stroke="#3c4146" stroke-width="0.6"/>
+  <path d="M21.4 4.6 Q24 0.6 26.6 4.6 L45.2 37.4 Q47.2 41.2 43 41.2 L5 41.2 Q0.8 41.2 2.8 37.4 Z" fill="url(#rim)" stroke="#7a0a10" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M22.6 11.6 Q24 9.4 25.4 11.6 L38.6 34.6 Q39.7 36.6 37.4 36.6 L10.6 36.6 Q8.3 36.6 9.4 34.6 Z" fill="url(#face)" stroke="#8a1015" stroke-width="0.5"/>
+  <path d="M22 5.4 Q24 2.4 26 5.4 L33 17.6 Q24 15 15 17.6 Z" fill="url(#gloss)"/>
+  <g transform="translate(23.4 30) scale(1.08) translate(-23 -30)">
+  <g fill="url(#hide)">
+    <path d="M14.6 27.2 A6.9 4.7 0 0 1 28.4 26.4 L28.4 29.6 Q21 32.6 14.6 29.6 Z"/>
+    <path d="M24.8 24.6 A3.8 3.8 0 1 1 31.8 26.2 Q32.4 29.6 33.4 31.2 Q34 32.4 32.8 32.6 Q31.6 32.6 31.4 31.4 Q30.4 29.2 30 27.6 Q27.6 28.6 25.6 27.2 Z"/>
+    <rect x="15.4" y="28" width="2.6" height="6.4" rx="0.6"/>
+    <rect x="18.8" y="28.6" width="2.6" height="5.8" rx="0.6"/>
+    <rect x="22.6" y="28.6" width="2.6" height="5.8" rx="0.6"/>
+    <rect x="25.8" y="27.6" width="2.6" height="6.8" rx="0.6"/>
+    <path d="M14.8 26.2 Q13.4 27.6 13.4 30.4 L14.2 30.4 Q14.2 28 15.4 27 Z"/>
+  </g>
+  <path d="M26 22.6 Q24.2 23 24.2 25.4 Q24.6 28 27 27.6 Q28 25.4 26 22.6 Z" fill="#4a4e55" stroke="#0c0d0f" stroke-width="0.35"/>
+  <path d="M30.6 27.4 Q31.6 28.6 33 28.2" fill="none" stroke="#f4efe0" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M30 23.8 A0.5 0.5 0 1 1 30 23.81 Z" fill="#ffffff"/>
+  </g>
+</svg>

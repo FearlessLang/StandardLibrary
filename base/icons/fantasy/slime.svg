@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#103a10" stop-opacity="0.4"/><stop offset="1" stop-color="#103a10" stop-opacity="0"/></radialGradient>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="21" cy="17" r="27" fx="19" fy="14"><stop offset="0" stop-color="#f4ffb8"/><stop offset="0.28" stop-color="#b0ef50"/><stop offset="0.72" stop-color="#52c22c"/><stop offset="1" stop-color="#1f7e1d"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="34" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2ff8c" stop-opacity="0"/><stop offset="1" stop-color="#e2ff8c" stop-opacity="0.75"/></linearGradient>
+<linearGradient id="tongue" x1="0" y1="32" x2="0" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8fb0"/><stop offset="1" stop-color="#e8466f"/></linearGradient>
+</defs>
+<path d="M4 41.4A20 2.6 0 1 0 44 41.4A20 2.6 0 1 0 4 41.4Z" fill="url(#sh)"/>
+<path d="M7 41C4.8 40.8 4.4 38.4 6.4 37.4C8.2 36.4 8.9 33.8 9.3 30C10.1 18.8 16.9 9.8 26.2 9.8C34.2 9.8 38.8 17.8 39.2 27.6C39.4 32.2 40.2 34.8 42 36.2C43.8 37.6 43.2 40.6 40.6 40.8C33 41.6 15 41.6 7 41Z" fill="url(#body)" stroke="#1d5a1a" stroke-linejoin="round"/>
+<path d="M8 39.6C12 38.2 13.6 36 16 36.4C19 37 21 38.6 25 38.4C29.4 38.2 31.6 35.8 35 36.2C37.6 36.6 39 38.6 41.4 39.4C33 40.4 15.4 40.4 8 39.6Z" fill="url(#rim)"/>
+<path d="M12.6 23.4C13.2 16.6 17.4 11.8 23 11.2C19 13.6 16 17.8 14.9 23.6C14.5 24.8 12.6 24.6 12.6 23.4Z" fill="url(#gl)"/>
+<path d="M35.8 17.6C37.1 20.4 37.6 23.8 37.8 27.4" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="32.2" cy="14.6" r="1.1" fill="#fff" fill-opacity="0.9"/>
+<circle cx="35.2" cy="32.6" r="1.5" fill="#eaffb8" fill-opacity="0.45"/>
+<circle cx="13.2" cy="33.8" r="1" fill="#eaffb8" fill-opacity="0.45"/>
+<path d="M18 22.6L22.8 23.8A2.5 3.2 0 1 1 18 22.6Z" fill="#163d14"/>
+<path d="M27.4 23.8L32.2 22.6A2.5 3.2 0 1 1 27.4 23.8Z" fill="#163d14"/>
+<circle cx="21.6" cy="25.1" r="0.75" fill="#fff"/>
+<circle cx="30.9" cy="25.1" r="0.75" fill="#fff"/>
+<path d="M20.4 29.8Q26 31.6 32.2 28.4Q30.6 33.9 25.6 33.7Q21.6 33.5 20.4 29.8Z" fill="#163d14"/>
+<path d="M26.4 32.9C26.6 36.4 31 36.4 30.6 31.1Q28.6 32.9 26.4 32.9Z" fill="url(#tongue)" stroke="#163d14" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9db"/><stop offset="0.3" stop-color="#ffe066"/><stop offset="0.7" stop-color="#fcc419"/><stop offset="1" stop-color="#f59f00"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e3ff"/><stop offset="0.5" stop-color="#3bb0f5"/><stop offset="1" stop-color="#1667c9"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+</defs>
+<path d="M8 42.6A16 3.4 0 1 0 40 42.6A16 3.4 0 1 0 8 42.6Z" fill="url(#sh)"/>
+<g fill="url(#sky)" stroke="#0f4c96" stroke-linejoin="round">
+<path d="M21.31 7.74A15.5 15.5 0 0 1 38.16 16.70L41.17 15.35L36.99 23.45L30.58 20.07L33.59 18.73A10.5 10.5 0 0 0 22.18 12.66Z"/>
+<path d="M26.69 38.26A15.5 15.5 0 0 1 9.84 29.30L6.83 30.65L11.01 22.55L17.42 25.93L14.41 27.27A10.5 10.5 0 0 0 25.82 33.34Z"/>
+</g>
+<path d="M24.49 8.91A14.1 14.1 0 0 1 35.69 15.12M22.76 34.83A11.9 11.9 0 0 1 13.69 28.95" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"/>
+<g fill="url(#tile)" stroke="#b35900" stroke-linejoin="round">
+<rect x="5" y="5" width="17" height="17" rx="3.5"/>
+<rect x="26" y="24" width="17" height="17" rx="3.5"/>
+</g>
+<g fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.8">
+<rect x="6.1" y="6.1" width="14.8" height="14.8" rx="2.5"/>
+<rect x="27.1" y="25.1" width="14.8" height="14.8" rx="2.5"/>
+</g>
+<path d="M6.2 9A3 3 0 0 1 9 6.2H18A3 3 0 0 1 20.8 9V11.5C16 10.3 11 10.8 6.2 13Z" fill="url(#gloss)"/>
+<path d="M27.2 28A3 3 0 0 1 30 25.2H39A3 3 0 0 1 41.8 28V30.5C37 29.3 32 29.8 27.2 32Z" fill="url(#gloss)"/>
+<g fill="#b35900">
+<rect x="9" y="10" width="9" height="2.2" rx="1.1"/>
+<rect x="9" y="14.4" width="6" height="2.2" rx="1.1"/>
+<rect x="30" y="29" width="9" height="2.2" rx="1.1"/>
+<rect x="30" y="33.4" width="6" height="2.2" rx="1.1"/>
+</g>
+</svg>

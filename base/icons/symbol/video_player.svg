@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8090"/><stop offset="0.4" stop-color="#3d424e"/><stop offset="1" stop-color="#1a1c22"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="9" x2="0" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#151840"/><stop offset="0.45" stop-color="#3b3285"/><stop offset="0.75" stop-color="#8d4f9a"/><stop offset="1" stop-color="#e0868a"/></linearGradient>
+<radialGradient id="dim" cx="24" cy="21" r="24" gradientUnits="userSpaceOnUse"><stop offset="0.45" stop-color="#05060f" stop-opacity="0.05"/><stop offset="1" stop-color="#05060f" stop-opacity="0.4"/></radialGradient>
+<linearGradient id="hill" x1="0" y1="26" x2="0" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2b2a5e"/><stop offset="1" stop-color="#15153a"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="25" x2="0" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5a3f8a"/><stop offset="1" stop-color="#2b2a5e"/></linearGradient>
+<radialGradient id="halo" cx="24" cy="21.5" r="15" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#99e9f2" stop-opacity="0.45"/><stop offset="0.75" stop-color="#99e9f2" stop-opacity="0.14"/><stop offset="1" stop-color="#99e9f2" stop-opacity="0"/></radialGradient>
+<radialGradient id="btn" cx="24" cy="15" r="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e7f5ff" stop-opacity="0.8"/><stop offset="0.6" stop-color="#74c0fc" stop-opacity="0.55"/><stop offset="1" stop-color="#1c7ed6" stop-opacity="0.55"/></radialGradient>
+<linearGradient id="tri" x1="0" y1="16" x2="0" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d0ebff"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="12" x2="0" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="glare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0.02"/></linearGradient>
+<radialGradient id="led"><stop offset="0" stop-color="#fff3bf"/><stop offset="0.6" stop-color="#ff922b"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+<radialGradient id="ledglow"><stop offset="0" stop-color="#ffa94d" stop-opacity="0.6"/><stop offset="1" stop-color="#ffa94d" stop-opacity="0"/></radialGradient>
+<clipPath id="scr"><rect x="5" y="9" width="38" height="27.5" rx="1.5"/></clipPath>
+</defs>
+<path d="M2.5 42.5A21.5 3.8 0 1 0 45.5 42.5A21.5 3.8 0 1 0 2.5 42.5Z" fill="url(#sh)"/>
+<rect x="2.5" y="6.5" width="43" height="34.5" rx="3.5" fill="url(#body)" stroke="#0b0c10"/>
+<rect x="3.4" y="7.4" width="41.2" height="32.7" rx="2.7" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="0.8"/>
+<rect x="5" y="9" width="38" height="27.5" rx="1.5" fill="url(#screen)"/>
+<path d="M5 29.5Q11 26 17 27.5T29 27T43 25.5V36.5H5Z" fill="url(#hill2)"/>
+<path d="M5 32Q13 28.5 22 30.5T43 29.5V36.5H5Z" fill="url(#hill)"/>
+<rect x="5" y="9" width="38" height="27.5" rx="1.5" fill="url(#dim)"/>
+<g clip-path="url(#scr)">
+<path d="M24 21.5m-15 0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z" fill="url(#halo)"/>
+</g>
+<circle cx="24" cy="21.5" r="9.6" fill="url(#btn)" stroke="#fff" stroke-opacity="0.9" stroke-width="1.1"/>
+<path d="M14.9 20.2A9.2 9.2 0 0 1 33.1 20.2C29 18.4 19 18.4 14.9 20.2Z" fill="url(#gloss)"/>
+<path d="M21.5 16.9Q20.6 16.4 20.6 17.4V25.6Q20.6 26.6 21.5 26.1L28.9 22.1Q29.8 21.5 28.9 20.9Z" fill="url(#tri)" stroke="#4263a8" stroke-opacity="0.6" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="8.5" y="33" width="31" height="1.6" rx="0.8" fill="#080914" fill-opacity="0.8" stroke="#c5f6fa" stroke-opacity="0.45" stroke-width="0.5"/>
+<circle cx="9.4" cy="33.8" r="1.5" fill="#f1f3f5" stroke="#343a40" stroke-width="0.4"/>
+<path d="M6.5 9.8H41.5Q42.2 9.8 42.2 10.5V12.6Q24 11.8 5.8 16.4V10.5Q5.8 9.8 6.5 9.8Z" fill="url(#glare)"/>
+<rect x="5" y="9" width="38" height="27.5" rx="1.5" fill="none" stroke="#05060d" stroke-width="0.8"/>
+<circle cx="40.6" cy="38.7" r="2.2" fill="url(#ledglow)"/>
+<circle cx="40.6" cy="38.7" r="0.85" fill="url(#led)"/>
+</svg>

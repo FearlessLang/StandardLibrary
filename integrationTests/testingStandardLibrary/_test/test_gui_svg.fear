@@ -1,0 +1,136 @@
+SvgText:{ #(body: Str): base.UStr -> ("<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 96 48'>" | body + "</svg>").u; }
+SvgLetter:{ #(c: Color): Str -> Block#
+  .if{c == (Color.transparent)}.return{"-"}
+  .if{c == (Color.rgb(0, 0, 0))}.return{"k"}
+  .if{c == (Color.rgb(255, 0, 0))}.return{"r"}
+  .if{c == (Color.rgb(0, 255, 0))}.return{"g"}
+  .if{c == (Color.rgb(0, 0, 255))}.return{"b"}
+  .if{c == (Color#(Red#(255.getByte), Green#(0.getByte), Blue#(0.getByte), Alpha#(128.getByte)))}.return{"h"}
+  .return{c.str}
+  }
+SvgRow:{ #(body: Str, y: Int): Str -> Block#
+  .let i= {base.Svgs#(SvgText#body).imageToWidth 96}
+  .return{(+0 =~~ +12).flow.map{n -> SvgLetter#(i.color(X#(n * +8 + +4), Y#y))}.join ""}
+  }
+SvgMix:{ #(acc: Nat, b: Byte): Nat -> (acc * 257 + (b.nat)).getRem 1000003; }
+SvgSum:{ #(i: base.Image): Nat -> (+0 =~~ +48).flow.flatMap[Color]{y -> (+0 =~~ +48).flow.map{x -> i.color(X#x, Y#y)}.list}
+  .fold({0}, {acc, c -> SvgMix#(SvgMix#(SvgMix#(SvgMix#(acc, c.red.get), c.green.get), c.blue.get), c.alpha.get)}); }
+GuiSvgTests: Test {::
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32'/>", +24).assertEq "--kkkk------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='#f00'/>", +24).assertEq "--rrrr------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='#ff0000'/>", +4).assertEq "------------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' rx='16' fill='#f00'/>", +9).assertEq "---rr-------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' ry='16' fill='#f00'/>", +9).assertEq "---rr-------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='none' stroke='#0f0' stroke-width='8'/>", +24).assertEq "-g---g------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='#f00' fill-opacity='0.5'/>", +24).assertEq "--hhhh------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='none' stroke='#f00' stroke-opacity='0.5' stroke-width='8'/>", +24).assertEq "-h---h------"}
+  .check{SvgRow#("<rect x='16' y='8' width='32' height='32' fill='#f00' opacity='0.5'/>", +24).assertEq "--hhhh------"}
+  .check{SvgRow#("<path d='M16 8h32v32h-32z' fill='#f00' opacity='0.5'/>", +24).assertEq "--hhhh------"}
+  .check{SvgRow#("<circle cx='32' cy='24' r='16' fill='#f00' opacity='0.5'/>", +24).assertEq "--hhhh------"}
+  .check{SvgRow#("<polygon points='16,8 48,8 48,40 16,40' fill='#f00' opacity='0.5'/>", +24).assertEq "--hhhh------"}
+  .check{SvgRow#("<polyline points='16 8 48 8 48 40 16 40' fill='#f00' opacity='0.5'/>", +24).assertEq "--hhhh------"}
+  .check{SvgRow#("<g opacity='0.5' fill='#f00'><rect x='16' y='8' width='32' height='32'/><rect x='32' y='8' width='32' height='32'/></g>", +24).assertEq "--hhhhhh----"}
+  .check{SvgRow#("<path d='M16 8H80V40H16ZM32 16H64V32H32Z' fill='#f00'/>", +24).assertEq "--rrrrrrrr--"}
+  .check{SvgRow#("<path d='M16 8H80V40H16ZM32 16H64V32H32Z' fill='#f00' fill-rule='evenodd'/>", +24).assertEq "--rr----rr--"}
+  .check{SvgRow#("<g fill='#f00' fill-rule='evenodd'><polygon points='16,8 80,8 80,40 16,40 16,8 32,16 64,16 64,32 32,32 32,16'/></g>", +24).assertEq "--rr----rr--"}
+  .check{SvgRow#("<clipPath id='c'><path clip-rule='evenodd' d='M16 8H80V40H16ZM32 16H64V32H32Z'/></clipPath><rect width='96' height='48' fill='#f00' clip-path='url(#c)'/>", +24).assertEq "--rr----rr--"}
+  .check{SvgRow#("<clipPath id='c'><polygon clip-rule='evenodd' points='16,8 80,8 80,40 16,40 16,8 32,16 64,16 64,32 32,32 32,16'/></clipPath><g clip-path='url(#c)'><rect width='96' height='48' fill='#f00'/></g>", +24).assertEq "--rr----rr--"}
+  .check{SvgRow#("<clipPath id='c'><polyline clip-rule='nonzero' points='16,8 80,8 80,40 16,40'/></clipPath><path d='M0 0H96V48H0Z' fill='#f00' clip-path='url(#c)'/>", +24).assertEq "--rrrrrrrr--"}
+  .check{SvgRow#("<clipPath id='c'><rect x='16' width='16' height='48'/><circle cx='64' cy='24' r='16'/></clipPath><rect id='a' width='96' height='48'/><use xlink:href='#a' fill='#f00' clip-path='url(#c)'/>", +24).assertEq "kkrrkkrrrrkk"}
+  .check{SvgRow#("<path d='M32 24H64' stroke='#0f0' stroke-width='32'/>", +10).assertEq "----gggg----"}
+  .check{SvgRow#("<path d='M32 24H64' stroke='#0f0' stroke-width='32' stroke-linecap='round'/>", +10).assertEq "---gggggg---"}
+  .check{SvgRow#("<path d='M32 24H64' stroke='#0f0' stroke-width='32' stroke-linecap='square'/>", +10).assertEq "--gggggggg--"}
+  .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32'/>", +10).assertEq "--gggggggggg"}
+  .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32' stroke-linejoin='round'/>", +10).assertEq "---ggggggggg"}
+  .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32' stroke-linejoin='bevel'/>", +10).assertEq "----gggggggg"}
+  .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32' stroke-miterlimit='1'/>", +10).assertEq "----gggggggg"}
+  .check{SvgRow#("<path d='M0 24H96' stroke='#0f0' stroke-width='8' stroke-dasharray='16'/>", +24).assertEq "gg--gg--gg--"}
+  .check{SvgRow#("<path d='M0 24H96' stroke='#0f0' stroke-width='8' stroke-dasharray='16' stroke-dashoffset='16'/>", +24).assertEq "--gg--gg--gg"}
+  .check{SvgRow#("<polyline points='0,24 96,24' stroke='#0f0' stroke-width='8' stroke-dasharray='16, 8'/>", +24).assertEq "gg-gg-gg-gg-"}
+  .check{SvgRow#("<polygon points='0,24 96,24' stroke='#0f0' stroke-width='8' stroke-dasharray='16 80'/>", +24).assertEq "gg--------gg"}
+  .check{SvgRow#("<circle cx='48' cy='24' r='20' fill='none' stroke='#0f0' stroke-width='8' stroke-dasharray='62.83'/>", +42).assertEq "----gggg----"}
+  .check{SvgRow#("<circle cx='48' cy='24' r='20' fill='none' stroke='#0f0' stroke-width='8' stroke-dasharray='62.83'/>", +5).assertEq "------------"}
+  .check{SvgRow#("<polyline points='16,40 16,8 80,8 80,40' fill='none' stroke='#0f0' stroke-width='8'/>", +38).assertEq "-g-------g--"}
+  .check{SvgRow#("<polygon points='16,40 16,8 80,8 80,40' fill='none' stroke='#0f0' stroke-width='8'/>", +38).assertEq "-ggggggggg--"}
+  .check{SvgRow#("<g id='a'><rect x='16' y='8' width='16' height='32'/></g><use xlink:href='#a' fill='#f00' transform='translate(32 0)'/>", +24).assertEq "--kk--rr----"}
+  .check{SvgRow#("<g fill='none' stroke='#f00' stroke-opacity='0.5' stroke-width='8'><g><rect x='16' y='8' width='32' height='32'/></g></g>", +24).assertEq "-h---h------"}
+  .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='translate(32)'/>", +24).assertEq "----rr------"}
+  .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='scale(4 1)'/>", +24).assertEq "rrrrrrrr----"}
+  .check{SvgRow#("<rect x='40' width='16' height='48' fill='#f00' transform='rotate(90 48 24)'/>", +24).assertEq "---rrrrrr---"}
+  .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='skewX(45)'/>", +24).assertEq "---rr-------"}
+  .check{SvgRow#("<rect width='96' height='8' fill='#f00' transform='skewY(45)'/>", +24).assertEq "--r---------"}
+  .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='matrix(1 0 0 1 32 0)'/>", +24).assertEq "----rr------"}
+  .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='translate(32,0) scale(2,1)'/>", +24).assertEq "----rrrr----"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "", "1"), +24).assertEq "--rrrrbbbb--"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "x1='0' x2='0.5'", "1"), +24).assertEq "--rrbbbbbb--"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "x1='0' y1='0' x2='0' y2='1'", "1"), +12).assertEq "--rrrrrrrr--"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "x1='0' y1='0' x2='0' y2='1'", "1"), +36).assertEq "--bbbbbbbb--"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "gradientUnits='userSpaceOnUse' x1='0' x2='64'", "1"), +24).assertEq "--rrbbbbbb--"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "gradientTransform='translate(0.25 0)'", "1"), +24).assertEq "--rrrrrrbb--"}
+  .check{SvgRow#(SvgGradient#("linearGradient", "", "0.5"), +24).assertEq "--hhhhbbbb--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "", "1"), +24).assertEq "--bbrrrrbb--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "r='1'", "1"), +24).assertEq "--rrrrrrrr--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "cx='0' r='1'", "1"), +24).assertEq "--rrrrbbbb--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "fx='0.25'", "1"), +24).assertEq "--brrrrbbb--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "", "1"), +30).assertEq "--bbbrrbbb--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "fy='0.25'", "1"), +30).assertEq "--bbbbbbbb--"}
+  .check{SvgRow#(SvgGradient#("radialGradient", "gradientUnits='userSpaceOnUse' cx='48' cy='24' r='32'", "1"), +24).assertEq "--bbrrrrbb--"}
+  .check{SvgRow#("<defs><linearGradient id='l'><stop offset='0.5' stop-color='#f00'/><stop offset='0.5' stop-color='#00f'/></linearGradient></defs><rect x='16' y='8' width='64' height='32' fill='none' stroke='url(#l)' stroke-width='8'/>", +24).assertEq "-r-------b--"}
+  .check{SvgRow#("<!-- a --><![CDATA[ ]]><rect width='96' height='48' fill='#f00'/>", +24).assertEq "rrrrrrrrrrrr"}
+  .check{SvgColumn#(11).assertEq "-"}
+  .check{SvgColumn#(12).assertEq "r"}
+  .check{SvgColumn#(35).assertEq "r"}
+  .check{SvgColumn#(36).assertEq "-"}
+  .check{base.Svgs#(SvgText#"").imageToWidth 1 .height.assertEq(Height#1)}
+  .check{base.Svgs#("<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' width='7' height='7'/>".u).imageToWidth 5 .height.assertEq(Height#5)}
+  .checkDetErr({::.isMsg{:: == "image width 0 is too small; it must be >= 1"}}, {base.Svgs#(SvgText#"").image(Width#0, Height#5)})
+  .checkDetErr({::.isMsg{:: == "image height 32768 is too large; it must be <= 32767"}}, {base.Svgs#(SvgText#"").image(Width#5, Height#32768)})
+  .checkDetErr({::.isMsg{:: == "image width 32768 is too large; it must be <= 32767"}}, {base.Svgs#(SvgText#"").imageToWidth 32768})
+  .checkDetErr({::.isMsg{:: == "image 32767 x 16384 has 536854528 pixels; it must have <= 268435456"}}, {base.Svgs#(SvgText#"").imageToWidth 32767})
+  .check{base.IconsAnimalKiwiSleeping.consumeSvg("svgOk").imageToWidth 48 .height.assertEq(Height#48)}
+  .checkWithSys{s -> SvgSum#(base.IconsAnimalKiwiSleeping.readSvg(s.assetRead, base.UStrCleaners.utf8).imageToWidth 48).assertEq 644341}
+  .check{SvgSum#(base.IconsSymbolGlobeDissolving.consumeSvg("svgGlobe").imageToWidth 48).assertEq 679243}
+  .check{SvgSum#(base.IconsSportAmericanFootball.consumeSvg("svgBall").imageToWidth 48).assertEq 808782}
+  }
+GuiSvgErrorTests: Test {::
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<text>" at line 2, column 1 is not accepted inside "<svg>".` | `The elements accepted inside "<svg>" are: "path", "rect", "circle", "polygon", "polyline", "g", "defs", "use", "clipPath", "linearGradient", "radialGradient".`)}}, {base.Svgs#(SvgText#"<text x='4' y='9'>Hi</text>")})
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<style>" at line 2, column 4 is not accepted inside "<g>".` | `The elements accepted inside "<g>" are: "path", "rect", "circle", "polygon", "polyline", "g", "defs", "use", "clipPath", "linearGradient", "radialGradient".`)}}, {base.Svgs#(SvgText#"<g><style>.a{}</style></g>")})
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<g>" at line 2, column 19 is not accepted inside "<clipPath>".` | `The elements accepted inside "<clipPath>" are: "path", "rect", "circle", "polygon", "polyline".`)}}, {base.Svgs#(SvgText#"<clipPath id='c'> <g/></clipPath>")})
+  .checkDetErr({::.isMsg{:: == (`The text "Hi" at line 2, column 6 is not accepted: an SVG image of Fearless has no text.`)}}, {base.Svgs#(SvgText#"<g>  Hi  </g>")})
+  .checkDetErr({::.isMsg{:: == (`The XML at line 2, column 1 is not accepted: an SVG image of Fearless has no DOCTYPE and no processing instruction.`)}}, {base.Svgs#(SvgText#"<?a b?>")})
+  .checkDetErr({::.isMsg{:: == (`The attribute "href" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted attributes are: "id", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "clip-path", "transform", "opacity", "x", "y", "width", "height", "rx", "ry".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' href='#a'/>")})
+  .checkDetErr({::.isMsg{:: == (`The attribute "opacity" of the SVG element "<use>" at line 2, column 12 is not accepted.` | `The accepted attributes are: "id", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "clip-path", "transform", "xlink:href".`)}}, {base.Svgs#(SvgText#"<g id='a'/><use xlink:href='#a' opacity='0.5'/>")})
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<rect>" at line 2, column 1 needs the attribute "height".`)}}, {base.Svgs#(SvgText#"<rect width='9'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "banana" of the attribute "fill" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: "none", "#RGB", "#RRGGBB" and "url(#id)".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' fill='banana'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "#ff000080" of the attribute "fill" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: "none", "#RGB", "#RRGGBB" and "url(#id)".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' fill='#ff000080'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "url(#sky)" of the attribute "fill" of the SVG element "<rect>" at line 2, column 1 is not accepted: no element with that id ends before it.` | `The accepted elements with that id are: "linearGradient", "radialGradient".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' fill='url(#sky)'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "url(#c)" of the attribute "clip-path" of the SVG element "<rect>" at line 2, column 1 is not accepted: no element with that id ends before it.` | `The accepted elements with that id are: "clipPath".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' clip-path='url(#c)'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "#a" of the attribute "xlink:href" of the SVG element "<use>" at line 2, column 11 is not accepted: no element with that id ends before it.` | `The accepted elements with that id are: "path", "rect", "circle", "polygon", "polyline", "g".`)}}, {base.Svgs#(SvgText#"<g id='a'><use xlink:href='#a'/></g>")})
+  .checkDetErr({::.isMsg{:: == (`The value "a" of the attribute "id" of the SVG element "<g>" at line 2, column 12 is not accepted: it is the id of another element.`)}}, {base.Svgs#(SvgText#"<g id='a'/><g id='a'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "4" of the attribute "id" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: a letter or "_", then letters, digits, "_", "." and "-".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' id='4'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "1.5" of the attribute "opacity" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: numbers from 0 to 1.`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' opacity='1.5'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "4px" of the attribute "x" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: numbers from -1000000 to 1000000.`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' x='4px'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "-1" of the attribute "rx" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: numbers from 0 to 1000000.`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' rx='-1'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "0.5" of the attribute "stroke-miterlimit" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: numbers from 1 to 1000000.`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' stroke-miterlimit='0.5'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "flat" of the attribute "stroke-linecap" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: "butt", "round", "square".`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' stroke-linecap='flat'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "1 -1" of the attribute "stroke-dasharray" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: lists of numbers from 0 to 1000000.`)}}, {base.Svgs#(SvgText#"<path d='M0 0' stroke-dasharray='1 -1'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "rotate(1 2)" of the attribute "transform" of the SVG element "<rect>" at line 2, column 1 is not accepted.` | `The accepted values are: lists of translate(..), scale(..), rotate(..), skewX(..), skewY(..) and matrix(..).`)}}, {base.Svgs#(SvgText#"<rect width='9' height='9' transform='rotate(1 2)'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "1 2 3" of the attribute "points" of the SVG element "<polygon>" at line 2, column 1 is not accepted.` | `The accepted values are: lists of points.`)}}, {base.Svgs#(SvgText#"<polygon points='1 2 3'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "M1 1 X 3" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='M1 1 X 3'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "L4 4" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='L4 4'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "M1" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='M1'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "M,1 1" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='M,1 1'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "M1 1Z4" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='M1 1Z4'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "M1 1A5 5 0 2 0 9 9" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='M1 1A5 5 0 2 0 9 9'/>")})
+  .checkDetErr({::.isMsg{:: == (`The value "M1e7 1" of the attribute "d" of the SVG element "<path>" at line 2, column 1 is not accepted.` | `The accepted values are: the path data of SVG 1.1.`)}}, {base.Svgs#(SvgText#"<path d='M1e7 1'/>")})
+  .checkDetErr({::.isMsg{:: == (`This text is not an SVG image: it is not well formed XML at line 1, column 1.`)}}, {base.Svgs#("hello".u)})
+  .checkDetErr({::.isMsg{:: == (`This text is not an SVG image: it is not well formed XML at line 1, column 1.`)}}, {base.Svgs#("".u)})
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<html>" at line 1, column 1 is not accepted as first element.` | `The elements accepted as first element are: "svg".`)}}, {base.Svgs#("<html/>".u)})
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<svg>" at line 1, column 1 is not accepted: the element "<svg>" needs the attribute xmlns="http://www.w3.org/2000/svg".`)}}, {base.Svgs#("<svg viewBox='0 0 9 9'/>".u)})
+  .checkDetErr({::.isMsg{:: == (`The SVG element "<svg>" at line 1, column 1 needs the attribute "viewBox".`)}}, {base.Svgs#("<svg xmlns='http://www.w3.org/2000/svg'/>".u)})
+  .checkDetErr({::.isMsg{:: == (`The value "0 0 0 9" of the attribute "viewBox" of the SVG element "<svg>" at line 1, column 1 is not accepted.` | `The accepted values are: four numbers, where the last two are more than 0.`)}}, {base.Svgs#("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 0 9'/>".u)})
+  .checkDetErr({::.isMsg{:: == (`The XML at line 1, column 1 is not accepted: an SVG image of Fearless has no DOCTYPE and no processing instruction.`)}}, {base.Svgs#("<!DOCTYPE svg><svg/>".u)})
+  }
+SvgGradient:{ #(kind: Str, attributes: Str, opacity: Str): Str ->
+  "<"+kind+" id='l' "+attributes+"><stop offset='0.5' stop-color='#f00' stop-opacity='"+opacity+"'/><stop offset='0.5' stop-color='#00f'/></"+kind+"><rect x='16' y='8' width='64' height='32' fill='url(#l)'/>"; }
+SvgColumn:{ #(y: Nat): Str -> SvgLetter#(base.Svgs#(SvgText#"<rect width='96' height='48' fill='#f00'/>").image(Width#48, Height#48).color(X#(+24), Y#(y.getInt))); }

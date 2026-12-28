@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4fbff"/>
+      <stop offset="0.6" stop-color="#c8e9fb"/>
+      <stop offset="1" stop-color="#8cc8ec"/>
+    </linearGradient>
+    <linearGradient id="crease" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd0ff"/>
+      <stop offset="1" stop-color="#3a9be0"/>
+    </linearGradient>
+    <linearGradient id="net" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe8f0"/>
+      <stop offset="1" stop-color="#9fb0c2"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a66"/>
+      <stop offset="0.45" stop-color="#e8242c"/>
+      <stop offset="1" stop-color="#8e0f19"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a74"/>
+      <stop offset="0.5" stop-color="#e8242c"/>
+      <stop offset="1" stop-color="#8e0f19"/>
+    </linearGradient>
+    <linearGradient id="shaftA" gradientUnits="userSpaceOnUse" x1="12.07" y1="4.91" x2="14.93" y2="3.09">
+      <stop offset="0" stop-color="#0d2a7a"/>
+      <stop offset="0.35" stop-color="#2f6fe8"/>
+      <stop offset="0.6" stop-color="#7fb4ff"/>
+      <stop offset="1" stop-color="#1a3fa8"/>
+    </linearGradient>
+    <linearGradient id="shaftB" gradientUnits="userSpaceOnUse" x1="12.07" y1="4.91" x2="14.93" y2="3.09">
+      <stop offset="0" stop-color="#8a4a12"/>
+      <stop offset="0.35" stop-color="#e09a3c"/>
+      <stop offset="0.6" stop-color="#ffd58a"/>
+      <stop offset="1" stop-color="#a85e1c"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4e58"/>
+      <stop offset="1" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="tapeW" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b8c4d2"/>
+    </linearGradient>
+    <linearGradient id="puckTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5f6a"/>
+      <stop offset="1" stop-color="#1c1f25"/>
+    </linearGradient>
+    <linearGradient id="puckSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050608"/>
+      <stop offset="0.4" stop-color="#2a2e36"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+    <clipPath id="netClip">
+      <path d="M11.5 16.5 H36.5 V35 H11.5 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M2 39 A22 6.8 0 0 1 46 39 A22 6.8 0 0 1 2 39 Z" fill="url(#ice)" stroke="#5fa8d6" stroke-width="0.7"/>
+  <path d="M3.6 35.6 C16 34.6 32 34.6 44.4 35.6" fill="none" stroke="#e8242c" stroke-width="0.8"/>
+  <path d="M15.5 35.1 C15.5 42.4 32.5 42.4 32.5 35.1 Z" fill="url(#crease)" fill-opacity="0.75" stroke="#e8242c" stroke-width="0.7"/>
+  <path d="M11.5 16.5 H36.5 V35 H11.5 Z" fill="url(#net)"/>
+  <g clip-path="url(#netClip)" stroke="#ffffff" stroke-width="0.55" stroke-opacity="0.9">
+    <path d="M4 18 L22 36 M8 14 L30 36 M12 14 L34 36 M16 14 L38 36 M20 14 L40 34 M24 14 L40 30 M28 14 L40 26 M32 14 L40 22 M0 18 L18 36 M4 22 L14 36"/>
+    <path d="M44 18 L26 36 M40 14 L18 36 M36 14 L14 36 M32 14 L10 36 M28 14 L8 34 M24 14 L8 30 M20 14 L8 26 M16 14 L8 22 M48 18 L30 36 M44 22 L34 36"/>
+  </g>
+  <path d="M11.5 16.5 H36.5" stroke="#5b6b7d" stroke-opacity="0.5" stroke-width="2.4"/>
+  <path d="M12.6 33.6 C15.5 29.4 32.5 29.4 35.4 33.6" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+  <path d="M12.6 34.3 C15.5 30.1 32.5 30.1 35.4 34.3" fill="none" stroke="#7d8c9c" stroke-opacity="0.7" stroke-width="0.4"/>
+  <path d="M11 34.6 H37" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M6 42.6 L10 42.1 M34 44.2 L39 43.4 M40.5 40.8 L43.2 40.4 M8.6 44.4 L11.4 44.2" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round"/>
+  <path d="M30.4 38.2 L42 38 A1.8 0.8 0 0 1 42 39.6 L30.4 39.6 Z" fill="#1d4f80" fill-opacity="0.28"/>
+  <path d="M17.6 38.2 L6 38 A1.8 0.8 0 0 0 6 39.6 L17.6 39.6 Z" fill="#1d4f80" fill-opacity="0.28"/>
+  <path d="M10.4 15.2 H12.6 V35.4 H10.4 Z" fill="url(#pipe)" stroke="#6e0a12" stroke-width="0.5"/>
+  <path d="M35.4 15.2 H37.6 V35.4 H35.4 Z" fill="url(#pipe)" stroke="#6e0a12" stroke-width="0.5"/>
+  <path d="M10.4 14.2 H37.6 V16.6 H10.4 Z" fill="url(#bar)" stroke="#6e0a12" stroke-width="0.5"/>
+  <path d="M11.2 14.9 H36.8" stroke="#ffffff" stroke-opacity="0.6" stroke-width="0.5" stroke-linecap="round"/>
+  <g transform="matrix(-1 0 0 1 48 0)">
+    <path d="M12.07 4.91 L14.93 3.09 L33.43 32.09 Q34.3 33.6 36 33.6 L42 33.4 Q44.2 33.5 44 35.6 Q43.8 37.8 41.6 37.8 L33 38 Q30.8 38 30.2 36.2 Q29.9 35 30.57 33.91 Z" fill="url(#shaftB)" stroke="#5a2e08" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M12.07 4.91 L14.93 3.09 L17.4 7 L14.5 8.8 Z" fill="url(#tapeW)" stroke="#5a2e08" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M13.3 6.8 L16 5 M14.2 8.2 L16.9 6.4" stroke="#8a98aa" stroke-width="0.35"/>
+    <path d="M35 33.65 L42 33.4 Q44.2 33.5 44 35.6 Q43.8 37.8 41.6 37.8 L34.8 37.95 Z" fill="url(#tapeW)" stroke="#5a2e08" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M37 33.6 V37.9 M39 33.5 V37.85 M41 33.45 V37.8" stroke="#8a98aa" stroke-width="0.35"/>
+  </g>
+  <path d="M12.07 4.91 L14.93 3.09 L33.43 32.09 Q34.3 33.6 36 33.6 L42 33.4 Q44.2 33.5 44 35.6 Q43.8 37.8 41.6 37.8 L33 38 Q30.8 38 30.2 36.2 Q29.9 35 30.57 33.91 Z" fill="url(#shaftA)" stroke="#0a1f5c" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M12.07 4.91 L14.93 3.09 L17.4 7 L14.5 8.8 Z" fill="url(#tape)" stroke="#0a0b0e" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M13.3 6.8 L16 5 M14.2 8.2 L16.9 6.4" stroke="#6a707c" stroke-width="0.35"/>
+  <path d="M35 33.65 L42 33.4 Q44.2 33.5 44 35.6 Q43.8 37.8 41.6 37.8 L34.8 37.95 Z" fill="url(#tape)" stroke="#0a0b0e" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M37 33.6 V37.9 M39 33.5 V37.85 M41 33.45 V37.8" stroke="#5a606c" stroke-width="0.35"/>
+  <path d="M21.35 16.3 L30.34 30.4" stroke="#ffd34d" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M17.2 43.2 A6.8 1.9 0 0 1 30.8 43.2 A6.8 1.9 0 0 1 17.2 43.2 Z" fill="#1d4f80" fill-opacity="0.35"/>
+  <path d="M18.6 40.2 V42.2 A5.4 1.9 0 0 0 29.4 42.2 V40.2 Z" fill="url(#puckSide)"/>
+  <path d="M19.6 41.2 V43 M21.2 41.6 V43.4 M23 41.8 V43.6 M25 41.8 V43.6 M26.8 41.6 V43.4 M28.4 41.2 V43" stroke="#6a717e" stroke-width="0.35"/>
+  <path d="M18.6 40.2 A5.4 1.9 0 0 1 29.4 40.2 A5.4 1.9 0 0 1 18.6 40.2 Z" fill="url(#puckTop)" stroke="#050608" stroke-width="0.5"/>
+  <path d="M20.6 39.6 C22 38.8 26 38.8 27.4 39.6" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.5" stroke-linecap="round"/>
+</svg>

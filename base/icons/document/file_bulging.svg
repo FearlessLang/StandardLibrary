@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="paper" cx="0.4" cy="0.36" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#edf1f5"/><stop offset="1" stop-color="#b3bdc9"/></radialGradient>
+<linearGradient id="flap" gradientUnits="userSpaceOnUse" x1="36.5" y1="6.5" x2="31.5" y2="11.5"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b3bcc7"/></linearGradient>
+<radialGradient id="gl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M2 43.8A22 3.4 0 1 0 46 43.8A22 3.4 0 1 0 2 43.8Z" fill="url(#sh)"/>
+<path d="M11 4.4C17 3.3 23.5 2.9 29.5 3.3L40.2 14C45.8 21 45.8 35 39.8 43.4C29.5 45.3 18.5 45.3 8.2 43.4C2.2 35 3.8 14 11 4.4Z" fill="url(#paper)" stroke="#737e8a" stroke-linejoin="round"/>
+<path d="M13.5 9.5A6.5 4.2 0 1 0 26.5 9.5A6.5 4.2 0 1 0 13.5 9.5Z" fill="url(#gl)"/>
+<path d="M29.5 3.3C30.9 6.6 31.1 10.4 30.5 14.6C33.8 14 37.2 13.8 40.2 14Z" fill="url(#flap)" stroke="#737e8a" stroke-width="0.8" stroke-linejoin="round"/>
+<g fill="none" stroke-width="2.6" stroke-linecap="round">
+<path d="M12.2 15.4C16.4 13.9 21 13.4 25 13.6" stroke="#339af0"/>
+<path d="M9 22.6C18 20.7 30 20.7 39 22.6" stroke="#b4bcc4"/>
+<path d="M8.6 30C18 31 30 31 39.4 30" stroke="#b4bcc4"/>
+<path d="M10.8 37.4C19 39 29 39 37.2 37.4" stroke="#b4bcc4"/>
+</g>
+</svg>

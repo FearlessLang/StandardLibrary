@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fcf5"/><stop offset="0.5" stop-color="#96f2d7"/><stop offset="1" stop-color="#38d9a9"/></linearGradient>
+<linearGradient id="note" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.45" stop-color="#ffec8f"/><stop offset="1" stop-color="#ffc94a"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b83d" stop-opacity="0.35"/><stop offset="1" stop-color="#f5b83d" stop-opacity="0"/></linearGradient>
+<linearGradient id="flap" gradientUnits="userSpaceOnUse" x1="7" y1="8" x2="13" y2="14"><stop offset="0" stop-color="#fffef5"/><stop offset="0.55" stop-color="#fff3bf"/><stop offset="1" stop-color="#f7cf62"/></linearGradient>
+<linearGradient id="curlsh" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="5" y2="5"><stop offset="0" stop-color="#8a5a00" stop-opacity="0.35"/><stop offset="1" stop-color="#8a5a00" stop-opacity="0"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M5 42.5A19 3.4 0 1 0 43 42.5A19 3.4 0 1 0 5 42.5Z" fill="url(#sh)"/>
+<g transform="translate(26.5 22) rotate(9)">
+<path d="M-14.5 -14.5H14.5V14.5H-14.5Z" fill="url(#mint)" stroke="#0c8f6c" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M-13.8 -13.8H13.8" stroke="#fff" stroke-opacity="0.6" stroke-width="0.6"/>
+</g>
+<g transform="translate(22.5 25) rotate(-6)">
+<path d="M-14.5 -13.5H15.8V8Q12 15 5.5 16.2H-14.5Z" fill="#7a5200" fill-opacity="0.2"/>
+<path d="M-15 -15H15V5.5Q11.5 12.5 4.5 15H-15Z" fill="url(#note)" stroke="#b07800" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M-14.6 -14.6H14.6V-9.5H-14.6Z" fill="url(#band)"/>
+<path d="M-14.4 -14.4H14.4V-4Q0 -1 -14.4 -4Z" fill="url(#gloss)"/>
+<path d="M14.6 5.6Q8.5 5.2 6.5 8Q4.6 11 4.6 14.6Q2.5 9.5 4.6 6.6Q8 3.6 14.6 5.6Z" fill="url(#curlsh)"/>
+<path d="M15 5.5Q8.6 5.8 6.9 8.6Q5.2 11.4 4.5 15Q11.5 12.5 15 5.5Z" fill="url(#flap)" stroke="#b07800" stroke-width="0.7" stroke-linejoin="round"/>
+<g fill="none" stroke="#5c7cfa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10.5 -5.5Q-9.5 -7.2 -8.2 -5.6T-5.6 -5.6T-3 -5.8M0.2 -5.6Q1.2 -7.2 2.4 -5.6T5 -5.6T7.6 -5.6T10 -5.8"/>
+<path d="M-10.5 0.5Q-9.5 -1.2 -8.2 0.4T-5.6 0.4T-3 0.4T-0.4 0.2M2.6 0.4Q3.6 -1.2 4.8 0.4T7.2 0.2"/>
+<path d="M-10.5 6.5Q-9.5 4.8 -8.2 6.4T-5.6 6.4T-3 6.2"/>
+</g>
+<path d="M1.6 5.9Q1.6 4.7 0.5 4.7Q-0.6 4.7 -0.4 6Q-0.2 7.4 1.6 8.6Q3.4 7.4 3.6 6Q3.8 4.7 2.7 4.7Q1.6 4.7 1.6 5.9Z" fill="#ff8fa3" stroke="#e8597a" stroke-width="0.5" stroke-linejoin="round"/>
+</g>
+</svg>

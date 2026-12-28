@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b44fd0"/>
+      <stop offset="0.5" stop-color="#7a2a9e"/>
+      <stop offset="1" stop-color="#43145c"/>
+    </linearGradient>
+    <linearGradient id="mitre" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#eee8f4"/>
+      <stop offset="1" stop-color="#bfb2cc"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2a8"/>
+      <stop offset="0.5" stop-color="#f2be32"/>
+      <stop offset="1" stop-color="#b57810"/>
+    </linearGradient>
+    <linearGradient id="staff" x1="9.4" y1="0" x2="11.6" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff2a8"/>
+      <stop offset="0.5" stop-color="#f2be32"/>
+      <stop offset="1" stop-color="#b57810"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="22.5" cy="24" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe0bc"/>
+      <stop offset="0.7" stop-color="#eeb084"/>
+      <stop offset="1" stop-color="#b06c42"/>
+    </radialGradient>
+    <radialGradient id="hand" cx="10.6" cy="33.8" r="3.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe0bc"/>
+      <stop offset="0.7" stop-color="#eeb084"/>
+      <stop offset="1" stop-color="#b06c42"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 44.5 A17 2.5 0 0 1 41 44.5 A17 2.5 0 0 1 7 44.5 Z" fill="#000000" fill-opacity="0.2"/>
+  <path d="M10.5 12 L10.5 44" stroke="#6a4206" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10.5 12 L10.5 44" stroke="url(#staff)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M10.5 13 C10.5 7 11.5 3.5 15 3.5 C18 3.5 19 6.5 17.2 8.4 C15.6 10 13.6 8.6 14.6 7.2" stroke="#6a4206" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M10.5 13 C10.5 7 11.5 3.5 15 3.5 C18 3.5 19 6.5 17.2 8.4 C15.6 10 13.6 8.6 14.6 7.2" stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M17 30 C13.5 34 12 39 11.5 44 L36.5 44 C36 39 34.5 34 31 30 C28 28.5 20 28.5 17 30 Z" fill="url(#robe)" stroke="#2e0a40" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M21.6 29.2 L20.4 44 L23 44 L23.6 29 Z M26.4 29.2 L27.6 44 L25 44 L24.4 29 Z" fill="url(#gold)" stroke="#8a5a08" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M17.6 31.5 C15.4 34.5 14.2 38 13.7 41.5 L15.6 41.5 C16.2 38 17.4 34.6 19.6 31 Z" fill="url(#shine)"/>
+  <path d="M16.5 30.5 C14 31.5 12.5 32.6 11.8 33.6 L13.6 36.6 C15 35.8 16.4 34.6 17.6 33.4 Z" fill="url(#robe)" stroke="#2e0a40" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.6 34.4 C8.6 32.8 10 32.2 11.6 32.4 C13.2 32.6 14.2 33.6 14 35 C13.8 36.4 12.4 37 10.8 36.8 C9.4 36.6 8.6 35.8 8.6 34.4 Z" fill="url(#hand)" stroke="#7a3e1c" stroke-width="0.7"/>
+  <path d="M17.2 25 C17.2 20.6 20 18.6 24 18.6 C28 18.6 30.8 20.6 30.8 25 C30.8 28.8 27.8 31 24 31 C20.2 31 17.2 28.8 17.2 25 Z" fill="url(#skin)" stroke="#7a3e1c" stroke-width="0.8"/>
+  <path d="M19.8 25.2 C20.6 26 21.8 26 22.6 25.2 M25.4 25.2 C26.2 26 27.4 26 28.2 25.2" stroke="#3a1a06" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+  <path d="M22.6 28.4 C23.5 28.8 24.5 28.8 25.4 28.4" stroke="#8a4a26" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+  <path d="M17 21 L17 11 C17 7.5 20 4.5 24 2.5 C28 4.5 31 7.5 31 11 L31 21 C28 19.8 20 19.8 17 21 Z" fill="url(#mitre)" stroke="#4a3a5a" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M22.8 3.4 L22.8 20 L25.2 20 L25.2 3.4 C24.6 3 23.4 3 22.8 3.4 Z" fill="url(#gold)"/>
+  <path d="M17 18 C20 16.8 28 16.8 31 18 L31 21 C28 19.8 20 19.8 17 21 Z" fill="url(#gold)" stroke="#8a5a08" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M18.6 18 L18.6 11.5 C18.6 9 20.2 7 22 5.8 L22 17.2 C20.6 17.3 19.5 17.6 18.6 18 Z" fill="url(#shine)"/>
+  <path d="M17 21 L17 11 C17 7.5 20 4.5 24 2.5 C28 4.5 31 7.5 31 11 L31 21" stroke="#4a3a5a" stroke-width="1" stroke-linejoin="round" fill="none"/>
+</svg>

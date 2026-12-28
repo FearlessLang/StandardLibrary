@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#ced4da"/><stop offset="1" stop-color="#5c636a"/></linearGradient>
+<linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#495057"/><stop offset="1" stop-color="#f1f3f5"/></linearGradient>
+<radialGradient id="face" cx="24" cy="26" r="15" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#17443a"/><stop offset="0.6" stop-color="#0b1b18"/><stop offset="1" stop-color="#040607"/></radialGradient>
+<radialGradient id="glow" cx="24" cy="23.4" r="12.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#63e6be" stop-opacity="0.45"/><stop offset="0.6" stop-color="#20c997" stop-opacity="0.2"/><stop offset="1" stop-color="#20c997" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="9.6" x2="0" y2="18.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bounce" x1="15" y1="0" x2="33" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#63e6be" stop-opacity="0"/><stop offset="0.5" stop-color="#63e6be" stop-opacity="0.45"/><stop offset="1" stop-color="#63e6be" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M7 42.5A17 3.8 0 1 0 41 42.5A17 3.8 0 1 0 7 42.5Z" fill="url(#sh)"/>
+<circle cx="24" cy="23" r="18" fill="url(#ring)" stroke="#495057"/>
+<circle cx="24" cy="23" r="15.4" fill="url(#bevel)"/>
+<circle cx="24" cy="23" r="14.4" fill="url(#face)" stroke="#111417" stroke-width="0.6"/>
+<path d="M15.13 33.57A13.8 13.8 0 0 0 32.87 33.57" stroke="url(#bounce)" stroke-width="1.1" fill="none"/>
+<path d="M11.5 23.4A12.5 12.5 0 1 0 36.5 23.4A12.5 12.5 0 1 0 11.5 23.4Z" fill="url(#glow)"/>
+<path d="M28.81 17.01A8 8 0 1 1 19.19 17.01M24 12.6V22.8" stroke="#20c997" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+<path d="M28.81 17.01A8 8 0 1 1 19.19 17.01M24 12.6V22.8" stroke="#c3fae8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<path d="M12.64 15.9A13.4 13.4 0 0 1 35.36 15.9C31 18.9 17 18.9 12.64 15.9Z" fill="url(#glass)"/>
+<path d="M8.3 18.8A16.25 16.25 0 0 1 18.44 7.73" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none" stroke-opacity="0.9"/>
+</svg>

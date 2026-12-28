@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="case" x1="0" y1="14" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="1" stop-color="#7d8791"/></linearGradient>
+<linearGradient id="trough" x1="0" y1="17.5" x2="0" y2="30.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1a1d21"/><stop offset="0.4" stop-color="#363d45"/><stop offset="1" stop-color="#5c6670"/></linearGradient>
+<linearGradient id="fill" x1="0" y1="17.5" x2="0" y2="30.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d3f9d8"/><stop offset="0.4" stop-color="#51cf66"/><stop offset="1" stop-color="#237a35"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="18" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+</defs>
+<path d="M3 36.5A21 2.6 0 1 0 45 36.5A21 2.6 0 1 0 3 36.5Z" fill="url(#sh)"/>
+<rect x="2.5" y="14.5" width="43" height="19" rx="9.5" fill="url(#case)" stroke="#3d444c"/>
+<path d="M9 15.6H39" stroke="#fff" stroke-opacity="0.8" stroke-linecap="round"/>
+<rect x="5.5" y="17.5" width="37" height="13" rx="6.5" fill="url(#trough)" stroke="#1a1d21"/>
+<path d="M12 30.4H36" stroke="#fff" stroke-opacity="0.15"/>
+<path d="M12 17.5H28.4Q30 17.5 30 19.1V28.9Q30 30.5 28.4 30.5H12A6.5 6.5 0 0 1 12 17.5Z" fill="url(#fill)" stroke="#1b6e2a"/>
+<path d="M11 30L18.2 18H21L13.8 30ZM18.6 30L25.8 18H28.6L21.4 30ZM26.2 30L29.5 24.5V29.2L29 30Z" fill="#fff" fill-opacity="0.3"/>
+<path d="M8.6 24Q8.9 18.2 12.4 18.2H28.3Q29.3 18.2 29.3 19.4V21.6Q18 21 8.6 24Z" fill="url(#gl)"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b7480"/>
+      <stop offset="0.35" stop-color="#f4f7fa"/>
+      <stop offset="0.6" stop-color="#bcc4cc"/>
+      <stop offset="1" stop-color="#58606b"/>
+    </linearGradient>
+    <linearGradient id="steelShaft" x1="22.3" y1="0" x2="25.7" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6b7480"/>
+      <stop offset="0.4" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#b8c0c9"/>
+      <stop offset="1" stop-color="#4f5762"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="20" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a6a12"/>
+      <stop offset="0.35" stop-color="#fff2a8"/>
+      <stop offset="0.6" stop-color="#f2c53a"/>
+      <stop offset="1" stop-color="#9a700c"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="18.5" y1="0" x2="29.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a3121b"/>
+      <stop offset="0.3" stop-color="#ff5a4a"/>
+      <stop offset="0.55" stop-color="#e5232b"/>
+      <stop offset="1" stop-color="#7d0c13"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="18.5" y1="0" x2="29.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c2b45"/>
+      <stop offset="0.3" stop-color="#5b7bb5"/>
+      <stop offset="0.6" stop-color="#2f4673"/>
+      <stop offset="1" stop-color="#111a2c"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(45 24 24)">
+    <path d="M22.3 6 C22.3 4 21.4 2.6 21.4 0.6 L21.6 -1 L26.4 -1 L26.6 0.6 C26.6 2.6 25.7 4 25.7 6 Z" fill="url(#steel)" stroke="#3d434b" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M24 -0.6 L24 3.6" stroke="#5a626d" stroke-width="0.5" stroke-linecap="round"/><path d="M22.4 0.4 L23.4 3.4" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.6" stroke-linecap="round"/>
+    <rect x="22.3" y="5" width="3.4" height="20.5" fill="url(#steelShaft)" stroke="#3d434b" stroke-width="0.7"/>
+    <path d="M20 24.5 L28 24.5 L28.4 28.6 L19.6 28.6 Z" fill="url(#collar)" stroke="#5e4506" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M20.2 26.4 L27.8 26.4" stroke="#7a5a08" stroke-width="0.5"/>
+    <path d="M19.6 28.6 L28.4 28.6 C28.4 30.4 29.6 31.4 29.6 33.4 L29.6 44 L18.4 44 L18.4 33.4 C18.4 31.4 19.6 30.4 19.6 28.6 Z" fill="url(#handle)" stroke="#5a070d" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M18.4 44 L29.6 44 L29.6 47.2 C29.6 49.6 27 50.6 24 50.6 C21 50.6 18.4 49.6 18.4 47.2 Z" fill="url(#cap)" stroke="#0b1220" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M22 34 L22 42.5 M24 34 L24 42.5 M26 34 L26 42.5" stroke="#7a0a12" stroke-width="1" stroke-linecap="round"/>
+    <path d="M20.2 31.6 C20.2 36 20.2 40 20.3 43" stroke="#ffffff" stroke-opacity="0.65" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+    <path d="M20.3 45.2 C20.3 46.5 20.5 47.6 21.2 48.4" stroke="#ffffff" stroke-opacity="0.5" stroke-width="0.7" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="shadow" cx="24" cy="44" r="18" gradientTransform="matrix(1 0 0 0.18 0 36.1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="3" x2="0" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e4e8ec"/>
+      <stop offset="1" stop-color="#a9b1ba"/>
+    </linearGradient>
+    <radialGradient id="blue" cx="20" cy="15" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5aa6ff"/>
+      <stop offset="0.45" stop-color="#1f62d6"/>
+      <stop offset="1" stop-color="#0b2f86"/>
+    </radialGradient>
+    <linearGradient id="arrow" x1="0" y1="9" x2="0" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe6ef"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="6" x2="0" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 44a18 3.3 0 1 0 36 0a18 3.3 0 1 0 -36 0z" fill="url(#shadow)"/>
+  <circle cx="24" cy="23" r="20.5" fill="url(#rim)" stroke="#6f7883" stroke-width="1"/>
+  <circle cx="24" cy="23" r="17" fill="url(#blue)" stroke="#0a2766" stroke-width="0.8"/>
+  <g fill="#06205e" opacity="0.4" transform="translate(0.4 0.9)">
+    <path d="M34.91 16.7A12.6 12.6 0 0 0 21.38 10.68L20.84 8.13L17.57 15.34L23 18.3L22.46 15.76A7.4 7.4 0 0 1 30.41 19.3z"/>
+    <path d="M24 35.6A12.6 12.6 0 0 0 35.98 26.89L38.46 27.7L33.85 21.26L28.57 24.48L31.04 25.29A7.4 7.4 0 0 1 24 30.4z"/>
+    <path d="M13.09 16.7A12.6 12.6 0 0 0 14.64 31.43L12.7 33.17L20.58 32.4L20.43 26.21L18.5 27.95A7.4 7.4 0 0 1 17.59 19.3z"/>
+  </g>
+  <g fill="url(#arrow)" stroke="#9fb4d4" stroke-width="0.4" stroke-linejoin="round">
+    <path d="M34.91 16.7A12.6 12.6 0 0 0 21.38 10.68L20.84 8.13L17.57 15.34L23 18.3L22.46 15.76A7.4 7.4 0 0 1 30.41 19.3z"/>
+    <path d="M24 35.6A12.6 12.6 0 0 0 35.98 26.89L38.46 27.7L33.85 21.26L28.57 24.48L31.04 25.29A7.4 7.4 0 0 1 24 30.4z"/>
+    <path d="M13.09 16.7A12.6 12.6 0 0 0 14.64 31.43L12.7 33.17L20.58 32.4L20.43 26.21L18.5 27.95A7.4 7.4 0 0 1 17.59 19.3z"/>
+  </g>
+  <path d="M9.2 18.5c1.6-6.8 7.6-11.6 14.8-11.6s13.2 4.8 14.8 11.6c-4.4-1.6-9.4-2.4-14.8-2.4s-10.4 0.8-14.8 2.4z" fill="url(#gloss)"/>
+  <circle cx="24" cy="23" r="20" fill="none" stroke="#fff" stroke-width="0.6" stroke-opacity="0.8"/>
+</svg>
