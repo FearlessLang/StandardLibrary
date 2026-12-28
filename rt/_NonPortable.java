@@ -40,7 +40,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   @Override public Object mut$list$1(Object folder){
     return act(folder, "folder", "listed", p -> paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)), p -> {
-      try (var ps= Files.list(p)){ return paths(ps.map(_NonPortable::units)); }
+      try (var ps= Files.list(Path.of(p.toUri()))){ return paths(ps.map(_NonPortable::units)); }
     });
   }
   @Override public Object mut$info$1(Object path){
