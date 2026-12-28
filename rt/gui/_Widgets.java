@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
@@ -16,6 +18,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntConsumer;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -150,8 +153,7 @@ final class _Picture extends AWidget implements Picture$5c$0{
   _Picture(_Frame frame){ super(frame); }
 
   @Override Dimension need(){
-    if (image == null){ return new Dimension(edgeW(), edgeH()); }
-    return new Dimension(image.wide() + edgeW(), image.high() + edgeH());
+    return edged(image == null ? new Dimension() : new Dimension(image.wide(), image.high()));
   }
   @Override void fit(){
     if (!keepAspect || image == null){ return; }
@@ -183,6 +185,21 @@ final class _Picture extends AWidget implements Picture$5c$0{
   @Override public Object mut$height$p1$1(Object h){ byHeight = true; return super.mut$height$p1$1(h); }
 }
 
+// Flow layout with lines centered on the cross axis and the block of lines
+// centered on the flow axis. Insets and gaps are read live from the owning
+// widget, like MutableBorderLayout. Three independent knobs, all read live
+// from `gap` (the _Pane):
+//  - gap.vertical: flow axis. false (default) flows left-to-right and
+//    stacks rows top-to-bottom; true flows top-to-bottom and stacks columns
+//    left-to-right.
+//  - gap.minPerLine, gap.maxPerLine: line length. A line breaks after
+//    maxPerLine children, and after at least minPerLine children when the
+//    next child would overflow the size of the container along the flow axis.
+//  - gap.centered: false places the lines, the block of lines and each child
+//    in its line at the start (left, top) instead of centering them.
+// Every child keeps its own size; a child with fill takes the whole flow
+// axis of the container. Laying out never changes the size of the container;
+// natural is the size .pack gives it: lines broken only at maxPerLine.
 final class _Pane extends AContainer implements Pane$o$0{
   boolean vertical= false;
   long minPerLine= 1;
@@ -191,22 +208,71 @@ final class _Pane extends AContainer implements Pane$o$0{
   boolean stackScroll;
   boolean centered= true;
 
-  final CenteredFlowLayout flow= new CenteredFlowLayout(this);
-
   _Pane(_Frame frame){ super(frame); }
-  @Override Dimension need(){ return flow.natural(); }
-  @Override void placeChildren(){ flow.layoutContainer(); }
-  @Override public Object mut$button$1(Object s){ return frame.addTo(this, null, s, _Button::new); }
-  @Override public Object mut$label$1(Object s){ return frame.addTo(this, null, s, _Label::new); }
-  @Override public Object mut$picture$1(Object s){ return frame.addTo(this, null, s, _Picture::new); }
-  @Override public Object mut$pane$1(Object s){ return frame.addTo(this, null, s, _Pane::new); }
-  @Override public Object mut$border$1(Object s){ return frame.addTo(this, null, s, _Border::new); }
-  @Override public Object mut$split$0(){ return _RegionFiller.split(frame, (s, make) -> frame.addTo(this, null, s, make)); }
-  @Override public Object mut$textField$1(Object s){ return frame.addTo(this, null, s, _TextField::new); }
-  @Override public Object mut$uTextField$1(Object s){ return frame.addTo(this, null, s, _UTextField::new); }
-  @Override public Object mut$textArea$1(Object s){ return frame.addTo(this, null, s, _TextArea::new); }
-  @Override public Object mut$uTextArea$1(Object s){ return frame.addTo(this, null, s, _UTextArea::new); }
-  @Override public Object mut$sections$1(Object s){ return frame.addTo(this, null, s, _Sections::new); }
+  @Override Dimension need(){ return edged(size(lines(Integer.MAX_VALUE, 0), 0)); }
+  @Override void placeChildren(){
+    int avail= vertical ? viewH() : viewW();
+    var ls= lines(avail, avail);
+    var all= size(ls, avail);
+    contentW = all.width;
+    contentH = all.height;
+    scrollX = Math.clamp(scrollX, 0, maxScrollX());
+    scrollY = Math.clamp(scrollY, 0, maxScrollY());
+    int x= left - scrollX + half(viewW() - all.width);
+    int y= top - scrollY + half(viewH() - all.height);
+    for (var l : ls){
+      var ln= lineSize(l, avail);
+      if (vertical){ y = top - scrollY + half(viewH() - ln.height); }
+      else{ x = left - scrollX + half(viewW() - ln.width); }
+      for (var c : l){
+        var d= size(c, avail);
+        c.component.setBounds(vertical ? x + half(ln.width - d.width) : x, vertical ? y : y + half(ln.height - d.height), d.width, d.height);
+        if (vertical){ y += d.height + heightGap; }
+        else{ x += d.width + widthGap; }
+      }
+      if (vertical){ x += ln.width + widthGap; }
+      else{ y += ln.height + heightGap; }
+    }
+  }
+  private int half(int space){ return centered ? Math.max(0, space) / 2 : 0; }
+  // Groups the visible children into lines, greedily: a line breaks before
+  // the next child when it holds maxPerLine children, or when it holds at
+  // least minPerLine children and the next child would make it longer than
+  // availPrimary along the flow axis. A line holding minPerLine children
+  // longer than availPrimary clips.
+  private List<List<AWidget>> lines(int availPrimary, int fillTo){
+    int gap= vertical ? heightGap : widthGap;
+    var res= new ArrayList<List<AWidget>>();
+    int at= 0;
+    for (var c : children()){
+      var d= size(c, fillTo);
+      int next= at + gap + (vertical ? d.height : d.width);
+      int n= res.isEmpty() ? 0 : res.getLast().size();
+      boolean full= Long.compareUnsigned(n, maxPerLine) >= 0;
+      boolean noRoom= Long.compareUnsigned(n, minPerLine) >= 0 && next > availPrimary;
+      if (n == 0 || full || noRoom){ res.add(new ArrayList<>()); next -= at + gap; }
+      res.getLast().add(c);
+      at = next;
+    }
+    return res;
+  }
+  private Dimension size(AWidget c, int fillTo){
+    if (!c.fill){ return c.own(); }
+    return vertical ? new Dimension(c.width, Math.max(c.height, fillTo)) : new Dimension(Math.max(c.width, fillTo), c.height);
+  }
+  private Dimension lineSize(List<AWidget> l, int fillTo){ return line(vertical, vertical ? heightGap : widthGap, l.stream().map(c -> size(c, fillTo)).toList()); }
+  private Dimension size(List<List<AWidget>> ls, int fillTo){ return line(!vertical, vertical ? widthGap : heightGap, ls.stream().map(l -> lineSize(l, fillTo)).toList()); }
+  @Override public Object mut$button$1(Object s){ return add(s, _Button::new); }
+  @Override public Object mut$label$1(Object s){ return add(s, _Label::new); }
+  @Override public Object mut$picture$1(Object s){ return add(s, _Picture::new); }
+  @Override public Object mut$pane$1(Object s){ return add(s, _Pane::new); }
+  @Override public Object mut$border$1(Object s){ return add(s, _Border::new); }
+  @Override public Object mut$split$0(){ return _RegionFiller.split(frame, this::add); }
+  @Override public Object mut$textField$1(Object s){ return add(s, _TextField::new); }
+  @Override public Object mut$uTextField$1(Object s){ return add(s, _UTextField::new); }
+  @Override public Object mut$textArea$1(Object s){ return add(s, _TextArea::new); }
+  @Override public Object mut$uTextArea$1(Object s){ return add(s, _UTextArea::new); }
+  @Override public Object mut$sections$1(Object s){ return add(s, _Sections::new); }
   @Override public Object mut$clear$0(){
     return reStyle(() -> {
       // Removed widgets get no Exited events (DOM semantics: removal is not
@@ -245,16 +311,38 @@ final class _Pane extends AContainer implements Pane$o$0{
 }
 
 final class _Border extends AContainer implements Border$2o$0{
-  final MutableBorderLayout layout= new MutableBorderLayout(this);
+  final HashMap<String,AWidget> slots= new HashMap<>();
 
   _Border(_Frame frame){ super(frame); }
-  @Override Dimension need(){ return layout.natural(); }
-  @Override void placeChildren(){ layout.layoutContainer(); }
-  @Override public Object mut$north$0(){ return frame.region(this, "north"); }
-  @Override public Object mut$south$0(){ return frame.region(this, "south"); }
-  @Override public Object mut$east$0(){ return frame.region(this, "east"); }
-  @Override public Object mut$west$0(){ return frame.region(this, "west"); }
-  @Override public Object mut$center$0(){ return frame.region(this, "center"); }
+  @Override Dimension need(){
+    var rows= new ArrayList<>(own("north", "south"));
+    var middle= own("west", "center", "east");
+    if (!middle.isEmpty()){ rows.add(line(false, widthGap, middle)); }
+    return edged(line(true, heightGap, rows));
+  }
+  private List<Dimension> own(String... where){ return Stream.of(where).map(slots::get).filter(Objects::nonNull).map(AWidget::own).toList(); }
+  @Override void placeChildren(){
+    var north= slots.get("north");
+    var south= slots.get("south");
+    var west= slots.get("west");
+    var east= slots.get("east");
+    var center= slots.get("center");
+    int x= left;
+    int y= top;
+    int r= component.getWidth() - right;
+    int b= component.getHeight() - bottom;
+    if (north != null){ north.place(new Rectangle(x, y, r - x, north.height), true, false); y += north.height + heightGap; }
+    if (south != null){ south.place(new Rectangle(x, b - south.height, r - x, south.height), true, false); b -= south.height + heightGap; }
+    if (west != null){ west.place(new Rectangle(x, y, west.width, b - y), false, true); x += west.width + widthGap; }
+    if (east != null){ east.place(new Rectangle(r - east.width, y, east.width, b - y), false, true); r -= east.width + widthGap; }
+    if (center != null){ center.place(new Rectangle(x, y, r - x, b - y), true, true); }
+  }
+  private Object slot(String where){ return new _RegionFiller(frame, (s, make) -> put(frame.build(s, make), c -> slots.put(where, c))); }
+  @Override public Object mut$north$0(){ return slot("north"); }
+  @Override public Object mut$south$0(){ return slot("south"); }
+  @Override public Object mut$east$0(){ return slot("east"); }
+  @Override public Object mut$west$0(){ return slot("west"); }
+  @Override public Object mut$center$0(){ return slot("center"); }
 }
 
 @SuppressWarnings("serial")
@@ -268,10 +356,7 @@ final class _Split extends AContainer implements Split$1c$0{
     positions = IntStream.range(0, regions - 1).map(i -> i * bar).toArray();
   }
   @Override void placeChildren(){
-    for (var k : children()){
-      var r= region(k);
-      MutableBorderLayout.place(k, r.x, r.y, r.width, r.height, true, true);
-    }
+    for (var k : children()){ k.place(region(k), true, true); }
   }
   int span(){ return vertical ? viewH() : viewW(); }
   @Override Rectangle region(AWidget k){
@@ -300,15 +385,7 @@ final class _Split extends AContainer implements Split$1c$0{
     relayout();
   }
   static int scale(int v, int to, int from){ return (int) Math.round((double) v * to / from); }
-  @Override Dimension need(){
-    var a= new Dimension(0, 0);
-    for (var c : children()){
-      var o= c.own();
-      a = vertical ? new Dimension(Math.max(a.width, o.width), a.height + o.height) : new Dimension(a.width + o.width, Math.max(a.height, o.height));
-    }
-    int bars= positions.length * bar;
-    return vertical ? new Dimension(a.width + edgeW(), a.height + bars + edgeH()) : new Dimension(a.width + bars + edgeW(), a.height + edgeH());
-  }
+  @Override Dimension need(){ return edged(line(vertical, bar, children().stream().map(AWidget::own).toList())); }
   @Override public Object mut$pack$0(){
     return reStyle(() -> {
       frame.mouse.stopDividing(this);
@@ -350,12 +427,6 @@ final class _Split extends AContainer implements Split$1c$0{
       for (var c : children()){ growFor(c); }
     });
   }
-  Object replace(int i, AWidget c){
-    return reStyle(() -> {
-      attach(child(i), c);
-      growFor(c);
-    });
-  }
   @Override public Object mut$horizontal$0(){ return axis(false); }
   @Override public Object mut$vertical$0(){ return axis(true); }
   @Override public Object mut$dividerPositions$1(Object ps){
@@ -384,7 +455,7 @@ final class _Split extends AContainer implements Split$1c$0{
     long k= Util.natToLong(i);
     int n= positions.length + 1;
     if (Long.compareUnsigned(k, n) >= 0){ throw Util.detErr("There is no region at index " + Long.toUnsignedString(k) + " in this Split: it has " + n + " regions, so the index is at most " + (n - 1)); }
-    return new _RegionFiller(frame, (s, make) -> replace((int) k, frame.build(s, make)));
+    return new _RegionFiller(frame, (s, make) -> put(frame.build(s, make), _ -> child((int) k)));
   }
   @Override public Object mut$size$0(){ return n(positions.length + 1); }
 }
@@ -408,7 +479,7 @@ final class _RegionFiller implements RegionFiller$4rk$1{
   static Object and(_Frame frame, Sink sink){
     return new And$c$1(){ @Override public Object mut$and$0(){ return new _RegionFiller(frame, sink); } };
   }
-  static Consumer<AWidget> fill(Object s, Function<_Frame,? extends AWidget> m){ return w -> w.frame.addTo(w, null, s, m); }
+  static Consumer<AWidget> fill(Object s, Function<_Frame,? extends AWidget> m){ return w -> w.add(s, m); }
   static Object split(_Frame frame, Sink sink){
     return new _RegionFiller(frame, (s1, m1) -> and(frame, (s2, m2) -> more(frame, sink, 2, fill(s1, m1).andThen(fill(s2, m2)))));
   }
@@ -538,6 +609,32 @@ abstract class AWidget implements Widget$2o$1{
     height = Math.min(maxExtent, Math.max(height, h));
   }
   void growFor(AWidget k){ grow(k.width + edgeW(), k.height + edgeH()); }
+  Dimension edged(Dimension d){ return new Dimension(d.width + edgeW(), d.height + edgeH()); }
+  static Dimension line(boolean vertical, int gap, List<Dimension> parts){
+    int along= gap * Math.max(0, parts.size() - 1);
+    int across= 0;
+    for (var d : parts){
+      along += vertical ? d.height : d.width;
+      across = Math.max(across, vertical ? d.width : d.height);
+    }
+    return vertical ? new Dimension(across, along) : new Dimension(along, across);
+  }
+  void place(Rectangle r, boolean fillsWidth, boolean fillsHeight){
+    int cw= fill && fillsWidth ? Math.max(width, r.width) : width;
+    int ch= fill && fillsHeight ? Math.max(height, r.height) : height;
+    component.setBounds(r.x + Math.max(0, r.width - cw) / 2, r.y + Math.max(0, r.height - ch) / 2, cw, ch);
+  }
+  Object add(Object scope, Function<_Frame,? extends AWidget> make){ return put(frame.build(scope, make), _ -> null); }
+  Object put(AWidget c, UnaryOperator<AWidget> replaced){
+    return reStyle(() -> {
+      // Border slots are replaceable: a second .north evicts the first. The
+      // model is the single mutator, so this removal cannot race any gesture
+      // dispatch; SkMouse just forgets its references into the old subtree
+      // (no Exited events for removed widgets: removal is not an exit).
+      attach(replaced.apply(c), c);
+      growFor(c);
+    });
+  }
   void attach(AWidget replaced, AWidget c){
     int at= -1;
     if (replaced != null){ at = indexOf(replaced); detach(replaced); }
@@ -687,10 +784,7 @@ abstract class ACaption extends AWidget{
     if (line == null){ line = Sk.shape(text, textSettings); }
     return line;
   }
-  @Override Dimension need(){
-    var need= Sk.need(line());
-    return new Dimension(need.width + left + right, need.height + top + bottom);
-  }
+  @Override Dimension need(){ return edged(Sk.need(line())); }
   @Override String describe(){ return super.describe() + (text.isEmpty() ? "" : " \"" + text + "\""); }
   @Override boolean textClipped(){
     if (text.isEmpty()){ return false; }
@@ -846,23 +940,10 @@ final class _Frame implements Frame$1c$0{
     }
   }
 
-  Object region(AWidget into, String where){ return new _RegionFiller(this, (s, make) -> addTo(into, where, s, make)); }
   AWidget build(Object scope, Function<_Frame,? extends AWidget> make){
     var c= onEdtAndWait(() -> make.apply(this));
     ((Scope$1c$1) scope).mut$run$1(c);
     return c;
-  }
-  Object addTo(AWidget into, String where, Object scope, Function<_Frame,? extends AWidget> make){
-    var b= build(scope, make);
-    return into.reStyle(() -> {
-      // Border slots are replaceable: a second .north evicts the first. The
-      // model is the single mutator, so this removal cannot race any gesture
-      // dispatch; SkMouse just forgets its references into the old subtree
-      // (no Exited events for removed widgets: removal is not an exit).
-      var old= where == null ? null : ((_Border) into).layout.slots.put(where, b);
-      into.attach(old, b);
-      into.growFor(b);
-    });
   }
 
   <T> T onEdtAndWait(Supplier<T> s){
@@ -1137,11 +1218,10 @@ final class _Frame implements Frame$1c$0{
 
   private Object newContent(Object scope, Function<_Frame,? extends AWidget> make){
     requireOpen();
-    var t= onEdtAndWait(() -> make.apply(this));
     // Post start: configure the new tree while detached (ticks keep painting
     // the old tree), then swap in one EDT block so no tick or mouse event
     // ever sees a half-built tree. The new tree takes the current virtual pixel space.
-    ((Scope$1c$1) scope).mut$run$1(t);
+    var t= build(scope, make);
     onEdt(() -> {
       if (top != null){ uninstall(top); }// a later .content replaces an earlier one
       install(t);

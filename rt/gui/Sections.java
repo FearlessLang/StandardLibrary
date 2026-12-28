@@ -49,9 +49,8 @@ final class _Sections extends AContainer implements Sections$ao$0{
     });
   }
   void grow(Section s){
-    var t= s.title.own();
-    var k= s.content.own();
-    grow(Math.max(lead() + t.width + trail(), k.width) + edgeW(), t.height + heightGap + k.height + edgeH());
+    var d= edged(line(true, heightGap, List.of(headSize(s), s.content.own())));
+    grow(d.width, d.height);
   }
   Object replacer(long i, boolean title){ return new _RegionFiller(frame, (s, make) -> replace(i, title, frame.build(s, make))); }
   Object replace(long i, boolean title, AWidget w){
@@ -64,20 +63,13 @@ final class _Sections extends AContainer implements Sections$ao$0{
   }
   int lead(){ return tabs ? 0 : mark + widthGap; }
   int trail(){ return onClose == null ? 0 : widthGap + mark; }
+  Dimension headSize(Section s){ return new Dimension(lead() + s.title.width + trail(), s.title.height); }
   @Override Dimension need(){
-    int n= sections.size();
-    var ts= sections.stream().map(s -> s.title.own()).toList();
-    var cs= sections.stream().map(s -> s.content.own()).toList();
-    int contentW= cs.stream().mapToInt(d -> d.width).max().orElse(0);
-    if (tabs){
-      int row= ts.stream().mapToInt(d -> d.width + trail()).sum() + widthGap * Math.max(0, n - 1);
-      int rowH= ts.stream().mapToInt(d -> d.height).max().orElse(0);
-      int contentH= cs.stream().mapToInt(d -> d.height).max().orElse(0);
-      return new Dimension(Math.max(row, contentW) + edgeW(), rowH + (n == 0 ? 0 : heightGap) + contentH + edgeH());
-    }
-    int titleW= ts.stream().mapToInt(d -> lead() + d.width + trail()).max().orElse(0);
-    int h= ts.stream().mapToInt(d -> d.height).sum() + cs.stream().mapToInt(d -> d.height).max().orElse(0) + heightGap * n;
-    return new Dimension(Math.max(titleW, contentW) + edgeW(), h + edgeH());
+    if (sections.isEmpty()){ return edged(new Dimension()); }
+    var heads= sections.stream().map(this::headSize).toList();
+    var parts= new ArrayList<>(tabs ? List.of(line(false, widthGap, heads)) : heads);
+    parts.add(new Dimension(sections.stream().mapToInt(s -> s.content.width).max().getAsInt(), sections.stream().mapToInt(s -> s.content.height).max().getAsInt()));
+    return edged(line(true, heightGap, parts));
   }
   @Override void placeChildren(){
     if (tabs){ layoutTabs(); return; }
@@ -91,7 +83,7 @@ final class _Sections extends AContainer implements Sections$ao$0{
       y += t.height + heightGap;
       if (s != expanded){ continue; }
       var c= s.content.own();
-      MutableBorderLayout.place(s.content, left, y, w, c.height, true, false);
+      s.content.place(new Rectangle(left, y, w, c.height), true, false);
       y += c.height + heightGap;
     }
   }
@@ -106,17 +98,13 @@ final class _Sections extends AContainer implements Sections$ao$0{
     }
     int gap= sections.isEmpty() ? 0 : rowH + heightGap;
     area = new Rectangle(left, top + gap, viewW(), Math.max(0, viewH() - gap));
-    if (expanded != null){ MutableBorderLayout.place(expanded.content, area.x, area.y, area.width, area.height, true, true); }
+    if (expanded != null){ expanded.content.place(area, true, true); }
   }
   @Override boolean hides(AWidget k){
     for (var s : sections){ if (s.content == k){ return s != expanded; } }
     return false;
   }
-  @Override Rectangle region(AWidget k){
-    if (!tabs){ return null; }
-    for (var s : sections){ if (s.content == k){ return area; } }
-    return null;
-  }
+  @Override Rectangle region(AWidget k){ return tabs && expanded != null && k == expanded.content ? area : null; }
   @Override void sk(Canvas cv){
     super.sk(cv);
     int save= cv.save();
