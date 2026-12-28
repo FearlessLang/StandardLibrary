@@ -114,12 +114,10 @@ _InfoPlus: {
   }
 
 _InfoMapPlus: { #(m1: Map[Str,Info], m2: Map[Str,Info]): Map[Str,Info] ->
-  m2.fold({m1}, {acc, k, e ->
-    acc.opt(k).match {
-      .empty -> acc.with(k, e);
-      .some v -> acc.with(k, v + e);
-    };
-  });}
+  (m1.keys ++ (m2.keys.filter{k -> m1.containsKey(k).not}.list)).mapping({::}, {
+    .key k -> k;
+    .elem k -> (m1.opt k .orValue Info) + (m2.opt k .orValue Info);
+    }).as{::} }
 
 _InfoNotA: { #(i: Info, method: Str, variant: Str): Str ->
   "Info"+method+": the Info "+(i.str)+" is the "+(i.match InfoMatch[Str]{.empty -> ".empty"; .msg _ -> ".msg"; .list _ -> ".list"; .map _ -> ".map"})+" variant, not the "+variant+" variant."
