@@ -3,6 +3,7 @@ package _base;
 import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.ProcessBuilder.Redirect;
@@ -122,6 +123,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var opener= new ProcessBuilder(command).redirectOutput(Redirect.DISCARD).redirectError(Redirect.DISCARD);
     opener.environment().keySet().removeIf(k -> k.startsWith("_JPACKAGE_"));
     opener.environment().put("MM_NOTTTY", "1");
+    opener.directory(new File(System.getProperty("user.home")));
     try{
       var p= opener.start();
       if (!p.waitFor(5, TimeUnit.SECONDS) || p.exitValue() == 0 || isWindows()){ return Void$o$0.instance; }
