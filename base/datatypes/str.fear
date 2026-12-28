@@ -92,14 +92,14 @@ Str: Sealed,DataType[Str,Str],JoinStr[Str],_AssertImmEmpty,_AssertImmSize,InfoKe
   .replaceSimultaneousOrdered(rules: List[Str]): Str; /// takes a list of pairs and performs simultaneous replacement where the first matching rule wins; throws on empty keys, duplicated keys, odd sized lists
   .repeat(n: Nat): Str;
 
-  .ieeeFloat: Opt[Float];      /// parse IEEE-754 string; accepts Float.ieeeStr output; .empty on invalid (returns the rounded Float value (ties-to-even), preserving NaN/Inf and signed zero. Float.ieeeStr.ieeeFloat produces the same Float modulo NaN payload; but Str.ieeeFloat.ieeeStr may not produce the same string)
-  .float: Opt[Float];          /// parse a string representing a valid Fearless Float; .empty on invalid (this includes NaN and +/-Inf, and values that would round)
-  .softFloat: Opt[Float];      /// parse a string representing to the closest valid Fearless Float; .empty on invalid (this includes NaN and +/-Inf, but *not* values that would round)
+  .ieeeFloat: Opt[Float] -> this.tryGetIeeeFloat.ok;      /// parse IEEE-754 string; accepts Float.ieeeStr output; .empty on invalid (returns the rounded Float value (ties-to-even), preserving NaN/Inf and signed zero. Float.ieeeStr.ieeeFloat produces the same Float modulo NaN payload; but Str.ieeeFloat.ieeeStr may not produce the same string)
+  .float: Opt[Float] -> this.tryGetFloat.ok;          /// parse a string representing a valid Fearless Float; .empty on invalid (this includes NaN and +/-Inf, and values that would round)
+  .softFloat: Opt[Float] -> this.tryGetSoftFloat.ok;      /// parse a string representing to the closest valid Fearless Float; .empty on invalid (this includes NaN and +/-Inf, but *not* values that would round)
 
-  .int: Opt[Int];              /// parse a string representing a valid Fearless Int; .empty on invalid (this includes out of range)
-  .num: Opt[Num];              /// parse a string representing a valid Fearless Num; .empty on invalid (this includes denominator == 0)
-  .nat: Opt[Nat];              /// parse a string representing a valid Fearless Nat; .empty on invalid (this includes out of range)
-  .byte: Opt[Byte];            /// parse a string representing a valid Fearless Nat in the range [0,255]; .empty on invalid
+  .int: Opt[Int] -> this.tryGetInt.ok;              /// parse a string representing a valid Fearless Int; .empty on invalid (this includes out of range)
+  .num: Opt[Num] -> this.tryGetNum.ok;              /// parse a string representing a valid Fearless Num; .empty on invalid (this includes denominator == 0)
+  .nat: Opt[Nat] -> this.tryGetNat.ok;              /// parse a string representing a valid Fearless Nat; .empty on invalid (this includes out of range)
+  .byte: Opt[Byte] -> this.tryGetByte.ok;            /// parse a string representing a valid Fearless Nat in the range [0,255]; .empty on invalid
   .bool: Opt[Bool] -> (this == "True").toOpt{True} | ((this == "False").toOpt{False}); /// parses exactly `True`/`False` as produced by Bool.str; .empty on invalid (this includes out of range)
 
 
