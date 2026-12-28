@@ -39,7 +39,7 @@ public interface _Throw$1c$0{
   static StackFrame$174$0 frameData(StackTraceElement e){
     var cn= e.getClassName();
     int dot= cn.indexOf('.');
-    if (dot < 0 || cn.indexOf('.', dot + 1) != -1 || e.getFileName() == null || e.getFileName().endsWith(".java")){ return null; }
+    if (dot < 0 || cn.indexOf('.', dot + 1) != -1 || e.getFileName() == null || e.getFileName().endsWith(".java") || e.getLineNumber() < 1){ return null; }
     var c= load(cn);
     var m= e.getMethodName();
     while (c.isAnonymousClass()){
