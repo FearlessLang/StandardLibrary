@@ -4,7 +4,6 @@ import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.RandomAccess;
 import java.util.function.Predicate;
@@ -150,8 +149,8 @@ final class EList$1k$1Instance implements EList$1k$1{
   }
   @Override public Object mut$distinct$1(Object p0){
     var by= (OrderHashBy$2ea$2)p0;
-    var seen= new HashSet<MapKey>();
-    xs.removeIf(e -> !seen.add(mapKey(by, e)));
+    var seen= new KeyTable();
+    xs.removeIf(e -> seen.put(by, e, e) != null);
     return this;
   }
   @Override public Object mut$sortDistinct$1(Object p0){
