@@ -21,6 +21,11 @@ CapDesk: ToIso[CapDesk], WidenTo[CapDesk]{
   mut .open(path: FsPath): Void;
   ///Opens ``page`` in the browser.
   mut .openPage(page: Url): Void;
+  ///Shows a dialog where the person picks a folder, or a file with one of ``extensions``; an extension is as "zip", without its dot.
+  ///The result is empty when the person closes the dialog without picking.
+  ///While the dialog is open, the window of this program does not react to the person.
+  ///A person can also write a name: when nothing exists there, that is a non deterministic error.
+  mut .pick(extensions: List[Str]): Opt[FsPath];
   }
 //@Group `CapNonPortable`
 CapWindows: ToIso[CapWindows], WidenTo[CapWindows]{ mut .wholeFsAccess: mut WholeFsAccess; }

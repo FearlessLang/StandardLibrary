@@ -7,6 +7,7 @@ NoScreenTests: UnitTests{::
 
 AWindowNeedsAScreen: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == "This system has no screen."}}, {t -> base.Block#(t.gui.screenWidth, base.Void)})
+  .checkNonDetErrWithSys({::.isMsg{:: == "This system has no screen."}}, {t -> base.Block#(t.nonPortable.desk.pick{}, base.Void)})
   .checkNonDetErrWithSys({::.isMsg{:: == "This system has no screen."}}, {t -> t.gui.run{f -> f
     .title "No screen"
     .content.pane{::.label{:: .text "A label"}}
