@@ -5,6 +5,7 @@ import static _base.Util.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public interface _InfoFromStrMessage$8m68$0 extends Sealed$2o$0{
   _InfoFromStrMessage$8m68$0 instance= new _InfoFromStrMessage$8m68$0(){};
@@ -28,8 +29,7 @@ final class InfoFromStrMessage{
       out[1]= Math.max(in[1], out[1]);
     }
     var spans= fs.stream().map(f -> span(text, f[0], f[1])).toList();
-    var leading= new ArrayList<Span>();
-    for (var s : spans){ if (!s.single()){ break; } leading.add(s); }
+    var leading= spans.stream().takeWhile(Span::single).toList();
     int target= leading.isEmpty() ? 0 : leading.getLast().sl();
     var chosen= leading.stream().filter(s -> s.sl() == target).distinct().limit(3).toList().reversed();
     var firstMulti= spans.stream().filter(s -> !s.single()).findFirst().orElse(null);
@@ -38,11 +38,9 @@ final class InfoFromStrMessage{
     var body= firstMulti != null
       ? multi(lines, firstMulti, caret, width, caretLine)
       : numbered(lines, caret, width)+"\n"+caretLine.orElse("");
-    var named= names.stream().filter(n -> !n.isBlank()).toList();
-    var framesLine= named.isEmpty() ? "While inspecting the text" : "While inspecting "+String.join(" > ", named);
-    return "In the text given to Infos.fromStr:\n\n"+body+"\n\n"+framesLine+"\n"+why;
+    return "In the text given to Infos.fromStr:\n\n"+body+"\n\nWhile inspecting "+names.stream().filter(n -> !n.isEmpty()).collect(Collectors.joining(" > "))+"\n"+why;
   }
-  private static boolean visible(String text, int i){ return i < text.length() && text.charAt(i) != ' ' && text.charAt(i) != '\n'; }
+  private static boolean visible(String text, int i){ return text.charAt(i) != ' ' && text.charAt(i) != '\n'; }
   private static Span span(String text, int from, int to){
     int a= from;
     while (a < to && !visible(text, a)){ a += 1; }
@@ -51,12 +49,11 @@ final class InfoFromStrMessage{
     a = Math.min(a, b);
     return new Span(line(text, a), col(text, a), line(text, b), col(text, b));
   }
-  private static int line(String text, int o){ return 1 + (int) text.substring(0, Math.min(o, text.length())).chars().filter(c -> c == '\n').count(); }
+  private static int line(String text, int o){ return 1 + (int) text.substring(0, o).chars().filter(c -> c == '\n').count(); }
   private static int col(String text, int o){ return o - text.lastIndexOf('\n', o - 1); }
-  private static String get(String[] lines, int oneBased){ return oneBased < 1 || oneBased > lines.length ? "" : lines[oneBased - 1]; }
-  private static String numbered(String[] lines, int line, int width){ return "0".repeat(width - String.valueOf(line).length())+line+"| "+get(lines, line); }
+  private static String numbered(String[] lines, int line, int width){ return "0".repeat(width - String.valueOf(line).length())+line+"| "+lines[line - 1]; }
   private static String caretLine(String[] lines, List<Span> chosen, int caret, int width){
-    var raw= get(lines, caret);
+    var raw= lines[caret - 1];
     var marks= chosen.size() == 1 ? "^" : chosen.size() == 2 ? "-^" : "-~^";
     var carr= new StringBuilder();
     for (int i= 0; i < chosen.size(); i += 1){
