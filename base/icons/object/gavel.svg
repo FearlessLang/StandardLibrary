@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="headWood" x1="-6.5" y1="0" x2="6.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a1d08"/>
+      <stop offset="0.22" stop-color="#a2501b"/>
+      <stop offset="0.4" stop-color="#f2b46c"/>
+      <stop offset="0.6" stop-color="#bf6a2a"/>
+      <stop offset="0.85" stop-color="#7a3510"/>
+      <stop offset="1" stop-color="#3e1806"/>
+    </linearGradient>
+    <linearGradient id="band" x1="-6.8" y1="0" x2="6.8" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a4a06"/>
+      <stop offset="0.25" stop-color="#e0a822"/>
+      <stop offset="0.42" stop-color="#fff3b0"/>
+      <stop offset="0.65" stop-color="#d89a18"/>
+      <stop offset="1" stop-color="#6a3e04"/>
+    </linearGradient>
+    <radialGradient id="endFace" cx="-1.5" cy="-10.6" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6c88a"/>
+      <stop offset="0.6" stop-color="#d08a45"/>
+      <stop offset="1" stop-color="#8c4516"/>
+    </radialGradient>
+    <linearGradient id="handleWood" x1="0" y1="-2.3" x2="0" y2="2.3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a1d08"/>
+      <stop offset="0.3" stop-color="#f0b06a"/>
+      <stop offset="0.6" stop-color="#b0601f"/>
+      <stop offset="1" stop-color="#4a1d08"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="27.2" cy="-1.2" r="3.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6c48a"/>
+      <stop offset="0.55" stop-color="#b0601f"/>
+      <stop offset="1" stop-color="#4a1d08"/>
+    </radialGradient>
+    <linearGradient id="blockSide" x1="5" y1="0" x2="37" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a1d08"/>
+      <stop offset="0.25" stop-color="#a8561d"/>
+      <stop offset="0.4" stop-color="#e09a55"/>
+      <stop offset="0.6" stop-color="#a8561d"/>
+      <stop offset="1" stop-color="#3e1806"/>
+    </linearGradient>
+    <linearGradient id="blockTop" x1="0" y1="30.5" x2="0" y2="39.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8d29c"/>
+      <stop offset="0.5" stop-color="#dc9a56"/>
+      <stop offset="1" stop-color="#b0652a"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="24" cy="42.5" r="20" gradientTransform="matrix(1 0 0 0.16 0 35.7)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M3 42.5 A21 3.2 0 0 1 45 42.5 A21 3.2 0 0 1 3 42.5 Z" fill="url(#shadow)"/>
+  <path d="M5 35 L5 39.8 A16 4.8 0 0 0 37 39.8 L37 35 Z" fill="url(#blockSide)" stroke="#2e1004" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M5.6 37.5 A16 4.8 0 0 0 36.4 37.5" fill="none" stroke="#3a1505" stroke-width="0.6" opacity="0.7"/>
+  <path d="M5 35 A16 4.8 0 0 1 37 35 A16 4.8 0 0 1 5 35 Z" fill="url(#blockTop)" stroke="#2e1004" stroke-width="0.8"/>
+  <path d="M10 35 A11 3.2 0 0 1 32 35 A11 3.2 0 0 1 10 35 Z" fill="none" stroke="#a65a22" stroke-width="0.6" opacity="0.8"/>
+  <path d="M8 34.2 A14 3.6 0 0 1 26 31.1 A13 2.8 0 0 0 10.5 34.6 Z" fill="#ffffff" opacity="0.45"/>
+  <g transform="translate(18.5 22.3) rotate(-30)">
+    <path d="M5 -2.1 L25.5 -1.7 L25.5 1.7 L5 2.1 Z" fill="url(#handleWood)" stroke="#2e1004" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M9.5 -1.1 L24.5 -0.85" stroke="#ffffff" stroke-width="0.5" opacity="0.55" stroke-linecap="round"/>
+    <path d="M6 -2.9 L8.8 -2.8 L8.8 2.8 L6 2.9 Z" fill="url(#handleWood)" stroke="#2e1004" stroke-width="0.6"/>
+    <path d="M24.2 -2.6 A3.5 3.5 0 1 1 24.2 2.6 L24.2 -2.6 Z" fill="url(#knob)" stroke="#2e1004" stroke-width="0.7"/>
+    <path d="M26 -2.3 A2 1.2 0 0 1 29.4 -1.2 A2.5 1.3 0 0 0 26 -2.3 Z" fill="#ffffff" opacity="0.6"/>
+    <path d="M-6 -10.6 L-6 10.6 A6 1.8 0 0 0 6 10.6 L6 -10.6 Z" fill="url(#headWood)" stroke="#2e1004" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M-6.7 -8.6 L-6.7 -5.8 A6.7 1.9 0 0 0 6.7 -5.8 L6.7 -8.6 A6.7 1.9 0 0 1 -6.7 -8.6 Z" fill="url(#band)" stroke="#4a2a02" stroke-width="0.6"/>
+    <path d="M-6.7 5.8 L-6.7 8.6 A6.7 1.9 0 0 0 6.7 8.6 L6.7 5.8 A6.7 1.9 0 0 1 -6.7 5.8 Z" fill="url(#band)" stroke="#4a2a02" stroke-width="0.6"/>
+    <path d="M-3.4 -4 L-3.4 4.3" stroke="#ffffff" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/>
+    <path d="M-6 -10.6 A6 1.8 0 0 1 6 -10.6 A6 1.8 0 0 1 -6 -10.6 Z" fill="url(#endFace)" stroke="#2e1004" stroke-width="0.8"/>
+    <path d="M-3 -10.6 A3 0.9 0 0 1 3 -10.6 A3 0.9 0 0 1 -3 -10.6 Z" fill="none" stroke="#9a4e1a" stroke-width="0.5"/>
+  </g>
+</svg>

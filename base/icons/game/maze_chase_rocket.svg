@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="disc" cx="24" cy="23" r="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4a5cd0"/><stop offset="0.6" stop-color="#2c3794"/><stop offset="1" stop-color="#161a52"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="4" x2="0" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9af7e6"/><stop offset="1" stop-color="#12a196"/></linearGradient>
+<linearGradient id="planet" x1="0" y1="20" x2="0" y2="26.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4b8"/><stop offset="1" stop-color="#ffcf3a"/></linearGradient>
+<linearGradient id="rbody" x1="0" y1="-2.4" x2="0" y2="2.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e6"/></linearGradient>
+<linearGradient id="comet" x1="0" y1="14.8" x2="0" y2="21.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff6b9a"/><stop offset="1" stop-color="#d6195b"/></linearGradient>
+</defs>
+<path d="M6 44.4A18 2.6 0 1 0 42 44.4A18 2.6 0 1 0 6 44.4Z" fill="url(#sh)"/>
+<path d="M4.1 25.2a20.5 20.5 0 1 0 41 0a20.5 20.5 0 1 0 -41 0Z" fill="#000" fill-opacity="0.3"/>
+<path d="M3.5 24a20.5 20.5 0 1 0 41 0a20.5 20.5 0 1 0 -41 0Z" fill="url(#disc)"/>
+<path d="M34.82 33.6Q34.82 34.82 36.04 34.82Q34.82 34.82 34.82 36.04Q34.82 34.82 33.6 34.82Q34.82 34.82 34.82 33.6Z" fill="#fff6c2"/>
+<path d="M25.33 38.34Q25.33 39.24 26.23 39.24Q25.33 39.24 25.33 40.14Q25.33 39.24 24.43 39.24Q25.33 39.24 25.33 38.34Z" fill="#fff6c2"/>
+<path d="M39.07 25.76Q39.07 26.66 39.97 26.66Q39.07 26.66 39.07 27.56Q39.07 26.66 38.17 26.66Q39.07 26.66 39.07 25.76Z" fill="#fff6c2"/>
+<path d="M22.3 30.9a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0Z" fill="#fff6c2"/>
+<g fill="none" stroke-linecap="round">
+<g transform="translate(1.1 2)" stroke="#03061f" stroke-opacity="0.25">
+<path d="M4.6 24a19.4 19.4 0 1 0 38.8 0a19.4 19.4 0 1 0 -38.8 0Z" stroke-width="2.2"/>
+<path d="M34.19 21.08A10.6 10.6 0 1 1 28.65 14.47" stroke-width="3.4"/>
+<path d="M17.69 33.01L13.1 39.56" stroke-width="3.4"/>
+</g>
+<g transform="translate(0.45 0.8)" stroke="#03061f" stroke-opacity="0.45">
+<path d="M4.6 24a19.4 19.4 0 1 0 38.8 0a19.4 19.4 0 1 0 -38.8 0Z" stroke-width="2.2"/>
+<path d="M34.19 21.08A10.6 10.6 0 1 1 28.65 14.47" stroke-width="3.4"/>
+<path d="M17.69 33.01L13.1 39.56" stroke-width="3.4"/>
+</g>
+<g stroke="url(#wall)">
+<path d="M4.6 24a19.4 19.4 0 1 0 38.8 0a19.4 19.4 0 1 0 -38.8 0Z" stroke-width="2.2"/>
+<path d="M34.19 21.08A10.6 10.6 0 1 1 28.65 14.47" stroke-width="3.4"/>
+<path d="M17.69 33.01L13.1 39.56" stroke-width="3.4"/>
+</g>
+<path d="M18.85 4.78A19.9 19.9 0 0 0 4.78 18.85" stroke="#fff" stroke-opacity="0.6" stroke-width="0.7"/>
+</g>
+<path d="M20.1 26a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z" fill="#000" fill-opacity="0.2"/>
+<path d="M19.45 24.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z" fill="#000" fill-opacity="0.35"/>
+<path d="M19 24a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z" fill="#ff8a1f"/>
+<path d="M20.45 23.75a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="#b8400a" fill-opacity="0.35"/>
+<path d="M20 23.2a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="url(#planet)"/>
+<path d="M8.24 17.63Q6.18 24.32 9.81 29.73Q8.82 24.68 11.39 18.91Z" fill="#000" fill-opacity="0.3" transform="translate(0.5 0.9)"/>
+<path d="M8.24 17.63Q6.18 24.32 9.81 29.73Q8.82 24.68 11.39 18.91Z" fill="#ff922b"/>
+<path d="M8.89 17.89Q7.47 22.41 8.93 26.66Q8.73 22.25 10.74 18.64Z" fill="#ffd43b"/>
+<path d="M7.41 20.27a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" fill="#000" fill-opacity="0.2"/>
+<path d="M6.76 19.07a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" fill="#000" fill-opacity="0.35"/>
+<path d="M6.31 18.27a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" fill="url(#comet)"/>
+<path d="M7.99 16.97a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" fill="#fff"/>
+<path d="M10.31 17.91a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" fill="#fff"/>
+<path d="M8.64 16.6a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0Z" fill="#1b1f3b"/>
+<path d="M10.96 17.54a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0Z" fill="#1b1f3b"/>
+<path d="M8.79 15.33L10.09 16.39M10.93 16.73L12.59 16.87" fill="none" stroke="#7a0b33" stroke-width="0.6" stroke-linecap="round"/>
+<g transform="translate(1.2 2)"><g transform="translate(22.67 8.76) rotate(-5) scale(0.8)" fill="#000" fill-opacity="0.2">
+<path d="M-3.5 -2L-5.8 -4.8L-1 -2.2ZM-3.5 2L-5.8 4.8L-1 2.2Z"/>
+<path d="M-4.5 -2.4H1.5Q5.5 -2.4 6.8 0Q5.5 2.4 1.5 2.4H-4.5Q-5.1 0 -4.5 -2.4Z"/>
+</g></g>
+<g transform="translate(0.5 0.85)"><g transform="translate(22.67 8.76) rotate(-5) scale(0.8)" fill="#000" fill-opacity="0.35">
+<path d="M-3.5 -2L-5.8 -4.8L-1 -2.2ZM-3.5 2L-5.8 4.8L-1 2.2Z"/>
+<path d="M-4.5 -2.4H1.5Q5.5 -2.4 6.8 0Q5.5 2.4 1.5 2.4H-4.5Q-5.1 0 -4.5 -2.4Z"/>
+</g></g>
+<g transform="translate(22.67 8.76) rotate(-5) scale(0.8)">
+<path d="M-4.4 -1.7Q-8.5 -1.4 -11 0Q-8.5 1.4 -4.4 1.7Z" fill="#ff922b"/>
+<path d="M-4.4 -1Q-7 -0.8 -8.6 0Q-7 0.8 -4.4 1Z" fill="#ffe066"/>
+<path d="M-3.5 -2L-5.8 -4.8L-1 -2.2ZM-3.5 2L-5.8 4.8L-1 2.2Z" fill="#f03e3e"/>
+<path d="M-4.5 -2.4H1.5Q5.5 -2.4 6.8 0Q5.5 2.4 1.5 2.4H-4.5Q-5.1 0 -4.5 -2.4Z" fill="url(#rbody)"/>
+<path d="M3 -2.3Q5.6 -2 6.8 0Q5.6 2 3 2.3Q3.6 0 3 -2.3Z" fill="#f03e3e"/>
+<path d="M-1.4 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z" fill="#339af0" stroke="#1864ab" stroke-width="0.5"/>
+</g>
+</svg>

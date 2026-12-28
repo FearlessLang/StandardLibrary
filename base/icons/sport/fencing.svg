@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="blade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c6b7a"/><stop offset="0.45" stop-color="#ffffff"/><stop offset="1" stop-color="#8796a5"/></linearGradient>
+<linearGradient id="bell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6f8f"/><stop offset="0.3" stop-color="#e3f6ff"/><stop offset="0.6" stop-color="#7cc4e0"/><stop offset="1" stop-color="#235673"/></linearGradient>
+<linearGradient id="grip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b2f4d"/><stop offset="0.35" stop-color="#6f8fbf"/><stop offset="1" stop-color="#152640"/></linearGradient>
+<linearGradient id="bib" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#c9d6e6"/><stop offset="0.35" stop-color="#ffffff"/><stop offset="0.75" stop-color="#eef3fa"/><stop offset="1" stop-color="#a9bbd2"/></linearGradient>
+<radialGradient id="mesh" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#4a6c99"/><stop offset="0.55" stop-color="#243c61"/><stop offset="1" stop-color="#0f1d33"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#d4dfec"/><stop offset="1" stop-color="#8a9fba"/></linearGradient>
+<clipPath id="mc"><path d="M16.5 18A9.5 11.5 0 1 0 35.5 18A9.5 11.5 0 1 0 16.5 18Z"/></clipPath>
+</defs>
+<path d="M4 43.5A19 3 0 1 0 42 43.5A19 3 0 1 0 4 43.5Z" fill="url(#sh)"/>
+<g transform="translate(13 0) rotate(12 24 24)">
+<path d="M23.35 3.4H24.65L25 33H23Z" fill="url(#blade)" stroke="#4a5866" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M22.9 2.6A1.1 1.1 0 1 0 25.1 2.6A1.1 1.1 0 1 0 22.9 2.6Z" fill="#235673"/>
+<path d="M17 37.2C17.3 33.4 20.3 31 24 31C27.7 31 30.7 33.4 31 37.2Z" fill="url(#bell)" stroke="#1f4560" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M18.9 35.3C19.5 33.4 21.2 32.2 23 32" fill="none" stroke="#fff" stroke-width="0.7" stroke-opacity="0.85" stroke-linecap="round"/>
+<path d="M22.4 37.2H25.6L25.2 44.4H22.8Z" fill="url(#grip)" stroke="#0e1c30" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M22.4 45.6A1.6 1.6 0 1 0 25.6 45.6A1.6 1.6 0 1 0 22.4 45.6Z" fill="url(#bell)" stroke="#1f4560" stroke-width="0.6"/>
+</g>
+<g transform="translate(-6 1)">
+<path d="M17.6 25C16.4 31 16.8 37 19 40.6Q26 43.6 33 40.6C35.2 37 35.6 31 34.4 25Z" fill="url(#bib)" stroke="#6f84a3" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M18.8 30C18.4 34 18.8 37.4 20.2 39.6" fill="none" stroke="#fff" stroke-width="0.9" stroke-opacity="0.9" stroke-linecap="round"/>
+<path d="M19.4 39.4Q26 42.2 32.6 39.4" fill="none" stroke="#3b8fc4" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M16.5 18A9.5 11.5 0 1 0 35.5 18A9.5 11.5 0 1 0 16.5 18Z" fill="url(#mesh)"/>
+<g clip-path="url(#mc)" stroke="#9fc0e8" stroke-width="0.35" stroke-opacity="0.45">
+<path d="M17.6 5V31M18.9 5V31M20.2 5V31M21.5 5V31M22.8 5V31M24.1 5V31M25.4 5V31M26.7 5V31M28 5V31M29.3 5V31M30.6 5V31M31.9 5V31M33.2 5V31M34.5 5V31M15 7.6H37M15 8.9H37M15 10.2H37M15 11.5H37M15 12.8H37M15 14.1H37M15 15.4H37M15 16.7H37M15 18H37M15 19.3H37M15 20.6H37M15 21.9H37M15 23.2H37M15 24.5H37M15 25.8H37M15 27.1H37M15 28.4H37"/>
+<path d="M17.2 17C17.6 11 21 7.6 25.6 7C22 9.4 20.4 13 20.2 18C20.1 21 20.6 23.6 21.4 25.6C18.8 23.8 17 21 17.2 17Z" fill="#fff" fill-opacity="0.22" stroke="none"/>
+</g>
+<path d="M16.5 18A9.5 11.5 0 1 0 35.5 18A9.5 11.5 0 1 0 16.5 18Z" fill="none" stroke="url(#rim)" stroke-width="1.6"/>
+<path d="M15.5 18A10.5 12.5 0 1 0 36.5 18A10.5 12.5 0 1 0 15.5 18Z" fill="none" stroke="#3c5478" stroke-width="0.6"/>
+<path d="M17.9 12A9 11 0 0 1 23 6.8" fill="none" stroke="#fff" stroke-width="0.8" stroke-linecap="round"/>
+</g>
+</svg>

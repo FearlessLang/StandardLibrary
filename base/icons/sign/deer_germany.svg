@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="44"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ced4da"/></linearGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="42"><stop offset="0" stop-color="#ff6b6b"/><stop offset="0.5" stop-color="#e03131"/><stop offset="1" stop-color="#a51111"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="13" x2="0" y2="38"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ecef"/></linearGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="deer" gradientUnits="userSpaceOnUse" x1="0" y1="17" x2="0" y2="36"><stop offset="0" stop-color="#343a40"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs>
+<path d="M6 43.8A18 2.6 0 1 0 42 43.8A18 2.6 0 1 0 6 43.8Z" fill="url(#sh)"/>
+<path d="M24 4.2L45.2 41.4H2.8Z" fill="url(#rim)" stroke="#868e96" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M24 4.2L45.2 41.4H2.8Z" fill="url(#rim)" stroke="url(#rim)" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M24 5.6L43.6 40.2H4.4Z" fill="url(#red)" stroke="url(#red)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M24 5.6L43.6 40.2H4.4Z" fill="none" stroke="#7a0e0e" stroke-width="0.5" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M24 12.6L38.4 37.8H9.6Z" fill="url(#face)" stroke="#8f1414" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M24 12.6L38.4 37.8H9.6Z" fill="url(#face)" stroke="url(#face)" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M24 6.6L32.6 21.8Q24 19.2 15.4 21.8Z" fill="url(#gloss)"/>
+<g transform="translate(0 1.5)">
+<path d="M15.2 28.4L14.3 27.2L15.8 27.5C19 26.6 23 25.8 25.8 24.8C26.8 24.2 27.4 22.8 27.4 21.6L25.6 21L27.8 20.6L28.8 20.8L31 23.2L30.8 24L29.6 24.2C28.8 25.4 28.6 26.6 28.6 27.4C29 28.2 29.6 28.4 30.2 28.6L33.2 30.4L34 31.8L33.4 32L32.6 31L29.4 29.8L30 31.8L31.2 33.2L30.6 33.6L28.8 32.2L27.4 30.6C24.6 31.4 21.6 31.4 19.6 31L15.4 34.2L12.6 35.4L12.4 34.8L15 33.4L17.4 30.6L16.4 30.8L13.6 32.4L13.3 31.8L15.6 29.8Z" fill="url(#deer)"/>
+<path d="M28.3 21.6Q27.2 18.4 24.4 17M27.2 19.3L27.9 17.4M25.9 17.9L26.1 15.9M27.6 20.2L28.7 19" stroke="#212529" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+</svg>

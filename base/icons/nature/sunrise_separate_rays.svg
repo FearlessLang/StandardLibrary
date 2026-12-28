@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="24" cy="30" r="19"><stop offset="0.55" stop-color="#ffd43b" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient>
+<linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="30"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#fd7e14"/></linearGradient>
+<radialGradient id="sun" gradientUnits="userSpaceOnUse" cx="21" cy="22" r="14"><stop offset="0" stop-color="#fff9db"/><stop offset="0.3" stop-color="#ffe066"/><stop offset="0.75" stop-color="#fcc419"/><stop offset="1" stop-color="#f76707"/></radialGradient>
+<linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="28"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="41"><stop offset="0" stop-color="#4dabf7"/><stop offset="0.45" stop-color="#1c7ed6"/><stop offset="1" stop-color="#1846a3"/></linearGradient>
+<linearGradient id="seaHi" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="35"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M6 41.6A18 2.8 0 1 0 42 41.6A18 2.8 0 1 0 6 41.6Z" fill="url(#sh)"/>
+<path d="M5 30A19 19 0 0 1 43 30Z" fill="url(#glow)"/>
+<path d="M38.29 28.45L44.28 24.56L37.15 24.2ZM36.29 22.56L40.09 16.5L33.46 19.19ZM32 18.06L32.87 10.97L28.01 16.2ZM26.2 15.8L24 9L21.8 15.8ZM19.99 16.2L15.13 10.97L16 18.06ZM14.54 19.19L7.91 16.5L11.71 22.56ZM10.85 24.2L3.72 24.56L9.71 28.45Z" fill="url(#ray)" stroke="#e8590c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M12 30.5A12 12 0 0 1 36 30.5Z" fill="url(#sun)" stroke="#c2410c" stroke-width="0.9"/>
+<path d="M14.6 28.5A9.6 9.6 0 0 1 33.4 28.5Q24 25.6 14.6 28.5Z" fill="url(#gloss)"/>
+<path d="M5.5 30H42.5A1.5 1.5 0 0 1 44 31.5V38.6Q41 37.4 38 38.6T32 38.6T26 38.6T20 38.6T14 38.6T8 38.6T4 38.6V31.5A1.5 1.5 0 0 1 5.5 30Z" fill="url(#sea)" stroke="#123a7a" stroke-width="0.9"/>
+<path d="M5.4 31H42.6V33.4Q24 35 5.4 33.4Z" fill="url(#seaHi)"/>
+<path d="M13.5 32.6H22M25 32.6H34.5M16.5 35.2H23M25.6 35.2H31.5M20 37.5H22.6M25 37.5H28" stroke="#ffd43b" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M6.5 34.5Q8.5 33.6 10.5 34.5M37.5 34.5Q39.5 33.6 41.5 34.5M9 37Q11 36.1 13 37M35 37Q37 36.1 39 37" stroke="#a5d8ff" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+<path d="M14.5 32.4H21M26 32.4H33.5M17.5 35H22M26.5 35H30.5" stroke="#fff9db" stroke-width="0.5" stroke-linecap="round"/>
+</svg>

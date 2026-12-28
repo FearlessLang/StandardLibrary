@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="12" x2="0" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#66d9e8"/><stop offset="0.45" stop-color="#1098ad"/><stop offset="1" stop-color="#0b5566"/></linearGradient>
+<linearGradient id="key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3eef2"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8cc"/><stop offset="0.5" stop-color="#ff922b"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="12.5" x2="0" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M4 40.5A20 3.2 0 1 0 44 40.5A20 3.2 0 1 0 4 40.5Z" fill="url(#sh)"/>
+<g transform="rotate(-5 24 26)">
+<rect x="3" y="14" width="42" height="25" rx="4.5" fill="#073b47"/>
+<rect x="3" y="12" width="42" height="25" rx="4.5" fill="url(#body)" stroke="#073b47" stroke-width="0.8"/>
+<rect x="3.9" y="12.9" width="40.2" height="23.2" rx="3.7" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.7"/>
+<path d="M7.5 12.6H40.5A4 4 0 0 1 44.3 16H3.7A4 4 0 0 1 7.5 12.6Z" fill="url(#gl)"/>
+<g fill="#3f8c9a">
+<rect x="6" y="15.6" width="6" height="5.2" rx="1.4"/>
+<rect x="13.5" y="15.6" width="6" height="5.2" rx="1.4"/>
+<rect x="21" y="15.6" width="6" height="5.2" rx="1.4"/>
+<rect x="28.5" y="15.6" width="6" height="5.2" rx="1.4"/>
+<rect x="9.75" y="22.2" width="6" height="5.2" rx="1.4"/>
+<rect x="17.25" y="22.2" width="6" height="5.2" rx="1.4"/>
+<rect x="24.75" y="22.2" width="6" height="5.2" rx="1.4"/>
+<rect x="32.25" y="22.2" width="6" height="5.2" rx="1.4"/>
+<rect x="6" y="28.8" width="4.6" height="5.2" rx="1.4"/>
+<path transform="translate(0 0.6)" d="M13.4 28.2H28C33 28.2 36.5 27.2 39.2 25.3C40.4 24.5 41.4 25.4 41 26.6C39.8 30.4 36 33 30 33H13.4A1.4 1.4 0 0 1 12 31.6V29.6A1.4 1.4 0 0 1 13.4 28.2Z"/>
+</g>
+<rect x="36" y="15.6" width="6" height="5.2" rx="1.4" fill="#a8380a"/>
+<g fill="url(#key)">
+<rect x="6" y="15" width="6" height="4.8" rx="1.4"/>
+<rect x="13.5" y="15" width="6" height="4.8" rx="1.4"/>
+<rect x="21" y="15" width="6" height="4.8" rx="1.4"/>
+<rect x="28.5" y="15" width="6" height="4.8" rx="1.4"/>
+<rect x="9.75" y="21.6" width="6" height="4.8" rx="1.4"/>
+<rect x="17.25" y="21.6" width="6" height="4.8" rx="1.4"/>
+<rect x="24.75" y="21.6" width="6" height="4.8" rx="1.4"/>
+<rect x="32.25" y="21.6" width="6" height="4.8" rx="1.4"/>
+<rect x="6" y="28.2" width="4.6" height="4.8" rx="1.4"/>
+<path d="M13.4 28.2H28C33 28.2 36.5 27.2 39.2 25.3C40.4 24.5 41.4 25.4 41 26.6C39.8 30.4 36 33 30 33H13.4A1.4 1.4 0 0 1 12 31.6V29.6A1.4 1.4 0 0 1 13.4 28.2Z"/>
+</g>
+<rect x="36" y="15" width="6" height="4.8" rx="1.4" fill="url(#acc)"/>
+<rect x="37" y="15.5" width="4" height="1.3" rx="0.65" fill="#fff" fill-opacity="0.7"/>
+</g>
+<path d="M43.5 5L44.2 7.6L46.8 8.3L44.2 9L43.5 11.6L42.8 9L40.2 8.3L42.8 7.6Z" fill="#ffd43b"/>
+</svg>

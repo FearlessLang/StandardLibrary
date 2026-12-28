@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="17" cy="20" r="26"><stop offset="0" stop-color="#ff8a80"/><stop offset="0.3" stop-color="#f03e3e"/><stop offset="0.75" stop-color="#c92a2a"/><stop offset="1" stop-color="#7d1010"/></radialGradient>
+<linearGradient id="blush" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="44"><stop offset="0" stop-color="#ffd43b" stop-opacity="0.35"/><stop offset="0.35" stop-color="#ffd43b" stop-opacity="0"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2a10"/></linearGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="25" y1="11" x2="38" y2="4"><stop offset="0" stop-color="#2b8a3e"/><stop offset="0.5" stop-color="#51cf66"/><stop offset="1" stop-color="#94d82d"/></linearGradient>
+<radialGradient id="dimple" gradientUnits="userSpaceOnUse" cx="24" cy="14.5" r="5"><stop offset="0" stop-color="#5c0a0a" stop-opacity="0.7"/><stop offset="1" stop-color="#5c0a0a" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M8 44A16 3 0 1 0 40 44A16 3 0 1 0 8 44Z" fill="url(#sh)"/>
+<path d="M24 14.2C20.5 11.2 15.5 10.6 11.8 12.8C6.6 15.9 5.4 23 7.2 29.4C9 36 13.2 43.2 18.4 43.6C20.8 43.8 22.2 42.6 24 42.6C25.8 42.6 27.2 43.8 29.6 43.6C34.8 43.2 39 36 40.8 29.4C42.6 23 41.4 15.9 36.2 12.8C32.5 10.6 27.5 11.2 24 14.2Z" fill="url(#skin)" stroke="#6b0d0d" stroke-width="1"/>
+<path d="M24 14.2C20.5 11.2 15.5 10.6 11.8 12.8C6.6 15.9 5.4 23 7.2 29.4C9 36 13.2 43.2 18.4 43.6C20.8 43.8 22.2 42.6 24 42.6C25.8 42.6 27.2 43.8 29.6 43.6C34.8 43.2 39 36 40.8 29.4C42.6 23 41.4 15.9 36.2 12.8C32.5 10.6 27.5 11.2 24 14.2Z" fill="url(#blush)"/>
+<path d="M18.4 16.2C19.4 18.4 19.4 21.4 18.8 24" stroke="#ff8787" stroke-opacity="0.3" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M31 16.5C29.8 18.6 29.6 21.6 30 24.4" stroke="#7d1010" stroke-opacity="0.22" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M19 14A5 2.5 0 1 0 29 14A5 2.5 0 1 0 19 14Z" fill="url(#dimple)"/>
+<path d="M10.2 22.5C10.2 17.6 12.6 14.4 15.8 13.8C18.2 13.4 19.4 14.8 18.4 16.4C16.6 19 13.8 20.6 12.4 24.4C11.6 26.4 10.2 25.4 10.2 22.5Z" fill="url(#gloss)"/>
+<path d="M12.6 32.5A1.4 2.4 -20 1 0 12.61 32.5Z" fill="#fff" fill-opacity="0.4"/>
+<path d="M37.6 30C36.8 34.4 34.6 38.6 31.8 41" stroke="#ff8787" stroke-opacity="0.5" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+<path d="M23.4 15C23.6 11.4 24.2 8.4 26 5.4L27.6 6.2C26.2 8.8 25.6 11.6 25.4 15Z" fill="url(#stem)" stroke="#3b2208" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M25.4 10.4C27.4 6.4 32 3.8 38.6 4.6C37.4 9.6 32.6 12.8 25.4 10.4Z" fill="url(#leaf)" stroke="#1e5e2a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M26.4 10C30 8.4 33.6 6.8 37.2 5.4" stroke="#1e5e2a" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+<path d="M27.4 8.4C29.6 6.2 33 5.2 36.4 5.2" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+</svg>

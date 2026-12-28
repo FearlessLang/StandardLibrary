@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="topFill" x1="4" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3f9cff"/>
+      <stop offset="0.45" stop-color="#36b6e8"/>
+      <stop offset="1" stop-color="#47c94a"/>
+    </linearGradient>
+    <linearGradient id="topLine" x1="4" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a4f9e"/>
+      <stop offset="1" stop-color="#1d6b22"/>
+    </linearGradient>
+    <linearGradient id="botFill" x1="4" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb81c"/>
+      <stop offset="0.45" stop-color="#d6d42a"/>
+      <stop offset="1" stop-color="#47c94a"/>
+    </linearGradient>
+    <linearGradient id="botLine" x1="4" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a0560a"/>
+      <stop offset="1" stop-color="#1d6b22"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="12" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9af07a"/>
+      <stop offset="0.5" stop-color="#47c94a"/>
+      <stop offset="1" stop-color="#228a2a"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="14" x2="0" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5,11 C14,11 15,24 26,24" stroke="url(#topLine)" stroke-width="10"/>
+    <path d="M5,37 C14,37 15,24 26,24" stroke="url(#botLine)" stroke-width="10"/>
+    <path d="M24,24 L32,24" stroke="#1d6b22" stroke-width="10" stroke-linecap="butt"/>
+    <path d="M5,37 C14,37 15,24 26,24" stroke="url(#botFill)" stroke-width="8"/>
+    <path d="M5,11 C14,11 15,24 26,24" stroke="url(#topFill)" stroke-width="8"/>
+    <path d="M24,24 L32,24" stroke="url(#green)" stroke-width="8" stroke-linecap="butt"/>
+    <path d="M24,21.6 L31,21.6" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4"/>
+    <path d="M5.5,9.2 C13,9.2 15,17 19,20" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.6"/>
+    <path d="M5.5,35.2 C11,35.2 13,32 15,29.5" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6"/>
+  </g>
+  <path d="M30,11.5 L45,24 L30,36.5 Z" fill="url(#green)" stroke="#1d6b22" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M31.3,14.2 L42,23 C38.2,22.2 34.6,22.3 31.3,23.2 Z" fill="url(#gloss)"/>
+</svg>

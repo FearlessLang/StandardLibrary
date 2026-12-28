@@ -455,14 +455,14 @@ interface Sk{
     final Paint paint= new Paint().setAntiAlias(false);
   }
 
-  static void image(Canvas cv, Image src, Kept k, Rect to, Rect room){
+  static void image(Canvas cv, Drawn src, Kept k, Rect to, Rect room){
     var m= Canvas._nGetLocalToDevice(cv._ptr);
     var w= Math.max(1, Math.round(to.getWidth() * m[0]));
     var h= Math.max(1, Math.round(to.getHeight() * m[5]));
-    var fits= k.image != null && k.image.getWidth() == halvedSide(src.getWidth(), w) && k.image.getHeight() == halvedSide(src.getHeight(), h);
+    var fits= k.image != null && k.image.getWidth() == src.side(src.width(), w) && k.image.getHeight() == src.side(src.height(), h);
     if (!fits){
-      if (k.image != null && k.image != src){ k.image.close(); }
-      k.image = halved(src, w, h);
+      if (k.image != null){ src.drop(k.image); }
+      k.image = src.pixels(w, h);
       k.to = null;
     }
     if (!to.equals(k.to)){

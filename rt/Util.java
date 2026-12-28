@@ -7,15 +7,15 @@ import java.nio.ByteOrder;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.HexFormat;
-import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 public final class Util{
+  static final String lifelineKey= "fearless.parentLifeline";
   private static final AtomicBoolean parentLifelineStarted= new AtomicBoolean();
   public static void installParentLifeline(){
     //This allows to 'disable' this check if there is no master process
-    if (!"stdin".equals(System.getProperty("fearless.parentLifeline"))){ return; }
+    if (!"stdin".equals(System.getProperty(lifelineKey))){ return; }
     //makes sure this truly happens only one time
     if (!parentLifelineStarted.compareAndSet(false, true)){ return; }
     var t= new Thread(Util::watchParentLifeline, "FearlessParentLifeline");
@@ -24,10 +24,20 @@ public final class Util{
   }
   private static void watchParentLifeline(){
     try{
-      while (System.in.read()!=-1){}
+      var line= new java.io.ByteArrayOutputStream();
+      for (var b= System.in.read(); b != -1; b = System.in.read()){
+        if (b != '\n'){ line.write(b); continue; }
+        inputFile(line.toString(java.nio.charset.StandardCharsets.UTF_8));
+        line.reset();
+      }
       parentGone();
     }
     catch (java.io.IOException _){ parentGone(); }
+  }
+  ///A line FearlessInputFile: followed by a path, as PathClassLoader.argOf of Commons writes it, is one more input file of this program.
+  private static void inputFile(String line){
+    var prefix= "FearlessInputFile:";
+    if (line.startsWith(prefix)){ _CapInputCursor$js0$0.add(java.util.List.of(pathOfArg(line.substring(prefix.length())))); }
   }
   private static void parentGone(){
     int code= 121;
@@ -86,9 +96,16 @@ public final class Util{
     return res;
   }
   ///The paths a Fearless program reads from its properties are written by PathClassLoader.argOf of Commons.
-  public static Path pathProperty(String key){
-    var text= System.getProperty(key);
-    if (!System.getProperty("os.name").startsWith("Windows")){ return Path.of(URI.create(text)); }
+  public static Path pathProperty(String key){ return pathOfArg(System.getProperty(key)); }
+  static String argOfPath(Path p){
+    if (!isWindows()){ return p.toUri().toString(); }
+    var units= ByteBuffer.allocate(2*p.toString().length()).order(ByteOrder.LITTLE_ENDIAN);
+    units.asCharBuffer().put(p.toString());
+    return "Base16:"+HexFormat.of().withUpperCase().formatHex(units.array());
+  }
+  static boolean isWindows(){ return System.getProperty("os.name").startsWith("Windows"); }
+  static Path pathOfArg(String text){
+    if (!isWindows()){ return Path.of(URI.create(text)); }
     assert text.startsWith("Base16:");
     var units= HexFormat.of().parseHex(text, "Base16:".length(), text.length());
     assert units.length % 2 == 0;
@@ -152,28 +169,10 @@ public final class Util{
   public static Comparator<Object> toComparator(OrderBy$5e$2 ordering){
     return (a, b) -> cmp(ordering, a, b);
   }
-  public static final class MapKey{
-    public final OrderHash$lk$1 ord; // OrderHash[K0] closed at this key's projection
-    public final Object key;      // representative K (first inserted)
-    public final Object close;    // K0
-    public final long hc;
-    public MapKey(OrderHashBy$2ea$2 oh, Object k){
-      key= k;
-      ord= (OrderHash$lk$1)oh.imm$$hash$1(k);
-      close= ((Order$1c$1)ord).read$close$0();
-      hc= natToLong(ord.read$hash$0());
-  }
-  @Override public int hashCode(){ return Long.hashCode(hc); }
-  @Override public boolean equals(Object o){
-    return isTrue(((Order$1c$1)ord).read$$eq_eq$1(((MapKey)o).close));
-    }
-  }
-  public static MapKey mapKey(OrderHashBy$2ea$2 oh, Object k){ return new MapKey(oh, k); }
-  
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
   public static boolean topLevel(Supplier<Object> r){
-    try{ var res= r.get(); endMarker(); _CapProcess$18g$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
+    try{ var res= r.get(); endMarker(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
     catch (Deterministic d){ uncaught("det", d.i, d); }
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
     catch (EndedByManager _){ System.exit(0); }
@@ -182,7 +181,7 @@ public final class Util{
     return false;
   }
   private static void uncaught(String kind, Info$o$0 i, Throwable d){
-    if (_CapProcess$18g$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
+    if (_CapSync$5k$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
     printInfo(i, d);
   }
   private static void endMarker(){
@@ -196,22 +195,22 @@ public final class Util{
   private static void printPart(Info$o$0 i){
     var map= ((Map$c$2Instance)i.imm$softMap$0()).elems();
     var list= List$o$1Instance.asJava(i.imm$softList$0());
-    if (map.isEmpty() && list.isEmpty()){ printMsg(i); return; }
-    var caught= map.size() == 2 && map.keySet().stream().allMatch(k -> is(k, "info") || is(k, "stack"));
+    if (map.size() == 0 && list.isEmpty()){ printMsg(i); return; }
+    var caught= map.size() == 2 && map.keys().allMatch(k -> is(k, "info") || is(k, "stack"));
     if (caught){
       printPart((Info$o$0)entry(map, "info"));
       List$o$1Instance.asJava(((Info$o$0)entry(map, "stack")).imm$softList$0()).forEach(f -> printFrame((Info$o$0)f));
       return;
     }
     list.forEach(e -> printElement((Info$o$0)e));
-    map.forEach(Util::printEntry);
+    map.elems().forEach(Util::printEntry);
   }
-  private static void printEntry(MapKey k, Object v){
-    if (is(k, "msg")){ printPart((Info$o$0)v); return; }
-    System.err.print(toS(k.key)+": "+toS(v)+"\n");
+  private static void printEntry(KeyTable.Elem e){
+    if (is(e.key(), "msg")){ printPart((Info$o$0)e.val()); return; }
+    System.err.print(toS(e.key())+": "+toS(e.val())+"\n");
   }
   private static void printElement(Info$o$0 e){
-    var plain= ((Map$c$2Instance)e.imm$softMap$0()).elems().isEmpty() && List$o$1Instance.asJava(e.imm$softList$0()).isEmpty();
+    var plain= ((Map$c$2Instance)e.imm$softMap$0()).elems().size() == 0 && List$o$1Instance.asJava(e.imm$softList$0()).isEmpty();
     if (plain){ printMsg(e); return; }
     System.err.print(toS(e)+"\n");
   }
@@ -219,10 +218,10 @@ public final class Util{
     var m= ((Map$c$2Instance)f.imm$softMap$0()).elems();
     System.err.print(_Throw$1c$0.fmtFrame(msg(m, "fileName"), msg(m, "typeName"), msg(m, "methodName"), msg(m, "lineNumber"))+"\n");
   }
-  private static Object entry(Map<MapKey,Object> m, String label){ return m.entrySet().stream().filter(e -> is(e.getKey(), label)).findFirst().orElseThrow().getValue(); }
-  private static String msg(Map<MapKey,Object> m, String label){ return ((Str$c$0Instance)((Info$o$0)entry(m, label)).imm$softMsg$0()).val(); }
-  private static boolean is(MapKey k, String label){
-    return k.key instanceof Str$c$0Instance s && s.val().equals(label);
+  private static Object entry(KeyTable m, String label){ return m.elems().stream().filter(e -> is(e.key(), label)).findFirst().orElseThrow().val(); }
+  private static String msg(KeyTable m, String label){ return ((Str$c$0Instance)((Info$o$0)entry(m, label)).imm$softMsg$0()).val(); }
+  private static boolean is(Object k, String label){
+    return k instanceof Str$c$0Instance s && s.val().equals(label);
     }
   private static void printMsg(Info$o$0 i){ System.err.print(((Str$c$0Instance)i.imm$softMsg$0()).val()+"\n"); }
   public static RuntimeException asFearlessError(Throwable t){

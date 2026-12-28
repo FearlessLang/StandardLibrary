@@ -9,13 +9,32 @@ import io.github.humbleui.skija.ImageInfo;
 import io.github.humbleui.skija.Paint;
 import io.github.humbleui.skija.Surface;
 import io.github.humbleui.types.IRect;
+import io.github.humbleui.types.Rect;
 
-final class Image$1c$0Instance implements Image$1c$0{
+final class Image$1c$0Instance implements Image$1c$0, Drawn{
   final Image image;
   Image$1c$0Instance(Image image){ this.image= image; }
 
   @Override public Object read$width$0(){ return width(image.getWidth()); }
   @Override public Object read$height$0(){ return height(image.getHeight()); }
+
+  @Override public double width(){ return image.getWidth(); }
+  @Override public double height(){ return image.getHeight(); }
+  @Override public int side(double own, int goal){ return Sk.halvedSide((int)own, goal); }
+  @Override public Image pixels(int w, int h){ return Sk.halved(image, w, h); }
+  @Override public void drop(Image pixels){ if (pixels != image){ pixels.close(); } }
+  @Override public void draw(Canvas cv, Rect to){
+    var k= new Sk.Kept();
+    Sk.image(cv, this, k, to, to);
+    drop(k.image);
+    k.paint.close();
+  }
+  @Override public Image icon(){
+    int w= image.getWidth();
+    int h= image.getHeight();
+    if (w != h || w < 64 || w > 1024){ throw Util.detErr("Frame.icon is given an image of " + w + "x" + h + " pixels: the icon of a window is a square image with a side from 64 to 1024 pixels. Image.scale gives an image of another size"); }
+    return image;
+  }
 
   @Override public Object imm$scale$2(Object w, Object h){
     return scaled(widthVal(w), heightVal(h));
@@ -80,26 +99,26 @@ final class Image$1c$0Instance implements Image$1c$0{
     checkPixels(w, h);
     return new Image$1c$0Instance(Sk.scaled(image, w, h));
   }
-  private static void checkPixels(int w, int h){
+  static void checkPixels(int w, int h){
     long pixels= (long)w*h;
     if (pixels > Scopes.maxImagePixels){ throw Util.detErr("image "+w+" x "+h+" has "+pixels+" pixels; it must have <= "+Scopes.maxImagePixels); }
   }
   private static long proportional(int oldOther, int newMain, int oldMain){
     return Math.max(1, ((long)oldOther*newMain + oldMain/2L)/oldMain);
   }
-  private static WidthNat$as$0 width(int n){
+  static WidthNat$as$0 width(int n){
     return (WidthNat$as$0)WidthNat$as$0.instance.read$$hash$1(Nat$c$0Instance.instance(n));
   }
-  private static HeightNat$lg$0 height(int n){
+  static HeightNat$lg$0 height(int n){
     return (HeightNat$lg$0)HeightNat$lg$0.instance.read$$hash$1(Nat$c$0Instance.instance(n));
   }
-  private static int widthVal(Object o){
+  static int widthVal(Object o){
     return side(Util.natToLong(((WidthNat$as$0)o).read$get$0()), "image width");
   }
-  private static int heightVal(Object o){
+  static int heightVal(Object o){
     return side(Util.natToLong(((HeightNat$lg$0)o).read$get$0()), "image height");
   }
-  private static int side(long n, String what){
+  static int side(long n, String what){
     if (n == 0){ throw Util.detErr(what+" 0 is too small; it must be >= 1"); }
     return Scopes.extent(n, what);
   }

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a9ab6"/>
+      <stop offset="0.5" stop-color="#2b3448"/>
+      <stop offset="1" stop-color="#11151f"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1b2030"/>
+      <stop offset="0.4" stop-color="#4a5670"/>
+      <stop offset="1" stop-color="#0d1018"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#2a5a86" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0a1626" stop-opacity="0.9"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#5b6478"/>
+      <stop offset="0.45" stop-color="#1c2130"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff3fd2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff3fd2" stop-opacity="0.95"/>
+    </linearGradient>
+    <clipPath id="headClip">
+      <path d="M0,-21 C6.4,-21 9,-15 8.5,-10 C8,-4.5 3.5,-1 1.2,2.5 L-1.2,2.5 C-3.5,-1 -8,-4.5 -8.5,-10 C-9,-15 -6.4,-21 0,-21 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M10,7 L25,9.6 L25,10.4 L10,13 Z" fill="url(#trail)"/>
+  <g transform="translate(23,25.5) rotate(40) scale(1.1)">
+    <path d="M-2.3,7 L-2.6,22 Q0,23.6 2.6,22 L2.3,7 Z" fill="url(#grip)" stroke="#06080d" stroke-width="0.8"/>
+    <path d="M-2.4,12 L2.4,11 M-2.5,15.5 L2.5,14.5 M-2.6,19 L2.6,18" stroke="#00e5ff" stroke-width="0.7" stroke-opacity="0.8"/>
+    <path d="M-1.4,2 L-1.4,7.5 L1.4,7.5 L1.4,2 Z" fill="url(#frame)"/>
+    <path d="M0,-21 C6.4,-21 9,-15 8.5,-10 C8,-4.5 3.5,-1 1.2,2.5 L-1.2,2.5 C-3.5,-1 -8,-4.5 -8.5,-10 C-9,-15 -6.4,-21 0,-21 Z" fill="url(#face)"/>
+    <g clip-path="url(#headClip)" stroke="#8ff6ff" stroke-width="0.5" stroke-opacity="0.85">
+      <path d="M-6,-22 V3 M-3,-22 V3 M0,-22 V3 M3,-22 V3 M6,-22 V3"/>
+      <path d="M-10,-17.5 H10 M-10,-14 H10 M-10,-10.5 H10 M-10,-7 H10 M-10,-3.5 H10"/>
+    </g>
+    <path d="M0,-21 C6.4,-21 9,-15 8.5,-10 C8,-4.5 3.5,-1 1.2,2.5 L-1.2,2.5 C-3.5,-1 -8,-4.5 -8.5,-10 C-9,-15 -6.4,-21 0,-21 Z" fill="none" stroke="#00e5ff" stroke-width="4" stroke-opacity="0.22" stroke-linejoin="round"/>
+    <path d="M0,-21 C6.4,-21 9,-15 8.5,-10 C8,-4.5 3.5,-1 1.2,2.5 L-1.2,2.5 C-3.5,-1 -8,-4.5 -8.5,-10 C-9,-15 -6.4,-21 0,-21 Z" fill="none" stroke="url(#frame)" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M0,-21 C6.4,-21 9,-15 8.5,-10 C8,-4.5 3.5,-1 1.2,2.5 L-1.2,2.5 C-3.5,-1 -8,-4.5 -8.5,-10 C-9,-15 -6.4,-21 0,-21 Z" fill="none" stroke="#00e5ff" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M-6.8,-16.5 C-5.5,-19.5 -3,-20.8 1,-20.9" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.9"/>
+  </g>
+  <path d="M9,5.8 A4.2,4.2 0 1,1 9,14.2 A4.2,4.2 0 1,1 9,5.8 Z" fill="url(#ball)" stroke="#000000" stroke-width="0.6"/>
+  <path d="M6.3,8.6 A1.05,1.05 0 1,1 8.4,8.6 A1.05,1.05 0 1,1 6.3,8.6 Z" fill="#ffd400"/>
+  <path d="M9,8 A1.05,1.05 0 1,1 11.1,8 A1.05,1.05 0 1,1 9,8 Z" fill="#ffd400"/>
+  <path d="M6.6,7.2 A2.6,2 0 0,1 9.4,6.5" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round" stroke-opacity="0.6"/>
+</svg>

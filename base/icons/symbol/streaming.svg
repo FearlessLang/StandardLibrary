@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="2" y1="0" x2="46" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22b8cf" stop-opacity="0"/><stop offset="0.2" stop-color="#22b8cf"/><stop offset="0.5" stop-color="#7950f2"/><stop offset="0.8" stop-color="#e64980"/><stop offset="1" stop-color="#e64980" stop-opacity="0"/></linearGradient>
+<linearGradient id="bando" x1="2" y1="0" x2="46" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1c1a4a" stop-opacity="0"/><stop offset="0.2" stop-color="#1c1a4a"/><stop offset="0.8" stop-color="#1c1a4a"/><stop offset="1" stop-color="#1c1a4a" stop-opacity="0"/></linearGradient>
+<linearGradient id="bandhl" x1="2" y1="0" x2="46" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.05" stop-color="#fff" stop-opacity="0"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.7"/><stop offset="0.75" stop-color="#fff" stop-opacity="0.7"/><stop offset="0.95" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="tri" x1="0" y1="13" x2="0" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ece6ff"/><stop offset="0.5" stop-color="#d6c9ff"/><stop offset="1" stop-color="#a68af5"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="14" x2="0" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M7 41.5A17 2.4 0 1 0 41 41.5A17 2.4 0 1 0 7 41.5Z" fill="url(#sh)"/>
+<path d="M2 25Q7.5 13 13 25T24 25T35 25T46 25" fill="none" stroke="url(#bando)" stroke-width="8.2" stroke-linecap="round"/>
+<path d="M2 25Q7.5 13 13 25T24 25T35 25T46 25" fill="none" stroke="url(#band)" stroke-width="7" stroke-linecap="round"/>
+<path d="M2 23.2Q7.5 11.2 13 23.2T24 23.2T35 23.2T46 23.2" fill="none" stroke="url(#bandhl)" stroke-width="1" stroke-linecap="round"/>
+<path d="M17.1 17.6Q17.1 14 20.19 15.85L33.67 23.94Q37.1 26 33.67 28.06L20.19 36.15Q17.1 38 17.1 34.4Z" fill="#000" fill-opacity="0.15"/>
+<path d="M16.5 16.6Q16.5 13 19.59 14.85L33.07 22.94Q36.5 25 33.07 27.06L19.59 35.15Q16.5 37 16.5 33.4Z" fill="url(#tri)" stroke="#2b2350" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M17.6 17Q17.6 14.9 19.5 16L32 23.5Q25 23.2 17.6 26.5Z" fill="url(#gloss)"/>
+</svg>

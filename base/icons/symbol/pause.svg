@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="bar" x1="0" y1="2.5" x2="0" y2="42.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5d8ff"/><stop offset="0.35" stop-color="#4dabf7"/><stop offset="0.75" stop-color="#1c7ed6"/><stop offset="1" stop-color="#1650a0"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="2.5" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M1.5 42.5A22.5 4.2 0 1 0 46.5 42.5A22.5 4.2 0 1 0 1.5 42.5Z" fill="url(#sh)"/>
+<path d="M4 42.5L9.54 2.5H21.11L20 42.5Z" fill="url(#bar)" stroke="#123a75" stroke-linejoin="round"/>
+<path d="M28 42.5L26.89 2.5H38.46L44 42.5Z" fill="url(#bar)" stroke="#123a75" stroke-linejoin="round"/>
+<path d="M10.8 3.5H12.9L8.5 41.5H5.8Z" fill="url(#gl)"/>
+<path d="M28 3.5H30.1L31.8 41.5H29.1Z" fill="url(#gl)"/>
+<path d="M10.2 3.5H20.5M27.5 3.5H37.8" stroke="#fff" stroke-opacity="0.8" stroke-width="0.8" fill="none"/>
+</svg>

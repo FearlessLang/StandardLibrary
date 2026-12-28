@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="steel" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="1" stop-color="#6c757d"/></radialGradient>
+<radialGradient id="hub" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffd8a8"/><stop offset="0.5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#b03c08"/></radialGradient>
+</defs>
+<path d="M6 42.5A18 3.8 0 1 0 42 42.5A18 3.8 0 1 0 6 42.5Z" fill="url(#sh)"/>
+<path d="M20.85 9.36L21.49 5.18A18 18 0 0 1 26.51 5.18L27.15 9.36A14 14 0 0 1 31.42 11.13L34.83 8.62A18 18 0 0 1 38.38 12.17L35.87 15.58A14 14 0 0 1 37.64 19.85L41.82 20.49A18 18 0 0 1 41.82 25.51L37.64 26.15A14 14 0 0 1 35.87 30.42L38.38 33.83A18 18 0 0 1 34.83 37.38L31.42 34.87A14 14 0 0 1 27.15 36.64L26.51 40.82A18 18 0 0 1 21.49 40.82L20.85 36.64A14 14 0 0 1 16.58 34.87L13.17 37.38A18 18 0 0 1 9.62 33.83L12.13 30.42A14 14 0 0 1 10.36 26.15L6.18 25.51A18 18 0 0 1 6.18 20.49L10.36 19.85A14 14 0 0 1 12.13 15.58L9.62 12.17A18 18 0 0 1 13.17 8.62L16.58 11.13A14 14 0 0 1 20.85 9.36Z" fill="url(#steel)" stroke="#495057" stroke-linejoin="round"/>
+<circle cx="24" cy="23" r="11" fill="none" stroke="#868e96"/>
+<circle cx="24" cy="23" r="7.5" fill="url(#hub)" stroke="#7f2a04"/>
+<circle cx="24" cy="23" r="2.8" fill="#f1f3f5" stroke="#7f2a04" stroke-width="0.8"/>
+<path d="M12 17C14 12 18.5 9 24 9" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" stroke-opacity="0.9"/>
+<path d="M19.5 21A5 5 0 0 1 23 18.2" stroke="#fff" stroke-opacity="0.8" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+</svg>

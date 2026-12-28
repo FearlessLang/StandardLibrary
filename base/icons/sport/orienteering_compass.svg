@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6ecf2"/>
+    </linearGradient>
+    <linearGradient id="open" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3a0"/>
+      <stop offset="1" stop-color="#ffd23c"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9df09a"/>
+      <stop offset="1" stop-color="#3dbb52"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bff0ff"/>
+      <stop offset="1" stop-color="#2fa7e6"/>
+    </linearGradient>
+    <linearGradient id="orangeL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <linearGradient id="orangeR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a1e"/>
+      <stop offset="1" stop-color="#d8430a"/>
+    </linearGradient>
+    <linearGradient id="whiteL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef1f6"/>
+    </linearGradient>
+    <linearGradient id="whiteR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8ecf3"/>
+      <stop offset="1" stop-color="#c3cbd8"/>
+    </linearGradient>
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a6270"/>
+      <stop offset="0.45" stop-color="#e4e9f0"/>
+      <stop offset="1" stop-color="#6b7482"/>
+    </linearGradient>
+    <linearGradient id="unit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a6e"/>
+      <stop offset="1" stop-color="#a3102a"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a2a04"/>
+      <stop offset="1" stop-color="#e86a12"/>
+    </linearGradient>
+    <radialGradient id="led" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#7ff3ff"/>
+      <stop offset="1" stop-color="#00b4ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b48cff"/>
+      <stop offset="1" stop-color="#4b1fa8"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfe6ff"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8f4ff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#6fc4ea" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M6,44.6 A18,2 0 0 1 42,44.6 A18,2 0 0 1 6,44.6 Z" fill="#000000" fill-opacity="0.16"/>
+  <g transform="rotate(-9 18 24)">
+    <path d="M3,8 L33,8 L33,40 L3,40 Z" fill="url(#paper)" stroke="#5c6878" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M3.4,8.4 L32.6,8.4 L32.6,26 C26,22 14,30 3.4,26 Z" fill="url(#open)" fill-opacity="0.75"/>
+    <path d="M18,8.4 C22,13 30,12 32.6,16 L32.6,8.4 Z" fill="url(#green)"/>
+    <path d="M3.4,30 C8,28 12,33 10,39.6 L3.4,39.6 Z" fill="url(#green)"/>
+    <path d="M22,29 C25,26 31,27 31,31 C31,35 25,36 22.5,33.5 C21,32.2 21,30 22,29 Z" fill="url(#lake)" stroke="#1676c0" stroke-width="0.5"/>
+    <g fill="none" stroke="#b5651d" stroke-width="0.55" stroke-linecap="round">
+      <path d="M6,12 C10,10 15,13 13,17 C11,20 6,18 6,15"/>
+      <path d="M4.5,11 C10,7.5 18,12 15,18.5 C12.5,22.5 5,21 4.2,16.5"/>
+      <path d="M14,35 C17,33 21,36 20,39.5"/>
+    </g>
+    <path d="M3.5,22 C9,21 13,24 17,23 C21,22 24,19 32.5,20" fill="none" stroke="#2a2a2a" stroke-width="0.6" stroke-dasharray="1.4 0.8"/>
+    <g fill="none" stroke="#ff2bd6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5,14.5 L22,15 L15.5,31 L26.5,36" stroke-opacity="0.35" stroke-width="2.6"/>
+      <path d="M8.5,14.5 L22,15 L15.5,31 L26.5,36" stroke-width="0.9"/>
+    </g>
+    <g fill="#ffffff" stroke="#e000b8" stroke-width="0.95">
+      <path d="M8.5,11.6 L11.4,16.4 L5.6,16.4 Z"/>
+      <path d="M19.6,15 A2.4,2.4 0 1 1 24.4,15 A2.4,2.4 0 1 1 19.6,15 Z"/>
+      <path d="M13.1,31 A2.4,2.4 0 1 1 17.9,31 A2.4,2.4 0 1 1 13.1,31 Z"/>
+      <path d="M24,36 A2.5,2.5 0 1 1 29,36 A2.5,2.5 0 1 1 24,36 Z"/>
+      <path d="M25,36 A1.5,1.5 0 1 1 28,36 A1.5,1.5 0 1 1 25,36 Z" fill="none"/>
+    </g>
+    <path d="M3.6,8.6 L32.4,8.6 L32.4,11 L3.6,11 Z" fill="url(#shine)" fill-opacity="0.6"/>
+  </g>
+  <path d="M38.2,6 L41,6 L41.4,44.6 L37.8,44.6 Z" fill="url(#pole)" stroke="#3c4350" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M37.6,5 L41.6,5 L41.6,7 L37.6,7 Z" fill="#3c4350"/>
+  <g stroke-linejoin="round" stroke="#7a2a04" stroke-width="0.55">
+    <path d="M38.6,8.6 L26.4,14.6 M39.6,8.6 L35.2,16.4 M40.6,8.6 L44,13.6" fill="none" stroke="#2a303a" stroke-width="0.6"/>
+    <path d="M26.4,14.6 L36.6,12.6 L44,13.6 L35.2,16.4 Z" fill="url(#inside)"/>
+    <path d="M27.4,14.7 L36.6,13.1 L43,13.7" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="0.4"/>
+    <path d="M26.4,14.6 L35.2,16.4 L26.4,29.6 Z" fill="url(#whiteL)"/>
+    <path d="M35.2,16.4 L35.2,32 L26.4,29.6 Z" fill="url(#orangeL)"/>
+    <path d="M35.2,16.4 L44,13.6 L35.2,32 Z" fill="url(#whiteR)"/>
+    <path d="M44,13.6 L44,28.6 L35.2,32 Z" fill="url(#orangeR)"/>
+    <path d="M26.4,14.6 L35.2,16.4 L44,13.6 L44,28.6 L35.2,32 L26.4,29.6 Z" fill="none" stroke-width="0.7"/>
+    <path d="M27.4,15.6 L33.4,16.9 L27.4,25.8 Z" fill="url(#shine)" stroke="none" fill-opacity="0.7"/>
+  </g>
+  <g stroke-linejoin="round">
+    <path d="M36.2,34 L43,34 C43.6,34 44,34.4 44,35 L44,40.8 C44,41.4 43.6,41.8 43,41.8 L36.2,41.8 C35.6,41.8 35.2,41.4 35.2,40.8 L35.2,35 C35.2,34.4 35.6,34 36.2,34 Z" fill="url(#unit)" stroke="#5e0716" stroke-width="0.6"/>
+    <path d="M36.2,34.6 L43,34.6 L43,36.4 L36.2,36.4 Z" fill="url(#shine)" fill-opacity="0.6"/>
+    <path d="M36.4,37.9 A3.2,3.2 0 1 1 42.8,37.9 A3.2,3.2 0 1 1 36.4,37.9 Z" fill="url(#led)"/>
+    <path d="M38.4,37.9 A1.2,1.2 0 1 1 40.8,37.9 A1.2,1.2 0 1 1 38.4,37.9 Z" fill="#ffffff" stroke="#0a7fd0" stroke-width="0.4"/>
+  </g>
+  <g fill="none" stroke="#18d8ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45.4,33.6 L44.2,35.8 L46,36.4 L44.8,38.8"/>
+    <path d="M33.4,35.2 L34.4,36.4"/>
+    <path d="M45.6,41.8 L46.8,42.6"/>
+  </g>
+  <g transform="rotate(-24 13 35)">
+    <path d="M7,30 L19,30 C20,30 20.6,30.6 20.6,31.6 L20.6,45 C20.6,45.8 20,46.2 19.2,46 L6.8,46 C6,46.2 5.4,45.8 5.4,45 L5.4,31.6 C5.4,30.6 6,30 7,30 Z" fill="url(#plate)" stroke="#1d6f99" stroke-width="0.6"/>
+    <path d="M13,30.6 L13,33" stroke="#e8142c" stroke-width="0.9" stroke-linecap="round"/>
+    <path d="M6.4,32 L6.4,44 M7.4,34 L6.4,34 M7.4,37 L6.4,37 M7.4,40 L6.4,40 M7.4,43 L6.4,43" fill="none" stroke="#1d4f73" stroke-width="0.4"/>
+    <path d="M6.8,39 A6.2,6.2 0 1 1 19.2,39 A6.2,6.2 0 1 1 6.8,39 Z" fill="url(#rim)" stroke="#2e0f70" stroke-width="0.6"/>
+    <path d="M8.4,39 A4.6,4.6 0 1 1 17.6,39 A4.6,4.6 0 1 1 8.4,39 Z" fill="url(#dial)" stroke="#2e0f70" stroke-width="0.4"/>
+    <path d="M10.2,36.6 L15.8,36.6 M10.2,41.4 L15.8,41.4" stroke="#ff4a5c" stroke-width="0.35"/>
+    <path d="M13,34.8 L14.2,39 L11.8,39 Z" fill="#e8142c" stroke="#8a0010" stroke-width="0.3" stroke-linejoin="round"/>
+    <path d="M13,43.2 L14.2,39 L11.8,39 Z" fill="#ffffff" stroke="#4a5160" stroke-width="0.3" stroke-linejoin="round"/>
+    <path d="M12.4,39 A0.6,0.6 0 1 1 13.6,39 A0.6,0.6 0 1 1 12.4,39 Z" fill="#2e0f70"/>
+    <path d="M9.2,37.6 C10,35.4 12,34.6 14,34.8" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.8" stroke-linecap="round"/>
+  </g>
+</svg>

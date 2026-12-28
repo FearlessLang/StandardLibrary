@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e8ee"/></linearGradient>
+<radialGradient id="back" cx="0.3" cy="0.2" r="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="0.45" stop-color="#1c7ed6"/><stop offset="1" stop-color="#1864ab"/></radialGradient>
+<radialGradient id="heart" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff8787"/><stop offset="0.5" stop-color="#f03e3e"/><stop offset="1" stop-color="#c92a2a"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="bk"><rect x="9.6" y="10.6" width="18.8" height="27.8" rx="1.4"/></clipPath>
+</defs>
+<path d="M5 42.5A19 3.8 0 1 0 43 42.5A19 3.8 0 1 0 5 42.5Z" fill="url(#sh)"/>
+<g transform="rotate(-14 19 26)">
+<rect x="8" y="9" width="22" height="31" rx="2.5" fill="url(#card)" stroke="#868e96"/>
+<rect x="9.6" y="10.6" width="18.8" height="27.8" rx="1.4" fill="url(#back)"/>
+<g clip-path="url(#bk)">
+<path d="M-20.5 9L10.5 40M-17.5 9L13.5 40M-14.5 9L16.5 40M-11.5 9L19.5 40M-8.5 9L22.5 40M-5.5 9L25.5 40M-2.5 9L28.5 40M0.5 9L31.5 40M3.5 9L34.5 40M6.5 9L37.5 40M9.5 9L40.5 40M12.5 9L43.5 40M15.5 9L46.5 40M18.5 9L49.5 40M21.5 9L52.5 40M24.5 9L55.5 40M27.5 9L58.5 40M10.5 9L-20.5 40M13.5 9L-17.5 40M16.5 9L-14.5 40M19.5 9L-11.5 40M22.5 9L-8.5 40M25.5 9L-5.5 40M28.5 9L-2.5 40M31.5 9L0.5 40M34.5 9L3.5 40M37.5 9L6.5 40M40.5 9L9.5 40M43.5 9L12.5 40M46.5 9L15.5 40M49.5 9L18.5 40M52.5 9L21.5 40M55.5 9L24.5 40M58.5 9L27.5 40" stroke="#a5d8ff" stroke-opacity="0.55" stroke-width="0.45" fill="none"/>
+<path d="M9.6 10.6H28.4L9.6 31Z" fill="url(#gloss)"/>
+</g>
+<rect x="10.8" y="11.8" width="16.4" height="25.4" rx="0.9" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="0.55"/>
+</g>
+<g transform="translate(-1.1 1.1) rotate(12 29 26)" fill="#000"><rect x="17.6" y="9.1" width="22.8" height="31.8" rx="2.8" opacity="0.1"/><rect x="18" y="9.5" width="22" height="31" rx="2.5" opacity="0.14"/><rect x="18.5" y="10" width="21" height="30" rx="2.1" opacity="0.14"/></g>
+<g transform="rotate(12 29 26)">
+<rect x="18" y="9.5" width="22" height="31" rx="2.5" fill="url(#card)" stroke="#868e96"/>
+<rect x="19.5" y="11" width="19" height="28" rx="1.6" fill="none" stroke="#f03e3e" stroke-width="0.6" stroke-opacity="0.6"/>
+<path d="M29 32C29 32 22 27.5 22 23C22 20.5 23.8 19 25.8 19C27.3 19 28.4 19.9 29 21C29.6 19.9 30.7 19 32.2 19C34.2 19 36 20.5 36 23C36 27.5 29 32 29 32Z" fill="url(#heart)" stroke="#a30d14" stroke-width="0.6"/>
+<path d="M23.3 23.6C23.1 21.6 24.6 20.2 26.2 20.4C27.2 20.5 27.8 21.2 27.6 21.7C26.4 21.2 24.8 21.9 24.2 23.6C24 24.2 23.4 24.2 23.3 23.6Z" fill="#fff" fill-opacity="0.85"/>
+<path transform="translate(22.6 15) scale(0.32) translate(-29 -25)" d="M29 32C29 32 22 27.5 22 23C22 20.5 23.8 19 25.8 19C27.3 19 28.4 19.9 29 21C29.6 19.9 30.7 19 32.2 19C34.2 19 36 20.5 36 23C36 27.5 29 32 29 32Z" fill="#e03131"/>
+<path transform="translate(35.4 35.5) rotate(180) scale(0.32) translate(-29 -25)" d="M29 32C29 32 22 27.5 22 23C22 20.5 23.8 19 25.8 19C27.3 19 28.4 19.9 29 21C29.6 19.9 30.7 19 32.2 19C34.2 19 36 20.5 36 23C36 27.5 29 32 29 32Z" fill="#e03131"/>
+</g>
+</svg>

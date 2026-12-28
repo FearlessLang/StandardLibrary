@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="ball" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f2f4f8"/>
+      <stop offset="1" stop-color="#b4bccc"/>
+    </radialGradient>
+    <linearGradient id="cap1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffec80"/>
+      <stop offset="1" stop-color="#f0b000"/>
+    </linearGradient>
+    <linearGradient id="cap2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a9cf0"/>
+      <stop offset="1" stop-color="#1a4596"/>
+    </linearGradient>
+    <radialGradient id="shade" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0.6" stop-color="#1c2244" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1c2244" stop-opacity="0.35"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9b0"/>
+      <stop offset="0.55" stop-color="#f0a872"/>
+      <stop offset="1" stop-color="#b8683a"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d88a56"/>
+      <stop offset="0.5" stop-color="#f6b884"/>
+      <stop offset="1" stop-color="#b8683a"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8b0"/>
+      <stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M8,45 A14,1.6 0 0 1 36,45 A14,1.6 0 0 1 8,45 Z" fill="#000000" fill-opacity="0.15"/>
+  <path d="M2,29 L46,26" stroke="#2a3050" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M2,29 L46,26" stroke="#e8edf6" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="butt"/>
+  <g transform="translate(17,28) rotate(-28)">
+    <path d="M-4,4 L-5,20 L5,20 L4.5,4 Z" fill="url(#arm)" stroke="#6a3418" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M-6.5,-3 C-6.5,-7 -5,-8.5 -3,-8.5 L3.5,-8.5 C5.8,-8.5 7,-7 7,-4 L7,1 C7,4.5 5,6 2,6 L-3,6 C-5.5,6 -6.5,4 -6.5,1 Z" fill="url(#skin)" stroke="#6a3418" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M-3.2,-8.2 L-3.2,-2.6 M0.1,-8.4 L0.1,-2.6 M3.4,-8.3 L3.4,-2.6" fill="none" stroke="#6a3418" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M-6.4,-2.4 C-3,-3.2 1.5,-3 4.6,-1.6 C5.6,-1.1 5.4,1.2 4.2,1.2 C1,0.6 -3,0.8 -6.4,1.6" fill="#f6bc8a" stroke="#6a3418" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M-5,-6.4 C-4,-7.6 -2,-7.8 -0.6,-7.6" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round"/>
+  </g>
+  <path d="M9,9.6 C13,7.4 18,6.8 22.4,7.6 M11.4,13.2 C14.6,11.8 18.6,11.4 22,12" fill="none" stroke="#7d8db8" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M28.6,16.8 L24.8,18.4 L26.2,19.4 L20.4,24 L23.2,19.8 L21.8,19 L25.8,15.4 Z" fill="url(#bolt)" stroke="#9a6200" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M24,11 A7.5,7.5 0 0 1 39,11 A7.5,7.5 0 0 1 24,11 Z" fill="url(#ball)"/>
+  <path d="M24.92,7.4 C29,9.7 34,9.7 38.08,7.4 A7.5,7.5 0 0 0 24.92,7.4 Z" fill="url(#cap1)"/>
+  <path d="M24.81,14.4 C29,12.3 34,12.3 38.19,14.4 A7.5,7.5 0 0 1 24.81,14.4 Z" fill="url(#cap2)"/>
+  <path d="M24,11 A7.5,7.5 0 0 1 39,11 A7.5,7.5 0 0 1 24,11 Z" fill="url(#shade)" stroke="#1c2244" stroke-width="0.8"/>
+  <path d="M25.2,7.4 C29,9.6 34,9.6 37.8,7.4 M25,14.4 C29,12.4 34,12.4 38,14.4" fill="none" stroke="#1c2244" stroke-opacity="0.6" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M27,6.4 C27.8,5 29.6,4.2 31,4.4 C29.6,5.2 28.6,6 28,7.2 Z" fill="url(#shine)"/>
+</svg>

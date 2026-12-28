@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f0d0d"/><stop offset="0.22" stop-color="#e8332e"/><stop offset="0.38" stop-color="#ff6a5c"/><stop offset="0.55" stop-color="#e02a24"/><stop offset="1" stop-color="#7a0a0a"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a01010"/><stop offset="0.3" stop-color="#f0443a"/><stop offset="0.42" stop-color="#ff8a7c"/><stop offset="0.6" stop-color="#e3302a"/><stop offset="1" stop-color="#820b0b"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#111"/><stop offset="0.35" stop-color="#4a4a4a"/><stop offset="0.5" stop-color="#2a2a2a"/><stop offset="1" stop-color="#080808"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b81a18"/><stop offset="0.35" stop-color="#f2453c"/><stop offset="1" stop-color="#a51414"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5d9de"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M7 43.4A17 3.2 0 1 0 41 43.4A17 3.2 0 1 0 7 43.4Z" fill="url(#sh)"/>
+<path d="M13.2 38.2H34.8V42.2A10.8 2 0 0 1 13.2 42.2Z" fill="url(#blk)" stroke="#000" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M14 15.5H34V38.6A10 2 0 0 1 14 38.6Z" fill="url(#cyl)" stroke="#4a0606" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M14.4 17.6H33.6" fill="none" stroke="#6e0909" stroke-width="0.6"/>
+<path d="M17.2 20H30.8V23.2H17.2Z" fill="#a51414" stroke="#5a0707" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M18 21.1H30V22.6H18Z" fill="#0a0a0a"/>
+<path d="M16.6 19.6H31.4Q31.6 20.4 31 20.4H17Q16.4 20.4 16.6 19.6Z" fill="url(#dome)" stroke="#5a0707" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M18.2 25.4Q18.2 24.4 19.2 24.4H28.8Q29.8 24.4 29.8 25.4V36.2Q29.8 37 29 37H19Q18.2 37 18.2 36.2Z" fill="url(#door)" stroke="#5a0707" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M20.4 26.2H27.6V29.6H20.4Z" fill="url(#plate)" stroke="#6e0909" stroke-width="0.5"/>
+<path d="M21.3 27.3H26.7M21.3 28.5H25.2" fill="none" stroke="#9aa1a8" stroke-width="0.5" stroke-linecap="round"/>
+<path d="M23 31.4H25V33.4H23Z" fill="#3a0505"/>
+<path d="M23.5 31.9H24.5V32.9H23.5Z" fill="#c9a227"/>
+<path d="M12.4 13.2H35.6V15.2Q35.6 16.4 34.4 16.4H13.6Q12.4 16.4 12.4 15.2Z" fill="url(#dome)" stroke="#4a0606" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M13.6 13.4C13.6 7.6 18.2 5 24 5C29.8 5 34.4 7.6 34.4 13.4Z" fill="url(#dome)" stroke="#4a0606" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M22.6 5.2Q22.6 3.6 24 3.6Q25.4 3.6 25.4 5.2Z" fill="url(#dome)" stroke="#4a0606" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M16.4 11.6C16.8 8.4 19.4 6.6 22.4 6.3C20.2 7.4 18.6 9.4 18.2 11.8Z" fill="url(#gl)"/>
+<path d="M15.6 17.2H17.2V37.9Q16.4 37.7 15.6 37.5Z" fill="#fff" fill-opacity="0.22"/>
+<path d="M14 15.5H34" fill="none" stroke="#3a0505" stroke-width="0.6"/>
+</svg>

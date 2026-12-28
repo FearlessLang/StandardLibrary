@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="0.5" stop-color="#339af0"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="0.45" stop-color="#4dabf7"/><stop offset="0.5" stop-color="#228be6"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+<linearGradient id="pane" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dee6ee"/></linearGradient>
+<linearGradient id="close" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa8a8"/><stop offset="0.5" stop-color="#f03e3e"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>
+<linearGradient id="btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f5ff"/><stop offset="0.5" stop-color="#a5d8ff"/><stop offset="1" stop-color="#74c0fc"/></linearGradient>
+</defs>
+<path d="M6 42A18 2.6 0 1 0 42 42A18 2.6 0 1 0 6 42Z" fill="url(#sh)"/>
+<rect x="3.5" y="6.5" width="41" height="35" rx="3" fill="url(#frame)" stroke="#0b4f8a" stroke-width="1"/>
+<path d="M4.5 9.5Q4.5 7.5 6.5 7.5H41.5Q43.5 7.5 43.5 9.5V16H4.5Z" fill="url(#bar)"/>
+<path d="M5.5 9.6Q5.5 8.4 6.7 8.4H41.3Q42.5 8.4 42.5 9.6V11H5.5Z" fill="#fff" fill-opacity="0.45"/>
+<rect x="6" y="16.5" width="36" height="22.5" rx="1" fill="url(#pane)" stroke="#0b4f8a" stroke-width="0.8"/>
+<path d="M7 17.5H41V20Q24 19 7 23Z" fill="#fff" fill-opacity="0.7"/>
+<rect x="7" y="10.4" width="10" height="2" rx="1" fill="#fff" fill-opacity="0.75"/>
+<rect x="22.6" y="9" width="6.2" height="5.4" rx="1" fill="url(#btn)" stroke="#1864ab" stroke-width="0.6"/>
+<rect x="24.2" y="12" width="3" height="1.1" rx="0.4" fill="#1864ab"/>
+<rect x="29.5" y="9" width="6.2" height="5.4" rx="1" fill="url(#btn)" stroke="#1864ab" stroke-width="0.6"/>
+<rect x="31.1" y="10.3" width="3" height="2.8" fill="none" stroke="#1864ab" stroke-width="0.9"/>
+<rect x="36.4" y="9" width="6.2" height="5.4" rx="1" fill="url(#close)" stroke="#a51d1d" stroke-width="0.6"/>
+<path d="M38.1 10.3L40.9 13.1M40.9 10.3L38.1 13.1" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

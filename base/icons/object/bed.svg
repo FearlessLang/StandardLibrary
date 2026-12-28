@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="woodFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaa05a"/>
+      <stop offset="1" stop-color="#b45e22"/>
+    </linearGradient>
+    <linearGradient id="woodSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c46a2a"/>
+      <stop offset="1" stop-color="#8a4515"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98440"/>
+      <stop offset="1" stop-color="#8a4515"/>
+    </linearGradient>
+    <linearGradient id="pillow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#eef3fb"/>
+      <stop offset="1" stop-color="#b9c8de"/>
+    </linearGradient>
+    <linearGradient id="mattress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c7d3e4"/>
+    </linearGradient>
+    <linearGradient id="blanketTop" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5aa4ff"/>
+      <stop offset="1" stop-color="#8cc6ff"/>
+    </linearGradient>
+    <linearGradient id="blanketSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a86ee"/>
+      <stop offset="1" stop-color="#1a4aa8"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="25" cy="41" r="21" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 0.16 0 34.4)">
+      <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M4 41 A21 3.4 0 0 1 46 41 A21 3.4 0 0 1 4 41 Z" fill="url(#shadow)"/>
+  <path d="M9 12 Q12 5 15 6 L15 31 L9 37 Z" fill="url(#woodFace)" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M10.6 13.6 Q12.2 9.6 13.4 9.6 L13.4 27" fill="none" stroke="#ffd2a3" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <path d="M9 28 L36 28 L42 22 L15 22 Z" fill="#f4f7fc" stroke="#7d8ca3" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M9 28 L36 28 L36 35 L9 35 Z" fill="url(#mattress)" stroke="#7d8ca3" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M8.5 34.5 L36 34.5 L36 38 L8.5 38 Z" fill="url(#rail)" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M10 27.6 C9.6 25.8 10.6 24.6 12 24.2 L16.6 20 C18 19 20.6 19 22.4 19.8 C23.8 20.6 23.6 22.4 22.8 23.4 L18.6 27.6 C16 28.6 12 28.6 10 27.6 Z" fill="url(#pillow)" stroke="#7d8ca3" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.2 25 L16.8 21 C17.8 20.3 19 20.2 20.4 20.4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 21.2 L42.6 21.2 L36.4 27.6 L19.8 27.6 Z" fill="url(#blanketTop)" stroke="#123477" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M19.8 27.6 L36.4 27.6 L36.4 36.2 C34 35.4 32.4 36.6 30 36 C27.6 35.4 25.6 36.6 23 36 C21.6 35.7 20.6 36 19.8 36.2 Z" fill="url(#blanketSide)" stroke="#123477" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M26 21.2 L29.4 21.2 L23.2 27.6 L19.8 27.6 Z" fill="#f2f6ff" stroke="#123477" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M19.8 27.6 L23.2 27.6 L23.2 35.9 C22 35.6 20.8 35.9 19.8 36.2 Z" fill="#dce7f8" stroke="#123477" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M30.4 22.6 L40 22.6" stroke="#d6ecff" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+  <path d="M27 30 L27.4 35.4 M32 30 L32.3 35.4" stroke="#123477" stroke-width="0.8" stroke-linecap="round" opacity="0.45"/>
+  <path d="M6 12 L9 12 L9 41 L6 41 Z" fill="url(#woodSide)" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M6 12 Q9 5 12 6 L15 6 Q12 5 9 12 Z" fill="#f0b071" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M39 26 Q42 19 45 20 L45 35 L39 41 Z" fill="url(#woodFace)" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M40.4 27.6 Q41.8 24.2 43.6 23.6" stroke="#ffd2a3" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+  <path d="M36 26 L39 26 L39 41 L36 41 Z" fill="url(#woodSide)" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M36 26 Q39 19 42 20 L45 20 Q42 19 39 26 Z" fill="#f0b071" stroke="#5a2c0c" stroke-width="1" stroke-linejoin="round"/>
+</svg>

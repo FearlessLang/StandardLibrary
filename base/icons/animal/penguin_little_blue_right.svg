@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh" cx="24" cy="0" r="16.5" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 0.17 0 43.8)"><stop offset="0" stop-color="#0c1c3c" stop-opacity="0.6"/><stop offset="0.5" stop-color="#0c1c3c" stop-opacity="0.28"/><stop offset="1" stop-color="#0c1c3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="body" cx="19" cy="6" r="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93cdf7"/><stop offset="0.28" stop-color="#4c94dd"/><stop offset="0.62" stop-color="#2963b2"/><stop offset="1" stop-color="#173c80"/></radialGradient>
+<radialGradient id="belly" cx="29" cy="20" r="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f6fafe"/><stop offset="1" stop-color="#9fbcdc"/></radialGradient>
+<linearGradient id="near" x1="17" y1="17.6" x2="5" y2="28.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5aa1e6" stop-opacity="0"/><stop offset="0.35" stop-color="#4f97e0"/><stop offset="0.65" stop-color="#3675c5"/><stop offset="1" stop-color="#1f4c98"/></linearGradient>
+<linearGradient id="far" x1="40" y1="17" x2="38" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f96e0"/><stop offset="1" stop-color="#1a4289"/></linearGradient>
+<linearGradient id="bill" x1="34.4" y1="8.7" x2="33.8" y2="13.3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9b4c4"/><stop offset="0.5" stop-color="#566072"/><stop offset="1" stop-color="#272e3a"/></linearGradient>
+<linearGradient id="iris" x1="0" y1="7.6" x2="0" y2="12.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9c4dc"/><stop offset="1" stop-color="#f4f9fd"/></linearGradient>
+<linearGradient id="foot" x1="0" y1="1.2" x2="0" y2="7.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9707c"/><stop offset="0.45" stop-color="#ffc4bf"/><stop offset="1" stop-color="#f59a9d"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="4" x2="0" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+</defs>
+<path d="M7.5 43.8A16.5 2.8 0 1 0 40.5 43.8A16.5 2.8 0 1 0 7.5 43.8Z" fill="url(#sh)"/>
+<g transform="translate(32.6 34.6) rotate(-60)">
+<path d="M-1.8 -1C-2 1.4 -3.8 3.4 -4.8 5.4C-5.5 7 -3.8 8 -2.6 6.9C-2.2 6.5 -1.7 6.6 -1.4 7.1C-0.8 8.6 0.8 8.6 1.4 7.1C1.7 6.6 2.2 6.5 2.6 6.9C3.8 8 5.5 7 4.8 5.4C3.8 3.4 2 1.4 1.8 -1Z" fill="url(#foot)" stroke="#8c3546" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M-2 5.8L-1.2 3.6M2 5.8L1.2 3.6" fill="none" stroke="#c4606c" stroke-width="0.6" stroke-linecap="round"/>
+</g>
+<g transform="translate(21.4 37.6) rotate(-5) scale(1.2 1)">
+<path d="M-1.8 -1C-2.2 1 -3.8 3 -4.8 5C-5.5 6.6 -3.8 7.6 -2.6 6.5C-2.2 6.1 -1.7 6.2 -1.4 6.7C-0.8 8.2 0.8 8.2 1.4 6.7C1.7 6.2 2.2 6.1 2.6 6.5C3.8 7.6 5.5 6.6 4.8 5C3.8 3 2.2 1 1.8 -1Z" fill="url(#foot)" stroke="#8c3546" stroke-width="0.85" stroke-linejoin="round"/>
+<path d="M-2 5.4L-1.4 3.4M2 5.4L1.4 3.4" fill="none" stroke="#c4606c" stroke-width="0.6" stroke-linecap="round"/>
+</g>
+<g transform="translate(1.2 0) rotate(-6 22 40)">
+<path d="M32.4 17.2C37 16.6 42 18.6 44.6 22.6C45.4 23.9 44.6 25 43.3 24.8C40.8 24.4 38.4 25.2 35.6 26.6Z" fill="url(#far)"/>
+<path d="M44.6 23.6C41.2 22.6 38.4 23.4 35.4 25L35.6 26.6C38.4 25.2 40.8 24.4 43.3 24.8C44.2 24.9 44.8 24.4 44.6 23.6Z" fill="#cfe0f2"/>
+<path d="M32.4 17.2C37 16.6 42 18.6 44.6 22.6C45.4 23.9 44.6 25 43.3 24.8C40.8 24.4 38.4 25.2 35.6 26.6Z" fill="none" stroke="#12305f" stroke-linejoin="round"/>
+<path d="M22.4 3.2C27.6 3.2 31 6.6 31.5 11C31.8 13.2 32.4 14.8 33.6 16.6C36 20.2 37.6 24.2 37.4 28.4C37 35.6 31.4 39.6 23.8 39.6C20.4 39.6 17.4 38.8 15.2 37.4C13.8 38.4 12 38.9 10 38.8C10.8 37.4 11.2 36 11.2 34.6C10.4 30 10.4 25 11.4 20.8C12.8 19.4 14 18.2 14.1 16.6C14.2 15.2 13.4 14 13.4 12C13.4 7 17.2 3.2 22.4 3.2Z" fill="url(#body)"/>
+<path d="M31.6 12.4C29.6 15 26.6 14.8 24 15.7C20.8 16.9 20.5 19.6 20 23C18.4 26.6 16.8 29.6 17.2 32.8C17.6 36 20 38.8 23.4 39.6C31.4 39.6 37 35.6 37.4 28.4C37.6 24.2 36 20.2 33.6 16.6C32.6 15 31.9 13.8 31.6 12.4Z" fill="url(#belly)"/>
+<path d="M14.9 9.8C15.3 6.2 18.4 4 22.4 4C25.8 4 28.2 5.4 29.5 7.6C25.4 6.2 21.2 7.2 17.8 10.6C16.3 12.1 14.7 11.4 14.9 9.8Z" fill="url(#gl)"/>
+<path d="M20.4 21C22.6 25 21.4 30.4 17.2 32.2C15 33 13 33 11 33.6L11 30L18 28Z" fill="#1f4f94" fill-opacity="0.24"/>
+<path d="M10.8 31C10.8 32.2 11 33.4 11.2 34.6C11.2 36 10.8 37.4 10 38.8C12 38.9 13.8 38.4 15.2 37.4C17.4 38.8 20.4 39.6 23.8 39.6C31.4 39.6 37 35.6 37.4 28.4C37.6 24.2 36 20.2 33.6 16.6C32.4 14.8 31.8 13.2 31.5 11C31 6.6 27.6 3.2 22.4 3.2" fill="none" stroke="#12305f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M31.1 8.6C33.6 8.3 36.2 9 38.2 10.4C39.2 11.2 39.5 12.2 39 13.2C38.4 12.9 37.6 12.9 36.8 13C35 13.4 33 13.3 31.5 12.7C30.8 11.4 30.7 9.9 31.1 8.6Z" fill="url(#bill)" stroke="#161c28" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M23.1 10.7A2.5 2.5 0 1 0 28.1 10.7A2.5 2.5 0 1 0 23.1 10.7Z" fill="url(#iris)" stroke="#12305f" stroke-width="0.7"/>
+<path d="M24.2 10.7A1.65 1.65 0 1 0 27.5 10.7A1.65 1.65 0 1 0 24.2 10.7Z" fill="#0e1626"/>
+<path d="M24.8 10.1A0.65 0.65 0 1 0 26.1 10.1A0.65 0.65 0 1 0 24.8 10.1Z" fill="#fff"/>
+<path d="M14.1 16.6C13.9 19 11.4 20.6 9.2 22.8C6.6 25.2 4.4 28.4 3.6 31.6C3.3 33.2 4.4 34 5.8 33.3C9 31.7 12.6 31.6 15.8 30.2C19.2 28.6 20.6 25 19.6 20.6Z" fill="url(#near)"/>
+<path d="M4 32.4C7.4 29.8 11.6 30 15.2 28.4C17.2 27.4 18.8 26 19.8 23.8C19.6 26.8 18.2 29.1 15.8 30.2C12.6 31.6 9 31.7 5.8 33.3C4.9 33.7 4.1 33.3 4 32.4Z" fill="#eaf3fc"/>
+<path d="M22.4 3.2C17.2 3.2 13.4 7 13.4 12C13.4 14 14.2 15.2 14.1 16.6C13.9 19 11.4 20.6 9.2 22.8C6.6 25.2 4.4 28.4 3.6 31.6C3.3 33.2 4.4 34 5.8 33.3C9 31.7 12.6 31.6 15.8 30.2C19.2 28.6 20.6 25 19.5 20.8" fill="none" stroke="#12305f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M6.4 28.4C8 25 10.4 23 13.4 20.6" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/>
+</g>
+</svg>

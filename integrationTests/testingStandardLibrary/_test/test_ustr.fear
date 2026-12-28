@@ -31,6 +31,7 @@ TestUStr:Test{::
   .check{"".u "".u "0061".scalarHex.assertEq "0061"}
   .check{"".u "0061".u "0062".scalarHex.assertEq "0061 0062"}
   .check{"".u "0061 F066".u "".scalarHex.assertEq "0061 F066"}
+  .check{"".u("0041 ".repeat(999_999) + "0041").size.assertEq 1_000_000}
 
   // ------------------------------------------------------------
   // malformed .u input

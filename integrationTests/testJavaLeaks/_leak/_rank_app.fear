@@ -7,7 +7,7 @@ use base.Void as Void;
 
 Pub: base.DataRead{}
 Zips: base.DataRead{}
-UrlText: { #(s: mut base.System, name: base.Str): base.Str -> s.dataRead(Pub).read(L#(name)).readStr(base.StrCleaners.utf8) }
+UrlText: { #(s: mut base.System, name: base.Str): base.Str -> s.sync.read(Pub).read(L#(name)).readStr(base.StrCleaners.utf8) }
 Deep: { #(n: Nat): Nat -> this#(n + 1) + 1 }
 DeepChild: base.InfoMain{sys, arg -> Block#((Deep#0).str, arg)}
 Lg: base.FileLog{}
@@ -79,7 +79,11 @@ Downloads: Test{::
 
 StackSpace: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == "The program ran out of stack space"}}, {_ -> (Deep#0).str})
-  .checkNonDetErrWithSys({:: > "info" .isMsg{:: == "The program ran out of stack space"}}, {t -> t.process.run(DeepChild, base.Infos.msg "", {})})
+  .checkNonDetErrWithSys({:: > "info" .isMsg{:: == "The program ran out of stack space"}}, {t -> Block#
+    .openIso s = t
+    .let w= {s.sync.start(DeepChild, base.Infos.msg "", {})}
+    .return{s.sync.locked[base.Info](L#(w), {}, {}, {is -> is.get(0)})}
+    })
   .checkNonDetErrWithSys({::.isMsg{:: == "The program ran out of stack space"}}, {t -> t.gui.run{f -> Block#((Deep#0).str, Void)}})
   .checkNonDetErrWithSys({::.isMsg{:: == "The program ran out of stack space"}}, {t -> t.gui.run{f -> Block#(f.modelFps(10, {m -> m.action{Block#((Deep#0).str, Void)}}), Void)}})
   .checkNonDetErrWithSys({::.isMsg{:: == "The program ran out of stack space"}}, {t -> t.gui.run{f -> f.content.pane{p -> p.paint{g -> Block#((Deep#0).str, g)}}}})
@@ -122,17 +126,17 @@ DataZips: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The path leak.Zips/bad"
     |"cannot be read."
-    )}}, {t -> t.dataRead(Zips).paths(L#("bad"))})
+    )}}, {t -> t.sync.read(Zips).paths(L#("bad"))})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The path leak.Zips/cut"
     |"cannot be read."
-    )}}, {t -> t.dataRead(Zips).paths(L#("cut"))})
+    )}}, {t -> t.sync.read(Zips).paths(L#("cut"))})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The path leak.Zips/latin"
     |"cannot be read."
-    )}}, {t -> t.dataRead(Zips).paths(L#("latin"))})
+    )}}, {t -> t.sync.read(Zips).paths(L#("latin"))})
   }
 
 Manager: Test{::
-  .checkNonDetErrWithSys({::.isMsg{:: == `The message "Show" could not reach the Fearless manager: the manager program could not be started.`}}, {t -> t.manager.show})
+  .checkNonDetErrWithSys({::.isMsg{:: == `The message "Names" is not sent: the program fearlessMessage could not be started.`}}, {t -> Block#(t.manager.names, Void)})
   }

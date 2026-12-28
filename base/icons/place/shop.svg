@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96f2d7"/><stop offset="1" stop-color="#20c997"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe3e3"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f5ff"/><stop offset="1" stop-color="#4dabf7"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
+<linearGradient id="step" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#adb5bd"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38d9a9"/><stop offset="1" stop-color="#087f5b"/></linearGradient>
+</defs>
+<path d="M4 42.5A20 3.6 0 1 0 44 42.5A20 3.6 0 1 0 4 42.5Z" fill="url(#sh)"/>
+<path d="M9.5 41.5V9H38.5V41.5Z" fill="url(#wall)" stroke="#087f5b" stroke-linejoin="round"/>
+<path d="M10 19H38V22.5H10Z" fill="#087f5b" fill-opacity="0.35"/>
+<path d="M10.8 23V40.5" stroke="#fff" stroke-opacity="0.45" stroke-linecap="round"/>
+<rect x="7.5" y="5.5" width="33" height="4.5" rx="1.2" fill="url(#top)" stroke="#065a40" stroke-width="0.9"/>
+<path d="M8.6 6.7H39.4" stroke="#fff" stroke-opacity="0.5" stroke-linecap="round"/>
+<path d="M9 11H14L12 18A3 3 0 0 1 6 18Z" fill="url(#red)"/>
+<path d="M14 11H19L18 18A3 3 0 0 1 12 18Z" fill="url(#white)"/>
+<path d="M19 11H24V18A3 3 0 0 1 18 18Z" fill="url(#red)"/>
+<path d="M24 11H29L30 18A3 3 0 0 1 24 18Z" fill="url(#white)"/>
+<path d="M29 11H34L36 18A3 3 0 0 1 30 18Z" fill="url(#red)"/>
+<path d="M34 11H39L42 18A3 3 0 0 1 36 18Z" fill="url(#white)"/>
+<path d="M9.4 11.5H38.6L40.2 15.2H7.8Z" fill="url(#gloss)"/>
+<path d="M9 11H39L42 18A3 3 0 0 1 36 18A3 3 0 0 1 30 18A3 3 0 0 1 24 18A3 3 0 0 1 18 18A3 3 0 0 1 12 18A3 3 0 0 1 6 18Z" fill="none" stroke="#a51111" stroke-linejoin="round"/>
+<rect x="12.5" y="25" width="13" height="12" rx="1" fill="url(#glass)" stroke="#065a40"/>
+<path d="M14.5 33.5L20 27M17.5 34.5L23 28" stroke="#fff" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M29 41.5V26.5A1.5 1.5 0 0 1 30.5 25H34A1.5 1.5 0 0 1 35.5 26.5V41.5Z" fill="url(#door)" stroke="#a35200" stroke-linejoin="round"/>
+<rect x="30.4" y="26.6" width="3.7" height="6" rx="0.6" fill="url(#glass)" stroke="#a35200" stroke-width="0.6"/>
+<circle cx="34" cy="35.5" r="0.8" fill="#fff" stroke="#a35200" stroke-width="0.4"/>
+<rect x="6.5" y="41" width="35" height="2.8" rx="0.8" fill="url(#step)" stroke="#5c636a" stroke-width="0.8"/>
+</svg>

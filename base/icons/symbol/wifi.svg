@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="0" y1="10" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7cf0c8"/><stop offset="0.35" stop-color="#20c997"/><stop offset="0.75" stop-color="#0ca678"/><stop offset="1" stop-color="#087f5b"/></linearGradient>
+<linearGradient id="hl" x1="6" y1="0" x2="42" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.7" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="24" cy="36.2" r="8.6" gradientUnits="userSpaceOnUse"><stop offset="0.35" stop-color="#8ce99a" stop-opacity="0.85"/><stop offset="1" stop-color="#8ce99a" stop-opacity="0"/></radialGradient>
+<radialGradient id="dot" cx="22.6" cy="34.6" r="5.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.16" stop-color="#d3f9d8"/><stop offset="0.42" stop-color="#51cf66"/><stop offset="0.8" stop-color="#2f9e44"/><stop offset="1" stop-color="#237032"/></radialGradient>
+</defs>
+<path d="M10 42.6A14 2.4 0 1 0 38 42.6A14 2.4 0 1 0 10 42.6Z" fill="url(#sh)"/>
+<path d="M15.4 36.2A8.6 8.6 0 1 0 32.6 36.2A8.6 8.6 0 1 0 15.4 36.2Z" fill="url(#halo)"/>
+<path d="M17.35 29.55A9.4 9.4 0 0 1 30.65 29.55M12.12 24.32A16.8 16.8 0 0 1 35.88 24.32M6.89 19.09A24.2 24.2 0 0 1 41.11 19.09" fill="none" stroke="#095c47" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M17.35 29.55A9.4 9.4 0 0 1 30.65 29.55M12.12 24.32A16.8 16.8 0 0 1 35.88 24.32M6.89 19.09A24.2 24.2 0 0 1 41.11 19.09" fill="none" stroke="url(#band)" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M17.83 27.71A10.5 10.5 0 0 1 30.17 27.71M13.48 21.72A17.9 17.9 0 0 1 34.52 21.72M9.13 15.73A25.3 25.3 0 0 1 38.87 15.73" fill="none" stroke="url(#hl)" stroke-width="1" stroke-linecap="round"/>
+<path d="M20 36.2A4 4 0 1 0 28 36.2A4 4 0 1 0 20 36.2Z" fill="url(#dot)" stroke="#1f6e35" stroke-width="0.8"/>
+</svg>

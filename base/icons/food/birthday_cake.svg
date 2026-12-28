@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9c9dc"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8833f"/>
+      <stop offset="0.35" stop-color="#f7cf8e"/>
+      <stop offset="0.6" stop-color="#eab26a"/>
+      <stop offset="1" stop-color="#b56f2e"/>
+    </linearGradient>
+    <linearGradient id="icing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2457f"/>
+      <stop offset="0.35" stop-color="#ff9cc6"/>
+      <stop offset="0.65" stop-color="#ff7fb4"/>
+      <stop offset="1" stop-color="#c92f6c"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd3e6"/>
+      <stop offset="1" stop-color="#ff8dbd"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f7fe0"/>
+      <stop offset="0.45" stop-color="#9fd0ff"/>
+      <stop offset="1" stop-color="#1f5fb8"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0a200"/>
+      <stop offset="0.45" stop-color="#fff08a"/>
+      <stop offset="1" stop-color="#c78a00"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fae3a"/>
+      <stop offset="0.45" stop-color="#b8f59a"/>
+      <stop offset="1" stop-color="#2a8a2a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3a0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffd040" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6a00"/>
+      <stop offset="0.5" stop-color="#ffb000"/>
+      <stop offset="1" stop-color="#fff6b0"/>
+    </linearGradient>
+  </defs>
+  <path d="M2.5,40.5 A21.5,5 0 0 0 45.5,40.5 A21.5,5 0 0 0 2.5,40.5 Z" fill="url(#plate)" stroke="#6f86a3" stroke-width="0.8"/>
+  <path d="M5.5,39.6 A18.5,3.4 0 0 0 42.5,39.6" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.8"/>
+  <path d="M7.5,23 L7.5,37.5 A16.5,4.8 0 0 0 40.5,37.5 L40.5,23 Z" fill="url(#side)" stroke="#7a4518" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M7.9,31 A16.1,4.6 0 0 0 40.1,31" fill="none" stroke="#fff4e0" stroke-width="1.6"/>
+  <path d="M7.9,31 A16.1,4.6 0 0 0 40.1,31" fill="none" stroke="#e2457f" stroke-width="0.7" stroke-dasharray="1.2 1.6"/>
+  <g transform="translate(0,-2)"><path d="M7.5,25 L7.5,28.5 C7.5,30.5 9.8,30.5 9.8,28.8 C10.2,31.5 13,32.2 13.2,30 C13.6,33.6 17.2,33.8 17.4,31 C18,34.4 21.8,34.6 22.2,31.6 C22.8,35 26.6,34.8 27,31.6 C27.6,34.2 31,34 31.4,31 C32,33.4 34.8,32.8 35.2,30.2 C35.8,32 38.3,31.4 38.4,29.2 C39,30.4 40.5,30 40.5,28.4 L40.5,25 Z" fill="url(#icing)" stroke="#a3204f" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M7.5,25 A16.5,4.8 0 0 0 40.5,25 A16.5,4.8 0 0 0 7.5,25 Z" fill="url(#top)" stroke="#a3204f" stroke-width="0.8"/>
+  <path d="M10.5,24.2 A13.5,3.4 0 0 1 30,21.3" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M13,26.2 l0.9,-0.6 M19,27.6 l1,0.2 M29,27.5 l0.8,-0.6 M35,25.6 l0.9,0.4 M16,22.6 l0.9,0.5 M33,22.8 l0.8,-0.4" stroke="#ffe14d" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M30,22.4 l0.9,0.3 M21.5,22 l0.8,-0.5" stroke="#5ad1ff" stroke-width="0.9" stroke-linecap="round"/>
+  </g><g transform="translate(24,0) scale(1.15,1) translate(-24,-0.8)"><path d="M10,6 A5,5 0 0 0 20,6 A5,5 0 0 0 10,6 Z" fill="url(#glow)"/>
+  <path d="M19.5,5.1 A4.5,4.5 0 0 0 28.5,5.1 A4.5,4.5 0 0 0 19.5,5.1 Z" fill="url(#glow)"/>
+  <path d="M28,6 A5,5 0 0 0 38,6 A5,5 0 0 0 28,6 Z" fill="url(#glow)"/>
+  <path d="M13.4,12.5 L13.4,25.6 A1.6,0.6 0 0 0 16.6,25.6 L16.6,12.5 Z" fill="url(#c1)" stroke="#173f80" stroke-width="0.7"/>
+  <path d="M13.4,15 L16.6,13.6 M13.4,18.2 L16.6,16.8 M13.4,21.4 L16.6,20 M13.4,24.6 L16.6,23.2" stroke="#ffffff" stroke-width="1"/>
+  <path d="M22.4,11.5 L22.4,23.6 A1.6,0.6 0 0 0 25.6,23.6 L25.6,11.5 Z" fill="url(#c2)" stroke="#8a5a00" stroke-width="0.7"/>
+  <path d="M22.4,14 L25.6,12.6 M22.4,15.7 L25.6,14.3 M22.4,18.9 L25.6,17.5 M22.4,22.1 L25.6,20.7" stroke="#ff5a8a" stroke-width="1"/>
+  <path d="M31.4,12.5 L31.4,25.6 A1.6,0.6 0 0 0 34.6,25.6 L34.6,12.5 Z" fill="url(#c3)" stroke="#1d5e1d" stroke-width="0.7"/>
+  <path d="M31.4,15 L34.6,13.6 M31.4,18.2 L34.6,16.8 M31.4,21.4 L34.6,20 M31.4,24.6 L34.6,23.2" stroke="#ffffff" stroke-width="1"/>
+  <path d="M13.4,12.5 A1.6,0.6 0 0 0 16.6,12.5 A1.6,0.6 0 0 0 13.4,12.5 Z" fill="#cfe6ff" stroke="#173f80" stroke-width="0.5"/>
+  <path d="M22.4,11.5 A1.6,0.6 0 0 0 25.6,11.5 A1.6,0.6 0 0 0 22.4,11.5 Z" fill="#fff7c0" stroke="#8a5a00" stroke-width="0.5"/>
+  <path d="M31.4,12.5 A1.6,0.6 0 0 0 34.6,12.5 A1.6,0.6 0 0 0 31.4,12.5 Z" fill="#dcffc8" stroke="#1d5e1d" stroke-width="0.5"/>
+  <path d="M15,12.3 L15,10.6 M24,11.3 L24,9.6 M33,12.3 L33,10.6" stroke="#3a2a1a" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M15,3 C16.8,5.6 17.6,7.4 17.2,8.8 C16.8,10.6 13.2,10.6 12.8,8.8 C12.4,7.2 13.8,6.2 15,3 Z" fill="url(#flame)" stroke="#d24a00" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M24,2.1 C25.8,4.7 26.6,6.5 26.2,7.9 C25.8,9.7 22.2,9.7 21.8,7.9 C21.4,6.3 22.8,5.3 24,2.1 Z" fill="url(#flame)" stroke="#d24a00" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M33,3 C34.8,5.6 35.6,7.4 35.2,8.8 C34.8,10.6 31.2,10.6 30.8,8.8 C30.4,7.2 31.8,6.2 33,3 Z" fill="url(#flame)" stroke="#d24a00" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M15,6.4 C15.9,7.6 16.1,8.4 15.8,9 C15.5,9.6 14.5,9.6 14.2,9 C13.9,8.4 14.3,7.6 15,6.4 Z" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M24,5.5 C24.9,6.7 25.1,7.5 24.8,8.1 C24.5,8.7 23.5,8.7 23.2,8.1 C22.9,7.5 23.3,6.7 24,5.5 Z" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M33,6.4 C33.9,7.6 34.1,8.4 33.8,9 C33.5,9.6 32.5,9.6 32.2,9 C31.9,8.4 32.3,7.6 33,6.4 Z" fill="#ffffff" fill-opacity="0.9"/></g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh" cx="24" cy="42" r="19" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 0.18 0 34.4)"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="lid" x1="0" y1="8" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd9b8"/><stop offset="0.5" stop-color="#eba57c"/><stop offset="1" stop-color="#b8694a"/></linearGradient>
+<radialGradient id="white" cx="22" cy="27" r="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f4f6fb"/><stop offset="1" stop-color="#b9c2d6"/></radialGradient>
+<linearGradient id="lidShade" x1="0" y1="13" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a2a4a" stop-opacity="0.45"/><stop offset="1" stop-color="#3a2a4a" stop-opacity="0"/></linearGradient>
+<radialGradient id="iris" cx="24" cy="24" r="10" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9ff0d8"/><stop offset="0.35" stop-color="#2fb7c8"/><stop offset="0.8" stop-color="#1a6fb0"/><stop offset="1" stop-color="#0f3a72"/></radialGradient>
+<radialGradient id="pupil" cx="23" cy="22.5" r="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#05070e"/></radialGradient>
+<clipPath id="eyeClip"><path d="M4 24C11 11.5 37 11.5 44 24C37 35.5 11 35.5 4 24Z"/></clipPath>
+</defs>
+<path d="M4 42a20 3.6 0 1 0 40 0a20 3.6 0 1 0 -40 0Z" fill="url(#sh)"/>
+<path d="M1.5 24C9 6 39 6 46.5 24C39 40.5 9 40.5 1.5 24Z" fill="url(#lid)" stroke="#7a3f2c" stroke-width="1"/>
+<path d="M4 24C11 11.5 37 11.5 44 24C37 35.5 11 35.5 4 24Z" fill="url(#white)"/>
+<g clip-path="url(#eyeClip)">
+<circle cx="24" cy="24" r="10" fill="url(#iris)"/>
+<path d="M24 14.5L24.6 19M30.5 17L28 20.2M33.5 24L29.2 24M30.5 31L28 27.8M24 33.5L24 29M17.5 31L20 27.8M14.5 24L18.8 24M17.5 17L20 20.2" stroke="#bff7ff" stroke-opacity="0.28" stroke-width="0.7" stroke-linecap="round"/>
+<circle cx="24" cy="24" r="10" fill="none" stroke="#0b2b5a" stroke-width="1.2"/>
+<circle cx="24" cy="24" r="4.4" fill="url(#pupil)"/>
+<path d="M4 24C11 11.5 37 11.5 44 24L44 13L4 13Z" fill="url(#lidShade)"/>
+</g>
+<path d="M4 24C11 11.5 37 11.5 44 24C37 35.5 11 35.5 4 24Z" fill="none" stroke="#4a2418" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M3.5 24.2C11 11 37 11 44.5 24.2" fill="none" stroke="#2a140e" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M8.5 18.2L5.6 15.2M13 14.9L11 11.4M18.5 13.2L17.6 9.3M24 12.6L24 8.6M29.5 13.2L30.4 9.3M35 14.9L37 11.4M39.5 18.2L42.4 15.2" stroke="#2a140e" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M19.4 19.2a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z" fill="#fff"/>
+<path d="M26.9 27.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z" fill="#fff" fill-opacity="0.8"/>
+<path d="M7.5 30C14 36 34 36 40.5 30" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="1" stroke-linecap="round"/>
+</svg>

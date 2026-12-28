@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="outer" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="44"><stop offset="0" stop-color="#d9230f"/><stop offset="0.55" stop-color="#f4511e"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient>
+<linearGradient id="mid" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="42"><stop offset="0" stop-color="#ff8f1f"/><stop offset="1" stop-color="#ffc233"/></linearGradient>
+<radialGradient id="core" gradientUnits="userSpaceOnUse" cx="24" cy="35.5" r="8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#fff6c2"/><stop offset="1" stop-color="#ffe14d"/></radialGradient>
+</defs>
+<path d="M10 44A14 2.8 0 1 0 38 44A14 2.8 0 1 0 10 44Z" fill="url(#sh)"/>
+<path d="M27 3C25.5 10.5 38.5 15.5 38.5 29.5C38.5 37.8 32 44 24 44C16 44 9.5 37.8 9.5 29.5C9.5 23.5 12 19 15.5 15.5C15.2 19.5 16.5 22.5 19 24C18 15 22 9.5 27 3Z" fill="url(#outer)"/>
+<path d="M27 3C25.5 10.5 38.5 15.5 38.5 29.5C38.5 37.8 32 44 24 44C29.5 42.5 35.2 37.5 35.2 29.5C35.2 18.5 27 12.5 27 3Z" fill="#8f1a08" fill-opacity="0.2"/>
+<path d="M25.98 14.73C24.99 19.68 33.57 22.98 33.57 32.22C33.57 37.7 29.28 41.79 24 41.79C18.72 41.79 14.43 37.7 14.43 32.22C14.43 28.26 16.08 25.29 18.39 22.98C18.19 25.62 19.05 27.6 20.7 28.59C20.04 22.65 22.68 19.02 25.98 14.73Z" fill="url(#mid)"/>
+<path d="M25.98 14.73C24.99 19.68 33.57 22.98 33.57 32.22C33.57 37.7 29.28 41.79 24 41.79C27.63 40.8 31.39 37.5 31.39 32.22C31.39 24.96 25.98 21 25.98 14.73Z" fill="#d9480f" fill-opacity="0.22"/>
+<path d="M25.14 24.42C24.57 27.27 29.51 29.17 29.51 34.49C29.51 37.64 27.04 40 24 40C20.96 40 18.49 37.64 18.49 34.49C18.49 32.21 19.44 30.5 20.77 29.17C20.66 30.69 21.15 31.83 22.1 32.4C21.72 28.98 23.24 26.89 25.14 24.42Z" fill="url(#core)"/>
+<path d="M25.6 6.5C22 10.5 20.3 15.5 20.5 20.5C21.5 15.5 23 11 25.6 6.5Z" fill="#fff" fill-opacity="0.55"/>
+<path d="M12.5 26C11.8 31 13 36 16.5 39.5C14.5 35.5 13.8 31 14.6 26.5Z" fill="#fff" fill-opacity="0.45"/>
+<path d="M27 3C25.5 10.5 38.5 15.5 38.5 29.5C38.5 37.8 32 44 24 44C16 44 9.5 37.8 9.5 29.5C9.5 23.5 12 19 15.5 15.5C15.2 19.5 16.5 22.5 19 24C18 15 22 9.5 27 3Z" fill="none" stroke="#8f1a08" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9c9"/>
+      <stop offset="0.6" stop-color="#ffb7b0"/>
+      <stop offset="1" stop-color="#e9a6c8"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bcd3f2"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fa8ff"/>
+      <stop offset="1" stop-color="#2e5fd0"/>
+    </linearGradient>
+    <linearGradient id="ski" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6f61"/>
+      <stop offset="1" stop-color="#d2334a"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3.5a19.5 19.5 0 1 1 0 39a19.5 19.5 0 1 1 0-39z" fill="url(#sky)" stroke="#e48f9c" stroke-width="1"/>
+  <path d="M10 12a16 12 0 0 1 28 0a16 6 0 0 1-28 0z" fill="url(#gloss)"/>
+  <path d="M5.2 30C14 33 24 36 42.6 31A19.5 19.5 0 0 1 5.2 30z" fill="url(#snow)" stroke="#9db8e0" stroke-width="0.8"/>
+  <g transform="translate(24 25) scale(1.2) translate(-24 -25)">
+  <path d="M10 35.5L39 27" stroke="#b8243c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M10 35.5L39 27" stroke="url(#ski)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M9.5 32.5L39 20.5" stroke="#b8243c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M9.5 32.5L39 20.5" stroke="url(#ski)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M17 29L22 24.5L29.5 20" stroke="#244aa8" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M17 29L22 24.5L29.5 20" stroke="url(#suit)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M18 26.8L22 23.2L28.5 19.2" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M33.3 14.6a2.9 2.9 0 1 1 0 5.8a2.9 2.9 0 1 1 0-5.8z" fill="#ffd9c2" stroke="#c98a72" stroke-width="0.6"/>
+  <path d="M30.5 17.8a2.9 2.9 0 0 1 5.6-1.6z" fill="#ff6f61" stroke="#c23a4a" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M33.6 18.6L36 17.9" stroke="#2a3a6e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M34.2 18.2L35.4 17.9" stroke="#9fd0ff" stroke-width="0.5" stroke-linecap="round" fill="none"/>
+  <path d="M30.6 13.4a1.2 1.2 0 1 1 0 2.4a1.2 1.2 0 1 1 0-2.4z" fill="#ffffff" stroke="#e0a0a8" stroke-width="0.5"/>
+  </g>
+</svg>

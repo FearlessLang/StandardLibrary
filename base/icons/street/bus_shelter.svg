@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="pave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dee2e6"/><stop offset="1" stop-color="#adb5bd"/></linearGradient>
+<linearGradient id="paveF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#868e96"/><stop offset="1" stop-color="#495057"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0f0ff" stop-opacity="0.85"/><stop offset="0.5" stop-color="#74c0fc" stop-opacity="0.55"/><stop offset="1" stop-color="#339af0" stop-opacity="0.6"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d8ff" stop-opacity="0.75"/><stop offset="1" stop-color="#4dabf7" stop-opacity="0.6"/></linearGradient>
+<linearGradient id="roofT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63e6be"/><stop offset="1" stop-color="#20c997"/></linearGradient>
+<linearGradient id="roofF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12b886"/><stop offset="1" stop-color="#087f5b"/></linearGradient>
+<linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#495057"/><stop offset="0.4" stop-color="#ced4da"/><stop offset="1" stop-color="#343a40"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc078"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+<linearGradient id="woodF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9480f"/><stop offset="1" stop-color="#a33a0a"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M2 43.5A22 3.2 0 1 0 46 43.5A22 3.2 0 1 0 2 43.5Z" fill="url(#sh)"/>
+<path d="M3.5 40L40.5 40L45.5 35.5L8.5 35.5Z" fill="url(#pave)" stroke="#495057" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M3.5 40L40.5 40L40.5 42.5L3.5 42.5Z" fill="url(#paveF)" stroke="#343a40" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M40.5 40L45.5 35.5L45.5 38L40.5 42.5Z" fill="#495057" stroke="#343a40" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M11.5 10L42.5 10L42.5 36L11.5 36Z" fill="url(#glass)" stroke="#1864ab" stroke-width="0.6"/>
+<path d="M14 36L24 10L28 10L18 36Z" fill="#fff" fill-opacity="0.35"/>
+<path d="M20 36L30 10L31.5 10L21.5 36Z" fill="#fff" fill-opacity="0.3"/>
+<rect x="10.6" y="10" width="1.8" height="26.2" fill="url(#post)" stroke="#212529" stroke-width="0.4"/>
+<rect x="41.6" y="10" width="1.8" height="26.2" fill="url(#post)" stroke="#212529" stroke-width="0.4"/>
+<path d="M14 27L36 27L36 29.6L14 29.6Z" fill="url(#wood)" stroke="#862e0a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M14 24L36 24L36 26.4L14 26.4Z" fill="url(#wood)" stroke="#862e0a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M16.5 37.6L16.5 31.5M33.5 37.6L33.5 31.5" stroke="#343a40" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M12.6 33L34.6 33L37 30.4L15 30.4Z" fill="url(#wood)" stroke="#862e0a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M12.6 33L34.6 33L34.6 34.4L12.6 34.4Z" fill="url(#woodF)" stroke="#862e0a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M34.6 33L37 30.4L37 31.8L34.6 34.4Z" fill="#a33a0a" stroke="#862e0a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M14.6 37.8L14.6 34.4M32.6 37.8L32.6 34.4" stroke="#343a40" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M37 14L42.5 10L42.5 36L37 40Z" fill="url(#side)" stroke="#1864ab" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M38.6 30L41.6 14L42.2 13.6L39.2 29.6Z" fill="#fff" fill-opacity="0.45"/>
+<path d="M6 14L11.5 10L11.5 36L6 40Z" fill="url(#side)" stroke="#1864ab" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M7.6 30L10.6 14L11.2 13.6L8.2 29.6Z" fill="#fff" fill-opacity="0.45"/>
+<rect x="5" y="13" width="2" height="27.4" fill="url(#post)" stroke="#212529" stroke-width="0.4"/>
+<rect x="36" y="13" width="2" height="27.4" fill="url(#post)" stroke="#212529" stroke-width="0.4"/>
+<path d="M2.5 10L40.5 10L46 5L8 5Z" fill="url(#roofT)" stroke="#087f5b" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M2.5 10L40.5 10L40.5 13.6L2.5 13.6Z" fill="url(#roofF)" stroke="#063f2e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M40.5 10L46 5L46 8.6L40.5 13.6Z" fill="#087f5b" stroke="#063f2e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M4.5 9.2L39.6 9.2L44 5.6" fill="none" stroke="url(#gl)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.2 10.9L39.8 10.9" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/>
+</svg>

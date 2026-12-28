@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#0b3a75" stop-opacity="0.45"/><stop offset="1" stop-color="#0b3a75" stop-opacity="0"/></radialGradient>
+<linearGradient id="box" x1="0" y1="10" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#dff2fe"/><stop offset="1" stop-color="#7cc4f4"/></linearGradient>
+<linearGradient id="side" x1="3" y1="0" x2="31.5" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d5fa6" stop-opacity="0.22"/><stop offset="0.25" stop-color="#1d5fa6" stop-opacity="0"/><stop offset="0.85" stop-color="#1d5fa6" stop-opacity="0"/><stop offset="1" stop-color="#1d5fa6" stop-opacity="0.18"/></linearGradient>
+<linearGradient id="cab" x1="0" y1="16" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#74c7ff"/><stop offset="0.5" stop-color="#1c86e0"/><stop offset="1" stop-color="#0d4a8f"/></linearGradient>
+<linearGradient id="glass" x1="33" y1="18" x2="42" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f3fbff"/><stop offset="0.55" stop-color="#a8dcfb"/><stop offset="1" stop-color="#4aa3e6"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="7" x2="0" y2="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3ebfb"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="11" x2="0" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e9f7ff"/><stop offset="1" stop-color="#6cc6f0"/></linearGradient>
+<radialGradient id="tyre" cx="0.5" cy="0.5" r="0.5"><stop offset="0.6" stop-color="#3b4654"/><stop offset="1" stop-color="#1b222c"/></radialGradient>
+<linearGradient id="hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb4c7"/></linearGradient>
+</defs>
+<path d="M2 41.5A22 2.8 0 1 0 46 41.5A22 2.8 0 1 0 2 41.5Z" fill="url(#sh)"/>
+<path d="M4 32.6H43V36H4Z" fill="#14263d"/>
+<rect x="3" y="10.5" width="28.5" height="23.3" rx="2.6" fill="url(#box)"/>
+<rect x="3" y="10.5" width="28.5" height="23.3" rx="2.6" fill="url(#side)" stroke="#215f9e" stroke-width="0.9"/>
+<path d="M4.3 14Q4.3 12.6 5.7 12.6H28.8Q30.2 12.6 30.2 14V22.8H4.3Z" fill="#fff" fill-opacity="0.5"/>
+<path d="M3 26.3H31.5V29.3H3Z" fill="#22b8cf"/>
+<path d="M3 26.3H31.5" stroke="#99e9f2" stroke-width="0.6"/>
+<path d="M3 29.3H31.5" stroke="#0c8599" stroke-width="0.6"/>
+<path d="M31.5 33.8V17.6Q31.5 16 33.1 16H38.6Q40.1 16 40.9 17.3L44.6 23.8Q45.2 24.8 45.2 26V31.8Q45.2 33.8 43.2 33.8Z" fill="url(#cab)" stroke="#0b3a75" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M32.6 25.6V18.2Q32.6 17.1 33.7 17.1H38" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M33.4 18.4H38.1Q38.9 18.4 39.4 19.1L42.6 24.6H33.4Z" fill="url(#glass)" stroke="#0b3a75" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M35.6 18.6L33.6 22V23.6L37.6 18.6Z" fill="#fff" fill-opacity="0.8"/>
+<path d="M34 27.4H36.4" stroke="#0b3a75" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M43.3 27.6H45.2V29.8H43.3Z" fill="#f1fcff" stroke="#0b3a75" stroke-width="0.5"/>
+<path d="M41.6 32.2H46.2Q46.7 32.2 46.7 32.7V34.3Q46.7 35 46 35H41.6Z" fill="#dbe6f0" stroke="#3a4a5c" stroke-width="0.6"/>
+<path d="M4 35A6.2 6.2 0 0 1 16.4 35Z" fill="#0d1a2b"/>
+<path d="M31.8 35A6.2 6.2 0 0 1 44.2 35Z" fill="#0d1a2b"/>
+<path d="M5.2 35A5 5 0 1 0 15.2 35A5 5 0 1 0 5.2 35Z" fill="url(#tyre)" stroke="#11161d" stroke-width="0.6"/>
+<path d="M8.2 35A2 2 0 1 0 12.2 35A2 2 0 1 0 8.2 35Z" fill="url(#hub)" stroke="#5b6f84" stroke-width="0.4"/>
+<path d="M33 35A5 5 0 1 0 43 35A5 5 0 1 0 33 35Z" fill="url(#tyre)" stroke="#11161d" stroke-width="0.6"/>
+<path d="M36 35A2 2 0 1 0 40 35A2 2 0 1 0 36 35Z" fill="url(#hub)" stroke="#5b6f84" stroke-width="0.4"/>
+<path d="M8.6 11.4L9.8 18.6L11.2 11.4Z" fill="url(#ice)" stroke="#4d9fd6" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M19.2 11.4L20.2 16.2L21.4 11.4Z" fill="url(#ice)" stroke="#4d9fd6" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M26.4 11.4L27.6 20L29 11.4Z" fill="url(#ice)" stroke="#4d9fd6" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M2.4 9.6Q2.4 6.4 6 6.6Q9 5.6 12 6.4Q16 5.4 20 6.2Q24 5.4 27.6 6.4Q32.2 6.2 32.2 9.6V10.6Q32.2 12.4 30.4 12.2Q28 13.2 25.4 12.2Q22.6 13.2 19.8 12.2Q17 13 14.2 12.2Q11.6 13.2 9 12.2Q6.4 13 4.2 12.2Q2.4 12.4 2.4 10.6Z" fill="url(#snow)" stroke="#5aa5dc" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M5 8.2Q8 7.2 12 7.8Q16 7 20 7.6Q24 7 27.8 7.8" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M40 7L40.7 10.3L44 11L40.7 11.7L40 15L39.3 11.7L36 11L39.3 10.3Z" fill="#fff" stroke="#74c0fc" stroke-width="0.5" stroke-linejoin="round"/>
+</svg>

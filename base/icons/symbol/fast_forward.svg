@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="10" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6f7f5"/><stop offset="0.5" stop-color="#d9ddd5"/><stop offset="1" stop-color="#aeb3aa"/></linearGradient>
+<linearGradient id="charge" x1="0" y1="10" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c6f68a"/><stop offset="0.45" stop-color="#7ed321"/><stop offset="1" stop-color="#3f8a06"/></linearGradient>
+<linearGradient id="rim" x1="32.02" y1="24.9" x2="33.98" y2="25.3" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#2f6a04"/><stop offset="0.5" stop-color="#6f736b"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="11" x2="0" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+</defs>
+<path d="M8 42A16 2.8 0 1 0 40 42A16 2.8 0 1 0 8 42Z" fill="url(#sh)"/>
+<path d="M24 12.5Q24 10 26.01 11.48L40.99 22.52Q43 24 40.99 25.48L26.01 36.52Q24 38 24 35.5Z" fill="url(#glass)"/>
+<path d="M5 12.5Q5 10 7.01 11.48L21.99 22.52Q24 24 21.99 25.48L7.01 36.52Q5 38 5 35.5Z" fill="url(#charge)"/>
+<path d="M24 12.5Q24 10 26.01 11.48L34.5 17.74L31.6 24.8L34.4 23.2L31.5 32.47L26.01 36.52Q24 38 24 35.5Z" fill="url(#charge)"/>
+<path d="M34.12 18.67L31.6 24.8L34.4 23.2L32.1 30.56" fill="none" stroke="#e8ff9c" stroke-opacity="0.45" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M34.5 17.74L31.6 24.8L34.4 23.2L31.5 32.47" fill="none" stroke="#f8ffe4" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M5 12.5Q5 10 7.01 11.48L21.99 22.52Q24 24 21.99 25.48L7.01 36.52Q5 38 5 35.5ZM24 12.5Q24 10 26.01 11.48L40.99 22.52Q43 24 40.99 25.48L26.01 36.52Q24 38 24 35.5Z" fill="none" stroke="url(#rim)" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M6.4 13.4L20.6 23.6C15.5 22.8 10.5 23.6 6.4 25.6Z" fill="url(#gloss)"/>
+<path d="M25.4 13.4L39.6 23.6C34.5 22.8 29.5 23.6 25.4 25.6Z" fill="url(#gloss)"/>
+</svg>

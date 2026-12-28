@@ -47,7 +47,8 @@ final class InfoFromStrMessage{
     int a= from;
     while (a < to && !visible(text, a)){ a += 1; }
     int b= to;
-    while (b > a && !visible(text, b)){ b -= 1; }
+    while (b > 0 && !visible(text, b)){ b -= 1; }
+    a = Math.min(a, b);
     return new Span(line(text, a), col(text, a), line(text, b), col(text, b));
   }
   private static int line(String text, int o){ return 1 + (int) text.substring(0, Math.min(o, text.length())).chars().filter(c -> c == '\n').count(); }

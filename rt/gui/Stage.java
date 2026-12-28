@@ -30,14 +30,13 @@ import javax.swing.WindowConstants;
 
 import io.github.humbleui.skija.Canvas;
 import io.github.humbleui.skija.ClipMode;
-import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.Path;
 import io.github.humbleui.skija.PathBuilder;
 import io.github.humbleui.types.Rect;
 
 final class Stage extends MouseAdapter{
   enum Mode{ decorated, fearless, fullScreen }
-  static final Image cornerIcon= AssetImageRead.decode("Resource with path /_base/icons/fearless.png", _FluentGUI.iconBytes(IconsFearless$9kw$0.instance), Scopes.maxImagePixels);
+  static final Drawn cornerIcon= _FluentGUI.drawn(IconsFearless$9kw$0.instance);
   final _Frame owner;
   final _FluentGUI gui;
   final GraphicsDevice device= GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();

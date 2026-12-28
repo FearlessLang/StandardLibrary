@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4c27a"/><stop offset="0.45" stop-color="#d98f3e"/><stop offset="1" stop-color="#9c5a1e"/></linearGradient>
+<linearGradient id="woodV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cd8a"/><stop offset="0.5" stop-color="#d98f3e"/><stop offset="1" stop-color="#8f4f17"/></linearGradient>
+<linearGradient id="woodBack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8682c"/><stop offset="1" stop-color="#6e3d12"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#d0ebff"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0eb75"/><stop offset="1" stop-color="#5c940d"/></linearGradient>
+<radialGradient id="sun" cx="0.4" cy="0.35" r="0.6"><stop offset="0" stop-color="#fff9db"/><stop offset="0.5" stop-color="#ffd43b"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#adb5bd"/></linearGradient>
+</defs>
+<path d="M6 44.5A18 2.8 0 1 0 42 44.5A18 2.8 0 1 0 6 44.5Z" fill="url(#sh)"/>
+<path d="M23 6L26.4 6L28.6 42.6L25.6 42.6Z" fill="url(#woodBack)" stroke="#4a2808" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M21.6 3.4L24.6 3.4L10.4 44.6L7 44.6Z" fill="url(#wood)" stroke="#5c3310" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M23.4 3.4L26.4 3.4L41 44.6L37.6 44.6Z" fill="url(#wood)" stroke="#5c3310" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M22.4 4.4L8.9 43.6" stroke="#fff" stroke-opacity="0.5" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M24.2 4.4L38.6 43.6" stroke="#fff" stroke-opacity="0.5" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M11.6 38.6H36.4V40.6H11.6Z" fill="url(#woodV)" stroke="#5c3310" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M22.4 2.2H25.6V9.4H22.4Z" fill="url(#woodV)" stroke="#5c3310" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M38.4 10.4L39.8 11.4V32.4H38.4Z" fill="#c9a97a" stroke="#5c3310" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M9.6 9.6H38.4V32.6H9.6Z" fill="url(#edge)" stroke="#5c5f66" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M11 11H37V31.2H11Z" fill="url(#sky)"/>
+<path d="M35.2 15.6A3.4 3.4 0 1 0 28.4 15.6A3.4 3.4 0 1 0 35.2 15.6Z" fill="url(#sun)" stroke="#e67700" stroke-width="0.5"/>
+<path d="M11 24Q17 18.6 24 23.2Q29 26 37 21.6V31.2H11Z" fill="url(#hill2)"/>
+<path d="M11 27.6Q20 22.4 28 26.4Q33 28.4 37 26.6V31.2H11Z" fill="url(#hill)"/>
+<path d="M14.6 17.2Q16.2 15.4 18.2 16.8Q20.2 15 22 16.8Q23.6 16.6 23.4 18.2H14.6Q13.6 18 14.6 17.2Z" fill="#fff" fill-opacity="0.9"/>
+<path d="M11 11H37V17Q24 19.4 11 17Z" fill="url(#gloss)"/>
+<path d="M20.8 8H27.2V12.2H20.8Z" fill="url(#woodV)" stroke="#5c3310" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M7.6 32.2H40.4V35.8H7.6Z" fill="url(#woodV)" stroke="#5c3310" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M8.4 33H39.6" stroke="#fff" stroke-opacity="0.6" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M12.4 31.6H15.6" stroke="#f03e3e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M16.6 31.6H19.4" stroke="#7048e8" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

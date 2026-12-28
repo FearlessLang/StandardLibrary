@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe85a"/>
+      <stop offset="0.6" stop-color="#ffcc1a"/>
+      <stop offset="1" stop-color="#f2a900"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 45 A18 2 0 0 1 42 45 A18 2 0 0 1 6 45 Z" fill="#000000" opacity="0.18"/>
+  <path d="M24 5 L44 40.5 L4 40.5 Z" fill="#f7c100" stroke="#e6a400" stroke-width="6.4" stroke-linejoin="round"/>
+  <path d="M24 5 L44 40.5 L4 40.5 Z" fill="url(#yel)" stroke="url(#rim)" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M24 8.4 L40.8 38.6 L7.2 38.6 Z" fill="none" stroke="#fff3a0" stroke-width="0.6" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M24 9 L33.9 26.6 Q24 23.6 14.1 26.6 Z" fill="url(#gloss)"/>
+  <g transform="translate(25 37.7) scale(1.13) translate(-24 -37.3)">
+    <g fill="#141414">
+      <path d="M18.5 30 A7.5 5 0 1 1 33.5 30 A7.5 5 0 1 1 18.5 30 Z"/>
+      <path d="M19 31 L18.2 36.3 Q18.2 37.3 19.3 37.3 L21.6 37.3 Q22.4 37.2 22.3 36.3 L22.8 31.5 Z"/>
+      <path d="M22.4 31 L23.6 36.4 Q23.9 37.3 24.8 37.2 L26.3 37.2 Q27 37 26.7 36.2 L26 31 Z"/>
+      <path d="M28.6 31 L27.8 36.3 Q27.8 37.3 28.9 37.3 L31 37.3 Q31.8 37.2 31.7 36.3 L32.2 31 Z"/>
+      <path d="M31.6 30.4 L32.9 36.3 Q33.2 37.2 34.1 37.1 L35.3 37 Q35.9 36.8 35.6 36 L33.6 29.6 Z"/>
+      <circle cx="15.1" cy="27.7" r="1.75"/>
+      <circle cx="19.3" cy="27.5" r="1.75"/>
+      <circle cx="17" cy="31.3" r="4.5"/>
+      <circle cx="13.7" cy="33.3" r="1.8"/>
+    </g>
+    <g fill="url(#yel)">
+      <path d="M24.4 26.1 Q29 24.7 32.2 26.9 Q33.5 28.7 32.7 31.1 L29.2 31.9 Q26.6 32.2 24.3 31.6 Q23.5 28.7 24.4 26.1 Z"/>
+      <circle cx="17" cy="31.3" r="3.65"/>
+      <circle cx="14.1" cy="33.2" r="1.25"/>
+    </g>
+    <g fill="#141414">
+      <path d="M13.9 31.9 Q13.7 29.7 15.8 29.4 Q17.8 29.5 17.1 31.2 Q16.2 33.1 14.8 33.1 Q14 32.9 13.9 31.9 Z"/>
+      <circle cx="12.4" cy="33" r="0.8"/>
+    </g>
+    <path d="M15.5 30.6 A0.5 0.5 0 1 1 16.5 30.6 A0.5 0.5 0 1 1 15.5 30.6 Z" fill="#ffe85a"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="24" cy="23" r="21"><stop offset="0" stop-color="#fffbe6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#ffec99" stop-opacity="0.6"/><stop offset="0.7" stop-color="#ffd43b" stop-opacity="0.16"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient>
+<linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="20"><stop offset="0" stop-color="#fff3bf"/><stop offset="0.4" stop-color="#fcc419"/><stop offset="1" stop-color="#f76707"/></linearGradient>
+</defs>
+<path d="M3 23A21 21 0 1 0 45 23A21 21 0 1 0 3 23Z" fill="url(#halo)"/>
+<path d="M11 43.4A13 2.4 0 1 0 37 43.4A13 2.4 0 1 0 11 43.4Z" fill="url(#sh)"/>
+<g transform="translate(24 22.8) rotate(42) scale(0.96)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-2.5 -6L-2.5 8.5A2.5 2.5 0 0 0 2.5 8.5L2.5 -14A5 5 0 0 0 -7.5 -14L-7.5 12A7.5 7.5 0 0 0 7.5 12L7.5 -8.5" stroke="#ffe066" stroke-opacity="0.1" stroke-width="9"/>
+<path d="M-2.5 -6L-2.5 8.5A2.5 2.5 0 0 0 2.5 8.5L2.5 -14A5 5 0 0 0 -7.5 -14L-7.5 12A7.5 7.5 0 0 0 7.5 12L7.5 -8.5" stroke="#ffe066" stroke-opacity="0.16" stroke-width="6.4"/>
+<path d="M-2.5 -6L-2.5 8.5A2.5 2.5 0 0 0 2.5 8.5L2.5 -14A5 5 0 0 0 -7.5 -14L-7.5 12A7.5 7.5 0 0 0 7.5 12L7.5 -8.5" stroke="#fff3bf" stroke-opacity="0.4" stroke-width="5"/>
+<path d="M-2.5 -6L-2.5 8.5A2.5 2.5 0 0 0 2.5 8.5L2.5 -14A5 5 0 0 0 -7.5 -14L-7.5 12A7.5 7.5 0 0 0 7.5 12L7.5 -8.5" stroke="#9a4100" stroke-width="3.5"/>
+<path d="M-2.5 -6L-2.5 8.5A2.5 2.5 0 0 0 2.5 8.5L2.5 -14A5 5 0 0 0 -7.5 -14L-7.5 12A7.5 7.5 0 0 0 7.5 12L7.5 -8.5" stroke="url(#wire)" stroke-width="2.5"/>
+<path d="M-2.5 -6L-2.5 8.5A2.5 2.5 0 0 0 2.5 8.5L2.5 -14A5 5 0 0 0 -7.5 -14L-7.5 12A7.5 7.5 0 0 0 7.5 12L7.5 -8.5" transform="translate(-0.4 -0.3)" stroke="#fff" stroke-opacity="0.85" stroke-width="0.6"/>
+</g>
+<path d="M10 7.2L10.6 9.4L12.8 10L10.6 10.6L10 12.8L9.4 10.6L7.2 10L9.4 9.4Z" fill="#fff" stroke="#fab005" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M39.4 33L39.8 34.4L41.2 34.8L39.8 35.2L39.4 36.6L39 35.2L37.6 34.8L39 34.4Z" fill="#fcc419"/>
+</svg>
