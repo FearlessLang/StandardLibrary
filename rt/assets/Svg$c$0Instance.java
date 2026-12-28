@@ -9,7 +9,7 @@ final class Svg$c$0Instance implements Svg$c$0, Drawn{
   private final byte[] text;
   private final double width;
   private final double height;
-  private final Sk.Kept kept= new Sk.Kept();
+  private Sk.Kept kept;
   Svg$c$0Instance(byte[] text, double width, double height){ this.text= text; this.width= width; this.height= height; }
   @Override public Object read$width$0(){ return Image$1c$0Instance.width(wide()); }
   @Override public Object read$height$0(){ return Image$1c$0Instance.height(high()); }
@@ -26,7 +26,10 @@ final class Svg$c$0Instance implements Svg$c$0, Drawn{
   @Override public double height(){ return height; }
   @Override public int side(double own, int goal){ return Math.min(goal, largest); }
   @Override public Image pixels(int w, int h){ return SvgRead.draw(text, width, height, side(width, w), side(height, h)); }
-  @Override public void draw(Canvas cv, Rect to){ synchronized (kept){ Sk.image(cv, this, kept, to, to); } }
+  @Override public synchronized void draw(Canvas cv, Rect to){
+    if (kept == null){ kept = new Sk.Kept(); }
+    Sk.image(cv, this, kept, to, to);
+  }
   @Override public Image icon(){
     if (width != height){ throw Util.detErr("Frame.icon is given an SVG with a viewBox of "+number(width)+" x "+number(height)+": the icon of a window is square"); }
     return pixels(256, 256);
