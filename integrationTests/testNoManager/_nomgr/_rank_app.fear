@@ -11,6 +11,7 @@ NoManagerTests: UnitTests{::
   .test NonPortableNames
   .test NonPortableList
   .test NonPortableInfo
+  .test NonPortableDesk
   }
 
 NoManagerMessages: Test{::
@@ -141,6 +142,26 @@ NonPortableList: Test{::
     .do{files.list(At#(s, "path.bin")).isEmpty.assertFalse}
     .do{root.revoke}
     .return{base.Block#(files.list(At#(s, "path.bin")), base.Void)}
+    })
+  }
+
+NonPortableDesk: Test{::
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be opened: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{s.nonPortable.desk.open(Child#(s, "none"))}
+    })
+  .checkDetErrWithSys({::.isMsg{::.endsWith "is not a path of the system running this program."}}, {t -> base.Block#
+    .openIso s = t
+    .let str= {s.sync.read(Pub).read(L#("path.bin")).readBytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}}
+    .return{s.nonPortable.desk.open(base.FsPaths.fromStr str)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{:: == "Revocation.revoke was called."}}, {t -> base.Block#
+    .openIso s = t
+    .let[mut base.CapRevocationRoot] root= {s.revocation}
+    .do{root.start}
+    .let[mut base.CapDesk] desk= {base.RevokableNonPortable#(root, s.nonPortable).desk}
+    .do{root.revoke}
+    .return{desk.openPage(base.Urls#"https://a.example/")}
     })
   }
 
