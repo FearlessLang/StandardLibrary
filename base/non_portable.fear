@@ -1,0 +1,42 @@
+//@Group "system"
+//@Group `System`
+///What a program can do only on some systems.
+///A program using CapNonPortable works only on the systems it was written for.
+///The default attenuators of the Fearless manager revoke it.
+///The method of a system that is not the one running this program is a non deterministic error.
+CapNonPortable: ToIso[CapNonPortable], WidenTo[CapNonPortable]{
+  mut .windows: mut CapWindows;
+  mut .linux: mut CapLinux;
+  mut .macOs: mut CapMacOs;
+  }
+//@Group `CapNonPortable`
+CapWindows: ToIso[CapWindows], WidenTo[CapWindows]{ mut .wholeFsAccess: mut WholeFsAccess; }
+//@Group `CapNonPortable`
+CapLinux: ToIso[CapLinux], WidenTo[CapLinux]{ mut .wholeFsAccess: mut WholeFsAccess; }
+//@Group `CapNonPortable`
+CapMacOs: ToIso[CapMacOs], WidenTo[CapMacOs]{ mut .wholeFsAccess: mut WholeFsAccess; }
+
+//@Group `CapNonPortable`
+///Access to every file that the person running this program can access.
+///Programs should use `System.dataRead` and `System.dataEdit` instead: there the person chooses the folder that the program can access, and the program works on every system.
+WholeFsAccess: { mut .insteadOf: mut WholeFsAccessInsteadOf; }
+//@Group `WholeFsAccess`
+WholeFsAccessInsteadOf: {
+  mut .dataRead: mut CapWholeFsRead;
+  mut .dataEdit: mut CapWholeFsEdit;
+  }
+//@Group `WholeFsAccess`
+///An `FsPath` that is not a path of the system running this program is a deterministic error.
+///A file that can not be read is a non deterministic error.
+CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
+  mut .readBytes(path: FsPath): List[Byte];
+  }
+//@Group `WholeFsAccess`
+///The errors are those of `CapWholeFsRead`; a file that can not be written is a non deterministic error too.
+CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
+  mut .readBytes(path: FsPath): List[Byte];
+  ///Makes a file with the content ``content``, or replaces the whole content of the file at ``path``.
+  ///The folder of that file must exist.
+  ///When this program ends while writing, the file can hold only the start of ``content``.
+  mut .writeBytes(path: FsPath, content: List[Byte]): Void;
+  }

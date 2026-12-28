@@ -8,7 +8,6 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.CharacterCodingException;
-import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.Optional;
 import java.util.regex.MatchResult;
@@ -31,9 +30,7 @@ public interface _FsPathText$1ag$0{
   default Object imm$bytes$1(Object str){
     var s= toS(str);
     var bs= bytes(s).filter(b -> text(b).equals(Optional.of(s))).orElseThrow(() -> detErr("FsPaths.fromStr: "+Str$c$0Instance.strExpr(s)+" is not the .str of an FsPath."));
-    var res= new ArrayList<Object>(bs.length);
-    for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
-    return List$o$1Instance.wrap(res);
+    return _NonPortable.bytes(bs);
   }
   private static Optional<String> text(byte[] bs){
     var windows= bs.length == 0 || bs[0] != '/';

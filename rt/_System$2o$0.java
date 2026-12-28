@@ -19,6 +19,7 @@ public final class _System$2o$0 implements System$2o$0{
   @Override public Object mut$dataEdit$1(Object data){ return new _CapDataEdit$2h4$0(data); }
   @Override public Object mut$manager$0(){ return new _CapManager$18g$0(); }
   @Override public Object mut$process$0(){ return new _CapProcess$18g$0(); }
+  @Override public Object mut$nonPortable$0(){ return new _NonPortable(); }
 
   @Override public Object mut$gui$0(){ return new _FluentGUI(); }
   @Override public Object mut$revocation$0(){ return new _CapRevocationRoot$4e14$0(); }
