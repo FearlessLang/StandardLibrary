@@ -1,0 +1,89 @@
+package _base;
+
+import static java.lang.foreign.MemorySegment.NULL;
+import static java.lang.foreign.ValueLayout.ADDRESS;
+import static java.lang.foreign.ValueLayout.JAVA_BYTE;
+import static java.lang.foreign.ValueLayout.JAVA_CHAR;
+import static java.lang.foreign.ValueLayout.JAVA_INT;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.lang.foreign.Arena;
+import java.lang.foreign.FunctionDescriptor;
+import java.lang.foreign.Linker;
+import java.lang.foreign.MemoryLayout;
+import java.lang.foreign.MemorySegment;
+import java.lang.foreign.SymbolLookup;
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.VarHandle;
+import java.nio.file.AccessDeniedException;
+import java.nio.file.FileSystemException;
+import java.nio.file.NoSuchFileException;
+import java.util.ArrayList;
+
+/// At the path "a." Java opens the file "a", and Java refuses the path "a ".
+/// Windows takes each name of a path as it is when that path starts with "\\?\".
+@SuppressWarnings("restricted")
+final class WindowsFile{
+  private interface Use{ byte[] apply(Arena arena, MemorySegment state, MemorySegment file) throws Throwable; }
+  private static final Linker linker= Linker.nativeLinker();
+  private static final SymbolLookup kernel32= SymbolLookup.libraryLookup("kernel32.dll", Arena.global());
+  private static final VarHandle lastError= Linker.Option.captureStateLayout().varHandle(MemoryLayout.PathElement.groupElement("GetLastError"));
+  private static final MethodHandle open= call("CreateFileW", ADDRESS, ADDRESS, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, JAVA_INT, ADDRESS);
+  private static final MethodHandle read= call("ReadFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
+  private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
+  private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
+  private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
+  private static MethodHandle call(String name, MemoryLayout res, MemoryLayout... args){
+    return linker.downcallHandle(kernel32.findOrThrow(name), FunctionDescriptor.of(res, args), Linker.Option.captureCallState("GetLastError"));
+  }
+  static boolean isPath(String path){ return !path.startsWith("\\\\.\\") && path.chars().skip(2).noneMatch(c -> c < ' ' || "<>:\"|?*".indexOf(c) >= 0); }
+  static byte[] read(String path) throws IOException{
+    return use(path, 0x80000000, 3, (arena, state, file) -> {
+      var res= new ByteArrayOutputStream();
+      var part= arena.allocate(1<<16);
+      var size= arena.allocate(JAVA_INT);
+      do{
+        check(path, state, (int)read.invokeExact(state, file, part, 1<<16, size, NULL));
+        res.write(part.asSlice(0, size.get(JAVA_INT, 0)).toArray(JAVA_BYTE));
+      } while (size.get(JAVA_INT, 0) != 0);
+      return res.toByteArray();
+    });
+  }
+  static byte[] write(String path, byte[] content) throws IOException{
+    return use(path, 0x40000000, 4, (arena, state, file) -> {
+      check(path, state, (int)setEnd.invokeExact(state, file));
+      check(path, state, (int)write.invokeExact(state, file, arena.allocateFrom(JAVA_BYTE, content), content.length, arena.allocate(JAVA_INT), NULL));
+      return content;
+    });
+  }
+  private static byte[] use(String path, int access, int creation, Use use) throws IOException{
+    try (var arena= Arena.ofConfined()){
+      var state= arena.allocate(Linker.Option.captureStateLayout());
+      var file= (MemorySegment)open.invokeExact(state, arena.allocateFrom(JAVA_CHAR, (exact(path)+"\0").toCharArray()), access, 7, NULL, creation, 0, NULL);
+      check(path, state, file.address() == -1L ? 0 : 1);
+      try{ return use.apply(arena, state, file); }
+      finally{ var _= (int)close.invokeExact(state, file); }
+    }
+    catch (IOException|RuntimeException|Error e){ throw e; }
+    catch (Throwable t){ throw new Error(t); }
+  }
+  private static void check(String path, MemorySegment state, int ok) throws IOException{
+    if (ok != 0){ return; }
+    var code= (int)lastError.get(state, 0L);
+    if (code == 2 || code == 3){ throw new NoSuchFileException(path); }
+    if (code == 5){ throw new AccessDeniedException(path); }
+    throw new FileSystemException(path, null, "Windows error "+code);
+  }
+  /// After "\\?\" also "." and ".." are plain names, and "C:" with no "\" is the whole disk.
+  private static String exact(String path){
+    var unc= path.startsWith("\\\\");
+    var names= new ArrayList<String>();
+    for (var n : path.split("[\\\\/]+")){
+      if (n.equals(".")){ continue; }
+      if (!n.equals("..")){ names.add(n); continue; }
+      if (names.size() > (unc ? 3 : 1)){ names.removeLast(); }
+    }
+    return (unc ? "\\\\?\\UNC" : "\\\\?\\")+String.join("\\", names)+(names.size() == 1 ? "\\" : "");
+  }
+}
