@@ -110,6 +110,7 @@ NonPortableList: Test{::
     .let expected= {L#(Inside#(pub, "data.fearless").str, Inside#(pub, "path.bin").str, Inside#(pub, "relative.bin").str, Inside#(pub, "root.bin").str)}
     .do{Texts#(Files#s.dataRead.list(Child#(s, "pub"))).assertEq({::}, expected)}
     .do{Texts#(Files#s.dataEdit.list(Inside#(pub, ""))).assertEq({::}, expected)}
+    .do{Texts#(Files#s.dataEdit.list(Inside#(Inside#(pub, "").bytes, ""))).assertEq({::}, expected)}
     .return{Files#s.dataRead.readBytes(Files#s.dataRead.list(Child#(s, "pub")).get 1).assertEq({::}, At#(s, "path.bin").bytes)}
     }
   .checkWithSys{s -> base.Block#
@@ -145,46 +146,66 @@ NonPortableList: Test{::
 
 Key: { #(i: base.Info, key: base.Str): base.Str -> i.getMap.opt key .match{.some v -> v.getMsg; .empty -> "absent"} }
 OnWindows: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.windows, base.Void)}) == 1 }
+OnLinux: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.linux, base.Void)}) == 1 }
+OnMacOs: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.macOs, base.Void)}) == 1 }
+InfoOf: { #(s: mut base.System, str: base.Str): base.Info -> Files#s.dataRead.info(base.FsPaths.fromStr str) }
 
 NonPortableInfo: Test{::
   .checkWithSys{s -> base.Block#
-    .if{OnWindows#s.not} .return{base.Void}
+    .if{OnLinux#s} .return{base.Void}
     .let i= {Files#s.dataRead.info(Child#(s, "in"))}
     .do{Key#(i, "kind").assertEq "file"}
     .do{Key#(i, "size").assertEq "1"}
     .do{Key#(i, "lastModifiedTime").assertEq "2001-02-03T04:05:06.700000000Z"}
     .do{Key#(i, "hardLinks").assertEq "2"}
     .do{Key#(i, "target").assertEq "absent"}
-    .do{i.getMap.get "attributes" .getList.flow.any{a -> a.getMsg == "ARCHIVE"}.assertTrue}
+    .do{(i.getMap.opt "attributes" .match{.some as -> as.getList.flow.any{a -> a.getMsg == "ARCHIVE"}; .empty -> base.False} == (OnWindows#s)).assertTrue}
     .do{Key#(i, "fileId").assertEq(Key#(Files#s.dataEdit.info(Child#(s, "in_again")), "fileId"))}
     .return{(Key#(i, "fileId") == (Key#(Files#s.dataRead.info(Child#(s, "in.")), "fileId"))).assertFalse}
     }
   .checkWithSys{s -> base.Block#
-    .if{OnWindows#s.not} .return{base.Void}
+    .if{OnLinux#s} .return{base.Void}
     .do{Key#(Files#s.dataRead.info(At#(s, "root.bin")), "kind").assertEq "folder"}
     .let i= {Files#s.dataRead.info(Child#(s, "deep"))}
     .do{Key#(i, "kind").assertEq "folder"}
     .return{Key#(i, "size").assertEq "absent"}
     }
   .checkWithSys{s -> base.Block#
-    .if{OnWindows#s.not} .return{base.Void}
+    .if{OnLinux#s} .return{base.Void}
+    .let windows= {OnWindows#s}
     .let deep= {Child#(s, "deep").bytes}
     .let folder= {Files#s.dataRead.info(Child#(s, "to_real"))}
     .do{Key#(folder, "kind").assertEq "link"}
-    .do{Key#(folder, "reparseTag").assertEq "A0000003"}
+    .do{Key#(folder, "reparseTag").assertEq(windows ? {.then -> "A0000003"; .else -> "absent"})}
     .do{Key#(folder, "target").assertEq(Inside#(deep, "real").str)}
     .let file= {Files#s.dataRead.info(Inside#(Child#(s, "to_real").bytes, "to_in"))}
     .do{Key#(file, "kind").assertEq "link"}
-    .do{Key#(file, "reparseTag").assertEq "A000000C"}
+    .do{Key#(file, "reparseTag").assertEq(windows ? {.then -> "A000000C"; .else -> "absent"})}
     .do{Key#(file, "target").assertEq(Inside#(deep, "in").str)}
-    .return{Key#(Files#s.dataRead.info(Child#(s, "to_root")), "target").endsWith `:\none"` .assertTrue}
+    .return{Key#(Files#s.dataRead.info(Child#(s, "to_root")), "target").endsWith(windows ? {.then -> `:\none"`; .else -> `Str:"/none"`}).assertTrue}
     }
   .checkWithSys{s -> base.Block#
-    .if{OnWindows#s.not} .return{base.Void}
+    .if{OnLinux#s} .return{base.Void}
     .let none= {Child#(s, "none")}
     .return{s.try#(s.iso.close, {t -> base.Block#
       .openIso u = t
       .return{Files#u.dataRead.info none}
       }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be read: NoSuchFileException."}}}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnMacOs#s.not} .return{base.Void}
+    .let link= {InfoOf#(s, `Str:"/tmp"`)}
+    .do{Key#(link, "kind").assertEq "link"}
+    .do{Key#(InfoOf#(s, `Str:"/tmp/"`), "kind").assertEq "link"}
+    .do{Key#(link, "target").assertEq `Str:"/private/tmp"`}
+    .do{link.getMap.get "flags" .getList.flow.any{f -> f.getMsg == "UF_HIDDEN"}.assertTrue}
+    .do{Key#(link, "volume").size.assertEq 36}
+    .let device= {InfoOf#(s, `Str:"/dev/null"`)}
+    .do{Key#(device, "kind").assertEq "characterDevice"}
+    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "ownerId").assertEq "0"}
+    .do{Key#(device, "creationTime").assertEq "absent"}
+    .do{Key#(device, "flags").assertEq "absent"}
+    .return{Key#(InfoOf#(s, `Str:"/usr/bin/sudo"`), "permissions").startsWith "4".assertTrue}
     }
   }

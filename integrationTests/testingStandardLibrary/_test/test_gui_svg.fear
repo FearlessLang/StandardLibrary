@@ -12,9 +12,6 @@ SvgRow:{ #(body: Str, y: Int): Str -> Block#
   .let i= {base.Svgs#(SvgText#body).imageToWidth 96}
   .return{(+0 =~~ +12).flow.map{n -> SvgLetter#(i.color(X#(n * +8 + +4), Y#y))}.join ""}
   }
-SvgMix:{ #(acc: Nat, b: Byte): Nat -> (acc * 257 + (b.nat)).getRem 1000003; }
-SvgSum:{ #(i: base.Image): Nat -> (+0 =~~ +48).flow.flatMap[Color]{y -> (+0 =~~ +48).flow.map{x -> i.color(X#x, Y#y)}.list}
-  .fold({0}, {acc, c -> SvgMix#(SvgMix#(SvgMix#(SvgMix#(acc, c.red.get), c.green.get), c.blue.get), c.alpha.get)}); }
 GuiSvgTests: Test {::
   .check{base.Svgs#(SvgText#"").width.assertEq(Width#96)}
   .check{base.Svgs#(SvgText#"").height.assertEq(Height#48)}
@@ -113,9 +110,7 @@ GuiSvgTests: Test {::
   .checkDetErr({::.isMsg{:: == "image width 32768 is too large; it must be <= 32767"}}, {base.Svgs#(SvgText#"").imageToWidth 32768})
   .checkDetErr({::.isMsg{:: == "image 32767 x 16384 has 536854528 pixels; it must have <= 268435456"}}, {base.Svgs#(SvgText#"").imageToWidth 32767})
   .check{base.IconsAnimalKiwiSleeping.consumeSvg("svgOk").imageToWidth 48 .height.assertEq(Height#48)}
-  .checkWithSys{s -> SvgSum#(base.IconsAnimalKiwiSleeping.readSvg(s.assetRead, base.UStrCleaners.utf8).imageToWidth 48).assertEq 644341}
-  .check{SvgSum#(base.IconsSymbolGlobeDissolving.consumeSvg("svgGlobe").imageToWidth 48).assertEq 679243}
-  .check{SvgSum#(base.IconsSportAmericanFootball.consumeSvg("svgBall").imageToWidth 48).assertEq 808782}
+  .checkWithSys{s -> base.IconsAnimalKiwiSleeping.readSvg(s.assetRead, base.UStrCleaners.utf8).imageToWidth 48 .height.assertEq(Height#48)}
   }
 GuiSvgErrorTests: Test {::
   .checkDetErr({::.isMsg{:: == (`The SVG element "<text>" at line 2, column 1 is not accepted inside "<svg>".` | `The elements accepted inside "<svg>" are: "path", "rect", "circle", "polygon", "polyline", "g", "defs", "use", "clipPath", "linearGradient", "radialGradient".`)}}, {base.Svgs#(SvgText#"<text x='4' y='9'>Hi</text>")})

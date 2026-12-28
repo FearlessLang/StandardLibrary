@@ -12,11 +12,7 @@ import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
 import java.nio.file.FileSystemException;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
@@ -30,7 +26,6 @@ final class WindowsInfo{
   private static final MethodHandle getInfo= WindowsFile.call("GetFileInformationByHandleEx", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT);
   private static final MethodHandle control= WindowsFile.call("DeviceIoControl", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle finalPath= WindowsFile.call("GetFinalPathNameByHandleW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT);
-  private static final DateTimeFormatter utc= DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSSSSSSSS'Z'", Locale.ROOT).withZone(ZoneOffset.UTC);
   private static final List<String> attributeNames= List.of(
     "READONLY", "HIDDEN", "SYSTEM", "00000008", "DIRECTORY", "ARCHIVE", "DEVICE", "NORMAL",
     "TEMPORARY", "SPARSE_FILE", "REPARSE_POINT", "COMPRESSED", "OFFLINE", "NOT_CONTENT_INDEXED", "ENCRYPTED", "INTEGRITY_STREAM",
@@ -84,7 +79,7 @@ final class WindowsInfo{
   }
   private boolean is(String kind){ return res.get("kind").equals(kind); }
   private void time(String key, long units){
-    if (units != 0){ res.put(key, utc.format(Instant.ofEpochSecond(units/10_000_000-11_644_473_600L, units%10_000_000*100))); }
+    if (units != 0){ res.put(key, _NonPortable.time(units/10_000_000-11_644_473_600L, units%10_000_000*100)); }
   }
   private static int get(MemorySegment state, MemorySegment file, int what, MemorySegment to) throws Throwable{
     return (int)getInfo.invokeExact(state, file, what, to, (int)to.byteSize());
