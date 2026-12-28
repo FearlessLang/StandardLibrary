@@ -276,6 +276,13 @@ FlowActorTests: Test {::
   .check{JoinEqualSizesViaActorMut#(Flows#("x","y"), mut Pairs{.a -> Lists#("a","bb"); .b -> Lists#("c","d")}).list .assertEq({::}, Lists#("xac","yac"))}
   }
 
+_Shuffled: { #: mut List[Nat] -> (0 =~~= 200_002).flow.map{n -> (n * 7_919).getRem 200_003}.list }
+FlowSortOfManyElementsGivesTheOrderOfTheEListSortTests: Test {::
+  .check{_Shuffled#.seqFlow.sort{::}.list .assertEq({::}, (0 =~~= 200_002).flow.list)}
+  .check{_Shuffled#.seqFlow.eList.sort{::}.list .assertEq({::}, (0 =~~= 200_002).flow.list)}
+  .check{_Shuffled#.seqFlow.sortDistinct{::}.list .assertEq({::}, (0 =~~= 200_002).flow.list)}
+  }
+
 TestFlow: Test {::
   .test FlowForEachTests
   .test FlowBuildOrderTests
@@ -291,6 +298,7 @@ TestFlow: Test {::
   .test FlowMaxFenceTests
   .test FlowHintTests
   .test FlowActorTests
+  .test FlowSortOfManyElementsGivesTheOrderOfTheEListSortTests
   }
 
 ReadSources: { #(xs: read List[Nat]): mut List[Nat] -> xs.seqFlow.list ++ (xs.flow(ParRead#).list) }
