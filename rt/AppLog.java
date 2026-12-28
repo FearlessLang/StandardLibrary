@@ -6,7 +6,6 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.UncheckedIOException;
 import static java.nio.charset.StandardCharsets.UTF_8;
-import java.nio.file.DirectoryStream;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,8 +13,6 @@ import static java.nio.file.StandardOpenOption.*;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -43,16 +40,16 @@ public final class AppLog{
   private static void shutdown(){
     closing.set(true);
     for (var log : all){
-      try{ log.closeQuiet(); }
-      catch (Throwable t){ err("closing crashed: "+log.path, t); }
+      try{ log.close(); }
+      catch (IOException e){ err("close failed: "+log.path, e); }
     }
     if (child){ return; }
-    live().forEach(p -> rotateOnCloseQuiet(p, keepLogs, false));
-    try{ rotateOnCloseQuiet(errPath, keepErrLogs, true); }
-    catch (Throwable t){
-      System.err.print(stampNow()+" rotate err.log crashed: "+errPath+"\n");
-      t.printStackTrace(System.err);
-    }
+    live().forEach(p -> archiveAtEnd(p, keepLogs));
+    if (Files.exists(errPath)){ archiveAtEnd(errPath, keepErrLogs); }
+  }
+  private static void archiveAtEnd(Path p, int keep){
+    try{ archive(p, keep, false); }
+    catch (IOException e){ err("rotate failed: "+p, e); }
   }
   private final Path name;
   private final Path path;
@@ -69,16 +66,20 @@ public final class AppLog{
     synchronized (lock){
       if (closing.get()){ err("append during shutdown for "+path+"\n"+msg, null); return; }
       try{
-        if (out == null){ start(); out = openWriterAppend(path); }
+        if (out == null){
+          start();
+          Files.createDirectories(path.getParent());
+          out = Files.newBufferedWriter(path, UTF_8, CREATE, APPEND);
+        }
         out.write(line);
         out.flush();
       }
       catch (IOException|UncheckedIOException e){ throw Util.nonDetErr("The log file "+name.toString().replace('\\', '/')+"\ncannot be written"); }
     }
   }
-  static synchronized void start(){
+  static synchronized void start() throws IOException{
     if (started){ return; }
-    live().forEach(p -> startupFor(p, keepLogs));
+    for (var p : live()){ archive(p, keepLogs, true); }
     started = true;
   }
   private static List<Path> live(){
@@ -86,103 +87,38 @@ public final class AppLog{
     try (var ps= Files.find(logs, 2, (p, a) -> a.isRegularFile() && !p.equals(errPath) && p.toString().endsWith(".log") && !p.getFileName().toString().contains("$"))){ return ps.toList(); }
     catch (IOException e){ throw new UncheckedIOException(e); }
   }
-  private void closeQuiet(){
-    synchronized (lock){
-      if (out == null){ return; }
-      try{ out.close(); }
-      catch (IOException e){ err("close failed: "+path, e); }
-    }
+  private void close() throws IOException{
+    synchronized (lock){ if (out != null){ out.close(); } }
   }
-  private static void startupFor(Path p, int keep){
-    if (sizeOrThrow(p) == 0){ deleteOrThrow(p); }
-    else{ moveToStampedOrThrow(p); }
-    enforceRetentionOrThrow(p, keep);
-  }
-  private static void rotateOnCloseQuiet(Path p, int keep, boolean isErrLog){
-    try{
-      if (!Files.exists(p)){ return; }
-      if (Files.size(p) == 0){ Files.deleteIfExists(p); return; }
-      moveToStamped(p, false);
-      enforceRetention(p, keep);
-    }
-    catch (IOException e){
-      if (!isErrLog){ err("rotate failed: "+p, e); return; }
-      System.err.print(stampNow()+" rotate failed: "+p+"\n");
-      e.printStackTrace(System.err);
-    }
-  }
-  private static BufferedWriter openWriterAppend(Path p){
-    try{
-      createDirsOrThrow(p);
-      return Files.newBufferedWriter(p, UTF_8, CREATE, WRITE, APPEND);
-    }
-    catch (IOException e){ throw new UncheckedIOException(e); }
+  private static void archive(Path p, int keep, boolean interrupted) throws IOException{
+    if (Files.size(p) == 0){ Files.deleteIfExists(p); return; }
+    var dst= moveToStamped(p);
+    if (interrupted){ Files.writeString(dst, "\n"+stampNow()+" interrupted here\n", APPEND); }
+    enforceRetention(p, keep);
   }
   private static String stampNow(){ return stampFmt.format(Instant.now()); }
-
-  private static void createDirsOrThrow(Path p){
-    try{ Files.createDirectories(p.getParent()); }
-    catch (IOException e){ throw new UncheckedIOException(e); }
-  }
-  private static long sizeOrThrow(Path p){
-    try{ return Files.size(p); }
-    catch (IOException e){ throw new UncheckedIOException(e); }
-  }
-  private static void deleteOrThrow(Path p){
-    try{ Files.deleteIfExists(p); }
-    catch (IOException e){ throw new UncheckedIOException(e); }
-  }
-  private static Path rotatedPath(Path p, String stamp){
-    var fName= p.getFileName().toString().replace(".log", "$"+stamp+".log");//note: this is going to be the second $ of the file
-    return p.getParent().resolve(fName);
-  }
-  private static String glob(Path p){ return p.getFileName().toString().replace(".log", "$*.log"); }
-
-  private static void appendOrThrow(Path p){
-    try (var w= Files.newBufferedWriter(p, UTF_8, CREATE, WRITE, APPEND))
-    { w.write("\n"+stampNow()+" interrupted here\n"); w.flush(); }
-    catch (IOException e){ throw new UncheckedIOException(e); }
-  }
-  private static void moveToStampedOrThrow(Path src){
-    try{ moveToStamped(src, true); }
-    catch (IOException ioe){ throw new UncheckedIOException(ioe); }
-  }
-  private static void moveToStamped(Path src, boolean starting) throws IOException{
+  private static Path moveToStamped(Path src) throws IOException{
     for (int i= 0; i < maxStampRetries; i += 1){
-      var dst= rotatedPath(src, stampNow());
-      try{ Files.move(src, dst); if (starting){ appendOrThrow(dst); } return; }
+      var fName= src.getFileName().toString().replace(".log", "$"+stampNow()+".log");//note: this is going to be the second $ of the file
+      try{ return Files.move(src, src.resolveSibling(fName)); }
       catch (FileAlreadyExistsException e){ Util.sleepUninterruptibly(100); }//refuse to interrupt during log cleanup
     }
     throw new IOException(" OS timestamps unresponsive when renaming "+src);
   }
-  private static void enforceRetentionOrThrow(Path p, int keep){
-    try{ enforceRetention(p, keep); }
-    catch (IOException e){ throw new UncheckedIOException(e); }
-  }
   private static void enforceRetention(Path p, int keep) throws IOException{
-    var files= new ArrayList<Path>();
-    try (DirectoryStream<Path> ds= Files.newDirectoryStream(p.getParent(), glob(p))){
-      for (var f : ds){ files.add(f); }
+    var prefix= p.getFileName().toString().replace(".log", "$");
+    try (var ps= Files.list(p.getParent())){
+      var old= ps.filter(f -> f.getFileName().toString().startsWith(prefix)).sorted().toList();
+      for (var f : old.subList(0, Math.max(0, old.size()-keep))){ Files.deleteIfExists(f); }
     }
-    files.sort(Comparator.comparing(f -> f.getFileName().toString()));
-    for (int i= 0, del= files.size() - keep; i < del; i += 1){ Files.deleteIfExists(files.get(i)); }
-  }
-  private static String stack(Throwable t){
-    var sw= new StringWriter();
-    t.printStackTrace(new PrintWriter(sw));
-    return sw.toString();
   }
   private static void err(String msg, Throwable t){
-    var line= stampNow()+" "+msg+"\n";
-    System.err.print(line);
-    if (t != null){ System.err.print(stack(t)); }
+    var text= new StringWriter().append(stampNow()+" "+msg+"\n");
+    if (t != null){ t.printStackTrace(new PrintWriter(text, true)); }
+    System.err.print(text);
     try{
       Files.createDirectories(errPath.getParent());
-      try (var w= Files.newBufferedWriter(errPath, UTF_8,  CREATE, WRITE, APPEND)){
-        w.write(line);
-        if (t != null){ w.write(stack(t)); }
-        w.flush();
-      }
+      Files.writeString(errPath, text.toString(), CREATE, APPEND);
     }
     catch (Throwable tt){ System.err.println("Loggers failure via "+tt); }// best effort only
   }

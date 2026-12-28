@@ -26,8 +26,8 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     this.name= name;
     System.out.flush();
     System.err.flush();
-    AppLog.start();
     try{
+      AppLog.start();
       p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, arg.isPresent())).start();
       running.add(this);
       p.onExit().thenRun(() -> running.remove(this));
