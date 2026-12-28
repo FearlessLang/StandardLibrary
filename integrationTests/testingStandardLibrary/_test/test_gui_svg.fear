@@ -66,6 +66,7 @@ GuiSvgTests: Test {::
   .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32' stroke-linejoin='round'/>", +10).assertEq "---ggggggggg"}
   .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32' stroke-linejoin='bevel'/>", +10).assertEq "----gggggggg"}
   .check{SvgRow#("<path d='M32 48V24H96' fill='none' stroke='#0f0' stroke-width='32' stroke-miterlimit='1'/>", +10).assertEq "----gggggggg"}
+  .check{SvgRow#("<path d='M0 24.5H96' stroke='#0f0' stroke-width='0'/>", +24).assertEq "------------"}
   .check{SvgRow#("<path d='M0 24H96' stroke='#0f0' stroke-width='8' stroke-dasharray='16'/>", +24).assertEq "gg--gg--gg--"}
   .check{SvgRow#("<path d='M0 24H96' stroke='#0f0' stroke-width='8' stroke-dasharray='16' stroke-dashoffset='16'/>", +24).assertEq "--gg--gg--gg"}
   .check{SvgRow#("<polyline points='0,24 96,24' stroke='#0f0' stroke-width='8' stroke-dasharray='16, 8'/>", +24).assertEq "gg-gg-gg-gg-"}
@@ -83,6 +84,11 @@ GuiSvgTests: Test {::
   .check{SvgRow#("<rect width='96' height='8' fill='#f00' transform='skewY(45)'/>", +24).assertEq "--r---------"}
   .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='matrix(1 0 0 1 32 0)'/>", +24).assertEq "----rr------"}
   .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='translate(32,0) scale(2,1)'/>", +24).assertEq "----rrrr----"}
+  .check{SvgRow#("<rect width='16' height='48' fill='#f00' transform='translate(32) , scale(2 1)'/>", +24).assertEq "----rrrr----"}
+  .check{SvgRow#("<rect y='32' width='16' height='32' fill='#f00' transform='translate(32-24)'/>", +24).assertEq "----rr------"}
+  .check{SvgRow#("<polygon points='-8 8 80 8 80 40-8 40' fill='#f00'/>", +24).assertEq "rrrrrrrrrr--"}
+  .check{SvgRow#("<polyline points='16.5.5 80.5.5 80.5 40 16.5 40' fill='#f00'/>", +24).assertEq "--rrrrrrrr--"}
+  .check{SvgRow#("<polygon points='16 , 8 80 , 8 80 , 40 16 , 40' fill='#f00'/>", +24).assertEq "--rrrrrrrr--"}
   .check{SvgRow#(SvgGradient#("linearGradient", "", "1"), +24).assertEq "--rrrrbbbb--"}
   .check{SvgRow#(SvgGradient#("linearGradient", "x1='0' x2='0.5'", "1"), +24).assertEq "--rrbbbbbb--"}
   .check{SvgRow#(SvgGradient#("linearGradient", "x1='0' y1='0' x2='0' y2='1'", "1"), +12).assertEq "--rrrrrrrr--"}
