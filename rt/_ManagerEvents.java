@@ -89,10 +89,11 @@ final class _ManagerEvents{
     DataFiles.notInLambda("The events of the message \""+_CapManager$18g$0.verb(message)+"\" are read in the lambda of a .locked: the main that gives those events could wait for a lock of that .locked.");
     var res= arrived(0);
     if (res == null && micros != 0){
-      try (var _= new Waits.Wait("event", "").show()){ res = arrived(micros); }
+      var id= LockTable.waitForEvent();
+      try{ res = arrived(micros); }
+      finally{ LockTable.release(id); }
     }
-    if (res == null){ Waits.gaveUp("event", ""); }
-    else{ Waits.started(); }
+    LockTable.event(res != null);
     return res;
   }
   private synchronized Object arrived(long micros){
