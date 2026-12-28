@@ -45,6 +45,17 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   ///- ``hardLinks``: how many names the file has.
   ///- ``volume`` and ``fileId``: two paths where both are the same lead to the same file.
   ///- ``caseSensitive``, only of a folder: ``true`` when names that differ only in the case are different names in that folder.
+  ///
+  ///On macOS each value is a message, except the list of messages of ``flags``. The keys are:
+  ///- ``kind``: ``file``, ``folder``, ``link``, ``socket``, ``pipe``, ``characterDevice`` or ``blockDevice``. An alias made with the Finder is a file.
+  ///- ``size``, ``allocatedSize``, ``creationTime``, ``lastModifiedTime``, ``lastAccessTime``, ``changeTime``, ``target`` and ``caseSensitive``: as on Windows.
+  ///- ``addedTime``: when the path was put in its folder, written as the other times.
+  ///- ``flags``: the names of the constants UF_ and SF_ of macOS, for example ``UF_HIDDEN``. Absent when there is no flag.
+  ///- ``permissions``: 4 octal digits, for example ``0644``.
+  ///- ``owner``, ``group``, ``ownerId`` and ``groupId``: the names and the numbers of the owner and of the group. A number that has no name is also used as the name.
+  ///- ``hardLinks``: how many names the file has. Absent for a folder.
+  ///- ``device`` and ``fileId``: two paths where both are the same lead to the same file. The ``device`` of a disk can change when that disk is connected again.
+  ///- ``volume``: the UUID of the disk, that does not change. The copy of a whole disk can have the same UUID.
   mut .info(path: FsPath): Info;
   }
 //@Group `WholeFsAccess`
