@@ -105,7 +105,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     if (sized && v > initialArea){ throw Util.detErr("CapGui.minArea("+v+") is more than the initial area "+initialArea+" of this CapGui: the picture always covers at least minArea of the screen area, so the window could not open covering only "+initialArea+" of it. Raise the initial area with CapGui.startAsWindow or CapGui.startUndecorated first"); }
     return set(g -> g.minArea = v);
   }
-  @Override public Object mut$opacityFloor$1(Object a){ return set(g -> g.opacityFloor = Scopes.alpha(a)); }
+  @Override public Object mut$opacityFloor$1(Object a){ return set(g -> g.opacityFloor = Scopes.level(a)); }
   @Override public Object mut$closeKey$1(Object k){
     var v= key(k);
     if (parsed(v).equals(parsed(fullScreenKey))){ throw Util.detErr("CapGui.closeKey("+v+") is the full screen key of this CapGui: one key press cannot both ask to close the window and toggle full screen. Change CapGui.fullScreenKey first"); }

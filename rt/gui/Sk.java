@@ -213,8 +213,8 @@ interface Sk{
   }
 
   static int color(Color$1c$0 c){
-    return alpha(c.read$alpha$0()) << 24 | red(c.read$red$0()) << 16
-      | green(c.read$green$0()) << 8 | blue(c.read$blue$0());
+    return level(c.read$alpha$0()) << 24 | level(c.read$red$0()) << 16
+      | level(c.read$green$0()) << 8 | level(c.read$blue$0());
   }
 
   static void paintNode(AWidget w, Canvas cv){

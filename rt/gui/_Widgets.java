@@ -675,12 +675,12 @@ abstract class AWidget implements Widget$2o$1{
 
   Object reText(Runnable r){ return reStyle(r); }
 
-  @Override public Object mut$topInset$p1$1(Object v){ return reStyle(extent((HeightNat$lg$0) v, "top inset"), n -> { insetsFit("topInset " + n, left, right, n, bottom, width, height); top = n; }); }
-  @Override public Object mut$bottomInset$p1$1(Object v){ return reStyle(extent((HeightNat$lg$0) v, "bottom inset"), n -> { insetsFit("bottomInset " + n, left, right, top, n, width, height); bottom = n; }); }
-  @Override public Object mut$leftInset$p1$1(Object v){ return reStyle(extent((WidthNat$as$0) v, "left inset"), n -> { insetsFit("leftInset " + n, n, right, top, bottom, width, height); left = n; }); }
-  @Override public Object mut$rightInset$p1$1(Object v){ return reStyle(extent((WidthNat$as$0) v, "right inset"), n -> { insetsFit("rightInset " + n, left, n, top, bottom, width, height); right = n; }); }
-  @Override public Object mut$width$p1$1(Object w){ return reStyle(extent((WidthNat$as$0) w, "width"), n -> { insetsFit("width " + n, left, right, top, bottom, n, height); width = n; }); }
-  @Override public Object mut$height$p1$1(Object h){ return reStyle(extent((HeightNat$lg$0) h, "height"), n -> { insetsFit("height " + n, left, right, top, bottom, width, n); height = n; }); }
+  @Override public Object mut$topInset$p1$1(Object v){ return reStyle(extent(unwrap(v), "top inset"), n -> { insetsFit("topInset " + n, left, right, n, bottom, width, height); top = n; }); }
+  @Override public Object mut$bottomInset$p1$1(Object v){ return reStyle(extent(unwrap(v), "bottom inset"), n -> { insetsFit("bottomInset " + n, left, right, top, n, width, height); bottom = n; }); }
+  @Override public Object mut$leftInset$p1$1(Object v){ return reStyle(extent(unwrap(v), "left inset"), n -> { insetsFit("leftInset " + n, n, right, top, bottom, width, height); left = n; }); }
+  @Override public Object mut$rightInset$p1$1(Object v){ return reStyle(extent(unwrap(v), "right inset"), n -> { insetsFit("rightInset " + n, left, n, top, bottom, width, height); right = n; }); }
+  @Override public Object mut$width$p1$1(Object w){ return reStyle(extent(unwrap(w), "width"), n -> { insetsFit("width " + n, left, right, top, bottom, n, height); width = n; }); }
+  @Override public Object mut$height$p1$1(Object h){ return reStyle(extent(unwrap(h), "height"), n -> { insetsFit("height " + n, left, right, top, bottom, width, n); height = n; }); }
   @Override public Object mut$pack$0(){
     return reStyle(() -> {
       var n= need();
@@ -692,7 +692,7 @@ abstract class AWidget implements Widget$2o$1{
   @Override public Object mut$noFill$0(){ return reStyle(() -> fill = false); }
   @Override public Object mut$radius$1(Object r){ return reStyle(extent(r, "radius"), n -> radius = n); }
   public Object mut$textHeight$p1$1(Object t){
-    int n= extent((HeightNat$lg$0) t, "text height");
+    int n= extent(unwrap(t), "text height");
     return reText(() -> textSettings = new Sk.TextSettings(n, textSettings.above(), textSettings.below()));
   }
   public Object mut$textHeight$0(){ return h(textSettings.size()); }
@@ -758,8 +758,8 @@ abstract class AContainer extends AWidget implements _Container$lc$1{
     }
   }
 
-  @Override public Object mut$heightGap$p1$1(Object v){ return reStyle(extent((HeightNat$lg$0) v, "height gap"), n -> heightGap = n); }
-  @Override public Object mut$widthGap$p1$1(Object v){ return reStyle(extent((WidthNat$as$0) v, "width gap"), n -> widthGap = n); }
+  @Override public Object mut$heightGap$p1$1(Object v){ return reStyle(extent(unwrap(v), "height gap"), n -> heightGap = n); }
+  @Override public Object mut$widthGap$p1$1(Object v){ return reStyle(extent(unwrap(v), "width gap"), n -> widthGap = n); }
   @Override public Object mut$heightGap$0(){ return h(heightGap); }
   @Override public Object mut$widthGap$0(){ return w(widthGap); }
   @Override public Object mut$mouse$1(Object s){
@@ -1104,8 +1104,8 @@ final class _Frame implements Frame$1c$0{
     });
   }
   @Override public Object mut$virtualPixelSpace$2(Object w, Object h){
-    int ww= extent((WidthNat$as$0) w, "virtual pixel space width");
-    int hh= extent((HeightNat$lg$0) h, "virtual pixel space height");
+    int ww= extent(unwrap(w), "virtual pixel space width");
+    int hh= extent(unwrap(h), "virtual pixel space height");
     if (ww == 0 || hh == 0){ throw Util.detErr("The virtual pixel space " + ww + "x" + hh + " is empty: a virtual pixel space has at least one virtual pixel in each direction"); }
     return onEdt(() -> {
       if (ww == canvasW && hh == canvasH){ return; }
@@ -1124,7 +1124,7 @@ final class _Frame implements Frame$1c$0{
     return onEdt(() -> bands = b);
   }
   @Override public Object mut$opacity$1(Object a){
-    int v= alpha(a);
+    int v= level(a);
     if (v < gui.opacityFloor){ throw Util.detErr("Frame.opacity(Alpha[" + v + "]) is below the opacity floor Alpha[" + gui.opacityFloor + "] of this CapGui: the window cannot be more transparent than CapGui.opacityFloor allows"); }
     return onEdt(() -> {
       opacity = v / 255f;

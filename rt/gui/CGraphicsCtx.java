@@ -48,7 +48,7 @@ class CGraphicsCtx implements Graphics$ao$0{
     return new CTextRoom(Scopes.w(room.width), Scopes.h(room.height), Scopes.h(Math.round(textSettings.baseline(room.height))));
   }
   @Override public Object read$uTextLines$2(Object text, Object width){
-    int ww= Scopes.extent((WidthNat$as$0) width, "textLines width");
+    int ww= Scopes.extent(Scopes.unwrap(width), "textLines width");
     var res= new ArrayList<Object>();
     for (var p : Scopes.ustr(text).split("\n", -1)){
       int from= 0;
@@ -68,15 +68,15 @@ class CGraphicsCtx implements Graphics$ao$0{
   // Drawing outside the panel clips with a warning (canvas is clipped to the panel),
   // otherwise user can cause errors by resizing the gui by hand
   @Override public Object mut$position$2(Object x, Object y){
-    this.x = Scopes.coord(((XInt$s$0) x).read$get$0(), "position x");
-    this.y = Scopes.coord(((YInt$s$0) y).read$get$0(), "position y");
+    this.x = Scopes.coord(x, "position x");
+    this.y = Scopes.coord(y, "position y");
     return this;
   }
   // Correctly does not update the position.
   @Override public Object mut$line$2(Object x, Object y){
     paint.setMode(PaintMode.STROKE).setStrokeWidth(1);
-    int x1= Scopes.coord(((XInt$s$0) x).read$get$0(), "line x");
-    int y1= Scopes.coord(((YInt$s$0) y).read$get$0(), "line y");
+    int x1= Scopes.coord(x, "line x");
+    int y1= Scopes.coord(y, "line y");
     cv.drawLine(this.x, this.y, x1, y1, paint);
     reach(Rect.makeLTRB(Math.min(this.x, x1), Math.min(this.y, y1), Math.max(this.x, x1), Math.max(this.y, y1)));
     return this;
@@ -92,14 +92,14 @@ class CGraphicsCtx implements Graphics$ao$0{
     return this;
   }
   private Rect shapeRect(Object w, Object h, String what){
-    return Rect.makeXYWH(x, y, Scopes.extent((WidthNat$as$0) w, what + " width"), Scopes.extent((HeightNat$lg$0) h, what + " height"));
+    return Rect.makeXYWH(x, y, Scopes.extent(Scopes.unwrap(w), what + " width"), Scopes.extent(Scopes.unwrap(h), what + " height"));
   }
   @Override public Object mut$image$3(Object image, Object w, Object h){
     ((Drawn) image).draw(cv, reach(shapeRect(w, h, "image")));
     return this;
   }
   @Override public Object mut$textHeight$p1$1(Object h){
-    textSettings = new Sk.TextSettings(Scopes.extent((HeightNat$lg$0) h, "text height"), textSettings.above(), textSettings.below());
+    textSettings = new Sk.TextSettings(Scopes.extent(Scopes.unwrap(h), "text height"), textSettings.above(), textSettings.below());
     return this;
   }
   @Override public Object mut$aboveBaseline$p1$1(Object r){
@@ -118,7 +118,7 @@ class CGraphicsCtx implements Graphics$ao$0{
   }
   @Override public Object mut$uText$3(Object text, Object w, Object h){
     var s= oneLine(text, "Graphics.text", "draws");
-    var box= new Dimension(Scopes.extent((WidthNat$as$0) w, "text box width"), Scopes.extent((HeightNat$lg$0) h, "text box height"));
+    var box= new Dimension(Scopes.extent(Scopes.unwrap(w), "text box width"), Scopes.extent(Scopes.unwrap(h), "text box height"));
     var line= Sk.shape(s, textSettings);
     return text(line, Sk.need(line), box);
   }
