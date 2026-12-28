@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Stream;
 import java.util.zip.ZipInputStream;
 
 import static _base.Util.*;
@@ -104,10 +105,7 @@ final class AssetBytesRead{
     try{
       var cls= Class.forName(javaPkg+".Main", true, AssetBytesRead.class.getClassLoader());
       var field= cls.getField("autoloadedAssets");
-      var rows= (String[][])field.get(null);
-      var res= new ArrayList<List<String>>();
-      for (var row : rows){ res.add(List.of(row)); }
-      return List.copyOf(res);
+      return Stream.of(((String)field.get(null)).split(" ")).map(row -> List.of(row.split(",", -1))).toList();
     }
     catch (ClassNotFoundException e){ return List.of(); }
     catch (ReflectiveOperationException|ClassCastException e){
