@@ -6,169 +6,43 @@ import java.util.stream.Collectors;
 import static _base.Util.*;
 
 public interface Maps$o$0 extends Sealed$2o$0{
-  default Object imm$$hash$1(Object p0){ // (oh)
-    var k= toKey(p0);
-    return new Map$c$2Instance(k, new KeyTable());
-  }
-  default Object imm$$hash$3(Object p0, Object p1, Object p2){ // (oh,k,e)
+  private static Object of(Object by, Object... kes){
+    var k= (OrderHashBy$2ea$2)by;
     var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
+    for (int i= 0; i < kes.length; i += 2){
+      if (m.put(k, kes[i], kes[i+1]) != null){ throw detErr("Maps#: two pairs have the same key "+toStringBy(k, kes[i])+"."); }
+    }
     return new Map$c$2Instance(k, m);
   }
-  default Object imm$$hash$5(Object p0, Object p1, Object p2, Object p3, Object p4){ // (oh,k,e,k,e)
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$7(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6){ // 3 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$9(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8){ // 4 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$11(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10){ // 5 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$13(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12){ // 6 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$15(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14){ // 7 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    put(m, k, p13, p14);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$17(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16){ // 8 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    put(m, k, p13, p14);
-    put(m, k, p15, p16);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$19(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18){ // 9 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    put(m, k, p13, p14);
-    put(m, k, p15, p16);
-    put(m, k, p17, p18);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$21(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18, Object p19, Object p20){ // 10 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    put(m, k, p13, p14);
-    put(m, k, p15, p16);
-    put(m, k, p17, p18);
-    put(m, k, p19, p20);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$23(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18, Object p19, Object p20, Object p21, Object p22){ // 11 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    put(m, k, p13, p14);
-    put(m, k, p15, p16);
-    put(m, k, p17, p18);
-    put(m, k, p19, p20);
-    put(m, k, p21, p22);
-    return new Map$c$2Instance(k, m);
-  }
-  default Object imm$$hash$25(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18, Object p19, Object p20, Object p21, Object p22, Object p23, Object p24){ // 12 pairs
-    var m= new KeyTable();
-    var k= toKey(p0);
-    put(m, k, p1, p2);
-    put(m, k, p3, p4);
-    put(m, k, p5, p6);
-    put(m, k, p7, p8);
-    put(m, k, p9, p10);
-    put(m, k, p11, p12);
-    put(m, k, p13, p14);
-    put(m, k, p15, p16);
-    put(m, k, p17, p18);
-    put(m, k, p19, p20);
-    put(m, k, p21, p22);
-    put(m, k, p23, p24);
-    return new Map$c$2Instance(k, m);
-  }
-  private static void put(KeyTable m, OrderHashBy$2ea$1 k, Object key, Object e){
-    if (m.put(k, key, e) != null){ throw detErr("Maps#: two pairs have the same key "+toStringBy((ToStrBy$5u$1)k, key)+"."); }
-  }
-  static OrderHashBy$2ea$1 toKey(Object k){return (OrderHashBy$2ea$1) ((OrderHashBy$2ea$2)k).imm$hideKey$0(); }
-  default Object imm$singletonRead$3(Object p0, Object p1, Object p2){ return imm$$hash$3(p0, p1, p2); }
+  default Object imm$$hash$1(Object p0){ return of(p0); }
+  default Object imm$$hash$3(Object p0, Object p1, Object p2){ return of(p0, p1, p2); }
+  default Object imm$$hash$5(Object p0, Object p1, Object p2, Object p3, Object p4){ return of(p0, p1, p2, p3, p4); }
+  default Object imm$$hash$7(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6){ return of(p0, p1, p2, p3, p4, p5, p6); }
+  default Object imm$$hash$9(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8); }
+  default Object imm$$hash$11(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10); }
+  default Object imm$$hash$13(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12); }
+  default Object imm$$hash$15(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14); }
+  default Object imm$$hash$17(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16); }
+  default Object imm$$hash$19(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18); }
+  default Object imm$$hash$21(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18, Object p19, Object p20){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20); }
+  default Object imm$$hash$23(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18, Object p19, Object p20, Object p21, Object p22){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22); }
+  default Object imm$$hash$25(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5, Object p6, Object p7, Object p8, Object p9, Object p10, Object p11, Object p12, Object p13, Object p14, Object p15, Object p16, Object p17, Object p18, Object p19, Object p20, Object p21, Object p22, Object p23, Object p24){ return of(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24); }
+  default Object imm$singletonRead$3(Object p0, Object p1, Object p2){ return of(p0, p1, p2); }
 
   Maps$o$0 instance= new Maps$o$0(){};
 }
 
-record Map$c$2Instance(OrderHashBy$2ea$1 keyOh, KeyTable elems) implements Map$c$2{
+record Map$c$2Instance(OrderHashBy$2ea$2 keyOh, KeyTable elems) implements Map$c$2{
 
   @Override public Object read$size$0(){ return Nat$c$0Instance.instance(elems.size()); }
   @Override public Object read$isEmpty$0(){ return bool(elems.size() == 0); }
-  @Override public Object read$keyOh$0(){ return keyOh; }
+  @Override public Object read$keyOh$0(){ return keyOh.imm$hideKey$0(); }
 
   @Override public Object read$str$1(Object p0){
     var byE= (ToStrBy$5u$1)p0;
-    var byK= (ToStrBy$5u$1)keyOh;
     String res= elems.elems().stream().map(e ->
-      toS(byK.imm$$hash$1(e.key()))
-      +": "+toS(byE.imm$$hash$1(e.val()))
+      toStringBy(keyOh, e.key())
+      +": "+toStringBy(byE, e.val())
       ).collect(Collectors.joining(", ", "{", "}"));
     return Str$c$0Instance.instance(res);
   }
@@ -182,7 +56,7 @@ record Map$c$2Instance(OrderHashBy$2ea$1 keyOh, KeyTable elems) implements Map$c
     if (e == null){ return fail(absent(p0)); }
     return ok(e.val());
   }
-  private String absent(Object p0){ return "Map.get: Tried to get key "+toStringBy((ToStrBy$5u$1)keyOh, p0)+" that is not contained in this map."; }
+  private String absent(Object p0){ return "Map.get: Tried to get key "+toStringBy(keyOh, p0)+" that is not contained in this map."; }
   @Override public Object read$get$1(Object p0){ return mut$get$1(p0); }
   @Override public Object read$tryGet$1(Object p0){ return mut$tryGet$1(p0); }
 
@@ -231,7 +105,7 @@ record Map$c$2Instance(OrderHashBy$2ea$1 keyOh, KeyTable elems) implements Map$c
   }
   @Override public Object mut$without$1(Object p0){
     var m= elems.copy();
-    if (m.remove(keyOh, p0) == null){ throw detErr("Map.without: Tried to remove key "+toStringBy((ToStrBy$5u$1)keyOh, p0)+" that is not contained in this map."); }
+    if (m.remove(keyOh, p0) == null){ throw detErr("Map.without: Tried to remove key "+toStringBy(keyOh, p0)+" that is not contained in this map."); }
     return new Map$c$2Instance(keyOh, m);
   }
   @Override public Object read$without$1(Object p0){ return mut$without$1(p0); }
