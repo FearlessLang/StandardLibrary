@@ -61,7 +61,7 @@ final class LockTable{
   private static final int half= 1<<24;
   private static final AtomicLong ids= new AtomicLong();
   private static final Path dir= DataFiles.locks.values().stream().map(Path::getParent).findFirst().orElseGet(() -> pathProperty("fearlessUser.dir").resolve(".out", "waits"));
-  private static final FileChannel channel= open("table");
+  private static final FileChannel channel= table();
   private static final TreeMap<String,LockFile> files= new TreeMap<>();
   private static final Object desk= new Object();
   private static Job<?> job= null;
@@ -72,9 +72,8 @@ final class LockTable{
     t.start();
   }
   private static long own= 0;
+  private static FileLock alive= null;
   private final TreeMap<Long,Proc> procs= new TreeMap<>();
-  private final ArrayList<String> taken= new ArrayList<>();
-  private final ArrayList<String> dropped= new ArrayList<>();
   private long numbers;
   private LockTable(String text){
     var lines= text.lines().toList();
@@ -108,40 +107,35 @@ final class LockTable{
     Arrays.stream(s.substring(6).split(",")).filter(l -> !l.isEmpty()).forEach(l -> locks.put(URLDecoder.decode(l.substring(0, l.indexOf(':')), StandardCharsets.UTF_8), l.endsWith(":true")));
     return new Locks(locks);
   }
-  private static FileChannel open(String name){
-    try{
-      Files.createDirectories(dir);
-      return FileChannel.open(dir.resolve(name), CREATE, READ, WRITE);
-    }
+  private static FileChannel open(String name) throws IOException{
+    Files.createDirectories(dir);
+    return FileChannel.open(dir.resolve(name), CREATE, READ, WRITE);
+  }
+  private static FileChannel table(){
+    try{ return open("table"); }
     catch (IOException e){ throw new UncheckedIOException(e); }
   }
   private static final class LockFile{
     final FileChannel channel;
-    FileLock lock;
-    int users= 0;
-    LockFile(String name){ channel= open(name); }
-    boolean take(boolean edit) throws IOException{
-      if (users == 0){ lock = channel.tryLock(0, Long.MAX_VALUE, !edit); }
-      if (lock == null){ return false; }
-      users += 1;
-      return true;
-    }
-    void release() throws IOException{
-      users -= 1;
-      if (users > 0){ return; }
-      lock.release();
-      lock = null;
-    }
+    FileLock lock= null;
+    LockFile(FileChannel channel){ this.channel= channel; }
   }
-  private boolean takeFiles(Locks wanted) throws IOException{
+  private static boolean takeFiles(Locks wanted) throws IOException{
     for (var e : wanted.edits().entrySet()){
-      if (!files.computeIfAbsent(e.getKey(), LockFile::new).take(e.getValue())){
-        dropped.addAll(taken);
-        return false;
-      }
-      taken.add(e.getKey());
+      if (!files.containsKey(e.getKey())){ files.put(e.getKey(), new LockFile(open(e.getKey()))); }
+      var f= files.get(e.getKey());
+      if (f.lock == null){ f.lock = f.channel.tryLock(0, Long.MAX_VALUE, !e.getValue()); }
+      if (f.lock == null){ return false; }
     }
     return true;
+  }
+  private void dropFiles() throws IOException{
+    for (var f : files.entrySet()){
+      var held= me().entries.stream().anyMatch(e -> e.phase() == Phase.holds && e.target() instanceof Locks l && l.edits().containsKey(f.getKey()));
+      if (held || f.getValue().lock == null){ continue; }
+      f.getValue().lock.release();
+      f.getValue().lock = null;
+    }
   }
   private record Half(long at, long turn, String text){
     static Half read(long at) throws IOException{
@@ -176,7 +170,13 @@ final class LockTable{
     Job(Change<T> change){ this.change= change; }
     void run(){
       error = null;
-      try{ res = change(change); }
+      try{
+        if (own == 0){
+          if (alive != null){ alive.release(); }
+          own = change(LockTable::join);
+        }
+        res = change(change);
+      }
       catch (Throwable t){ error = t; }
     }
   }
@@ -231,28 +231,28 @@ final class LockTable{
       var b= Half.read(half);
       var last= a.turn() > b.turn() ? a : b;
       var t= new LockTable(last.text());
-      if (own == 0){ t.join(); }
       t.clean();
-      if (System.getProperty(key) != null && (!t.procs.containsKey(own) || t.me().closed)){ Runtime.getRuntime().halt(121); }
-      if (!t.procs.containsKey(own)){ throw new Error("Broken Environment"); }
-      var ok= false;
-      try{
-        var res= change.of(t);
-        var text= t.toString();
-        if (!text.equals(last.text())){ (last == a ? b : a).write(last.turn()+1, text); }
-        ok = true;
-        return res;
-      }
-      finally{ for (var name : ok ? t.dropped : t.taken){ files.get(name).release(); } }
+      if (own != 0 && (!t.procs.containsKey(own) || t.me().closed)){ stop(); }
+      var res= change.of(t);
+      var text= t.toString();
+      if (!text.equals(last.text())){ (last == a ? b : a).write(last.turn()+1, text); }
+      if (own != 0){ t.dropFiles(); }
+      return res;
     }
   }
+  private static void stop(){
+    if (System.getProperty(key) == null){ throw new Error("Broken Environment"); }
+    Runtime.getRuntime().halt(121);
+  }
   private Proc me(){ return procs.get(own); }
-  private void join() throws IOException{
+  private long join() throws IOException{
     var given= System.getProperty(key);
-    own = given == null ? add(0) : Long.parseLong(given);
-    if (!procs.containsKey(own)){ return; }
-    if (channel.tryLock(mutex+own, 1, false) == null){ throw new Error("Broken Environment"); }
-    me().joined = true;
+    var number= given == null ? add(0) : Long.parseLong(given);
+    if (!procs.containsKey(number) || procs.get(number).closed){ stop(); }
+    alive = channel.tryLock(mutex+number, 1, false);
+    if (alive == null){ throw new Error("Broken Environment"); }
+    procs.get(number).joined = true;
+    return number;
   }
   private long add(long parent){
     numbers += 1;
@@ -326,9 +326,6 @@ final class LockTable{
     if (me().entries.stream().noneMatch(e -> e.id() == id && e.target().equals(t))){ me().set(new Entry(id, Phase.waits, t)); }
   }
   private boolean drop(long id){
-    for (var e : me().entries){
-      if (e.id() == id && e.phase() == Phase.holds){ dropped.addAll(((Locks)e.target()).edits().keySet()); }
-    }
     me().remove(id);
     return true;
   }
