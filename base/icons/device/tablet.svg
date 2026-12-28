@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="3" x2="0" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffa8c5"/><stop offset="0.45" stop-color="#f06595"/><stop offset="1" stop-color="#b8205a"/></linearGradient>
+<linearGradient id="bgl" x1="0" y1="3.5" x2="0" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="screen" x1="13" y1="8" x2="35" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#66d9e8"/><stop offset="0.55" stop-color="#228be6"/><stop offset="1" stop-color="#1b3f8f"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="8" x2="0" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="btn" x1="0" y1="37.6" x2="0" y2="41.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a61e4d"/><stop offset="1" stop-color="#faa2c1"/></linearGradient>
+</defs>
+<path d="M8 44A16 2.8 0 1 0 40 44A16 2.8 0 1 0 8 44Z" fill="url(#sh)"/>
+<rect x="9" y="3" width="30" height="40" rx="6.5" fill="url(#body)" stroke="#8c1941" stroke-width="0.9"/>
+<path d="M10 9.5Q10 4 15.5 4H32.5Q38 4 38 9.5V14Q24 11 10 14Z" fill="url(#bgl)"/>
+<rect x="10" y="4" width="28" height="38" rx="5.6" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8"/>
+<rect x="13.5" y="8.5" width="21" height="27" rx="1.2" fill="url(#screen)" stroke="#6b0f30" stroke-width="0.9"/>
+<path d="M13.9 8.9H34.1V17L13.9 28.5Z" fill="url(#gl)"/>
+<path d="M22 39.4A2 2 0 1 0 26 39.4A2 2 0 1 0 22 39.4Z" fill="url(#btn)" stroke="#8c1941" stroke-width="0.6"/>
+<path d="M23.3 6.1A0.7 0.7 0 1 0 24.7 6.1A0.7 0.7 0 1 0 23.3 6.1Z" fill="#6b0f30"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="topB" gradientUnits="userSpaceOnUse" x1="10" y1="21.5" x2="38" y2="38.5"><stop offset="0" stop-color="#74c0fc"/><stop offset="0.6" stop-color="#228be6"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+<linearGradient id="topG" gradientUnits="userSpaceOnUse" x1="10" y1="13.5" x2="38" y2="30.5"><stop offset="0" stop-color="#b2f2bb"/><stop offset="0.6" stop-color="#40c057"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+<linearGradient id="topO" gradientUnits="userSpaceOnUse" x1="10" y1="5.5" x2="38" y2="22.5"><stop offset="0" stop-color="#ffe066"/><stop offset="0.6" stop-color="#fd7e14"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+</defs>
+<path d="M7 42.5A17 3.2 0 1 0 41 42.5A17 3.2 0 1 0 7 42.5Z" fill="url(#sh)"/>
+<g stroke-linejoin="round">
+<path d="M5 30L24 38.5L24 41.5L5 33Z" fill="#1c5a99" stroke="#0b3866" stroke-width="0.8"/>
+<path d="M43 30L24 38.5L24 41.5L43 33Z" fill="#124a80" stroke="#0b3866" stroke-width="0.8"/>
+<path d="M24 21.5L43 30L24 38.5L5 30Z" fill="url(#topB)" stroke="#0b3866" stroke-width="0.8"/>
+<path d="M24 22.7L40.4 30L24 37.3L7.6 30Z" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.6"/>
+<path d="M24 22.6L36 28Q24 30.6 12 28Z" fill="url(#gloss)" fill-opacity="0.6"/>
+<path d="M5 22L24 30.5L24 33.5L5 25Z" fill="#2f9e44" stroke="#1b5e2a" stroke-width="0.8"/>
+<path d="M43 22L24 30.5L24 33.5L43 25Z" fill="#237a35" stroke="#1b5e2a" stroke-width="0.8"/>
+<path d="M24 13.5L43 22L24 30.5L5 22Z" fill="url(#topG)" stroke="#1b5e2a" stroke-width="0.8"/>
+<path d="M24 14.7L40.4 22L24 29.3L7.6 22Z" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.6"/>
+<path d="M24 14.6L36 20Q24 22.6 12 20Z" fill="url(#gloss)" fill-opacity="0.6"/>
+<path d="M5 14L24 22.5L24 25.5L5 17Z" fill="#e8590c" stroke="#8f2d06" stroke-width="0.8"/>
+<path d="M43 14L24 22.5L24 25.5L43 17Z" fill="#c2410a" stroke="#8f2d06" stroke-width="0.8"/>
+<path d="M24 5.5L43 14L24 22.5L5 14Z" fill="url(#topO)" stroke="#8f2d06" stroke-width="0.8"/>
+<path d="M24 6.7L40.4 14L24 21.3L7.6 14Z" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.6"/>
+<path d="M24 6.6L36 12Q24 14.6 12 12Z" fill="url(#gloss)" fill-opacity="0.8"/>
+</g>
+</svg>

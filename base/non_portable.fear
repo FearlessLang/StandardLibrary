@@ -1,0 +1,101 @@
+//@Group "system"
+//@Group `System`
+///What a program can do only on some systems.
+///A program using CapNonPortable works only on the systems it was written for.
+///The default attenuators of the Fearless manager revoke it.
+///The method of a system that is not the one running this program is a non deterministic error.
+CapNonPortable: ToIso[CapNonPortable], WidenTo[CapNonPortable]{
+  mut .windows: mut CapWindows;
+  mut .linux: mut CapLinux;
+  mut .macOs: mut CapMacOs;
+  }
+//@Group `CapNonPortable`
+CapWindows: ToIso[CapWindows], WidenTo[CapWindows]{ mut .wholeFsAccess: mut WholeFsAccess; }
+//@Group `CapNonPortable`
+CapLinux: ToIso[CapLinux], WidenTo[CapLinux]{ mut .wholeFsAccess: mut WholeFsAccess; }
+//@Group `CapNonPortable`
+CapMacOs: ToIso[CapMacOs], WidenTo[CapMacOs]{ mut .wholeFsAccess: mut WholeFsAccess; }
+
+//@Group `CapNonPortable`
+///Access to every file that the person running this program can access.
+///Programs should use `System.dataRead` and `System.dataEdit` instead: there the person chooses the folder that the program can access, and the program works on every system.
+WholeFsAccess: { mut .insteadOf: mut WholeFsAccessInsteadOf; }
+//@Group `WholeFsAccess`
+WholeFsAccessInsteadOf: {
+  mut .dataRead: mut CapWholeFsRead;
+  mut .dataEdit: mut CapWholeFsEdit;
+  }
+//@Group `WholeFsAccess`
+///An `FsPath` that is not a path of the system running this program is a deterministic error.
+///A file or a folder that can not be read is a non deterministic error.
+CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
+  mut .readBytes(path: FsPath): List[Byte];
+  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
+  mut .list(folder: FsPath): List[FsPath];
+  ///The metadata of ``path``. A link is not followed: the metadata is that of the link.
+  ///Below are all the keys of each system, with example values. No path has all of them:
+  ///a comment starting with "only" tells which paths have that key, and each key is absent when the disk does not store that metadata.
+  ///
+  ///On Windows:
+  ///```
+  ///{
+  ///  "allocatedSize": "8",                                 // only of a file: how many bytes the content takes on the disk
+  ///  "attributes": ["HIDDEN","ARCHIVE"],                   // the constants FILE_ATTRIBUTE_ of Windows, without that prefix
+  ///  "caseSensitive": "false",                             // only of a folder: "true" when it can hold both "a" and "A"
+  ///  "changeTime": "2026-12-28T02:09:44.935480000Z",       // the last change of the content or of the metadata
+  ///  "creationTime": "2026-12-28T02:09:44.935480000Z",     // each time is in UTC, always with 9 decimals
+  ///  "fileId": "00000000000000000046000000071F9A",         // same volume and same fileId: the same file
+  ///  "hardLinks": "1",                                     // how many names the file has
+  ///  "kind": "file",                                       // "file", "folder", "link" or "socket"
+  ///  "lastAccessTime": "2026-12-28T02:09:44.935480000Z",
+  ///  "lastModifiedTime": "2026-12-28T02:09:44.935480000Z", // the last change of the content
+  ///  "reparseTag": "A000000C",                             // only of a link or a special file: its exact sort, 8 hexadecimal digits
+  ///  "size": "5",                                          // only of a file: how many bytes the content has
+  ///  "target": "Str:\"C:\\data\\a.txt\"",                  // only of a link: the FsPath.str of the path where the link leads
+  ///  "volume": "B8E6D4AAE6D469E0"                          // the disk
+  ///  }
+  ///```
+  ///A junction and a folder where a disk is mounted are links.
+  ///A file that Windows keeps locked, like ``C:\pagefile.sys``, has only ``attributes``, ``creationTime``, ``kind``, ``lastAccessTime``, ``lastModifiedTime`` and ``size``.
+  ///
+  ///On macOS:
+  ///```
+  ///{
+  ///  "addedTime": "2026-12-28T02:09:44.935480000Z",        // when the path was put in its folder
+  ///  "allocatedSize": "4096",                              // only of a file: how many bytes the content takes on the disk
+  ///  "caseSensitive": "false",                             // only of a folder: "true" when it can hold both "a" and "A"
+  ///  "changeTime": "2026-12-28T02:09:44.935480000Z",       // the last change of the content or of the metadata
+  ///  "creationTime": "2026-12-28T02:09:44.935480000Z",     // each time is in UTC, always with 9 decimals
+  ///  "device": "16777234",                                 // the disk; can be another number after that disk is connected again
+  ///  "fileId": "70704561",                                 // same device and same fileId: the same file
+  ///  "flags": ["UF_HIDDEN","SF_RESTRICTED"],               // only when there is a flag: the constants UF_ and SF_ of macOS
+  ///  "group": "wheel",                                     // the name of the group, or groupId when there is no name
+  ///  "groupId": "0",
+  ///  "hardLinks": "1",                                     // only of what is not a folder: how many names it has
+  ///  "kind": "file",                                       // "file", "folder", "link", "socket", "pipe", "characterDevice" or "blockDevice"
+  ///  "lastAccessTime": "2026-12-28T02:09:44.935480000Z",
+  ///  "lastModifiedTime": "2026-12-28T02:09:44.935480000Z", // the last change of the content
+  ///  "owner": "root",                                      // the name of the owner, or ownerId when there is no name
+  ///  "ownerId": "0",
+  ///  "permissions": "0644",                                // 4 octal digits
+  ///  "size": "5",                                          // only of a file: how many bytes the content has
+  ///  "target": "Str:\"/data/a.txt\"",                      // only of a link: the FsPath.str of the path where the link leads
+  ///  "volume": "0F3C2A1B-5D4E-4F6A-8B7C-9D0E1F2A3B4C"      // the UUID of the disk; a copy of the whole disk can have the same
+  ///  }
+  ///```
+  ///An alias made with the Finder is a file.
+  mut .info(path: FsPath): Info;
+  }
+//@Group `WholeFsAccess`
+///The errors are those of `CapWholeFsRead`; a file that can not be written is a non deterministic error too.
+CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
+  mut .readBytes(path: FsPath): List[Byte];
+  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
+  mut .list(folder: FsPath): List[FsPath];
+  ///The metadata of ``path``, as `CapWholeFsRead.info` gives it.
+  mut .info(path: FsPath): Info;
+  ///Makes a file with the content ``content``, or replaces the whole content of the file at ``path``.
+  ///The folder of that file must exist.
+  ///When this program ends while writing, the file can hold only the start of ``content``.
+  mut .writeBytes(path: FsPath, content: List[Byte]): Void;
+  }

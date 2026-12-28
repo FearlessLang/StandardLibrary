@@ -7,17 +7,21 @@ Pub: base.DataRead{}
 NoManagerTests: UnitTests{::
   .test NoManagerMessages
   .test NoManagerBadAttenuate
+  .test NonPortableFiles
+  .test NonPortableNames
+  .test NonPortableList
+  .test NonPortableInfo
   }
 
 NoManagerMessages: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
-     `The message "Show" is not sent: this program was not started by the Fearless manager.`
-    )}}, {t -> t.manager.show})
+     `The message "Names" is not sent: this program was not started by the Fearless manager.`
+    )}}, {t -> base.Block#(t.manager.names, base.Void)})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `The message "Register" is not sent: this program was not started by the Fearless manager.`
     )}}, {t -> base.Block#
       .openIso s = t
-      .return{s.manager.register(s.dataRead(Pub).read(L#("path.bin")).readBytes)}
+      .return{s.manager.register(base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("path.bin")).readBytes))}
       })
   }
 
@@ -28,4 +32,180 @@ NoManagerBadAttenuate: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Attenuate" is not sent: "Bad" is not a qualified type name, like "hello.Main".`
     )}}, {t -> t.manager.attenuate("hello", "hello.A", L#("Bad"))})
+  }
+
+At: { #(s: mut base.System, file: base.Str): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#(file)).readBytes) }
+Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(At#(s, "path.bin").bytes, name) }
+Inside: { #(folder: base.List[base.Byte], name: base.Str): base.FsPath ->
+  base.FsPaths.fromBytes(folder ++ (folder.get 0 == (47.getByte) ? {.then -> ("/"+name).u.utf8; .else -> ("\"+name).u.utf16Le}))
+  }
+Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
+  .ok w -> w.wholeFsAccess.insteadOf;
+  .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
+    .ok l -> l.wholeFsAccess.insteadOf;
+    .info _ -> s.nonPortable.macOs.wholeFsAccess.insteadOf;
+    };
+  }}
+Works: { #(s: mut base.System, f: base.F[iso base.CapNonPortable, base.Void]): base.Nat -> s.try#(s.nonPortable.iso.close, f).run{ .ok _ -> 1; .info _ -> 0; } }
+
+NonPortableFiles: Test{::
+  .checkWithSys{s -> (
+      (Works#(s, {n -> base.Block#(n.windows, base.Void)}))
+    + (Works#(s, {n -> base.Block#(n.linux, base.Void)}))
+    + (Works#(s, {n -> base.Block#(n.macOs, base.Void)}))
+    ).assertEq 1}
+  .checkWithSys{s -> base.Block#
+    .let path= {Child#(s, "a b.bin")}
+    .do{Files#s.dataEdit.writeBytes(path, L#(0.getByte, 255.getByte, 10.getByte))}
+    .do{Files#s.dataRead.readBytes(path).assertEq({::}, L#(0.getByte, 255.getByte, 10.getByte))}
+    .do{Files#s.dataEdit.writeBytes(path, L#(7.getByte))}
+    .do{Files#s.dataEdit.readBytes(path).assertEq({::}, L#(7.getByte))}
+    .do{Files#s.dataEdit.writeBytes(path, {})}
+    .return{Files#s.dataRead.readBytes(path).size.assertEq 0}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "none.bin")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Inside#(Child#(s, "none").bytes, "a"), {})}
+    })
+  .checkDetErrWithSys({::.isMsg{::.endsWith "is not a path of the system running this program."}}, {t -> base.Block#
+    .openIso s = t
+    .let str= {s.dataRead(Pub).read(L#("path.bin")).readBytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}}
+    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromStr str), base.Void)}
+    })
+  }
+
+NonPortableNames: Test{::
+  .checkWithSys{s -> base.Block#
+    .do{Files#s.dataEdit.writeBytes(Child#(s, "dot"), L#(1.getByte))}
+    .do{Files#s.dataEdit.writeBytes(Child#(s, "dot."), L#(2.getByte))}
+    .do{Files#s.dataEdit.writeBytes(Child#(s, "dot "), L#(3.getByte))}
+    .do{Files#s.dataRead.readBytes(Child#(s, "dot")).assertEq({::}, L#(1.getByte))}
+    .do{Files#s.dataRead.readBytes(Child#(s, "dot.")).assertEq({::}, L#(2.getByte))}
+    .return{Files#s.dataRead.readBytes(Child#(s, "dot ")).assertEq({::}, L#(3.getByte))}
+    }
+  .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Child#(s, "sub.").bytes, "a")).assertEq({::}, L#(3.getByte))}
+  .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Inside#(Inside#(Child#(s, "sub.").bytes, ".").bytes, "..").bytes, "in.")).assertEq({::}, L#(2.getByte))}
+  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.label; .empty -> "none"}.assertEq "in."}
+  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readBytes; .empty -> {}}.assertEq({::}, L#(2.getByte))}
+  .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be read: "}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("root.bin")).readBytes)), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be written: "}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "sub."), {})}
+    })
+  }
+
+Texts: { #(ps: base.List[base.FsPath]): base.List[base.Str] -> ps.flow.map{p -> p.str}.list }
+Has: { #(ps: base.List[base.FsPath], p: base.FsPath): base.Bool -> Texts#ps.flow.any{t -> t == (p.str)} }
+
+NonPortableList: Test{::
+  .checkWithSys{s -> base.Block#
+    .let pub= {Child#(s, "pub").bytes}
+    .let expected= {L#(Inside#(pub, "data.fearless").str, Inside#(pub, "path.bin").str, Inside#(pub, "relative.bin").str, Inside#(pub, "root.bin").str)}
+    .do{Texts#(Files#s.dataRead.list(Child#(s, "pub"))).assertEq({::}, expected)}
+    .do{Texts#(Files#s.dataEdit.list(Inside#(pub, ""))).assertEq({::}, expected)}
+    .do{Texts#(Files#s.dataEdit.list(Inside#(Inside#(pub, "").bytes, ""))).assertEq({::}, expected)}
+    .return{Files#s.dataRead.readBytes(Files#s.dataRead.list(Child#(s, "pub")).get 1).assertEq({::}, At#(s, "path.bin").bytes)}
+    }
+  .checkWithSys{s -> base.Block#
+    .let b= {Child#(s, "a+b %41~caf").bytes}
+    .let accent= {base.FsPaths.fromBytes(b ++ (b.get 0 == (47.getByte) ? {.then -> ("".u "00E9".utf8); .else -> ("".u "045C".utf16Le)}))}
+    .do{Files#s.dataEdit.writeBytes(accent, {})}
+    .let all= {Files#s.dataRead.list(At#(s, "path.bin"))}
+    .do{Has#(all, accent).assertTrue}
+    .do{Has#(all, Child#(s, "in")).assertTrue}
+    .do{Has#(all, Child#(s, "in.")).assertTrue}
+    .return{Has#(all, Child#(s, "sub.")).assertTrue}
+    }
+  .checkWithSys{s -> Texts#(Files#s.dataRead.list(Child#(s, "sub."))).assertEq({::}, L#(Inside#(Child#(s, "sub.").bytes, "a").str))}
+  .checkWithSys{s -> (Files#s.dataRead.list(At#(s, "root.bin")).size > 0).assertTrue}
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.list(Child#(s, "none")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NotDirectoryException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.list(Child#(s, "in.")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{:: == "Revocation.revoke was called."}}, {t -> base.Block#
+    .openIso s = t
+    .let[mut base.CapRevocationRoot] root= {s.revocation}
+    .let[mut base.CapWholeFsRead] files= {base.RevokableWholeFsRead#(root, Files#s.dataRead)}
+    .do{root.start}
+    .do{files.list(At#(s, "path.bin")).isEmpty.assertFalse}
+    .do{root.revoke}
+    .return{base.Block#(files.list(At#(s, "path.bin")), base.Void)}
+    })
+  }
+
+Key: { #(i: base.Info, key: base.Str): base.Str -> i.getMap.opt key .match{.some v -> v.getMsg; .empty -> "absent"} }
+OnWindows: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.windows, base.Void)}) == 1 }
+OnLinux: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.linux, base.Void)}) == 1 }
+OnMacOs: { #(s: mut base.System): base.Bool -> Works#(s, {n -> base.Block#(n.macOs, base.Void)}) == 1 }
+InfoOf: { #(s: mut base.System, str: base.Str): base.Info -> Files#s.dataRead.info(base.FsPaths.fromStr str) }
+
+NonPortableInfo: Test{::
+  .checkWithSys{s -> base.Block#
+    .if{OnLinux#s} .return{base.Void}
+    .let i= {Files#s.dataRead.info(Child#(s, "in"))}
+    .do{Key#(i, "kind").assertEq "file"}
+    .do{Key#(i, "size").assertEq "1"}
+    .do{Key#(i, "lastModifiedTime").assertEq "2001-02-03T04:05:06.700000000Z"}
+    .do{Key#(i, "hardLinks").assertEq "2"}
+    .do{Key#(i, "target").assertEq "absent"}
+    .do{(i.getMap.opt "attributes" .match{.some as -> as.getList.flow.any{a -> a.getMsg == "ARCHIVE"}; .empty -> base.False} == (OnWindows#s)).assertTrue}
+    .do{Key#(i, "fileId").assertEq(Key#(Files#s.dataEdit.info(Child#(s, "in_again")), "fileId"))}
+    .return{(Key#(i, "fileId") == (Key#(Files#s.dataRead.info(Child#(s, "in.")), "fileId"))).assertFalse}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnLinux#s} .return{base.Void}
+    .do{Key#(Files#s.dataRead.info(At#(s, "root.bin")), "kind").assertEq "folder"}
+    .let i= {Files#s.dataRead.info(Child#(s, "deep"))}
+    .do{Key#(i, "kind").assertEq "folder"}
+    .return{Key#(i, "size").assertEq "absent"}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnLinux#s} .return{base.Void}
+    .let windows= {OnWindows#s}
+    .let deep= {Child#(s, "deep").bytes}
+    .let folder= {Files#s.dataRead.info(Child#(s, "to_real"))}
+    .do{Key#(folder, "kind").assertEq "link"}
+    .do{Key#(folder, "reparseTag").assertEq(windows ? {.then -> "A0000003"; .else -> "absent"})}
+    .do{Key#(folder, "target").assertEq(Inside#(deep, "real").str)}
+    .let file= {Files#s.dataRead.info(Inside#(Child#(s, "to_real").bytes, "to_in"))}
+    .do{Key#(file, "kind").assertEq "link"}
+    .do{Key#(file, "reparseTag").assertEq(windows ? {.then -> "A000000C"; .else -> "absent"})}
+    .do{Key#(file, "target").assertEq(Inside#(deep, "in").str)}
+    .return{Key#(Files#s.dataRead.info(Child#(s, "to_root")), "target").endsWith(windows ? {.then -> `:\none"`; .else -> `Str:"/none"`}).assertTrue}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnLinux#s} .return{base.Void}
+    .let none= {Child#(s, "none")}
+    .return{s.try#(s.iso.close, {t -> base.Block#
+      .openIso u = t
+      .return{Files#u.dataRead.info none}
+      }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be read: NoSuchFileException."}}}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnMacOs#s.not} .return{base.Void}
+    .let link= {InfoOf#(s, `Str:"/tmp"`)}
+    .do{Key#(link, "kind").assertEq "link"}
+    .do{Key#(InfoOf#(s, `Str:"/tmp/"`), "kind").assertEq "link"}
+    .do{Key#(link, "target").assertEq `Str:"/private/tmp"`}
+    .do{link.getMap.get "flags" .getList.flow.any{f -> f.getMsg == "UF_HIDDEN"}.assertTrue}
+    .do{Key#(link, "volume").size.assertEq 36}
+    .let device= {InfoOf#(s, `Str:"/dev/null"`)}
+    .do{Key#(device, "kind").assertEq "characterDevice"}
+    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "ownerId").assertEq "0"}
+    .do{Key#(device, "creationTime").assertEq "absent"}
+    .do{Key#(device, "flags").assertEq "absent"}
+    .return{Key#(InfoOf#(s, `Str:"/usr/bin/sudo"`), "permissions").startsWith "4".assertTrue}
+    }
   }

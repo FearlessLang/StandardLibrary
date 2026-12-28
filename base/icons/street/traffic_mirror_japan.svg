@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb35a"/>
+      <stop offset="0.45" stop-color="#ff7a12"/>
+      <stop offset="1" stop-color="#c24a00"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ccbff"/>
+      <stop offset="1" stop-color="#e6f4ff"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3aab1"/>
+      <stop offset="1" stop-color="#555c64"/>
+    </linearGradient>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a9a396"/>
+      <stop offset="1" stop-color="#ddd7ca"/>
+    </linearGradient>
+    <linearGradient id="house" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9c7a6"/>
+      <stop offset="1" stop-color="#f3e6cc"/>
+    </linearGradient>
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d858c"/>
+      <stop offset="0.35" stop-color="#e4e8eb"/>
+      <stop offset="1" stop-color="#6a7177"/>
+    </linearGradient>
+    <linearGradient id="block" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6d1c5"/>
+      <stop offset="1" stop-color="#a29c90"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="glass">
+      <path d="M24,5 A13,13 0 1 1 23.99,5 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M1.5,35 L30,35 L30,46 L1.5,46 Z" fill="url(#block)" stroke="#6e695f" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M30,35 L37,31.5 L37,42 L30,46 Z" fill="#9b9588" stroke="#6e695f" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M1.5,38.7 L30,38.7 M1.5,42.4 L30,42.4 M7,35 L7,38.7 M13,35 L13,38.7 M19,35 L19,38.7 M25,35 L25,38.7 M4,38.7 L4,42.4 M10,38.7 L10,42.4 M16,38.7 L16,42.4 M28,38.7 L28,42.4 M7,42.4 L7,46 M13,42.4 L13,46 M19,42.4 L19,46 M25,42.4 L25,46 M30,38.7 L37,35.1 M30,42.4 L37,38.6 M33.5,33.3 L33.5,37" stroke="#7d786d" stroke-width="0.6" fill="none"/>
+  <path d="M1.5,35.4 L30,35.4 L36.6,32" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.6" fill="none"/>
+  <path d="M21.9,30 L26.1,30 L26.1,46.5 L21.9,46.5 Z" fill="url(#pole)" stroke="#4d5359" stroke-width="0.7"/>
+  <path d="M21.9,40 L26.1,40 L26.1,41.6 L21.9,41.6 Z" fill="#ff7a12" stroke="#8a3600" stroke-width="0.5"/>
+  <path d="M21.4,30 L26.6,30 L26.6,32.6 L21.4,32.6 Z" fill="#ff7a12" stroke="#8a3600" stroke-width="0.6"/>
+  <path d="M24,2.3 A15.7,15.7 0 1 1 23.99,2.3 Z" fill="url(#frame)" stroke="#7a2e00" stroke-width="0.9"/>
+  <path d="M11.2,10.6 A14.6,14.6 0 0 1 36.8,10.6" stroke="#ffe0b8" stroke-opacity="0.9" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+  <path d="M24,4.4 A13.6,13.6 0 1 1 23.99,4.4 Z" fill="#7a2e00"/>
+  <g clip-path="url(#glass)">
+    <rect x="10" y="4" width="28" height="28" fill="url(#sky)"/>
+    <path d="M10,4 L18.5,4 C18.2,11 19,17 21.6,21.6 C17,25 13,28.5 10,32 Z" fill="url(#wallL)"/>
+    <path d="M38,9 C33,10.5 29.5,12.5 28.2,14.5 C27.6,17 27,19.5 26.4,21.6 C31,25 35,28.5 38,32 Z" fill="url(#house)"/>
+    <path d="M38,6.5 C32.5,8 28.5,10.5 26.8,14.8 L28.6,15 C30.5,12 33.5,10.5 38,10 Z" fill="#4a5560"/>
+    <path d="M30.5,17.5 L33.8,16.6 L34,20.8 L30.8,21.4 Z" fill="#6c8aa3" stroke="#8a7a5a" stroke-width="0.4"/>
+    <path d="M10,32 C13,28.5 17,25 21.6,21.6 C22.8,21 25.2,21 26.4,21.6 C31,25 35,28.5 38,32 Z" fill="url(#road)"/>
+    <path d="M24,22 C23.9,24.5 23.5,27.5 22.9,31" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.6,1.2" fill="none"/>
+    <path d="M11,9 C14.5,12.5 17,16 19.8,20.6 M11,16 C14.5,17.4 17.4,19 20.6,21.2 M11,22.5 C14,22.4 16.5,22.3 19,22.8" stroke="#8d877b" stroke-width="0.5" fill="none"/>
+    <path d="M24,5 A13,13 0 1 1 23.99,5 Z" fill="none" stroke="#1d2a36" stroke-opacity="0.35" stroke-width="2.4"/>
+    <path d="M13.2,8.6 C16.5,5.8 21.5,5.1 25,6 C20,7.6 16.5,10.6 14.4,15.4 C12.8,13.2 12.4,10.6 13.2,8.6 Z" fill="url(#glare)"/>
+  </g>
+  <path d="M24,5 A13,13 0 1 1 23.99,5 Z" fill="none" stroke="#5a2200" stroke-width="0.8"/>
+  <path d="M30.8,29 A13.6,13.6 0 0 0 36.9,20.5" stroke="#ffd29a" stroke-opacity="0.9" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+</svg>

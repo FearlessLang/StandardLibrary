@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f5f3ee"/><stop offset="1" stop-color="#dcd6ca"/></linearGradient>
+<linearGradient id="flap" gradientUnits="userSpaceOnUse" x1="34" y1="9" x2="30" y2="13"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdc6b8"/></linearGradient>
+<linearGradient id="fsh" gradientUnits="userSpaceOnUse" x1="31" y1="12" x2="28.5" y2="14.5"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc94a"/><stop offset="0.45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>
+<linearGradient id="flag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.48" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M7 42.6A17 3.6 0 1 0 41 42.6A17 3.6 0 1 0 7 42.6Z" fill="url(#sh)"/>
+<path d="M9.5 4.5H29.5L38.5 13.5V41.5H9.5Z" fill="url(#paper)" stroke="#8c8577" stroke-linejoin="round"/>
+<path d="M10.5 40.5V5.5H29.1" fill="none" stroke="#fff" stroke-linejoin="round"/>
+<path d="M28.5 5.5V14.5H38V13.5H29.5V4.5Z" fill="url(#fsh)"/>
+<path d="M29.5 4.5V13.5H38.5Z" fill="url(#flap)" stroke="#8c8577" stroke-width="0.8" stroke-linejoin="round"/>
+<g transform="matrix(1 0 -0.14 1 8.32 0)">
+<path d="M17.4 13H21.6L29.6 35.8Q30.1 36.5 31.8 36.6V38H23V36.6Q24.3 36.5 24.6 35.8L22.49 29.8H15.09L13.4 35.8Q13.6 36.5 15.4 36.6V38H8.8V36.6Q10.4 36.5 11 35.8ZM18.38 18.08L21.65 27.4H15.76Z" fill="#7a1c0c" fill-opacity="0.35" fill-rule="evenodd" transform="translate(0.5 0.8)"/>
+<path d="M17.4 13H21.6L29.6 35.8Q30.1 36.5 31.8 36.6V38H23V36.6Q24.3 36.5 24.6 35.8L22.49 29.8H15.09L13.4 35.8Q13.6 36.5 15.4 36.6V38H8.8V36.6Q10.4 36.5 11 35.8ZM18.38 18.08L21.65 27.4H15.76Z" fill="url(#glyph)" fill-rule="evenodd" stroke="#8a1f0a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M17.4 13H21.6L29.6 35.8Q30.1 36.5 31.8 36.6V38H23V36.6Q24.3 36.5 24.6 35.8L22.49 29.8H15.09L13.4 35.8Q13.6 36.5 15.4 36.6V38H8.8V36.6Q10.4 36.5 11 35.8ZM18.38 18.08L21.65 27.4H15.76Z" fill="url(#sheen)" fill-rule="evenodd"/>
+<path d="M17.9 14H19.3L12.6 34.6L12 34.6Z" fill="url(#gl)"/>
+</g>
+<path d="M25.9 13.2V4.2" stroke="#495057" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="25.9" cy="3.9" r="0.75" fill="#fcc419" stroke="#a6730a" stroke-width="0.35"/>
+<path d="M26.1 4.6Q28.9 5.6 31.9 7.2Q28.9 8.2 26.1 10.2Z" fill="url(#flag)" stroke="#0b3d73" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M26.8 5.7Q28.4 6.3 29.9 7.1L26.8 7.6Z" fill="#fff" fill-opacity="0.45"/>
+</svg>

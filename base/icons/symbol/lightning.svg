@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="44"><stop offset="0" stop-color="#b8430c"/><stop offset="1" stop-color="#6b210a"/></linearGradient>
+<linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="42"><stop offset="0" stop-color="#fff1a0"/><stop offset="0.45" stop-color="#ffd43b"/><stop offset="1" stop-color="#fab005"/></linearGradient>
+<linearGradient id="dim" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="42"><stop offset="0" stop-color="#fab005"/><stop offset="0.55" stop-color="#f08c00"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M8 44A16 2.6 0 1 0 40 44A16 2.6 0 1 0 8 44Z" fill="url(#sh)"/>
+<path d="M18.5 3H34.5L36.5 5.4L31 17.05L38 15.9L40 18.3L17 43.9L15 41.5L19.92 28.47L11.8 29.7L9.8 27.3Z" fill="url(#side)" stroke="#4a1802" stroke-width="1" stroke-linejoin="round"/>
+<path d="M26.8 3L19.6 21.6L28.4 20.1L15 41.5L21 25.6L9.8 27.3L18.5 3Z" fill="url(#lit)"/>
+<path d="M26.8 3H34.5L27.6 17.6L38 15.9L15 41.5L28.4 20.1L19.6 21.6Z" fill="url(#dim)"/>
+<path d="M19.2 4H21.9L17.3 16.6L15.4 14.8Z" fill="url(#gloss)"/>
+<path d="M20.9 27.5H22L16.7 38.5L16.35 38.4Z" fill="#fff" fill-opacity="0.45"/>
+<path d="M18.5 3H34.5L27.6 17.6L38 15.9L15 41.5L21 25.6L9.8 27.3Z" fill="none" stroke="#6e2a04" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

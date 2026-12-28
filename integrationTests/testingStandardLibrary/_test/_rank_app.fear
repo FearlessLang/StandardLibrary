@@ -18,6 +18,7 @@ use base.Nat as Nat;
 use base.Int as Int;
 use base.Float as Float;
 use base.Byte as Byte;
+use base.FsPaths as FsPaths;
 use base.ELists as ELists;
 use base.ESparseLists as ESparseLists;
 use base.ESparseList as ESparseList;
@@ -93,6 +94,7 @@ use base.SystemAttenuator as SystemAttenuator;
 use base.NoManager as NoManager;
 use base.FullAccessAttenuator as FullAccessAttenuator;
 use base.NoManagerQuit as NoManagerQuit;
+use base.NoNonPortable as NoNonPortable;
 use base.RevokableSystem as RevokableSystem;
 use base.Revocation as Revocation;
 use base.CapRevocationRoot as CapRevocationRoot;
@@ -119,6 +121,8 @@ MyTests:UnitTests{::
   .test GuiConnectedTests
   .test GuiKeyTests
   .test GuiImageTests
+  .test GuiSvgTests
+  .test GuiSvgErrorTests
   .test GuiTextTests
   .test GuiTextWrapTests
   .test TextCleanerTests
@@ -150,6 +154,7 @@ MyTests:UnitTests{::
   .test TestPipe
   .test TestComparators
   .test TestUStr
+  .test TestFsPaths
   .test TestText
   .test AssertionTextTests
   .test MathUnitTests

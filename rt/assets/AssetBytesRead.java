@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.ZipInputStream;
@@ -47,11 +48,11 @@ final class AssetBytesRead{
 
   static byte[] bytes(String path, String diskPath, String zipSteps, String zipEntry){
     checkAutoloaded(path, diskPath, zipSteps, zipEntry);
-    var full= localAssetPath(path, diskPath);
     var steps= zipStepList(zipSteps);
     var entry= canonicalZipEntry(zipEntry);
     if (entry.isEmpty() && !steps.isEmpty()){ throw invalidAssetDescriptor("zipSteps without zipEntry: "+zipSteps); }
     try{
+      var full= localAssetPath(path, diskPath);
       if (entry.isEmpty()){ return Files.readAllBytes(full); }
       var res= new ReadZip(
         n -> { throw nonDetErr("Files under project root has been altered.\nBad zip entry name: "+n); },
@@ -114,9 +115,17 @@ final class AssetBytesRead{
     }
   }
 
-  static Path localAssetPath(String path, String diskPath){
+  static Optional<Path> zippedProject(Path root) throws IOException{
+    try (var s= Files.list(root)){
+      return Optional.of(s.filter(p -> !p.getFileName().toString().startsWith(".")).toList()).filter(v -> v.size() == 1).map(List::getFirst)
+        .filter(p -> p.getFileName().toString().endsWith(".zip") && Files.isRegularFile(p, NOFOLLOW_LINKS));
+    }
+  }
+
+  static Path localAssetPath(String path, String diskPath) throws IOException{
     var dirKey= autoloadJavaPackage(path).equals("_base") ? "fearlessBase.dir" : "fearlessUser.dir";
     var root= pathProperty(dirKey).toAbsolutePath().normalize();
+    if (diskPath.isEmpty()){ return zippedProject(root).orElseThrow(() -> unreadable(path)); }
     var segments= portableSegments("diskPath", diskPath);
     var full= root;
     for (var s : segments){ full = full.resolve(s); }

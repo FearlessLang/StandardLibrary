@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa3ab"/><stop offset="0.5" stop-color="#5c656e"/><stop offset="1" stop-color="#2b3137"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c757d"/><stop offset="1" stop-color="#343a40"/></linearGradient>
+<radialGradient id="sky" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#a5ecff"/><stop offset="0.6" stop-color="#4dabf7"/><stop offset="1" stop-color="#1c6fc4"/></radialGradient>
+<linearGradient id="bird" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5e04a"/><stop offset="1" stop-color="#6a9a12"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cb518"/><stop offset="1" stop-color="#3f6b0a"/></linearGradient>
+<radialGradient id="pet" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#ff7eb0"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M4,44 A20,3.2 0 1 0 44,44 A20,3.2 0 1 0 4,44 Z" fill="url(#sh)"/>
+<circle cx="24" cy="24" r="22.5" fill="url(#iron)" stroke="#23282d" stroke-width="0.8"/>
+<circle cx="24" cy="24" r="21.2" fill="none" stroke="#c9d0d6" stroke-width="0.5" stroke-opacity="0.6"/>
+<circle cx="24" cy="24" r="20.1" fill="none" stroke="#2f353b" stroke-width="2.2" stroke-dasharray="0.9 1.073"/>
+<circle cx="24" cy="24" r="20.1" fill="none" stroke="#dee2e6" stroke-width="2.2" stroke-opacity="0.45" stroke-dasharray="0.35 1.623" stroke-dashoffset="-0.9"/>
+<circle cx="24" cy="24" r="18.6" fill="url(#ring)"/>
+<circle cx="24" cy="24" r="17.6" fill="#f2c14e" stroke="#2b3137" stroke-width="0.7"/>
+<circle cx="24" cy="24" r="16.4" fill="url(#sky)" stroke="#2b3137" stroke-width="0.7"/>
+<path d="M8.5,33.5 C14,30.5 19.5,28.3 25,26.3 C30.5,24.4 35.5,23.6 40.2,20.5" fill="none" stroke="#2b3137" stroke-width="3" stroke-linecap="round"/>
+<path d="M8.5,33.5 C14,30.5 19.5,28.3 25,26.3 C30.5,24.4 35.5,23.6 40.2,20.5" fill="none" stroke="#8b5a2b" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M17,29.3 C17.5,32 19,34 20.5,35.5" fill="none" stroke="#2b3137" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M17,29.3 C17.5,32 19,34 20.5,35.5" fill="none" stroke="#8b5a2b" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M33,24 C34.5,26 35.5,28 35.5,30.5" fill="none" stroke="#2b3137" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M33,24 C34.5,26 35.5,28 35.5,30.5" fill="none" stroke="#8b5a2b" stroke-width="1.1" stroke-linecap="round"/>
+<g stroke="#2b3137" stroke-width="0.5" stroke-linejoin="round">
+<path d="M20.2,18.8 C20.5,15 25,13.8 28.2,16 C31.3,18.2 33.3,21.8 36.3,25.2 L34.8,26.6 C31.8,25.8 28.6,26 25.4,24.6 C21.8,23.1 20,21.4 20.2,18.8 Z" fill="url(#bird)"/>
+<path d="M24.6,18.9 C28,18.3 31.4,20.6 34.2,24.8 C30.3,24.9 26.6,23.6 24.6,18.9 Z" fill="url(#wing)"/>
+<path d="M20.8,20.6 C22.3,23.4 25.6,24.8 28.8,25.3 C25.8,26 21.8,24.4 20.8,20.6 Z" fill="#fff3bf"/>
+<path d="M20.4,18.2 L17.8,19 L20.6,19.6 Z" fill="#343a40"/>
+</g>
+<circle cx="22.4" cy="18" r="1.45" fill="#fff" stroke="#2b3137" stroke-width="0.35"/>
+<circle cx="22.3" cy="18" r="0.75" fill="#212529"/>
+<circle cx="22.05" cy="17.7" r="0.25" fill="#fff"/>
+<g stroke="#2b3137" stroke-width="0.45" stroke-linecap="round"><path d="M25.3,24.6 L25.2,26.4"/><path d="M27.4,25.2 L27.3,26.7"/></g>
+<g transform="translate(14,15) scale(1.25)"><g fill="url(#pet)" stroke="#2b3137" stroke-width="0.35"><circle cx="0" cy="-1.7" r="1.6"/><circle cx="1.62" cy="-0.53" r="1.6"/><circle cx="1" cy="1.38" r="1.6"/><circle cx="-1" cy="1.38" r="1.6"/><circle cx="-1.62" cy="-0.53" r="1.6"/></g><circle r="0.85" fill="#ffd43b" stroke="#c2255c" stroke-width="0.3"/></g>
+<g transform="translate(35,13.5) scale(1)"><g fill="url(#pet)" stroke="#2b3137" stroke-width="0.4"><circle cx="0" cy="-1.7" r="1.6"/><circle cx="1.62" cy="-0.53" r="1.6"/><circle cx="1" cy="1.38" r="1.6"/><circle cx="-1" cy="1.38" r="1.6"/><circle cx="-1.62" cy="-0.53" r="1.6"/></g><circle r="0.85" fill="#ffd43b" stroke="#c2255c" stroke-width="0.3"/></g>
+<g transform="translate(35.5,32) scale(1.25)"><g fill="url(#pet)" stroke="#2b3137" stroke-width="0.35"><circle cx="0" cy="-1.7" r="1.6"/><circle cx="1.62" cy="-0.53" r="1.6"/><circle cx="1" cy="1.38" r="1.6"/><circle cx="-1" cy="1.38" r="1.6"/><circle cx="-1.62" cy="-0.53" r="1.6"/></g><circle r="0.85" fill="#ffd43b" stroke="#c2255c" stroke-width="0.3"/></g>
+<g transform="translate(21,36.5) scale(1.1)"><g fill="url(#pet)" stroke="#2b3137" stroke-width="0.38"><circle cx="0" cy="-1.7" r="1.6"/><circle cx="1.62" cy="-0.53" r="1.6"/><circle cx="1" cy="1.38" r="1.6"/><circle cx="-1" cy="1.38" r="1.6"/><circle cx="-1.62" cy="-0.53" r="1.6"/></g><circle r="0.85" fill="#ffd43b" stroke="#c2255c" stroke-width="0.3"/></g>
+<g transform="translate(11,25) scale(0.9)"><g fill="url(#pet)" stroke="#2b3137" stroke-width="0.45"><circle cx="0" cy="-1.7" r="1.6"/><circle cx="1.62" cy="-0.53" r="1.6"/><circle cx="1" cy="1.38" r="1.6"/><circle cx="-1" cy="1.38" r="1.6"/><circle cx="-1.62" cy="-0.53" r="1.6"/></g><circle r="0.85" fill="#ffd43b" stroke="#c2255c" stroke-width="0.3"/></g>
+<path d="M27.5,33.5 C26.5,32.5 27,31 28.3,31.2 C29.6,31.4 29.6,33.2 27.5,33.5 Z" fill="#ff8cc0" stroke="#2b3137" stroke-width="0.4"/>
+<path d="M40.4,20.3 C39.6,19.2 40.2,17.9 41.3,18.3 C42.2,18.8 41.8,20.2 40.4,20.3 Z" fill="#ff8cc0" stroke="#2b3137" stroke-width="0.4"/>
+<path d="M9,10.5 C14,4.5 30,3.5 38.5,10 C31,6.8 17,7 9,10.5 Z" fill="url(#gl)"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c84a00"/>
+      <stop offset="0.3" stop-color="#ff9a2e"/>
+      <stop offset="0.55" stop-color="#ff7a10"/>
+      <stop offset="1" stop-color="#b83c00"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9cdd2"/>
+      <stop offset="0.3" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f1f3f5"/>
+      <stop offset="1" stop-color="#a9afb6"/>
+    </linearGradient>
+    <linearGradient id="baseTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a24"/>
+      <stop offset="1" stop-color="#e05a00"/>
+    </linearGradient>
+    <linearGradient id="baseSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b03a00"/>
+      <stop offset="1" stop-color="#7a2600"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M5 43.5 A19 2.6 0 0 0 43 43.5 A19 2.6 0 0 0 5 43.5 Z" fill="#000000" opacity="0.18"/>
+  <path d="M3.5 38.5 L44.5 38.5 L44.5 41.5 Q44.5 43.5 42.5 43.5 L5.5 43.5 Q3.5 43.5 3.5 41.5 Z" fill="url(#baseSide)" stroke="#5e1d00" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M7 34.5 L41 34.5 L44.5 38.5 L3.5 38.5 Z" fill="url(#baseTop)" stroke="#5e1d00" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M7.6 35.2 L40.4 35.2 L41.4 36.3 L6.6 36.3 Z" fill="#ffffff" opacity="0.3"/>
+  <path d="M10.5 37 L21.6 5.6 Q24 3.4 26.4 5.6 L37.5 37 Q24 39.8 10.5 37 Z" fill="url(#cone)" stroke="#5e1d00" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M18 15.8 Q24 17 30 15.8 L32.3 22.3 Q24 24 15.7 22.3 Z" fill="url(#band)"/>
+  <path d="M14.2 26.6 Q24 28.6 33.8 26.6 L35.9 32.6 Q24 35 12.1 32.6 Z" fill="url(#band)"/>
+  <path d="M18 15.8 Q24 17 30 15.8 M15.7 22.3 Q24 24 32.3 22.3 M14.2 26.6 Q24 28.6 33.8 26.6 M12.1 32.6 Q24 35 35.9 32.6" fill="none" stroke="#8a2e00" stroke-width="0.5" opacity="0.6"/>
+  <path d="M22.6 6.8 Q23.4 5.6 24.2 6 L19 34.8 Q16.6 34.8 15.4 34.2 Z" fill="url(#shine)" opacity="0.7"/>
+  <path d="M10.5 37 L21.6 5.6 Q24 3.4 26.4 5.6 L37.5 37 Q24 39.8 10.5 37 Z" fill="none" stroke="#5e1d00" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M22 5.6 A2 0.8 0 0 0 26 5.6 A2 0.8 0 0 0 22 5.6 Z" fill="#6a2200"/>
+</svg>

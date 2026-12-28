@@ -49,6 +49,7 @@ CacheMemo[A,B,R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type i
   //Cache2 _cache= new Cache2(1, instance);
   }
 //@Group "state and caching"
+///Intended behaviour: a cache remembers a stack overflow forever, and gives it to every later caller.
 Cache: {
   #[R](f: CacheF[R]): R -> f._get;
   #[A,R](a: Norm[A], f: CacheF[A,R]): R -> f._get(a);

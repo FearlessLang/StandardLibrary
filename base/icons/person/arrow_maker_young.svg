@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="tunic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="0.5" stop-color="#e86a1c"/>
+      <stop offset="1" stop-color="#9a360c"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5fa8ff"/>
+      <stop offset="0.5" stop-color="#2a5fd6"/>
+      <stop offset="1" stop-color="#16307a"/>
+    </linearGradient>
+    <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98050"/>
+      <stop offset="1" stop-color="#6a3e1c"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="18" cy="15" r="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe6cc"/>
+      <stop offset="0.7" stop-color="#f6bf8e"/>
+      <stop offset="1" stop-color="#d98f5c"/>
+    </radialGradient>
+    <radialGradient id="fist" cx="30" cy="18" r="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe6cc"/>
+      <stop offset="0.7" stop-color="#f6bf8e"/>
+      <stop offset="1" stop-color="#d98f5c"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5326"/>
+      <stop offset="1" stop-color="#4a2a10"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d896"/>
+      <stop offset="1" stop-color="#c08638"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#b8c6d6"/>
+      <stop offset="1" stop-color="#5e6f86"/>
+    </linearGradient>
+    <linearGradient id="vaneA" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a8a"/>
+      <stop offset="1" stop-color="#d1123a"/>
+    </linearGradient>
+    <linearGradient id="vaneB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c9d6e6"/>
+    </linearGradient>
+    <linearGradient id="plume" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2a516"/>
+      <stop offset="1" stop-color="#fff59a"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 44.6 A16 2.4 0 0 1 38 44.6 A16 2.4 0 0 1 6 44.6 Z" fill="#000000" fill-opacity="0.18"/>
+  <path d="M5.5 44 C5.5 33.5 10 27.5 21 27.5 C32 27.5 36.5 33.5 36.5 44 Z" fill="url(#tunic)" stroke="#6a2206" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M14 44 L14.4 32 C18.5 33.5 23.5 33.5 27.6 32 L28 44 Z" fill="url(#apron)" stroke="#3e220a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M8.5 40 C9 34 12 30 17.5 28.9 C13 32 11 35.5 10.5 40 Z" fill="url(#shine)"/>
+  <path d="M17 26 L17 29.5 C19.5 30.6 22.5 30.6 25 29.5 L25 26 Z" fill="#e0a070" stroke="#8a4a24" stroke-width="0.8"/>
+  <path d="M11.4 17.5 C11.4 11.5 15.2 8.5 20.5 8.5 C25.8 8.5 29.6 11.5 29.6 17.5 C29.6 23.5 25.8 27.5 20.5 27.5 C15.2 27.5 11.4 23.5 11.4 17.5 Z" fill="url(#skin)" stroke="#8a4a24" stroke-width="0.9"/>
+  <path d="M11 19.5 C10.6 17 10.8 15 11.6 13.4 L14.6 13.4 C13.2 15 12.4 17 12.2 20 Z M30 19.5 C30.4 17 30.2 15 29.4 13.4 L26.4 13.4 C27.8 15 28.6 17 28.8 20 Z" fill="url(#hair)" stroke="#3a1e08" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M26 10 C28 5.5 31.5 2.5 35.5 1.5 C34.5 4.5 31.5 8.5 28 11 Z" fill="url(#plume)" stroke="#9a5a08" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M27 10.5 C29.5 7 32.5 3.8 35.5 1.5" stroke="#9a5a08" stroke-width="0.5" fill="none"/>
+  <path d="M9.6 13.4 C8.2 11.6 6.2 10.8 4.2 11.2 C4.6 7.8 7 5.8 10.6 5.4 C13 3.8 16.5 3.2 20.5 3.2 C27 3.2 31.8 6.2 31.4 13.4 C27.8 11.8 24.4 11.2 20.5 11.2 C16.6 11.2 13.2 11.8 9.6 13.4 Z" fill="url(#cap)" stroke="#0e1f55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M9.2 13.6 C13.2 11.4 16.6 10.8 20.5 10.8 C24.4 10.8 27.8 11.4 31.8 13.6 L32 15.2 C27.6 13.3 24.4 12.7 20.5 12.7 C16.6 12.7 13.4 13.3 9 15.2 Z" fill="#16307a" stroke="#0e1f55" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M13 8 C15 5.4 17.5 4.4 21 4.2 C18 5.4 15.5 6.6 14.2 8.6 Z" fill="url(#shine)"/>
+  <path d="M15.6 16.6 L18.8 16.2 M22.6 15.8 L25.6 15.6" stroke="#4a2410" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M17 19.2 A1 1.2 0 0 1 19 19.2 A1 1.2 0 0 1 17 19.2 Z M23.6 18.8 A1 1.2 0 0 1 25.6 18.8 A1 1.2 0 0 1 23.6 18.8 Z" fill="#2a1408"/>
+  <path d="M18.2 23.3 C19.6 24.1 21.5 24.1 23.1 22.9" stroke="#8a3a1c" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+  <path d="M10 40 L39.5 10.5" stroke="#5a3410" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 40 L39.5 10.5" stroke="url(#shaft)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M44.5 5.5 C43.6 8 42.2 10.8 40.6 12.6 L37.4 9.4 C39.2 7.8 42 6.4 44.5 5.5 Z" fill="url(#steel)" stroke="#3a4656" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M18.2 31.8 Q12 32.6 8.2 36.4 L11 39 Z" fill="url(#vaneA)" stroke="#7a0a20" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M18.2 31.8 Q17.4 38 13.6 41.8 L11 39 Z" fill="url(#vaneB)" stroke="#5a6a80" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M10 40 L8.4 41.6" stroke="#5a3410" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M28.8 16.6 C31 15 34.6 16.4 35.2 19.2 C35.8 22 33.4 24 30.8 23.4 C28.2 22.8 26.8 18.2 28.8 16.6 Z" fill="url(#fist)" stroke="#8a4a24" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M30.4 17.6 L33.6 20.8 M29.4 19.4 L32.2 22.2" stroke="#a0562a" stroke-width="0.7" stroke-linecap="round" fill="none"/>
+</svg>

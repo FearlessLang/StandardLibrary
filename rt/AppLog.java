@@ -31,7 +31,6 @@ public final class AppLog{
   public static final String childKey= "fearlessChild";
   static final boolean child= Boolean.getBoolean(childKey);
   static{
-    if (!child){ startupFor(errPath, keepErrLogs); }
     Runtime.getRuntime().addShutdownHook(new Thread(AppLog::shutdown, "AppLog-shutdown"));
   }
   public static AppLog open(Path path, boolean raw){

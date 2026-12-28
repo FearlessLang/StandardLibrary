@@ -10,7 +10,7 @@ import static _base.Util.*;
 record InputFile(String subject, String label, Read read) implements CapInputCursorNode$8sg8$0{
   interface Read{ byte[] bytes() throws IOException; }
   //TODO: we will need to have System or something have some callback to do masking on the paths if the user wants to prevent the program to see OS paths
-  InputFile(Path path){ this("File with absolute path "+portable(path.toAbsolutePath().toString()), portable(path.getFileName().toString()), () -> Files.readAllBytes(path)); }
+  InputFile(Path path){ this("File with absolute path "+portable(path.toAbsolutePath().toString()), portable(path.getFileName().toString()), () -> isWindows() ? WindowsFile.read(path.toAbsolutePath().toString()) : Files.readAllBytes(path)); }
   static String portable(String name){
     return name.codePoints()
       .map(c -> UStr$s$0Instance.isStrScalar(c) ? c : '?')

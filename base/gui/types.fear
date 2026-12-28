@@ -358,8 +358,8 @@ Frame:_Styled[Frame]{ .self->this;
   mut .opacity(Alpha): mut Frame;
   ///The icon that the desk shows for the window, where the desk shows one.
   ///A window opens with the icon of the first `Shortcut[_]` or `Shortcut[_,_]` of the running main, or with `IconsFearless` when the main has none.
-  ///The image is square, with a side from 64 to 1024 pixels.
-  mut .icon(Image): mut Frame;
+  ///An `Image` is square, with a side from 64 to 1024 pixels; an `Svg` has a square ``viewBox``.
+  mut .icon(Drawable): mut Frame;
   mut .onResize(mut Consumer[ResizeRequest]): mut Frame;
   mut .onClose(mut MF[Void]): mut Frame;
   mut .close: Void;
@@ -385,9 +385,9 @@ Graphics:ScreenContext{
   mut .line(XInt, YInt): mut Graphics;
   mut .rect(WidthNat, HeightNat): mut Graphics;
   mut .oval(WidthNat, HeightNat): mut Graphics;
-  mut .image(image: Image): mut Graphics -> this.image(image, image.width, image.height);
+  mut .image(image: Drawable): mut Graphics -> this.image(image, image.width, image.height);
   ///Draws ``image`` scaled to ``width`` x ``height``, with its top left corner at the position.
-  mut .image(image: Image, width: WidthNat, height: HeightNat): mut Graphics;
+  mut .image(image: Drawable, width: WidthNat, height: HeightNat): mut Graphics;
   mut .textHeight(n: Nat): mut Graphics -> this.textHeight'(HeightNat#n);
   mut .textHeight'(HeightNat): mut Graphics;
   mut .aboveBaseline(f: Float): mut Graphics -> this.aboveBaseline'(TextRatio#f);
@@ -512,7 +512,7 @@ CaretGraphics:Graphics{ read .sinceMove:Duration; read .lineHeight:HeightNat; }
 //@Group `Widget`
 Picture:Widget[Picture]{
   .self->this;
-  mut .image(Image):mut Picture;
+  mut .image(Drawable):mut Picture;
   mut .keepAspect(Bool):mut Picture;
   mut .keepAspect:Bool;
 }

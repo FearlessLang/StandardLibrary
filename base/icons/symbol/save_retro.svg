@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="5" x2="0" y2="39" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4b5377"/><stop offset="0.5" stop-color="#2a2f48"/><stop offset="1" stop-color="#161927"/></linearGradient>
+<linearGradient id="gloss" x1="8" y1="6" x2="26" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="label" x1="0" y1="8" x2="0" y2="15.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efdfb8"/></linearGradient>
+<radialGradient id="media" cx="22" cy="21" r="7" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b07a4c"/><stop offset="0.7" stop-color="#6b3f22"/><stop offset="1" stop-color="#3a2212"/></radialGradient>
+<linearGradient id="slot" x1="0" y1="30.6" x2="0" y2="37.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a2212"/><stop offset="1" stop-color="#8a5a34"/></linearGradient>
+<linearGradient id="hub" x1="0" y1="19.5" x2="0" y2="26.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e9d2b0"/><stop offset="1" stop-color="#a98256"/></linearGradient>
+</defs>
+<path d="M7 42.6A17 2.4 0 1 0 41 42.6A17 2.4 0 1 0 7 42.6Z" fill="url(#sh)"/>
+<path d="M9.5 5H38.5A2.5 2.5 0 0 1 41 7.5V11H39V15H41V36.5A2.5 2.5 0 0 1 38.5 39H9.5A2.5 2.5 0 0 1 7 36.5V7.5A2.5 2.5 0 0 1 9.5 5Z" fill="url(#body)" stroke="#0d0f14" stroke-width="1"/>
+<path d="M9.5 6H38.5A1.5 1.5 0 0 1 40 7.5V10H38V16H40V36.5A1.5 1.5 0 0 1 38.5 38H9.5A1.5 1.5 0 0 1 8 36.5V7.5A1.5 1.5 0 0 1 9.5 6Z" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1"/>
+<rect x="10.5" y="8.5" width="25" height="7" rx="1" fill="url(#label)" stroke="#8a7550" stroke-width="0.5"/>
+<rect x="10.75" y="11.6" width="24.5" height="1.2" fill="#fcc419"/>
+<rect x="10.75" y="12.8" width="24.5" height="1.2" fill="#fd7e14"/>
+<rect x="10.75" y="14" width="24.5" height="1.2" fill="#e03131"/>
+<path d="M18 23A6 6 0 1 0 30 23A6 6 0 1 0 18 23Z" fill="url(#media)" stroke="#0d0f14" stroke-width="0.8"/>
+<path d="M19.46 24.22A4.7 4.7 0 0 1 25.22 18.46" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M20.6 23A3.4 3.4 0 1 0 27.4 23A3.4 3.4 0 1 0 20.6 23Z" fill="url(#hub)"/>
+<path d="M22.2 23A1.8 1.8 0 1 0 25.8 23A1.8 1.8 0 1 0 22.2 23Z" fill="#14161c"/>
+<rect x="22.2" y="30.6" width="3.6" height="7" rx="1.8" fill="url(#slot)" stroke="#0d0f14" stroke-width="0.8"/>
+<path d="M30.2 26.2A0.95 0.95 0 1 0 32.1 26.2A0.95 0.95 0 1 0 30.2 26.2Z" fill="#14161c" stroke="#7a809e" stroke-width="0.4"/>
+<path d="M9.5 5.5H38.5A2 2 0 0 1 40.5 7.5V9C30 10 18 17 7.5 30V7.5A2 2 0 0 1 9.5 5.5Z" fill="url(#gloss)"/>
+</svg>

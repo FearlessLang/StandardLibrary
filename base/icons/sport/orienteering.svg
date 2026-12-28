@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="ground" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#000000" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cast" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#12380a" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#12380a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#12380a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="landLeft" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#d4f58c"/>
+      <stop offset="1" stop-color="#9ade57"/>
+    </linearGradient>
+    <linearGradient id="landMiddle" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#8fce4c"/>
+      <stop offset="1" stop-color="#6cb637"/>
+    </linearGradient>
+    <linearGradient id="landRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d3f48f"/>
+      <stop offset="1" stop-color="#90d44f"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6e8ff"/>
+      <stop offset="1" stop-color="#2b9ae6"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset="1" stop-color="#ffd347"/>
+    </linearGradient>
+    <linearGradient id="orangeLeft" x1="0.7" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffb03e"/>
+      <stop offset="0.5" stop-color="#ff8412"/>
+      <stop offset="1" stop-color="#ee5a00"/>
+    </linearGradient>
+    <linearGradient id="orangeRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ee6f0c"/>
+      <stop offset="1" stop-color="#bd3e00"/>
+    </linearGradient>
+    <linearGradient id="whiteLeft" x1="0.35" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#fafbfd"/>
+      <stop offset="1" stop-color="#d3dce8"/>
+    </linearGradient>
+    <linearGradient id="whiteRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe5ee"/>
+      <stop offset="1" stop-color="#b2bccb"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f08f3c"/>
+      <stop offset="1" stop-color="#7e2c00"/>
+    </linearGradient>
+    <linearGradient id="post" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d98a8"/>
+      <stop offset="0.4" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#6b7687"/>
+    </linearGradient>
+  </defs>
+  <path d="M1,43.2 A23,3.8 0 0 1 47,43.2 A23,3.8 0 0 1 1,43.2 Z" fill="url(#ground)"/>
+  <path d="M8,26.8 L18.4,24.6 L29.8,27.6 L40.2,25 L46.2,40.4 L31.4,43.9 L16.6,39.6 L1.8,42.6 Z" fill="#ffffff" stroke="#33661f" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M8.7,27.5 L18.29,25.48 L16.71,38.72 L3.62,41.38 Z" fill="url(#landLeft)"/>
+  <path d="M18.29,25.48 L29.89,28.56 L31.31,42.94 L16.71,38.72 Z" fill="url(#landMiddle)"/>
+  <path d="M29.89,28.56 L39.49,26.17 L44.39,39.84 L31.31,42.94 Z" fill="url(#landRight)"/>
+  <path d="M6.6,33.24 C8.5,33.02 10.06,31.67 11.42,30.01 C12.72,28.37 14.32,27.86 15.1,26.16 L8.7,27.5 Z" fill="url(#field)"/>
+  <path d="M33.63,42.39 C32.9,39.22 35.64,37.19 38.18,37.17 C40.47,37.12 41.05,35.3 42.56,34.74 L44.39,39.84 Z" fill="url(#lake)"/>
+  <path d="M33.63,42.39 C32.9,39.22 35.64,37.19 38.18,37.17 C40.47,37.12 41.05,35.3 42.56,34.74" fill="none" stroke="#1f7fc4" stroke-width="0.5"/>
+  <path d="M13.66,30.4 C14.6,29.69 15.7,29.81 15.45,30.63 C15.2,31.37 14.22,31.57 13.63,31.61 C12.82,31.61 12.84,31 13.66,30.4 Z M12.99,29.43 C14.92,28.08 17.53,28.14 17.17,30.02 C16.85,31.46 15.58,32.67 13.61,32.82 C12.15,32.95 11.05,33.52 10.84,32.53 C10.78,31.52 11.67,30.3 12.99,29.43 Z" fill="none" stroke="#a8641c" stroke-opacity="0.55" stroke-width="0.5"/>
+  <path d="M14,35.6 A12,4.2 0 0 1 38,35.6 A12,4.2 0 0 1 14,35.6 Z" fill="url(#cast)"/>
+  <path d="M13.9,35.3 L17.2,34.6 L20.5,36 M29.3,37 L30.6,36 L34.2,33.5" fill="none" stroke="#d6119c" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M-4.9,0 A4.9,2.9 0 0 1 4.9,0 A4.9,2.9 0 0 1 -4.9,0 Z" transform="translate(24.9 37.2) rotate(15)" fill="#e4ffb0" fill-opacity="0.6" stroke="#d6119c" stroke-width="1.2"/>
+  <path d="M13.9,35.3 L7.3,38.9 L8.7,33.8 Z" fill="#ffffff" stroke="#d6119c" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M39.93,31.02 C40.36,32.33 39.24,33.76 37.43,34.2 C35.61,34.63 33.95,33.89 33.71,32.54 C33.47,31.18 34.59,29.76 36.21,29.36 C37.83,28.96 39.49,29.7 39.93,31.02 Z" fill="#ffffff" stroke="#d6119c" stroke-width="1.2"/>
+  <path d="M37.84,31.53 C37.96,31.96 37.59,32.43 37.02,32.57 C36.45,32.71 35.9,32.46 35.8,32.03 C35.7,31.59 36.07,31.12 36.62,30.99 C37.17,30.85 37.72,31.09 37.84,31.53 Z" fill="#d6119c"/>
+  <path d="M24,18 L26,18 L26,37.4 A1,0.5 0 0 1 24,37.4 Z" fill="url(#post)" stroke="#3c4654" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24,25 L26,25 L26,31 L24,30.4 Z" fill="#1f2a3a" fill-opacity="0.4"/>
+  <path d="M12.2,7 L35.8,5.6 L27.6,12.6 Z" fill="url(#inside)" stroke="#7d2a00" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.2,7 L25,2.6 L35.8,5.6" fill="none" stroke="#4d5868" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24,2.2 A1,0.9 0 0 1 26,2.2 L26,12.4 L24,11.9 Z" fill="url(#post)" stroke="#3c4654" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M12.2,7 Q19.6,10.2 27.6,12.6 L12.4,25 Q12.9,16 12.2,7 Z" fill="url(#whiteLeft)"/>
+  <path d="M27.6,12.6 Q27.2,21.6 27.5,30.4 Q20,27 12.4,25 Z" fill="url(#orangeLeft)"/>
+  <path d="M27.6,12.6 Q31.9,9.5 35.8,5.6 L27.5,30.4 Q27.2,21.6 27.6,12.6 Z" fill="url(#whiteRight)"/>
+  <path d="M35.8,5.6 Q35.1,14.6 35.6,23.4 Q31.3,26.4 27.5,30.4 Z" fill="url(#orangeRight)"/>
+  <path d="M26.5,14.8 Q26.2,21.6 26.5,28.8" fill="none" stroke="#ffd98c" stroke-opacity="0.8" stroke-width="0.6" stroke-linecap="round"/>
+  <path d="M12.2,7 Q19.6,10.2 27.6,12.6 Q31.9,9.5 35.8,5.6 Q35.1,14.6 35.6,23.4 Q31.3,26.4 27.5,30.4 Q20,27 12.4,25 Q12.9,16 12.2,7 Z M27.6,12.6 Q27.2,21.6 27.5,30.4" fill="none" stroke="#7d2a00" stroke-width="1" stroke-linejoin="round"/>
+</svg>

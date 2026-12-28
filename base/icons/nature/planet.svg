@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="ball" gradientUnits="userSpaceOnUse" cx="19" cy="17" r="20.5"><stop offset="0" stop-color="#ffe3ec"/><stop offset="0.3" stop-color="#ff8fab"/><stop offset="0.7" stop-color="#e64980"/><stop offset="1" stop-color="#9c1c4b"/></radialGradient>
+<linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="2.5" y1="0" x2="45.5" y2="0"><stop offset="0" stop-color="#0ca678"/><stop offset="0.45" stop-color="#96f2d7"/><stop offset="1" stop-color="#099268"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="moon" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff9db"/><stop offset="0.55" stop-color="#ffd43b"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+<clipPath id="disc"><circle cx="24" cy="24" r="13.5"/></clipPath>
+</defs>
+<path d="M9 43A15 3.2 0 1 0 39 43A15 3.2 0 1 0 9 43Z" fill="url(#sh)"/>
+<g transform="rotate(22 24 24)">
+<path d="M2.5 24A21.5 7.2 0 1 1 45.5 24A21.5 7.2 0 1 1 2.5 24ZM6.8 24A17.2 5 0 1 0 41.2 24A17.2 5 0 1 0 6.8 24Z" fill="url(#ring)" fill-rule="evenodd"/>
+<path d="M2.5 24A21.5 7.2 0 0 1 45.5 24M41.2 24A17.2 5 0 0 0 6.8 24" fill="none" stroke="#087f5b" stroke-width="0.8" stroke-linecap="round"/>
+</g>
+<circle cx="24" cy="24" r="13.5" fill="url(#ball)"/>
+<g clip-path="url(#disc)">
+<g transform="rotate(22 24 24)">
+<path d="M9 17A15 4.6 0 0 0 39 17" fill="none" stroke="#ffd8e4" stroke-opacity="0.75" stroke-width="2.8"/>
+<path d="M9 12.4A15 4.2 0 0 0 39 12.4" fill="none" stroke="#a61e4d" stroke-opacity="0.35" stroke-width="1.4"/>
+<path d="M8 26.4A16 5.2 0 0 0 40 26.4" fill="none" stroke="#7a1238" stroke-opacity="0.4" stroke-width="3.2"/>
+</g>
+</g>
+<path d="M12.6 21C13.6 15.2 18 11.4 23.2 11.1C27.2 10.9 30 12.4 31.8 14.6C26.8 12.6 20.4 13.4 16.2 17.4C14.8 18.6 13.4 20 12.6 21Z" fill="url(#gl)"/>
+<circle cx="24" cy="24" r="13.5" fill="none" stroke="#8a1641" stroke-width="0.8"/>
+<g transform="rotate(22 24 24)">
+<path d="M45.5 24A21.5 7.2 0 0 1 2.5 24L6.8 24A17.2 5 0 0 0 41.2 24Z" fill="url(#ring)"/>
+<path d="M44 24.5A20 6 0 0 1 4 24.5" fill="none" stroke="#e6fcf5" stroke-opacity="0.75" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M45.5 24A21.5 7.2 0 0 1 2.5 24M6.8 24A17.2 5 0 0 0 41.2 24" fill="none" stroke="#087f5b" stroke-width="0.8" stroke-linecap="round"/>
+</g>
+<circle cx="40" cy="8.6" r="2.5" fill="url(#moon)" stroke="#c96a00" stroke-width="0.6"/>
+</svg>

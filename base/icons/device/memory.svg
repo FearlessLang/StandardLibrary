@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd06a"/><stop offset="0.5" stop-color="#3a9a3e"/><stop offset="1" stop-color="#23752b"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5a22"/><stop offset="1" stop-color="#103d16"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55504a"/><stop offset="0.45" stop-color="#2f2c29"/><stop offset="1" stop-color="#1e1c1a"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset="0.45" stop-color="#e0aa38"/><stop offset="1" stop-color="#9a6814"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9297"/><stop offset="0.5" stop-color="#d6d9dc"/><stop offset="1" stop-color="#7e8388"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M4 38.5A20 3.5 0 1 0 44 38.5A20 3.5 0 1 0 4 38.5Z" fill="url(#sh)"/>
+<path d="M6.5 14.5H41.5A2.5 2.5 0 0 1 44 17V35.5H7.5L4 32V17A2.5 2.5 0 0 1 6.5 14.5Z" fill="url(#edge)"/>
+<path d="M6.5 13H41.5A2.5 2.5 0 0 1 44 15.5V34H7.5L4 30.5V15.5A2.5 2.5 0 0 1 6.5 13Z" fill="url(#pcb)" stroke="#174d1e" stroke-linejoin="round"/>
+<path d="M6.5 14H41.5A1.5 1.5 0 0 1 43 15.5V20H5V15.5A1.5 1.5 0 0 1 6.5 14Z" fill="url(#gloss)"/>
+<path d="M5.3 22A1.4 1.4 0 1 0 8.1 22A1.4 1.4 0 1 0 5.3 22ZM39.9 22A1.4 1.4 0 1 0 42.7 22A1.4 1.4 0 1 0 39.9 22Z" fill="url(#brass)"/>
+<path d="M6.1 22A0.6 0.6 0 1 0 7.3 22A0.6 0.6 0 1 0 6.1 22ZM40.7 22A0.6 0.6 0 1 0 41.9 22A0.6 0.6 0 1 0 40.7 22Z" fill="#103d16"/>
+<g fill="url(#leg)">
+<rect x="10.9" y="16.2" width="1" height="2"/><rect x="13" y="16.2" width="1" height="2"/><rect x="15.1" y="16.2" width="1" height="2"/><rect x="17.2" y="16.2" width="1" height="2"/>
+<rect x="10.9" y="24.2" width="1" height="2"/><rect x="13" y="24.2" width="1" height="2"/><rect x="15.1" y="24.2" width="1" height="2"/><rect x="17.2" y="24.2" width="1" height="2"/>
+<rect x="21.4" y="16.2" width="1" height="2"/><rect x="23.5" y="16.2" width="1" height="2"/><rect x="25.6" y="16.2" width="1" height="2"/><rect x="27.7" y="16.2" width="1" height="2"/>
+<rect x="21.4" y="24.2" width="1" height="2"/><rect x="23.5" y="24.2" width="1" height="2"/><rect x="25.6" y="24.2" width="1" height="2"/><rect x="27.7" y="24.2" width="1" height="2"/>
+<rect x="31.9" y="16.2" width="1" height="2"/><rect x="34" y="16.2" width="1" height="2"/><rect x="36.1" y="16.2" width="1" height="2"/><rect x="38.2" y="16.2" width="1" height="2"/>
+<rect x="31.9" y="24.2" width="1" height="2"/><rect x="34" y="24.2" width="1" height="2"/><rect x="36.1" y="24.2" width="1" height="2"/><rect x="38.2" y="24.2" width="1" height="2"/>
+</g>
+<rect x="9.8" y="17.6" width="9.4" height="7" rx="0.7" fill="url(#chip)"/>
+<rect x="20.3" y="17.6" width="9.4" height="7" rx="0.7" fill="url(#chip)"/>
+<rect x="30.8" y="17.6" width="9.4" height="7" rx="0.7" fill="url(#chip)"/>
+<path d="M9.8 19.9A1.2 1.2 0 0 1 9.8 22.3ZM20.3 19.9A1.2 1.2 0 0 1 20.3 22.3ZM30.8 19.9A1.2 1.2 0 0 1 30.8 22.3Z" fill="#2f8a35"/>
+<path d="M10.6 18.2H18.4M21.1 18.2H28.9M31.6 18.2H39.4" stroke="#fff" stroke-opacity="0.22" stroke-width="0.6"/>
+<g fill="url(#brass)">
+<rect x="9" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="12.5" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="16" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="19.5" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="23" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="26.5" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="30" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="33.5" y="28.5" width="2.2" height="5.5" rx="0.4"/><rect x="37" y="28.5" width="2.2" height="5.5" rx="0.4"/>
+</g>
+</svg>

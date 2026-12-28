@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset="0.35" stop-color="#d99a3c"/><stop offset="1" stop-color="#7a4612"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="0.4" stop-color="#a8641c"/><stop offset="1" stop-color="#4e2a08"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b97a44"/><stop offset="1" stop-color="#5c3417"/></linearGradient>
+<linearGradient id="tabard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2563a"/><stop offset="0.55" stop-color="#a82a1c"/><stop offset="1" stop-color="#5a120c"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset="0.45" stop-color="#9aa6b4"/><stop offset="1" stop-color="#4a5462"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3cf"/><stop offset="0.6" stop-color="#f3bf96"/><stop offset="1" stop-color="#c98560"/></linearGradient>
+<linearGradient id="beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d0c4"/><stop offset="1" stop-color="#8e8476"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.35" stop-color="#ffb020" stop-opacity="0.9"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M4 44.5 A20 2.8 0 0 1 44 44.5 A20 2.8 0 0 1 4 44.5 Z" fill="url(#sh)"/>
+<path d="M22 37 L43 37 L42 44 L23 44 Z" fill="url(#wood)" stroke="#3e220c" stroke-width="0.8" stroke-linejoin="round"/>
+<g transform="translate(33 32) rotate(-20)">
+<path d="M-11 -5.5 L10 -6 L10 6 L-11 5.5 A3 5.5 0 0 1 -11 -5.5 Z" fill="url(#bronze)" stroke="#4e2a08" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="-6" y="-6" width="2.6" height="12" rx="0.8" fill="url(#band)" stroke="#4e2a08" stroke-width="0.6"/>
+<rect x="3" y="-6.4" width="2.6" height="12.8" rx="0.8" fill="url(#band)" stroke="#4e2a08" stroke-width="0.6"/>
+<path d="M9 -7 L12 -7 L12 7 L9 7 Z" fill="url(#band)" stroke="#4e2a08" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M12 -5 A2.2 5 0 0 1 12 5 A2.2 5 0 0 1 12 -5 Z" fill="#2a1606" stroke="#4e2a08" stroke-width="0.6"/>
+<path d="M-9 -3.8 L8 -4.3" stroke="#fff6d8" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+</g>
+<path d="M4 44 L5 33 Q6 28 12 27.5 L15 27.5 Q20 28 21 33 L21.5 44 Z" fill="url(#tabard)" stroke="#3e0c06" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M12.6 28 L13 44" stroke="#f7c14a" stroke-width="1.6"/>
+<path d="M14 42 L24.2 29.2" stroke="#3e220c" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M14 42 L24.2 29.2" stroke="#d9a066" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M17 37 Q20 34 21.4 33" stroke="#7a1a10" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<path d="M20.2 32.4 A1.8 1.8 0 0 1 22.4 35 A1.8 1.8 0 0 1 20.2 32.4 Z" fill="url(#skin)" stroke="#8a4a2a" stroke-width="0.5"/>
+<path d="M20.4 28.8 A4.1 4.1 0 0 1 28.6 28.8 A4.1 4.1 0 0 1 20.4 28.8 Z" fill="url(#glow)"/>
+<path d="M23.5 28.8 A1 1 0 0 1 25.5 28.8 A1 1 0 0 1 23.5 28.8 Z" fill="#fffbe0"/>
+<path d="M8 19 Q8 25.5 13 26 Q18 25.5 18 19 Z" fill="url(#skin)" stroke="#8a4a2a" stroke-width="0.6"/>
+<path d="M8.4 22 Q9 30 13 30.5 Q17 30 17.6 22 Q15 24 13 24 Q11 24 8.4 22 Z" fill="url(#beard)" stroke="#5e564a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M11 21 L11.8 21" stroke="#2a1a10" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M14.6 21 L15.4 21" stroke="#2a1a10" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M8 18.5 Q8 10 13 10 Q18 10 18 18.5 Z" fill="url(#iron)" stroke="#2e3540" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M3.5 19.4 Q13 16 22.5 19.4 Q13 21.2 3.5 19.4 Z" fill="url(#iron)" stroke="#2e3540" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M10 16 Q10.4 12 13 11.6" stroke="#fff" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.8"/>
+</svg>

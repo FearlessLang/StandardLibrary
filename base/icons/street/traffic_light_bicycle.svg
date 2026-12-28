@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d646c"/><stop offset="0.35" stop-color="#3a4046"/><stop offset="1" stop-color="#16191c"/></linearGradient>
+<linearGradient id="bodyhl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a939c"/><stop offset="0.4" stop-color="#d5dbe0"/><stop offset="1" stop-color="#4c535a"/></linearGradient>
+<linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5057"/><stop offset="1" stop-color="#121417"/></linearGradient>
+<radialGradient id="lr" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#520b0b"/><stop offset="1" stop-color="#1c0404"/></radialGradient>
+<radialGradient id="la" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4a3004"/><stop offset="1" stop-color="#1a1002"/></radialGradient>
+<radialGradient id="lg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0a4019"/><stop offset="1" stop-color="#03180a"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M10 45A14 2.6 0 1 0 38 45A14 2.6 0 1 0 10 45Z" fill="url(#sh)"/>
+<path d="M21.8 39H26.2V45.6Q24 46.4 21.8 45.6Z" fill="url(#pole)" stroke="#2a2f34" stroke-width="0.6"/>
+<rect x="13.5" y="2.5" width="21" height="38" rx="4.2" fill="url(#body)" stroke="#0b0c0e" stroke-width="1"/>
+<rect x="14.4" y="3.4" width="19.2" height="36.2" rx="3.4" fill="none" stroke="url(#bodyhl)" stroke-width="0.8"/>
+<g transform="translate(24 10.4)">
+<path d="M-7.2 0A7.2 7.2 0 0 1 7.2 0L5.6 0A5.6 5.6 0 0 0 -5.6 0Z" fill="url(#hood)" stroke="#0b0c0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M-5.6 0A5.6 5.6 0 1 0 5.6 0A5.6 5.6 0 1 0 -5.6 0Z" fill="#0b0c0e"/>
+<path d="M-4.8 0A4.8 4.8 0 1 0 4.8 0A4.8 4.8 0 1 0 -4.8 0Z" fill="url(#lr)" stroke="#ff5a4a" stroke-opacity="0.55" stroke-width="0.5"/>
+<g transform="scale(1.12)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-3.85 1.1A1.5 1.5 0 1 0 -0.85 1.1A1.5 1.5 0 1 0 -3.85 1.1ZM0.85 1.1A1.5 1.5 0 1 0 3.85 1.1A1.5 1.5 0 1 0 0.85 1.1ZM-2.35 1.1L-0.9 -1.1L1.6 -1.1L2.35 1.1M-2.35 1.1L0 1.1L1.6 -1.1M-0.9 -1.1L0 1.1M-1.5 -1.6H-0.3M1.6 -1.1L1.3 -2.1H2.2" stroke="#ff3a2a" stroke-opacity="0.45" stroke-width="1.45"/>
+<path d="M-3.85 1.1A1.5 1.5 0 1 0 -0.85 1.1A1.5 1.5 0 1 0 -3.85 1.1ZM0.85 1.1A1.5 1.5 0 1 0 3.85 1.1A1.5 1.5 0 1 0 0.85 1.1ZM-2.35 1.1L-0.9 -1.1L1.6 -1.1L2.35 1.1M-2.35 1.1L0 1.1L1.6 -1.1M-0.9 -1.1L0 1.1M-1.5 -1.6H-0.3M1.6 -1.1L1.3 -2.1H2.2" stroke="#ff8a7a" stroke-width="0.75"/>
+</g>
+<path d="M-4.2 -0.6A4.3 4.3 0 0 1 4.2 -0.6Q0 -2.6 -4.2 -0.6Z" fill="url(#gl)"/>
+</g>
+<g transform="translate(24 21.6)">
+<path d="M-7.2 0A7.2 7.2 0 0 1 7.2 0L5.6 0A5.6 5.6 0 0 0 -5.6 0Z" fill="url(#hood)" stroke="#0b0c0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M-5.6 0A5.6 5.6 0 1 0 5.6 0A5.6 5.6 0 1 0 -5.6 0Z" fill="#0b0c0e"/>
+<path d="M-4.8 0A4.8 4.8 0 1 0 4.8 0A4.8 4.8 0 1 0 -4.8 0Z" fill="url(#la)" stroke="#ffb320" stroke-opacity="0.55" stroke-width="0.5"/>
+<g transform="scale(1.12)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-3.85 1.1A1.5 1.5 0 1 0 -0.85 1.1A1.5 1.5 0 1 0 -3.85 1.1ZM0.85 1.1A1.5 1.5 0 1 0 3.85 1.1A1.5 1.5 0 1 0 0.85 1.1ZM-2.35 1.1L-0.9 -1.1L1.6 -1.1L2.35 1.1M-2.35 1.1L0 1.1L1.6 -1.1M-0.9 -1.1L0 1.1M-1.5 -1.6H-0.3M1.6 -1.1L1.3 -2.1H2.2" stroke="#ffa800" stroke-opacity="0.45" stroke-width="1.45"/>
+<path d="M-3.85 1.1A1.5 1.5 0 1 0 -0.85 1.1A1.5 1.5 0 1 0 -3.85 1.1ZM0.85 1.1A1.5 1.5 0 1 0 3.85 1.1A1.5 1.5 0 1 0 0.85 1.1ZM-2.35 1.1L-0.9 -1.1L1.6 -1.1L2.35 1.1M-2.35 1.1L0 1.1L1.6 -1.1M-0.9 -1.1L0 1.1M-1.5 -1.6H-0.3M1.6 -1.1L1.3 -2.1H2.2" stroke="#ffd04a" stroke-width="0.75"/>
+</g>
+<path d="M-4.2 -0.6A4.3 4.3 0 0 1 4.2 -0.6Q0 -2.6 -4.2 -0.6Z" fill="url(#gl)"/>
+</g>
+<g transform="translate(24 32.8)">
+<path d="M-7.2 0A7.2 7.2 0 0 1 7.2 0L5.6 0A5.6 5.6 0 0 0 -5.6 0Z" fill="url(#hood)" stroke="#0b0c0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M-5.6 0A5.6 5.6 0 1 0 5.6 0A5.6 5.6 0 1 0 -5.6 0Z" fill="#0b0c0e"/>
+<path d="M-4.8 0A4.8 4.8 0 1 0 4.8 0A4.8 4.8 0 1 0 -4.8 0Z" fill="url(#lg)" stroke="#3cf07a" stroke-opacity="0.55" stroke-width="0.5"/>
+<g transform="scale(1.12)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-3.85 1.1A1.5 1.5 0 1 0 -0.85 1.1A1.5 1.5 0 1 0 -3.85 1.1ZM0.85 1.1A1.5 1.5 0 1 0 3.85 1.1A1.5 1.5 0 1 0 0.85 1.1ZM-2.35 1.1L-0.9 -1.1L1.6 -1.1L2.35 1.1M-2.35 1.1L0 1.1L1.6 -1.1M-0.9 -1.1L0 1.1M-1.5 -1.6H-0.3M1.6 -1.1L1.3 -2.1H2.2" stroke="#1fe060" stroke-opacity="0.45" stroke-width="1.45"/>
+<path d="M-3.85 1.1A1.5 1.5 0 1 0 -0.85 1.1A1.5 1.5 0 1 0 -3.85 1.1ZM0.85 1.1A1.5 1.5 0 1 0 3.85 1.1A1.5 1.5 0 1 0 0.85 1.1ZM-2.35 1.1L-0.9 -1.1L1.6 -1.1L2.35 1.1M-2.35 1.1L0 1.1L1.6 -1.1M-0.9 -1.1L0 1.1M-1.5 -1.6H-0.3M1.6 -1.1L1.3 -2.1H2.2" stroke="#6dff9c" stroke-width="0.75"/>
+</g>
+<path d="M-4.2 -0.6A4.3 4.3 0 0 1 4.2 -0.6Q0 -2.6 -4.2 -0.6Z" fill="url(#gl)"/>
+</g>
+</svg>

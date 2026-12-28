@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="indigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a6fe0"/>
+      <stop offset="1" stop-color="#1e1c6e"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fd6d0"/>
+      <stop offset="1" stop-color="#0b6a78"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffecd9"/>
+      <stop offset="0.7" stop-color="#f2c29a"/>
+      <stop offset="1" stop-color="#c98a5e"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3a0" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#fff3a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="0.45" stop-color="#ffd23a"/>
+      <stop offset="1" stop-color="#c07a00"/>
+    </radialGradient>
+    <radialGradient id="rose" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffe6f0"/>
+      <stop offset="0.45" stop-color="#ff5c9a"/>
+      <stop offset="1" stop-color="#a0105a"/>
+    </radialGradient>
+    <radialGradient id="ice" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#eaffff"/>
+      <stop offset="0.45" stop-color="#5ce0ff"/>
+      <stop offset="1" stop-color="#0a6aa8"/>
+    </radialGradient>
+  </defs>
+  <path d="M10,15 C13,5 35,5 38,15" fill="none" stroke="#6a6fe0" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="1.6,1.8" stroke-linecap="round"/>
+  <path d="M18.5,40 L17,45 L13,45.5 C12.5,44 14,43 15.5,42.5 L16,40 Z" fill="url(#indigo)" stroke="#120f4a" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M29.5,40 L31,45 L35,45.5 C35.5,44 34,43 32.5,42.5 L32,40 Z" fill="url(#teal)" stroke="#06414a" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M19.5,28.5 C17,25 15,21 13.5,17" fill="none" stroke="#120f4a" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M19.5,28.5 C17,25 15,21 13.5,17" fill="none" stroke="url(#indigo)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M28.5,28.5 C31,25 33,21 34.5,17" fill="none" stroke="#06414a" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M28.5,28.5 C31,25 33,21 34.5,17" fill="none" stroke="url(#teal)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24,26.5 L24,42 L20,40.5 L17,42 L14.5,40.5 C15.5,35 17,30 19.5,27.5 C21,26.8 22.5,26.5 24,26.5 Z" fill="url(#indigo)" stroke="#120f4a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24,26.5 L24,42 L28,40.5 L31,42 L33.5,40.5 C32.5,35 31,30 28.5,27.5 C27,26.8 25.5,26.5 24,26.5 Z" fill="url(#teal)" stroke="#06414a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M20,29.5 C19,32 18.2,35 17.8,38" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="13.3" cy="16.2" r="1.8" fill="url(#skin)" stroke="#a0603a" stroke-width="0.6"/>
+  <circle cx="34.7" cy="16.2" r="1.8" fill="url(#skin)" stroke="#a0603a" stroke-width="0.6"/>
+  <path d="M20,17 C21,14 23.5,12.5 27,12.8 C26,14 26.8,15.5 28.5,17.5 Z" fill="url(#teal)" stroke="#06414a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M17.5,25 C17,19 19.5,15.5 24,15.5 C28.5,15.5 31,19 30.5,25 C28.5,27.5 19.5,27.5 17.5,25 Z" fill="url(#indigo)" stroke="#120f4a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24,15.5 C28.5,15.5 31,19 30.5,25 C29,26.6 26.5,27.2 24,27.2 Z" fill="url(#teal)" stroke="#06414a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24,25.6 C21.2,25.6 20,23.6 20,21.6 C20,19.4 21.7,18.2 24,18.2 C26.3,18.2 28,19.4 28,21.6 C28,23.6 26.8,25.6 24,25.6 Z" fill="url(#skin)" stroke="#a0603a" stroke-width="0.7"/>
+  <path d="M21.6,21.4 C22,20.6 22.8,20.6 23.2,21.4" fill="none" stroke="#3a2010" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M24.8,21.4 C25.2,20.6 26,20.6 26.4,21.4" fill="none" stroke="#3a2010" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M22.4,23.4 C23.3,24.4 24.7,24.4 25.6,23.4" fill="none" stroke="#8a2a2a" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M5,24 L5.5,25.5 L7,26 L5.5,26.5 L5,28 L4.5,26.5 L3,26 L4.5,25.5 Z" fill="#fff3a0" stroke="#c9a000" stroke-width="0.3" stroke-linejoin="round"/>
+  <path d="M42,23 L42.4,24.2 L43.6,24.6 L42.4,25 L42,26.2 L41.6,25 L40.4,24.6 L41.6,24.2 Z" fill="#bfefff" stroke="#2a8ab0" stroke-width="0.3" stroke-linejoin="round"/>
+  <circle cx="10" cy="10.5" r="5.5" fill="url(#halo)"/>
+  <circle cx="24" cy="5" r="5.5" fill="url(#halo)"/>
+  <circle cx="38" cy="10.5" r="5.5" fill="url(#halo)"/>
+  <circle cx="10" cy="10.5" r="3" fill="url(#rose)" stroke="#6a0838" stroke-width="0.6"/>
+  <circle cx="24" cy="5" r="3" fill="url(#gold)" stroke="#8a5a00" stroke-width="0.6"/>
+  <circle cx="38" cy="10.5" r="3" fill="url(#ice)" stroke="#063f66" stroke-width="0.6"/>
+</svg>

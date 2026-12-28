@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a4e"/>
+      <stop offset="0.5" stop-color="#e01b1b"/>
+      <stop offset="1" stop-color="#a00c10"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8dde3"/>
+      <stop offset="1" stop-color="#7d8590"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.42" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.75" stop-color="#f4f5f7"/>
+      <stop offset="1" stop-color="#d9dde2"/>
+    </radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4b3e"/>
+      <stop offset="1" stop-color="#b30f12"/>
+    </linearGradient>
+    <linearGradient id="black" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4f57"/>
+      <stop offset="1" stop-color="#0d0f12"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f3fb"/>
+      <stop offset="1" stop-color="#a9c3d8"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24.6" r="22.6" fill="#000000" opacity="0.18"/>
+  <circle cx="24" cy="24" r="22.5" fill="url(#rim)"/>
+  <circle cx="24" cy="24" r="21.6" fill="#ffffff"/>
+  <circle cx="24" cy="24" r="20.8" fill="url(#ring)"/>
+  <circle cx="24" cy="24" r="16" fill="#7a0a0c"/>
+  <circle cx="24" cy="24" r="15.4" fill="url(#face)"/>
+  <path d="M11.4 13.6 A18 18 0 0 1 36.6 13.6 A17.2 17.2 0 0 0 11.4 13.6 Z" fill="#ffffff" opacity="0.55"/>
+  <path d="M6 19 A18.5 18.5 0 0 1 42 19 L39.6 20.6 A16 16 0 0 0 8.4 20.6 Z" fill="url(#gloss)" opacity="0.6"/>
+  <g transform="translate(-0.9 0.4)"><g stroke="#3a0406" stroke-width="0.6" stroke-linejoin="round">
+    <path d="M12.8 29.4 h2.9 v2.6 a0.6 0.6 0 0 1 -0.6 0.6 h-1.7 a0.6 0.6 0 0 1 -0.6 -0.6 Z" fill="#1a1c20"/>
+    <path d="M20.3 29.4 h2.9 v2.6 a0.6 0.6 0 0 1 -0.6 0.6 h-1.7 a0.6 0.6 0 0 1 -0.6 -0.6 Z" fill="#1a1c20"/>
+    <path d="M14.6 17.4 Q14.8 16.6 15.6 16.6 h4.8 Q21.2 16.6 21.4 17.4 L22.6 22.2 Q24.2 22.6 24.2 24 V29.2 Q24.2 30 23.4 30 H12.6 Q11.8 30 11.8 29.2 V24 Q11.8 22.6 13.4 22.2 Z" fill="url(#red)"/>
+  </g>
+  <path d="M15.5 17.8 h5 l1 4 h-7 Z" fill="url(#glass)"/>
+  <rect x="12.8" y="24" width="2.2" height="1.6" rx="0.4" fill="#ffb02e"/>
+  <rect x="21" y="24" width="2.2" height="1.6" rx="0.4" fill="#ffb02e"/>
+  <rect x="16.4" y="26.6" width="3.2" height="1.4" rx="0.3" fill="#f2f2f2"/></g>
+  <g transform="translate(0.9 0.4)"><g stroke="#000000" stroke-width="0.6" stroke-linejoin="round">
+    <path d="M24.8 29.4 h2.9 v2.6 a0.6 0.6 0 0 1 -0.6 0.6 h-1.7 a0.6 0.6 0 0 1 -0.6 -0.6 Z" fill="#1a1c20"/>
+    <path d="M32.3 29.4 h2.9 v2.6 a0.6 0.6 0 0 1 -0.6 0.6 h-1.7 a0.6 0.6 0 0 1 -0.6 -0.6 Z" fill="#1a1c20"/>
+    <path d="M26.6 17.4 Q26.8 16.6 27.6 16.6 h4.8 Q33.2 16.6 33.4 17.4 L34.6 22.2 Q36.2 22.6 36.2 24 V29.2 Q36.2 30 35.4 30 H24.6 Q23.8 30 23.8 29.2 V24 Q23.8 22.6 25.4 22.2 Z" fill="url(#black)"/>
+  </g>
+  <path d="M27.5 17.8 h5 l1 4 h-7 Z" fill="url(#glass)"/>
+  <rect x="24.8" y="24" width="2.2" height="1.6" rx="0.4" fill="#ff4a3a"/>
+  <rect x="33" y="24" width="2.2" height="1.6" rx="0.4" fill="#ff4a3a"/>
+  <rect x="28.4" y="26.6" width="3.2" height="1.4" rx="0.3" fill="#f2f2f2"/></g>
+</svg>

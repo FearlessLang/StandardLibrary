@@ -53,6 +53,14 @@ FloatRoundTests: Test {::
   .check{(-1.0) / +0.0 .softRoundTiesEven.softInt .assertEq (Math.minInt)}
   }
 
+FloatMathTests: Test {::
+  .checkWithSys{sys -> sys.floatMath.sameBits(0.0, Math.negZero).assertFalse}
+  .checkWithSys{sys -> sys.floatMath.sameBits(1.5, 1.5).assertTrue}
+  .checkWithSys{sys -> sys.floatMath.pow(2.0, 3.0).assertEq 8.0}
+  .checkWithSys{sys -> sys.floatMath.pow(Math.nan, 0.0).isNaN.assertTrue}
+  .checkWithSys{sys -> sys.floatMath.pow(2.0, 0.5).assertEqDelta(2.0 ** 0.5, 0.001953125)}
+  }
+
 FloatPredTests: Test {::
   .check{Math.nan .isNaN .assertEq True}
   .check{Math.inf .isInfinite .assertEq True}
@@ -74,8 +82,8 @@ FloatPredTests: Test {::
 
 FloatIeeeTests: Test {::
   .check{+0.0.ieeeEq(Math.negZero) .assertEq True}
-  .check{+0.0.ieeeSameBits(Math.negZero) .assertEq False}
-  .check{+0.0.ieeeSameBits(-0.0) .assertEq True}
+  .check{Math.negZero .ieeeStr .assertEq "-0.0"}
+  .check{-0.0.ieeeStr .assertEq "0.0"}
   .check{Math.nan .ieeeEq(Math.nan) .assertEq False}
   .check{+5.0.ieeeRemainder+2.0 .assertEq +1.0}
   .check{+7.0.ieeeRemainder+2.0 .assertEq -1.0}
@@ -205,8 +213,10 @@ FloatRangeTests: Test {::
   .checkNonDetErr({::.isMsg{::.contains "Range.flow(step)"}}, {+0.0=~~= +1.0.flow(Math.nan)})
   .check{+9007199254740990.0=~~= +9007199254740994.0.flow +1.0 .limit 3 .list
     .assertEq({::}, Lists#(+9007199254740990.0, +9007199254740991.0, +9007199254740992.0))}
-  .checkNonDetErr({::.isMsg{:: == "Range.flow(step): the step +1.0 is too small to move past +9007199254740992.0: adding it gives the same Float back."}},
+  .checkNonDetErr({::.isMsg{:: == "Range.flow(step): the step +1.0 does not move past +9007199254740992.0: adding it gives +9007199254740992.0."}},
     {+9007199254740990.0=~~= +9007199254740994.0.flow +1.0 .limit 10 .list})
+  .checkNonDetErr({::.isMsg{:: == "Range.flow(step): the step (+1.0 / +0.0) does not move past (-1.0 / +0.0): adding it gives (+0.0 / +0.0)."}},
+    {(Math.negInf)=~~= +1.0.flow(Math.inf) .limit 10 .list})
   }
 
 FloatIEEEPowTests: Test {::
@@ -267,11 +277,43 @@ FloatIEEEPowTests: Test {::
   .check{(-2.0) .ieeePow(0.5) .isNaN .assertTrue}
   }
 
+FloatPowTests: Test {::
+  .check{+2.0 ** +10.0 .assertEq +1024.0}
+  .check{+10.0 ** +15.0 .assertEq +1000000000000000.0}
+  .check{+1.5 ** +3.0 .assertEq +3.375}
+  .check{-1.5 ** +3.0 .assertEq -3.375}
+  .check{-1.5 ** +2.0 .assertEq +2.25}
+  .check{+2.0 ** -3.0 .assertEq +0.125}
+  .check{+6561.0 ** +0.375 .assertEq +27.0}
+  .check{+10.0 ** +22.0 .assertEq +10000000000000000000000.0}
+  .check{(0 =~~= 19).flow.all{k -> +10.0 ** (k.softFloat) == (10 ** k .softFloat)}.assertTrue}
+  .check{+2.0 ** +1023.0 * +2.0 .assertEq(Math.inf)}
+  .check{+2.0 ** +1024.0 .assertEq(Math.inf)}
+  .check{-2.0 ** +1025.0 .assertEq(Math.negInf)}
+  .check{+2.0 ** -1074.0 .assertEq(+0.0 .getSucc)}
+  .check{+0.0 .getSucc ** +0.5 .assertEq(+2.0 ** -537.0)}
+  .check{+2.0 ** -1076.0 .isPosZero .assertTrue}
+  .check{-2.0 ** -1077.0 .isNegZero .assertTrue}
+  .check{+1.0 ** (Math.inf) .isNaN .assertTrue}
+  .check{-2.0 ** +0.5 .isNaN .assertTrue}
+  .check{(Math.negZero) ** -3.0 .assertEq(Math.negInf)}
+  .check{(Math.negZero) ** -2251799813685248.5 .assertEq(Math.inf)}
+  .check{+0.999999760491388soft ** -2866814174.5492473soft .assertEq +1.5783949532217046E298soft}
+  .check{+2.9soft ** +3.0 .assertEq +24.389soft}
+  }
+_Cube: { #: Float -> +2.9soft ** +3.0 }
+FloatPowOneResultTests: Test {::
+  .check{Block#
+    .let first= {_Cube#}
+    .return{(0 =~~= 100_000).flow.all{_ -> _Cube#.ieeeEq(first)}.assertTrue}
+    }
+  }
 TestFloat: Test {::
   .test FloatArithTests
   .test FloatRoundTests
   .test FloatPredTests
   .test FloatIeeeTests
+  .test FloatMathTests
   .test FloatConvTests
   .test FloatRangeCheckTests
   .test FloatRangeTests
@@ -279,4 +321,6 @@ TestFloat: Test {::
   .test FloatSoftLiteralTests
   .test FloatSignNumTests
   .test FloatIEEEPowTests
+  .test FloatPowTests
+  .test FloatPowOneResultTests
   }

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="shadow" cx="24" cy="43.5" r="14" gradientTransform="matrix(1 0 0 0.22 0 33.93)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d4a5a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#1d4a5a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cap" cx="18" cy="10" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8f5ec"/>
+      <stop offset="0.35" stop-color="#5fd6cb"/>
+      <stop offset="0.8" stop-color="#2a9fae"/>
+      <stop offset="1" stop-color="#1c7a92"/>
+    </radialGradient>
+    <linearGradient id="stem" x1="17" y1="0" x2="31" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="0.55" stop-color="#f6ecd8"/>
+      <stop offset="1" stop-color="#d9c6a3"/>
+    </linearGradient>
+    <linearGradient id="stemshade" x1="0" y1="25" x2="0" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7b6a52" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7b6a52" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gills" x1="0" y1="24" x2="0" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9dcc2"/>
+      <stop offset="1" stop-color="#c7b18c"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 43.5 A14 3.1 0 0 1 38 43.5 A14 3.1 0 0 1 10 43.5 Z" fill="url(#shadow)"/>
+  <path d="M19 26 C19 32 18 37 16.2 40.6 C15.6 42 16.6 43.2 18.2 43.2 L29.8 43.2 C31.4 43.2 32.4 42 31.8 40.6 C30 37 29 32 29 26 Z" fill="url(#stem)" stroke="#9c8562" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19.4 26 C19.4 29 19.2 31 19 33 C22 32 26 32 29 33 C28.8 31 28.6 29 28.6 26 Z" fill="url(#stemshade)"/>
+  <path d="M20.6 30 C20.4 34 19.6 37.6 18.4 40.4" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M7.5 25.5 C12 27.6 18 28.6 24 28.6 C30 28.6 36 27.6 40.5 25.5 C35 24.6 30 24.3 24 24.3 C18 24.3 13 24.6 7.5 25.5 Z" fill="url(#gills)" stroke="#9c8562" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M5.5 24.6 C5.5 13.5 13.5 5.5 24 5.5 C34.5 5.5 42.5 13.5 42.5 24.6 C42.5 26.4 41 27.3 39.2 26.6 C34.6 25 29.4 24.4 24 24.4 C18.6 24.4 13.4 25 8.8 26.6 C7 27.3 5.5 26.4 5.5 24.6 Z" fill="url(#cap)" stroke="#145a72" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M9.4 24.9 C14.2 23.4 19 22.8 24 22.8 C29 22.8 33.8 23.4 38.6 24.9" fill="none" stroke="#a6f2e8" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M10.2 19.5 C11.6 13.4 16.4 9.2 22 8.4" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+  <path d="M41.5 4 L42.1 5.9 L44 6.5 L42.1 7.1 L41.5 9 L40.9 7.1 L39 6.5 L40.9 5.9 Z" fill="#c4f7ef" stroke="#3aa9b4" stroke-width="0.45" stroke-linejoin="round"/>
+  <circle cx="27.5" cy="12" r="2.6" fill="#effffb" fill-opacity="0.92"/>
+  <circle cx="34.8" cy="18.6" r="1.8" fill="#effffb" fill-opacity="0.85"/>
+  <circle cx="17.6" cy="18.8" r="1.5" fill="#effffb" fill-opacity="0.85"/>
+</svg>

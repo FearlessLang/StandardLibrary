@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#eef1f4"/><stop offset="1" stop-color="#b8c0c8"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4e9"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#495057" stop-opacity="0.3"/><stop offset="0.15" stop-color="#495057" stop-opacity="0"/><stop offset="0.85" stop-color="#495057" stop-opacity="0"/><stop offset="1" stop-color="#495057" stop-opacity="0.3"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cross" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="0.5" stop-color="#e03131"/><stop offset="1" stop-color="#a51111"/></linearGradient>
+<linearGradient id="crossHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="handle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#b52020"/></linearGradient>
+<linearGradient id="latch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="0.5" stop-color="#adb5bd"/><stop offset="1" stop-color="#6c757d"/></linearGradient>
+</defs>
+<path d="M5 43.4A19 3.2 0 1 0 43 43.4A19 3.2 0 1 0 5 43.4Z" fill="url(#sh)"/>
+<path d="M16.5 15V11.5A3 3 0 0 1 19.5 8.5H28.5A3 3 0 0 1 31.5 11.5V15" fill="none" stroke="#6e0f0f" stroke-width="4.4"/>
+<path d="M16.5 15V11.5A3 3 0 0 1 19.5 8.5H28.5A3 3 0 0 1 31.5 11.5V15" fill="none" stroke="url(#handle)" stroke-width="2.8"/>
+<path d="M17.2 13V11.6A2.4 2.4 0 0 1 19.6 9.2H28.4" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8"/>
+<rect x="14.5" y="12.8" width="4.2" height="3" rx="1" fill="url(#latch)" stroke="#495057" stroke-width="0.6"/>
+<rect x="29.3" y="12.8" width="4.2" height="3" rx="1" fill="url(#latch)" stroke="#495057" stroke-width="0.6"/>
+<rect x="4.5" y="14.5" width="39" height="28" rx="4" fill="url(#body)"/>
+<rect x="4.5" y="14.5" width="39" height="28" rx="4" fill="url(#side)" stroke="#5c646c"/>
+<path d="M5 21.5H43V18.5A4 4 0 0 0 39 14.5H9A4 4 0 0 0 5 18.5Z" fill="url(#lid)"/>
+<path d="M5 21.5H43" stroke="#7d868f" stroke-width="0.9"/>
+<path d="M5.5 22.4H42.5" stroke="#fff" stroke-width="0.7"/>
+<path d="M6.3 18.6A3 3 0 0 1 9.3 15.6H38.7A3 3 0 0 1 41.7 18.6V19.8Q24 18.2 6.3 19.8Z" fill="url(#gloss)"/>
+<rect x="5.5" y="15.5" width="37" height="26" rx="3.2" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="0.8"/>
+<rect x="6.8" y="20" width="4" height="4.4" rx="0.9" fill="url(#latch)" stroke="#495057" stroke-width="0.6"/>
+<rect x="37.2" y="20" width="4" height="4.4" rx="0.9" fill="url(#latch)" stroke="#495057" stroke-width="0.6"/>
+<path d="M21.1 24.8H26.9V29.1H31.2V34.9H26.9V39.2H21.1V34.9H16.8V29.1H21.1Z" fill="#fff" fill-opacity="0.7" transform="translate(0 0.6)"/>
+<path d="M21.1 24.8H26.9V29.1H31.2V34.9H26.9V39.2H21.1V34.9H16.8V29.1H21.1Z" fill="url(#cross)" stroke="#7a0b0b" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M21.8 25.5H26.2V29.8H30.5V31.8Q24 31 17.5 31.8V29.8H21.8Z" fill="url(#crossHi)"/>
+<path d="M7.5 40.6H40.5" stroke="#fff" stroke-opacity="0.5" stroke-linecap="round"/>
+</svg>

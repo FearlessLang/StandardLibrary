@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="green" cx="24" cy="35" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b6f5a4"/><stop offset="0.38" stop-color="#51cf66"/><stop offset="0.78" stop-color="#37b24d"/><stop offset="1" stop-color="#2b8a3e"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="6" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="5" x2="0" y2="41" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.35"/></linearGradient>
+<linearGradient id="ck" x1="0" y1="14" x2="0" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcf7d6"/></linearGradient>
+</defs>
+<path d="M7 42.5A17 3.8 0 1 0 41 42.5A17 3.8 0 1 0 7 42.5Z" fill="url(#sh)"/>
+<circle cx="24" cy="23" r="18" fill="url(#green)" stroke="#1b5e20"/>
+<circle cx="24" cy="23" r="16.9" fill="none" stroke="url(#rim)"/>
+<path d="M11 14A13 8 0 1 1 37 14A13 8 0 1 1 11 14Z" fill="url(#gl)"/>
+<path d="M14 25L21 32Q26.5 23 34.5 17.5" stroke="#1b5e20" stroke-opacity="0.2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M14 24.8L21 31.8Q26.5 22.8 34.5 17.3" stroke="#1b5e20" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M14 23.5L21 30.5Q26.5 21.5 34.5 16" stroke="url(#ck)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

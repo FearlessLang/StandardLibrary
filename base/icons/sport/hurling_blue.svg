@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="shadow" cx="21" cy="43.5" r="15" gradientTransform="matrix(1 0 0 0.22 0 33.9)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="18" y1="0" x2="29" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9772f"/>
+      <stop offset="0.35" stop-color="#f6d79a"/>
+      <stop offset="0.6" stop-color="#e5b061"/>
+      <stop offset="1" stop-color="#9a5d22"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="22" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d3f8f"/>
+      <stop offset="0.4" stop-color="#5f93ec"/>
+      <stop offset="1" stop-color="#173378"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="42" x2="0" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset="0.5" stop-color="#a9b2bc"/>
+      <stop offset="1" stop-color="#5d6670"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="10.4" cy="9.2" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f3eddc"/>
+      <stop offset="1" stop-color="#c4b590"/>
+    </radialGradient>
+  </defs>
+  <path d="M6,43.5 a15,3.3 0 1,0 30,0 a15,3.3 0 1,0 -30,0 Z" fill="url(#shadow)"/>
+  <g transform="rotate(40 24 24)">
+    <path d="M22.4,1.6 Q22.2,0.2 24,0.2 Q25.8,0.2 25.6,1.6 L25.6,21 C25.7,28 28.4,33.4 28.3,39.6 C28.2,44.4 25.6,47 22.6,46.8 C19.6,46.6 17.9,44 18.2,40.4 C18.6,34.8 22.3,29.4 22.4,21 Z" fill="url(#wood)" stroke="#6b3d12" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M23.5,24 C23.2,30.5 20.6,35 20.3,40.4 M25,27.5 C25.8,32 27,36 26.8,40.6 M22.4,38 C22,41 22.6,43.4 24,45" fill="none" stroke="#a5682b" stroke-width="0.5" stroke-opacity="0.7" stroke-linecap="round"/>
+    <path d="M19.8,36.4 C20.8,33.4 22.6,30 23.1,25" fill="none" stroke="#fff6dc" stroke-width="0.8" stroke-opacity="0.85" stroke-linecap="round"/>
+    <path d="M18.2,41.4 C18.4,44.6 20.2,46.6 22.6,46.8 C25.6,47 28.2,44.4 28.3,40.6 L27,40.8 C26.8,43.6 25,45.4 22.7,45.3 C20.9,45.2 19.7,43.6 19.5,41.4 Z" fill="url(#band)" stroke="#3f464e" stroke-width="0.55" stroke-linejoin="round"/>
+    <path d="M22.4,1.6 Q22.2,0.2 24,0.2 Q25.8,0.2 25.6,1.6 L25.6,11 L22.4,11 Z" fill="url(#tape)" stroke="#0f2252" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M22.5,3.4 L25.5,2.2 M22.5,5.6 L25.5,4.4 M22.5,7.8 L25.5,6.6 M22.5,10 L25.5,8.8" stroke="#0f2252" stroke-width="0.55" stroke-opacity="0.8"/>
+    <path d="M23.3,1.6 L23.3,10.3" stroke="#bcd3ff" stroke-width="0.6" stroke-opacity="0.7" stroke-linecap="round"/>
+  </g>
+  <path d="M7,12 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" fill="url(#ball)" stroke="#7d6a45" stroke-width="0.8"/>
+  <path d="M9.1,9 C11,10.6 15,10.6 16.9,9 M9.1,15 C11,13.4 15,13.4 16.9,15" fill="none" stroke="#b8945a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M9.1,9 C11,10.6 15,10.6 16.9,9 M9.1,15 C11,13.4 15,13.4 16.9,15" fill="none" stroke="#fbf5e6" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M8.6,11.4 C9,10.2 9.6,9.6 10.4,9.4" fill="none" stroke="#fff" stroke-width="1" stroke-opacity="0.9" stroke-linecap="round"/>
+</svg>

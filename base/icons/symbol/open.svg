@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="light" cx="0.55" cy="0.5" r="0.75"><stop offset="0" stop-color="#fff"/><stop offset="0.3" stop-color="#fff3bf"/><stop offset="0.7" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff922b"/></radialGradient>
+<radialGradient id="rays" gradientUnits="userSpaceOnUse" cx="24" cy="23" r="21"><stop offset="0.5" stop-color="#fcc419"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b4a6b"/><stop offset="1" stop-color="#1b2a4a"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4dabf7"/><stop offset="0.6" stop-color="#1c7ed6"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+<linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M2 42.5A16.5 3.6 0 1 0 35 42.5A16.5 3.6 0 1 0 2 42.5Z" fill="url(#sh)"/>
+<path d="M24 23L36.6 6.2L40.8 10.4Z M24 23L43.3 14.8L44.9 20.4Z M24 23L44.9 25.6L43.3 31.2Z M24 23L40.8 35.6L36.6 39.8Z" fill="url(#rays)"/>
+<path d="M14 41L32 41L44 46.5L21 46.5Z" fill="url(#spill)"/>
+<path d="M11.5 4.5H34.5V41H11.5Z" fill="url(#frame)" stroke="#111a2e" stroke-linejoin="round"/>
+<path d="M12.3 5.3H33.7" stroke="#fff" stroke-opacity="0.25" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M14 7H32V41H14Z" fill="url(#light)"/>
+<path d="M5.5 3.5L3.8 4.4V43.8L5.5 44.5Z" fill="#0f4c8a" stroke="#0b3d73" stroke-linejoin="round"/>
+<path d="M14 7L5.5 3.5V44.5L14 41Z" fill="url(#door)" stroke="#0b3d73" stroke-linejoin="round"/>
+<path d="M12.3 8.8L7.2 7V21.6L12.3 21.8Z M12.3 26.2L7.2 26.4V41L12.3 39.2Z" fill="#0b3d73" fill-opacity="0.22" stroke="#0b3d73" stroke-opacity="0.55" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M6.5 5L9 6V42.6L6.5 43.4Z" fill="url(#gloss)"/>
+<path d="M8.4 22.6A1.4 1.4 0 1 0 8.4 25.4A1.4 1.4 0 1 0 8.4 22.6Z" fill="#ffd43b" stroke="#a35f00" stroke-width="0.6"/>
+</svg>

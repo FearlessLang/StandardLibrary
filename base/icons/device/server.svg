@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#495057"/><stop offset="0.18" stop-color="#adb5bd"/><stop offset="0.32" stop-color="#f1f3f5"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="0.85" stop-color="#868e96"/><stop offset="1" stop-color="#495057"/></linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2f2bb"/><stop offset="0.45" stop-color="#51cf66"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c636a"/><stop offset="1" stop-color="#212529"/></linearGradient>
+<linearGradient id="rise" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#69db7c" stop-opacity="0.8"/><stop offset="0.65" stop-color="#69db7c" stop-opacity="0"/></linearGradient>
+<linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f9fa"/><stop offset="0.5" stop-color="#ced4da"/><stop offset="1" stop-color="#6c757d"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M7 42.5A17 3.8 0 1 0 41 42.5A17 3.8 0 1 0 7 42.5Z" fill="url(#sh)"/>
+<rect x="18.5" y="5" width="11" height="5" rx="1.5" fill="url(#metal)" stroke="#343a40" stroke-width="0.8"/>
+<rect x="6.5" y="9.5" width="35" height="9" rx="2" fill="url(#case)" stroke="#343a40" stroke-width="0.8"/>
+<rect x="6.5" y="19.75" width="35" height="9" rx="2" fill="url(#case)" stroke="#343a40" stroke-width="0.8"/>
+<rect x="6.5" y="30" width="35" height="9" rx="2" fill="url(#case)" stroke="#343a40" stroke-width="0.8"/>
+<rect x="10" y="10.8" width="28" height="6.4" rx="1.2" fill="url(#dark)" stroke="#1a1d20" stroke-width="0.6"/>
+<rect x="10" y="10.8" width="28" height="6.4" rx="1.2" fill="url(#rise)"/>
+<rect x="10" y="21.05" width="28" height="6.4" rx="1.2" fill="url(#lit)" stroke="#1e6b30" stroke-width="0.6"/>
+<rect x="10" y="31.3" width="28" height="6.4" rx="1.2" fill="url(#lit)" stroke="#1e6b30" stroke-width="0.6"/>
+<path d="M8.25 14A0.75 0.75 0 1 0 8.25 14.01ZM39.75 14A0.75 0.75 0 1 0 39.75 14.01ZM8.25 24.25A0.75 0.75 0 1 0 8.25 24.26ZM39.75 24.25A0.75 0.75 0 1 0 39.75 24.26ZM8.25 34.5A0.75 0.75 0 1 0 8.25 34.51ZM39.75 34.5A0.75 0.75 0 1 0 39.75 34.51Z" fill="#495057"/>
+<rect x="12.5" y="13.2" width="12" height="1.6" rx="0.8" fill="#0c0e10"/>
+<rect x="12.5" y="23.45" width="12" height="1.6" rx="0.8" fill="#1e6b30"/>
+<rect x="12.5" y="33.7" width="12" height="1.6" rx="0.8" fill="#1e6b30"/>
+<circle cx="34.5" cy="14" r="1.1" fill="#2f9e44"/>
+<circle cx="34.5" cy="24.25" r="1.2" fill="#fff"/>
+<circle cx="34.5" cy="34.5" r="1.2" fill="#fff"/>
+<rect x="10.5" y="11.15" width="27" height="2.4" rx="1" fill="url(#gloss)" opacity="0.5"/>
+<rect x="10.5" y="21.4" width="27" height="2.4" rx="1" fill="url(#gloss)"/>
+<rect x="10.5" y="31.65" width="27" height="2.4" rx="1" fill="url(#gloss)"/>
+</svg>

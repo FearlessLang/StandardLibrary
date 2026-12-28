@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="42"><stop offset="0" stop-color="#ffcd7a"/><stop offset="0.45" stop-color="#f2a348"/><stop offset="1" stop-color="#c0651c"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="17.5" x2="0" y2="30"><stop offset="0" stop-color="#eeb264"/><stop offset="0.6" stop-color="#ffdc9c"/><stop offset="1" stop-color="#ffedc8"/></linearGradient>
+<linearGradient id="in" gradientUnits="userSpaceOnUse" x1="0" y1="19" x2="0" y2="27"><stop offset="0" stop-color="#a85c20"/><stop offset="0.45" stop-color="#6e3510"/><stop offset="1" stop-color="#3f1b06"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#eef3f9"/><stop offset="1" stop-color="#bccadd"/></linearGradient>
+<linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="32"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7f2"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dbdff"/><stop offset="0.55" stop-color="#3c8cf0"/><stop offset="1" stop-color="#1f5fc4"/></linearGradient>
+<linearGradient id="flap2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7d6e"/><stop offset="0.6" stop-color="#ea3f42"/><stop offset="1" stop-color="#c01f2c"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0.08"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="27" x2="0" y2="41"><stop offset="0" stop-color="#fff0cc" stop-opacity="0.8"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0.4"/></linearGradient>
+<linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="27" x2="0" y2="35"><stop offset="0" stop-color="#fff3cf" stop-opacity="0.32"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0.1"/></linearGradient>
+<linearGradient id="cast" gradientUnits="userSpaceOnUse" x1="34.6" y1="0" x2="37.2" y2="0"><stop offset="0" stop-color="#3a2036" stop-opacity="0.42"/><stop offset="1" stop-color="#3a2036" stop-opacity="0"/></linearGradient>
+<linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="28.2"><stop offset="0" stop-color="#2b2a4a" stop-opacity="0"/><stop offset="1" stop-color="#2b2f58" stop-opacity="0.25"/></linearGradient>
+<linearGradient id="arrow" gradientUnits="userSpaceOnUse" x1="0" y1="31" x2="0" y2="39.4"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffeac2"/></linearGradient>
+</defs>
+<path d="M2.5 42.4A21.5 3.8 0 1 0 45.5 42.4A21.5 3.8 0 1 0 2.5 42.4Z" fill="url(#sh)"/>
+<path d="M9.8 17.8H38.2Q39.2 17.8 39.7 18.7L44.4 26.3L44 30H4L3.6 26.3L8.3 18.7Q8.8 17.8 9.8 17.8Z" fill="url(#rim)" stroke="#5c2c0a" stroke-linejoin="round"/>
+<path d="M10.5 19.7H37.5L41 25.2V30H7V25.2Z" fill="url(#in)" stroke="#5c2c0a" stroke-width="0.9" stroke-linejoin="round"/>
+<g transform="translate(0.3 -0.8) rotate(10 27 20)">
+<rect x="16" y="6.2" width="22" height="22" rx="1.5" fill="url(#paper)" stroke="#86141e" stroke-width="0.9"/>
+<path d="M16.4 9L26 18.6Q27 19.4 28 18.6L37.6 9V8H16.4Z" fill="#3a2036" fill-opacity="0.18"/>
+<path d="M17.4 6.2H36.6Q38.2 6.2 38 7.6L27.9 17.4Q27 18.1 26.1 17.4L16 7.6Q15.8 6.2 17.4 6.2Z" fill="url(#flap2)" stroke="#86141e" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M17.8 7.1H36.2Q37 7.1 36.6 7.7L34.9 9.3Q27 7.9 19.1 9.3L17.4 7.7Q17 7.1 17.8 7.1Z" fill="url(#gloss)"/>
+</g>
+<g transform="translate(0.5 -0.9) rotate(-6 22 22)">
+<path d="M34.4 11.6Q37.2 12.4 37.2 15V31H34.4Z" fill="url(#cast)"/>
+<rect x="10" y="10.6" width="24.4" height="22" rx="1.6" fill="url(#paper)"/>
+<path d="M10 32.6L21 21.4Q22.2 20.3 23.4 21.4L34.4 32.6Z" fill="url(#fold)" stroke="#9db0c9" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M10.4 13.6L21.1 23.2Q22.2 24.1 23.3 23.2L34 13.6V12H10.4Z" fill="#1b2f4d" fill-opacity="0.18"/>
+<rect x="10" y="10.6" width="24.4" height="22" rx="1.6" fill="none" stroke="#16427f" stroke-width="0.9"/>
+<path d="M11.6 10.6H32.8Q34.6 10.6 34.4 12.1L23.2 21.9Q22.2 22.7 21.2 21.9L10 12.1Q9.8 10.6 11.6 10.6Z" fill="url(#flap)" stroke="#16427f" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M12 11.5H32.4Q33.3 11.5 32.8 12L28.6 15.7Q22.2 13.9 15.8 15.7L11.6 12Q11.1 11.5 12 11.5Z" fill="url(#gloss)"/>
+</g>
+<path d="M9.3 21.3H38.7L41 25.2V30H7V25.2Z" fill="url(#deep)"/>
+<path d="M7 25.2H12.4C16.4 25.2 16 27.9 20 27.9H28C32 27.9 31.6 25.2 35.6 25.2H41L44.4 26.3L44 30L27 33H21L4 30L3.6 26.3Z" fill="url(#rim)"/>
+<path d="M3.6 26.7H12.2C16.2 26.7 15.8 29.4 19.8 29.4H28.2C32.2 29.4 31.8 26.7 35.8 26.7H44.4L43.3 40Q43.1 42 41 42H7Q4.9 42 4.7 40Z" fill="url(#wood)"/>
+<path d="M4 26.7H12.2C16.2 26.7 15.8 29.4 19.8 29.4H28.2C32.2 29.4 31.8 26.7 35.8 26.7H44L43.5 32.9Q24 36.7 4.5 32.9Z" fill="url(#sheen)"/>
+<path d="M4 26.7H12.2C16.2 26.7 15.8 29.4 19.8 29.4H28.2C32.2 29.4 31.8 26.7 35.8 26.7H44" fill="none" stroke="#b0611f" stroke-width="0.6"/>
+<path d="M7 25.2H12.4C16.4 25.2 16 27.9 20 27.9H28C32 27.9 31.6 25.2 35.6 25.2H41" fill="none" stroke="#5c2c0a" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M4.6 27.3L5.7 39.8Q5.8 41 7.1 41H40.9Q42.2 41 42.3 39.8L43.4 27.3" fill="none" stroke="url(#edge)" stroke-width="0.8"/>
+<path d="M7.8 19.5L3.6 26.3L4.7 40Q4.9 42 7 42H41Q43.1 42 43.3 40L44.4 26.3L40.2 19.5" fill="none" stroke="#5c2c0a" stroke-linejoin="round"/>
+<path d="M21.4 31.6H26.6V34.6H30.1L24 40L17.9 34.6H21.4Z" fill="none" stroke="#ffd591" stroke-opacity="0.65" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M21.4 31.1H26.6V34.1H30.1L24 39.5L17.9 34.1H21.4Z" fill="url(#arrow)" stroke="#6b3108" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

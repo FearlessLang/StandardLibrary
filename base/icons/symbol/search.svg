@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="handle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="0.35" stop-color="#fd7e14"/><stop offset="0.7" stop-color="#e8590c"/><stop offset="1" stop-color="#a33a06"/></linearGradient>
+<linearGradient id="collar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f9fa"/><stop offset="0.45" stop-color="#ced4da"/><stop offset="1" stop-color="#495057"/></linearGradient>
+<linearGradient id="rimOut" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#ffffff"/><stop offset="0.44" stop-color="#dee2e6"/><stop offset="0.52" stop-color="#868e96"/><stop offset="0.72" stop-color="#adb5bd"/><stop offset="1" stop-color="#495057"/></linearGradient>
+<linearGradient id="rimIn" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#6c757d"/><stop offset="1" stop-color="#f8f9fa"/></linearGradient>
+<radialGradient id="lens" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#f8fbff"/><stop offset="0.5" stop-color="#a5d8ff"/><stop offset="0.85" stop-color="#4dabf7"/><stop offset="1" stop-color="#1c7ed6"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.2"/></linearGradient>
+</defs>
+<path d="M6 42.5A18 3.8 0 1 0 42 42.5A18 3.8 0 1 0 6 42.5Z" fill="url(#sh)"/>
+<g transform="translate(20 20) rotate(45)">
+<rect x="13" y="-2.5" width="7" height="5" rx="0.6" fill="url(#collar)" stroke="#343a40" stroke-width="0.7"/>
+<path d="M16.6 -2.3V2.3" stroke="#495057" stroke-width="0.5" fill="none"/>
+<path d="M17.2 -2.3V2.3" stroke="#fff" stroke-opacity="0.7" stroke-width="0.4" fill="none"/>
+<path d="M19 -3.1L29 -3.5A3.5 3.5 0 0 1 29 3.5L19 3.1A6 6 0 0 1 19 -3.1Z" fill="url(#handle)" stroke="#7f2a04" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20.5 -1.6L30.5 -1.8" stroke="#fff" stroke-opacity="0.6" stroke-width="1" stroke-linecap="round" fill="none"/>
+</g>
+<circle cx="20" cy="20" r="15" fill="url(#rimOut)" stroke="#343a40" stroke-width="0.8"/>
+<circle cx="20" cy="20" r="12.8" fill="url(#rimIn)"/>
+<circle cx="20" cy="20" r="11.9" fill="url(#lens)" stroke="#495057" stroke-width="0.6"/>
+<circle cx="20" cy="20" r="11.2" fill="none" stroke="#1971c2" stroke-opacity="0.3" stroke-width="1"/>
+<path d="M10.05 22.67A10.3 10.3 0 0 1 22.67 10.05A24 24 0 0 0 10.05 22.67Z" fill="url(#gloss)"/>
+<path d="M28.9 23.2A9.5 9.5 0 0 1 23.2 28.9" stroke="#fff" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+</svg>

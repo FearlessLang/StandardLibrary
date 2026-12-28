@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="11" cy="29" r="26" fx="9" fy="25"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.35" stop-color="#ffe58a"/><stop offset="0.72" stop-color="#fcc419"/><stop offset="1" stop-color="#e67700"/></radialGradient>
+<linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="7" y1="12" x2="24" y2="38"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="crater" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#e8890c"/><stop offset="1" stop-color="#f6b230"/></radialGradient>
+<clipPath id="cres"><path d="M17.49 7.04A19 19 0 1 0 38.46 34.99A17.5 17.5 0 0 1 17.49 7.04Z"/></clipPath>
+<radialGradient id="star" cx="0.5" cy="0.5" r="0.5"><stop offset="0.2" stop-color="#fff"/><stop offset="0.55" stop-color="#dbe4ff"/><stop offset="1" stop-color="#91a7ff"/></radialGradient>
+</defs>
+<path transform="translate(0.8 1.2)" d="M17.49 7.04A19 19 0 1 0 38.46 34.99A17.5 17.5 0 0 1 17.49 7.04Z" fill="#1b1f5e" fill-opacity="0.2"/>
+<path d="M17.49 7.04A19 19 0 1 0 38.46 34.99A17.5 17.5 0 0 1 17.49 7.04Z" fill="url(#body)"/>
+<g clip-path="url(#cres)">
+<circle cx="28.8" cy="20.4" r="17.5" fill="none" stroke="#e8590c" stroke-opacity="0.15" stroke-width="5"/>
+<circle cx="28.8" cy="20.4" r="17.5" fill="none" stroke="#c2410c" stroke-opacity="0.22" stroke-width="2"/>
+<path d="M9.5 35.5C10.5 34 13.5 34.6 14.6 36.2C15.6 37.6 14.8 39.6 12.8 39.6C11 39.6 8.8 37.4 9.5 35.5Z" fill="#f08c00" fill-opacity="0.22"/>
+<path d="M5.4 26.2C6.4 25.2 8.2 25.6 8.6 27C9 28.4 7.8 29.8 6.6 29.6C5.4 29.4 4.6 27.2 5.4 26.2Z" fill="#f08c00" fill-opacity="0.2"/>
+<g transform="translate(11.2 32.6) rotate(57)">
+<path d="M-3 0A3 2 0 1 0 3 0A3 2 0 1 0 -3 0Z" fill="url(#crater)"/>
+<path d="M-2.8 -0.6A3 2 0 0 1 2.8 -0.6" fill="none" stroke="#fff4c2" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M-2.3 0.5A2.5 1.4 0 0 0 2.3 0.5" fill="none" stroke="#b34d00" stroke-opacity="0.55" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(17.5 40.2) rotate(17)">
+<path d="M-2.2 0A2.2 1.4 0 1 0 2.2 0A2.2 1.4 0 1 0 -2.2 0Z" fill="url(#crater)"/>
+<path d="M-2 -0.4A2.2 1.4 0 0 1 2 -0.4" fill="none" stroke="#fff4c2" stroke-width="0.5" stroke-linecap="round"/>
+<path d="M-1.7 0.35A1.9 1 0 0 0 1.7 0.35" fill="none" stroke="#b34d00" stroke-opacity="0.5" stroke-width="0.4" stroke-linecap="round"/>
+</g>
+<g transform="translate(8.4 24.6) rotate(94)">
+<path d="M-1.8 0A1.8 1.1 0 1 0 1.8 0A1.8 1.1 0 1 0 -1.8 0Z" fill="url(#crater)"/>
+<path d="M-1.6 -0.3A1.8 1.1 0 0 1 1.6 -0.3" fill="none" stroke="#fff4c2" stroke-width="0.45" stroke-linecap="round"/>
+</g>
+<g transform="translate(10 18) rotate(120)">
+<path d="M-1.1 0A1.1 0.75 0 1 0 1.1 0A1.1 0.75 0 1 0 -1.1 0Z" fill="url(#crater)"/>
+</g>
+<g transform="translate(25 41) rotate(4)">
+<path d="M-1.3 0A1.3 0.85 0 1 0 1.3 0A1.3 0.85 0 1 0 -1.3 0Z" fill="url(#crater)"/>
+</g>
+<g transform="translate(30.8 38.8) rotate(-22)">
+<path d="M-0.9 0A0.9 0.6 0 1 0 0.9 0A0.9 0.6 0 1 0 -0.9 0Z" fill="url(#crater)"/>
+</g>
+<g transform="translate(6.4 31) rotate(70)">
+<path d="M-0.8 0A0.8 0.5 0 1 0 0.8 0A0.8 0.5 0 1 0 -0.8 0Z" fill="url(#crater)"/>
+</g>
+<circle cx="10.8" cy="21.2" r="0.45" fill="#e8890c"/>
+<circle cx="6.8" cy="35.2" r="0.4" fill="#e8890c"/>
+<circle cx="21.4" cy="38" r="0.45" fill="#e8890c"/>
+<circle cx="10.7" cy="13.8" r="0.4" fill="#e8890c"/>
+<circle cx="34.6" cy="38" r="0.4" fill="#e8890c"/>
+<circle cx="28.8" cy="20.4" r="18.3" fill="none" stroke="#fff3bf" stroke-opacity="0.5" stroke-width="0.6"/>
+<path d="M15.08 9.32A17.6 17.6 0 1 0 32.42 39.68A17.6 17.6 0 0 1 15.08 9.32Z" fill="url(#gl)"/>
+</g>
+<path d="M9.4 13.4A17.6 17.6 0 0 0 5.2 25.4" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M17.49 7.04A19 19 0 1 0 38.46 34.99A17.5 17.5 0 0 1 17.49 7.04Z" fill="none" stroke="#b35c00" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M31.5 12.1Q32.4 15.6 35.9 16.5Q32.4 17.4 31.5 20.9Q30.6 17.4 27.1 16.5Q30.6 15.6 31.5 12.1Z" fill="url(#star)" stroke="#748ffc" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M41.5 5.8Q42 7.5 43.7 8Q42 8.5 41.5 10.2Q41 8.5 39.3 8Q41 7.5 41.5 5.8Z" fill="url(#star)" stroke="#748ffc" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M25 2.7Q25.35 3.85 26.5 4.2Q25.35 4.55 25 5.7Q24.65 4.55 23.5 4.2Q24.65 3.85 25 2.7Z" fill="url(#star)" stroke="#748ffc" stroke-width="0.35" stroke-linejoin="round"/>
+<circle cx="44.6" cy="17" r="0.6" fill="#91a7ff"/>
+<circle cx="39" cy="25.5" r="0.5" fill="#91a7ff"/>
+</svg>

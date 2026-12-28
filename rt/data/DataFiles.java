@@ -114,6 +114,7 @@ final class DataFiles{
     catch (IOException e){ throw failed(root.name(), p, write, e); }
     catch (UncheckedIOException e){ throw failed(root.name(), p, write, e.getCause()); }
   }
+  static boolean locked(){ synchronized (gate){ return current != null; } }
   private static <T> T held(Root root, boolean edit, Locked<T> body) throws IOException{
     synchronized (gate){
       if (current != null){ return inside(root, edit, body); }
@@ -248,7 +249,7 @@ final class DataFiles{
   }
   private static Object write(String name, Path root, List<String> path, byte[] bytes) throws IOException{
     writable(name, path);
-    Node at= new Dir(root);
+    var at= top(root);
     var i= 0;
     for (; i < path.size()-1; i += 1){
       var next= child(at, path.get(i));
@@ -309,8 +310,12 @@ final class DataFiles{
     try{ return !p.toRealPath().equals(p.toAbsolutePath().getParent().toRealPath().resolve(p.getFileName())); }
     catch (IOException _){ return true; }
   }
+  private static Node top(Path root) throws IOException{
+    var zip= AssetBytesRead.zippedProject(root);
+    return zip.isEmpty() ? new Dir(root) : new ZipDir(zip.get(), List.of(), "", items(Files.readAllBytes(zip.get())));
+  }
   private static Optional<Node> resolve(Path root, List<String> path) throws IOException{
-    Optional<Node> at= Optional.of(new Dir(root));
+    Optional<Node> at= Optional.of(top(root));
     for (var s : path){
       if (at.isEmpty()){ return at; }
       at = child(at.get(), s);

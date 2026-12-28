@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.6" stop-color="#000" stop-opacity="0.2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d3dce7"/><stop offset="1" stop-color="#8b9db2"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f506c"/><stop offset="1" stop-color="#151e2e"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb2ff"/><stop offset="0.5" stop-color="#2468cf"/><stop offset="1" stop-color="#0e2f7d"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.36"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4f268"/><stop offset="0.4" stop-color="#5fd640"/><stop offset="1" stop-color="#1c9c36"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0.2"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+</defs>
+<path d="M2.5 44.4A21.5 2.9 0 1 0 45.5 44.4A21.5 2.9 0 1 0 2.5 44.4Z" fill="url(#sh)"/>
+<rect x="6.5" y="2.5" width="23" height="40.5" rx="4.2" fill="url(#frame)" stroke="#26344a"/>
+<rect x="8" y="4" width="20" height="37.5" rx="2.9" fill="url(#glass)"/>
+<path d="M16 6.1H20" stroke="#a9b9cd" stroke-linecap="round"/>
+<rect x="9" y="8.2" width="18" height="30.3" rx="0.8" fill="url(#screen)"/>
+<path d="M9 9A0.8 0.8 0 0 1 9.8 8.2H24L9 27Z" fill="url(#sheen)"/>
+<path d="M15.6 12.5A3.6 3.6 0 0 0 15.6 17.7M20.4 12.5A3.6 3.6 0 0 1 20.4 17.7M13.2 10.4A6.8 6.8 0 0 0 13.2 19.8M22.8 10.4A6.8 6.8 0 0 1 22.8 19.8" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.3"/>
+<path d="M16.2 21.7L18 16L19.8 21.7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+<circle cx="18" cy="15.1" r="1.5" fill="#fff"/>
+<rect x="9" y="36.5" width="7" height="8.5" rx="1.6" fill="url(#bar)" stroke="#0f5a22"/>
+<rect x="9.85" y="37.35" width="5.3" height="6.8" rx="0.9" fill="none" stroke="url(#rim)" stroke-width="0.7"/>
+<rect x="10.8" y="38.4" width="1.7" height="4.1" rx="0.85" fill="url(#shine)"/>
+<rect x="17.6" y="28" width="7" height="17" rx="1.6" fill="url(#bar)" stroke="#0f5a22"/>
+<rect x="18.45" y="28.85" width="5.3" height="15.3" rx="0.9" fill="none" stroke="url(#rim)" stroke-width="0.7"/>
+<rect x="19.4" y="29.9" width="1.7" height="12.6" rx="0.85" fill="url(#shine)"/>
+<rect x="26.2" y="19.5" width="7" height="25.5" rx="1.6" fill="url(#bar)" stroke="#0f5a22"/>
+<rect x="27.05" y="20.35" width="5.3" height="23.8" rx="0.9" fill="none" stroke="url(#rim)" stroke-width="0.7"/>
+<rect x="28" y="21.4" width="1.7" height="21.1" rx="0.85" fill="url(#shine)"/>
+<rect x="34.8" y="11" width="7" height="34" rx="1.6" fill="url(#bar)" stroke="#0f5a22"/>
+<rect x="35.65" y="11.85" width="5.3" height="32.3" rx="0.9" fill="none" stroke="url(#rim)" stroke-width="0.7"/>
+<rect x="36.6" y="12.9" width="1.7" height="29.6" rx="0.85" fill="url(#shine)"/>
+</svg>

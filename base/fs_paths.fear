@@ -1,0 +1,34 @@
+//@Group "input and output"
+///The absolute path of a file or of a folder.
+///An FsPath is only data: it gives no access to that file or folder.
+///An FsPath is a path of Windows or a path of the other systems, whatever the system running this program.
+///Two different FsPaths can lead to the same file, so an FsPath has no equality.
+FsPath: Sealed,ToStr {
+  ///For a path of Windows, the UTF-16 code units of the path, little endian.
+  ///For a path of the other systems, the bytes of the path, most often its UTF-8 encoding.
+  .bytes: List[Byte];
+  ///The text of this path in the answers of the Fearless manager, for example in `CapManager.metadata`:
+  ///``Str:`` followed by a `Str.escape`,
+  ///``UStr:`` followed by a `UStr.escape` when a `Str` can not hold the path,
+  ///``Base16:`` followed by `FsPath.bytes` in hexadecimal when a `UStr` can not hold the path.
+  read .str: Str;
+  }
+//@Group `FsPath`
+///The start of an absolute path tells its system:
+///a path of Windows starts with a letter and ``:\`` or ``:/``, or with ``\\``; a path of the other systems starts with ``/``.
+FsPaths: {
+  ///The FsPath whose `FsPath.bytes` is ``bytes``.
+  ///Bytes that are not an absolute path are a deterministic error.
+  //>   .check{FsPaths.fromBytes("/home/a".u.utf8).str.assertEq `Str:"/home/a"`}
+  //>   .check{FsPaths.fromBytes("C:\data".u.utf16Le).str.assertEq `Str:"C:\data"`}
+  .fromBytes(bytes: List[Byte]): FsPath -> _FsPath#(bytes, _FsPathText.str bytes);
+  ///The FsPath whose `FsPath.str` is ``str``.
+  ///Any other text is a deterministic error.
+  //>   .check{FsPaths.fromStr `Str:"/home/a"` .bytes.assertEq({::}, "/home/a".u.utf8)}
+  .fromStr(str: Str): FsPath -> _FsPath#(_FsPathText.bytes str, str);
+  }
+_FsPath: { #(bytes: List[Byte], str: Str): FsPath -> FsPath{ .bytes -> bytes; .str -> str; } }
+_FsPathText: {
+  .str(bytes: List[Byte]): Str -> _Magic!;
+  .bytes(str: Str): List[Byte] -> _Magic!;
+  }

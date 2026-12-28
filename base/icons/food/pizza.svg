@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="cheese" x1="10" y1="14" x2="30" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff39a"/>
+      <stop offset="0.5" stop-color="#ffd23a"/>
+      <stop offset="1" stop-color="#f5a312"/>
+    </linearGradient>
+    <linearGradient id="crust" x1="20" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6c46a"/>
+      <stop offset="0.5" stop-color="#e09a3a"/>
+      <stop offset="1" stop-color="#b86a1e"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="8" y1="38" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8a84a"/>
+      <stop offset="1" stop-color="#b8701e"/>
+    </linearGradient>
+    <radialGradient id="pep" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ff6a4a"/>
+      <stop offset="0.6" stop-color="#d42a1c"/>
+      <stop offset="1" stop-color="#8e1410"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ed24a"/>
+      <stop offset="1" stop-color="#2f7d1c"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 42 L12.9 12.6 L14.06 6.72 A36 36 0 0 1 42.28 34.94 L36.4 36.12 L37 38.4 L7.4 44 Z" fill="#000" opacity="0.16" transform="translate(1 1.5)"/>
+  <path d="M7 42 L36.6 36.3 L37 38.4 L7.4 44 C6.6 43.8 6.5 42.8 7 42 Z" fill="url(#edge)" stroke="#7a4410" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M7 42 L12.6 13.5 A31 31 0 0 1 37 36.4 Z" fill="url(#cheese)" stroke="#b86a0a" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M11.6 39.6 C13 39.8 13.4 41.4 13.6 42.6 C13.8 43.8 15.8 43.8 15.9 42.4 C16 41 16.4 38.9 18 38.2 L17.6 37.2 L12 38.4 Z" fill="#fbb622"/>
+  <path d="M11.6 39.6 C13 39.8 13.4 41.4 13.6 42.6 C13.8 43.8 15.8 43.8 15.9 42.4 C16 41 16.4 38.9 18 38.2" fill="none" stroke="#b86a0a" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M24 37.4 C25.2 37.6 25.6 38.6 25.7 39.6 C25.9 40.6 27.5 40.6 27.6 39.4 C27.7 38.4 28 36.8 29.4 36 L29 35.2 L24 36.4 Z" fill="#f9b020"/>
+  <path d="M24 37.4 C25.2 37.6 25.6 38.6 25.7 39.6 C25.9 40.6 27.5 40.6 27.6 39.4 C27.7 38.4 28 36.8 29.4 36" fill="none" stroke="#b86a0a" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M12.88 12.6 A3 3 0 0 1 14.06 6.72 A36 36 0 0 1 42.28 34.94 A3 3 0 0 1 36.4 36.12 A30 30 0 0 0 12.88 12.6 Z" fill="url(#crust)" stroke="#7a4410" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M14.6 8.4 A34.4 34.4 0 0 1 40.4 33.6" fill="none" stroke="#ffe3a6" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+  <path d="M21 10.5 l0.8 1.2 M29 14.6 l0.4 1.3 M35.2 21 l-0.2 1.3 M38.4 28.6 l-0.6 1" fill="none" stroke="#8a4e14" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="17.5" cy="22.5" r="3.7" fill="url(#pep)" stroke="#6e0e0a" stroke-width="0.7"/>
+  <circle cx="26.5" cy="26" r="3.4" fill="url(#pep)" stroke="#6e0e0a" stroke-width="0.7"/>
+  <circle cx="20.5" cy="34.6" r="2.5" fill="url(#pep)" stroke="#6e0e0a" stroke-width="0.7"/>
+  <circle cx="16.3" cy="21.3" r="1" fill="#ffffff" opacity="0.55"/>
+  <circle cx="25.4" cy="24.9" r="0.9" fill="#ffffff" opacity="0.55"/>
+  <circle cx="19.8" cy="33.8" r="0.6" fill="#ffffff" opacity="0.55"/>
+  <circle cx="18.4" cy="23.6" r="0.5" fill="#7a1008" opacity="0.6"/>
+  <circle cx="27.6" cy="27.2" r="0.5" fill="#7a1008" opacity="0.6"/>
+  <path d="M12.6 31 C13.8 28.6 16.2 28.4 16.8 29.2 C15.8 31.2 13.8 31.8 12.6 31 Z" fill="url(#leaf)" stroke="#215a12" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M30.5 31.6 C31.4 29.2 33.6 28.6 34.4 29.4 C33.6 31.6 31.8 32.4 30.5 31.6 Z" fill="url(#leaf)" stroke="#215a12" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M22.6 18.4 C23.6 16.4 25.6 16 26.2 16.8 C25.4 18.6 23.6 19.2 22.6 18.4 Z" fill="url(#leaf)" stroke="#215a12" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M13 19 L10.2 36.6" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="22" cy="29.6" r="0.9" fill="#fff8c8" opacity="0.8"/>
+  <circle cx="13.6" cy="26" r="0.7" fill="#fff8c8" opacity="0.8"/>
+  <circle cx="30.4" cy="21" r="0.8" fill="#fff8c8" opacity="0.8"/>
+</svg>

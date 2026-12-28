@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="brk" x1="3" y1="0" x2="7" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#868e96"/><stop offset="0.45" stop-color="#f1f3f5"/><stop offset="1" stop-color="#adb5bd"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="33" x2="0" y2="37.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3bf"/><stop offset="0.6" stop-color="#fcc419"/><stop offset="1" stop-color="#e67700"/></linearGradient>
+<linearGradient id="body" x1="0" y1="12" x2="0" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5c6670"/><stop offset="0.5" stop-color="#343a40"/><stop offset="1" stop-color="#1c1f23"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="12" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="hole" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1a1d21"/><stop offset="0.65" stop-color="#2b1a12"/><stop offset="1" stop-color="#f76707"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="-8" x2="0" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd43b"/><stop offset="0.5" stop-color="#ff922b"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+<linearGradient id="blade" x1="2.5" y1="5.5" x2="6" y2="-0.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f1f3f5" stop-opacity="0.9"/><stop offset="1" stop-color="#adb5bd" stop-opacity="0"/></linearGradient>
+<radialGradient id="hub" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#868e96"/></radialGradient>
+<radialGradient id="halo"><stop offset="0.6" stop-color="#ff922b" stop-opacity="0.75"/><stop offset="1" stop-color="#ff922b" stop-opacity="0"/></radialGradient>
+<clipPath id="cut"><path d="M9.5 12H41A3 3 0 0 1 44 15V30A3 3 0 0 1 41 33H9.5A3 3 0 0 1 6.5 30V15A3 3 0 0 1 9.5 12Z"/></clipPath>
+</defs>
+<path d="M5 41A19 2.4 0 1 0 43 41A19 2.4 0 1 0 5 41Z" fill="url(#sh)"/>
+<path d="M12 32H38V36.5A0.8 0.8 0 0 1 37.2 37.3H19.6V35.4H18.4V37.3H12.8A0.8 0.8 0 0 1 12 36.5Z" fill="url(#gold)" stroke="#b35c00" stroke-width="0.5"/>
+<path d="M13 35.6H17.8M20.2 35.6H37" stroke="#c46a00" stroke-width="2.4" stroke-dasharray="0.7 0.7" stroke-opacity="0.55"/>
+<path d="M3.5 9H8.5V11H6.5V39.5H3.5Z" fill="url(#brk)" stroke="#6c757d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M9.5 12H41A3 3 0 0 1 44 15V30A3 3 0 0 1 41 33H9.5A3 3 0 0 1 6.5 30V15A3 3 0 0 1 9.5 12Z" fill="url(#body)" stroke="#16191c" stroke-width="0.8"/>
+<path d="M9.5 12.6H41A2.4 2.4 0 0 1 43.4 15V21H7.1V15A2.4 2.4 0 0 1 9.5 12.6Z" fill="url(#gloss)"/>
+<g clip-path="url(#cut)" fill="url(#halo)">
+<path d="M5.5 22.5A11 11 0 1 0 27.5 22.5A11 11 0 1 0 5.5 22.5Z"/>
+<path d="M23 22.5A11 11 0 1 0 45 22.5A11 11 0 1 0 23 22.5Z"/>
+</g>
+<g transform="translate(16.5 22.5) scale(0.95)">
+<path d="M-8 0A8 8 0 1 0 8 0A8 8 0 1 0 -8 0Z" fill="url(#hole)" stroke="url(#ring)" stroke-width="1.3"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(0)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(60)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(120)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(180)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(240)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(300)"/>
+<path d="M-2.4 0A2.4 2.4 0 1 0 2.4 0A2.4 2.4 0 1 0 -2.4 0Z" fill="url(#hub)" stroke="#495057" stroke-width="0.5"/>
+</g>
+<g transform="translate(34 22.5) scale(0.95)">
+<path d="M-8 0A8 8 0 1 0 8 0A8 8 0 1 0 -8 0Z" fill="url(#hole)" stroke="url(#ring)" stroke-width="1.3"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(25)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(85)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(145)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(205)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(265)"/>
+<path d="M2.2 0Q6.8 2.2 2.46 6.77A7.2 7.2 0 0 0 7.17 0.63Q4.6 -1.6 1.8 -1.26Z" fill="url(#blade)" transform="rotate(325)"/>
+<path d="M-2.4 0A2.4 2.4 0 1 0 2.4 0A2.4 2.4 0 1 0 -2.4 0Z" fill="url(#hub)" stroke="#495057" stroke-width="0.5"/>
+</g>
+</svg>

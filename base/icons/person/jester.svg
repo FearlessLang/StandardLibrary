@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b6b"/>
+      <stop offset="1" stop-color="#c4182b"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b17cf5"/>
+      <stop offset="1" stop-color="#5a24a8"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe680"/>
+      <stop offset="1" stop-color="#f0a400"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fe08a"/>
+      <stop offset="1" stop-color="#1f8f3a"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffecd9"/>
+      <stop offset="0.7" stop-color="#f7c9a0"/>
+      <stop offset="1" stop-color="#d99a6c"/>
+    </radialGradient>
+    <radialGradient id="bell" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="0.4" stop-color="#ffd23a"/>
+      <stop offset="1" stop-color="#b87800"/>
+    </radialGradient>
+  </defs>
+  <path d="M15.5,33 L22.5,37.5 L7.5,42.5 Z" fill="url(#green)" stroke="#105a22" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M32.5,33 L25.5,37.5 L40.5,42.5 Z" fill="url(#green)" stroke="#105a22" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M17,36 L25,37.5 L15.5,46 Z" fill="url(#red)" stroke="#7a0c1a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M31,36 L23,37.5 L32.5,46 Z" fill="url(#red)" stroke="#7a0c1a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M19.5,36.5 L28.5,36.5 L24,46.5 Z" fill="url(#yellow)" stroke="#a86a00" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24,38.5 C18.5,38.5 14.5,34.5 14.5,29 C14.5,23.5 18.5,20 24,20 C29.5,20 33.5,23.5 33.5,29 C33.5,34.5 29.5,38.5 24,38.5 Z" fill="url(#skin)" stroke="#a0603a" stroke-width="0.8"/>
+  <path d="M21,17 C14,9 5,10.5 4,23 C7,17.5 11,17.5 14.5,22.5 Z" fill="url(#red)" stroke="#7a0c1a" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M27,17 C34,9 43,10.5 44,23 C41,17.5 37,17.5 33.5,22.5 Z" fill="url(#green)" stroke="#105a22" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M18,20 C18,13 21,8 24,4.5 C27,8 30,13 30,20 Z" fill="url(#purple)" stroke="#3a1470" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M13.5,19.5 C18,17.2 30,17.2 34.5,19.5 L34,23.5 C29,21.5 19,21.5 14,23.5 Z" fill="url(#yellow)" stroke="#a86a00" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M19.5,13 C20.5,10 22,7.5 23.5,6" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round"/>
+  <path d="M6.5,16 C8.5,12.5 13,11.8 17.5,14" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="4.2" cy="23.5" r="2.6" fill="url(#bell)" stroke="#8a5a00" stroke-width="0.6"/>
+  <circle cx="43.8" cy="23.5" r="2.6" fill="url(#bell)" stroke="#8a5a00" stroke-width="0.6"/>
+  <circle cx="24" cy="4" r="2.6" fill="url(#bell)" stroke="#8a5a00" stroke-width="0.6"/>
+  <path d="M19,28 C19.8,26.6 21.2,26.6 22,28" fill="none" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M26,28 C26.8,26.6 28.2,26.6 29,28" fill="none" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M18.5,31.5 C18.5,30.2 20.5,30.2 20.5,31.5 C20.5,32.8 18.5,32.8 18.5,31.5 Z" fill="#ff7a8a" fill-opacity="0.7"/>
+  <path d="M27.5,31.5 C27.5,30.2 29.5,30.2 29.5,31.5 C29.5,32.8 27.5,32.8 27.5,31.5 Z" fill="#ff7a8a" fill-opacity="0.7"/>
+  <path d="M20,32 C21.5,36 26.5,36 28,32 Z" fill="#b8243a" stroke="#6e1020" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

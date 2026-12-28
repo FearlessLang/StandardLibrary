@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="10" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd43b"/><stop offset="0.45" stop-color="#ff922b"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<linearGradient id="lens" x1="0" y1="13" x2="0" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f783ac"/><stop offset="0.45" stop-color="#d6336c"/><stop offset="1" stop-color="#7a0f3a"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="14" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#ffd8a8"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="10" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="body"><path d="M9 10H27A5 5 0 0 1 32 15V33A5 5 0 0 1 27 38H9A5 5 0 0 1 4 33V15A5 5 0 0 1 9 10Z"/></clipPath>
+</defs>
+<path d="M5 42.5A19 3 0 1 0 43 42.5A19 3 0 1 0 5 42.5Z" fill="url(#sh)"/>
+<path d="M30 21.2H35.5V26.8H30Z" fill="#a61e4d" stroke="#5c0a2a" stroke-width="0.9"/>
+<path d="M34 20L41.4 14.6Q44.4 12.6 44.4 16V32Q44.4 35.4 41.4 33.4L34 28Z" fill="url(#lens)" stroke="#5c0a2a" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M35 20.5L41.8 15.6Q43.4 14.6 43.4 16.4V20.2Q39 19.8 35 22.6Z" fill="url(#gloss)"/>
+<path d="M9 10H27A5 5 0 0 1 32 15V33A5 5 0 0 1 27 38H9A5 5 0 0 1 4 33V15A5 5 0 0 1 9 10Z" fill="url(#bg)"/>
+<g clip-path="url(#body)">
+<path d="M7.5 39C7.5 31 12 27.8 18 27.8C24 27.8 28.5 31 28.5 39Z" fill="url(#skin)" stroke="#8a3207" stroke-width="0.8"/>
+<path d="M12.6 20.2A5.4 5.4 0 1 0 23.4 20.2A5.4 5.4 0 1 0 12.6 20.2Z" fill="url(#skin)" stroke="#8a3207" stroke-width="0.8"/>
+<path d="M15.6 19.4A0.9 1.1 0 1 0 17.4 19.4A0.9 1.1 0 1 0 15.6 19.4Z M18.6 19.4A0.9 1.1 0 1 0 20.4 19.4A0.9 1.1 0 1 0 18.6 19.4Z" fill="#7a2c06"/>
+<path d="M15.8 22.4Q18 24.4 20.2 22.4" fill="none" stroke="#7a2c06" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M4 15A5 5 0 0 1 9 10H27A5 5 0 0 1 32 15V20Q18 15 4 20Z" fill="url(#gloss)"/>
+</g>
+<path d="M9 10H27A5 5 0 0 1 32 15V33A5 5 0 0 1 27 38H9A5 5 0 0 1 4 33V15A5 5 0 0 1 9 10Z" fill="none" stroke="#7a2c06" stroke-width="0.9"/>
+<path d="M9 11H27A4 4 0 0 1 31 15" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="0.7" stroke-linecap="round"/>
+</svg>

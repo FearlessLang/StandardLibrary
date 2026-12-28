@@ -6,6 +6,7 @@ import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -72,7 +73,11 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   @Override public Object mut$close$0(){ return this; }
   @Override public Object mut$screenWidth$0(){ return Scopes.w(screen().width); }
   @Override public Object mut$screenHeight$0(){ return Scopes.h(screen().height); }
-  private static java.awt.Rectangle screen(){ return GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getBounds(); }
+  private static void needsScreen(){ if (GraphicsEnvironment.isHeadless()){ throw Util.nonDetErr("This system has no screen."); } }
+  private static java.awt.Rectangle screen(){
+    needsScreen();
+    return GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getBounds();
+  }
   @Override public Object mut$uName$1(Object u){
     var s= Scopes.ustr(u);
     var b= Scopes.newline(s);
@@ -115,6 +120,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   }
   @Override public Object mut$run$1(Object o){
     var f= (Consumer$ao$1) o;
+    needsScreen();
     if (SwingUtilities.isEventDispatchThread()){
       throw new IllegalStateException("FluentGUI.run must not be called from the EDT");
     }
@@ -135,9 +141,20 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     defaultIcon = icon;
     if (gnome){ IconSlots.refill(); }
   }
-  static String defaultIconPath(){ return AssetBytesRead.str(((ImageFile$lk$0) defaultIcon).imm$path$0()).substring("fear:/".length()); }
+  static String defaultIconPath(){ return (defaultIcon instanceof SvgFile$5k$0 f ? AssetBytesRead.str(f.imm$path$0()) : AssetBytesRead.str(((ImageFile$lk$0) defaultIcon).imm$path$0())).substring("fear:/".length()); }
   static BufferedImage defaultAwtIcon(){
-    try (var image= AssetImageRead.decode("Resource with path /"+defaultIconPath(), iconBytes(defaultIcon), -1L)){ return awtIcon(image); }
+    var icon= drawn(defaultIcon);
+    var pixels= icon.icon();
+    try{ return awtIcon(pixels); }
+    finally{ icon.drop(pixels); }
+  }
+  static Drawn drawn(Object i){
+    if (i instanceof SvgFile$5k$0 f){
+      var path= AssetBytesRead.str(f.imm$path$0());
+      return SvgRead.read("Resource with path "+path.substring("fear:".length())+"\n", new String(AssetBytesRead.bytes(path, AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0())), StandardCharsets.UTF_8));
+    }
+    var f= (ImageFile$lk$0) i;
+    return (Drawn) AssetImageRead.readImage(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0()), Scopes.maxImagePixels);
   }
   static BufferedImage awtIcon(Image image){
     try (var bm= new Bitmap()){
@@ -147,9 +164,5 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
       bm.peekPixels().getBuffer().order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(((DataBufferInt) res.getRaster().getDataBuffer()).getData());
       return res;
     }
-  }
-  static byte[] iconBytes(Object i){
-    var f= (ImageFile$lk$0) i;
-    return AssetBytesRead.bytes(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0()));
   }
 }
