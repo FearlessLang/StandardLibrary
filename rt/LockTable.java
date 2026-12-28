@@ -367,7 +367,7 @@ final class LockTable{
   }
   static Optional<Booked> bookIn(Locks held, long number){ return with(t -> t.book(held, number)); }
   static boolean hasEnded(long number, BooleanSupplier over){ return with(t -> t.ended(number, over)); }
-  static void joined(){ if (System.getProperty(key) != null){ with(_ -> true); } }
+  static void joined(){ with(_ -> true); }
   static long child(){ return with(t -> t.add(own)); }
   static void close(long number){ with(t -> { if (t.procs.containsKey(number)){ close(t.procs.get(number)); } return true; }); }
   static void pause(){

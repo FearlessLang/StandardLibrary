@@ -39,7 +39,7 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
   }
   private static Object arg(String text, String main){ return Infos$1c$0.instance.imm$fromStr$1(strOf(text, "The argument of the main "+main)); }
   public static Object system(){
-    LockTable.joined();
+    if (System.getProperty(LockTable.key) != null){ LockTable.joined(); }
     var sys= new _System$2o$0();
     var names= System.getProperty(namesKey);
     if (names == null){ return sys; }
