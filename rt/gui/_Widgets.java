@@ -850,7 +850,7 @@ final class _Frame implements Frame$1c$0{
   private long modelPeriodNs;
   private ArrayList<Runnable> modelTickActions= new ArrayList<>();// live, EDT confined
   float opacity= 1f;
-  java.awt.image.BufferedImage icon= _FluentGUI.defaultAwtIcon();
+  java.awt.image.BufferedImage icon= _FluentGUI.awtIcon(_FluentGUI.drawn(_FluentGUI.defaultIcon));
   private String title= "";
   int canvasW= 1000;
   int canvasH= 1000;
@@ -1132,10 +1132,7 @@ final class _Frame implements Frame$1c$0{
     });
   }
   @Override public Object mut$icon$1(Object i){
-    var icons= (Drawn) i;
-    var pixels= icons.icon();
-    var awt= _FluentGUI.awtIcon(pixels);
-    icons.drop(pixels);
+    var awt= _FluentGUI.awtIcon((Drawn) i);
     return onEdt(() -> {
       icon = awt;
       if (started){ stage.icon(); }

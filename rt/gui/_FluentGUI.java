@@ -18,7 +18,6 @@ import javax.swing.SwingUtilities;
 import io.github.humbleui.skija.Bitmap;
 import io.github.humbleui.skija.ColorAlphaType;
 import io.github.humbleui.skija.ColorType;
-import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.ImageInfo;
 
 public final class _FluentGUI implements CapGui$2s$0, Cloneable{
@@ -141,19 +140,14 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     if (gnome){ IconSlots.refill(); }
   }
   static String defaultIconPath(){ return (defaultIcon instanceof SvgFile$5k$0 f ? AssetBytesRead.str(f.imm$path$0()) : AssetBytesRead.str(((ImageFile$lk$0) defaultIcon).imm$path$0())).substring("fear:/".length()); }
-  static BufferedImage defaultAwtIcon(){
-    var icon= drawn(defaultIcon);
-    var pixels= icon.icon();
-    try{ return awtIcon(pixels); }
-    finally{ icon.drop(pixels); }
-  }
   static Drawn drawn(Object i){
     var cap= new _CapAssetRead$4y0$0();
     if (i instanceof SvgFile$5k$0 f){ return (Drawn) _SvgRead$5k$0.instance.imm$$hash$2(f.imm$path$0(), cap.mut$readUStr$5(f.imm$path$0(), f.imm$diskPath$0(), f.imm$zipSteps$0(), f.imm$zipEntry$0(), UStrCleaners$5mo$0.instance.imm$utf8$0())); }
     var f= (ImageFile$lk$0) i;
     return (Drawn) cap.mut$readImage$5(f.imm$path$0(), f.imm$diskPath$0(), f.imm$zipSteps$0(), f.imm$zipEntry$0(), Nat$c$0Instance.instance(Scopes.maxImagePixels));
   }
-  static BufferedImage awtIcon(Image image){
+  static BufferedImage awtIcon(Drawn icon){
+    var image= icon.icon();
     try (var bm= new Bitmap()){
       bm.allocPixels(new ImageInfo(image.getWidth(), image.getHeight(), ColorType.BGRA_8888, ColorAlphaType.PREMUL));
       image.readPixels(bm);
@@ -161,5 +155,6 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
       bm.peekPixels().getBuffer().order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(((DataBufferInt) res.getRaster().getDataBuffer()).getData());
       return res;
     }
+    finally{ icon.drop(image); }
   }
 }
