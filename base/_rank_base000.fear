@@ -6,7 +6,7 @@ Main: CaptureFree{ .main(sys: mut System): Void }
 /// ``Foo: Main, OpenWith[IconsFoo,"foo"]{ s -> ... }`` opens every ``.foo`` file.
 /// ``I`` is a type generated for an autoloaded image file, like ``IconsFoo`` for
 /// ``_pkg/icons/foo.svg``, or `IconsConflict`; the manager accepts only an SVG image with a square
-/// ``viewBox``, or a square PNG image with a side from 64 to 1024 pixels. ``E`` is a string literal type holding the extension without its
+/// ``viewBox``, or a square PNG image. ``E`` is a string literal type holding the extension without its
 /// dot: 1 to 16 characters, each a lowercase letter or a digit; ``"fearless"`` is reserved.
 /// A Fearless extension, ``"ffile"`` followed by digits, is taken by the manager outright;
 /// any other, a system extension like ``"log"``, only once the user allowed it in the manager.
