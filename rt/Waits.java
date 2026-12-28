@@ -98,6 +98,7 @@ final class Waits{
   }
   static final class Wait implements AutoCloseable{
     final String id= UUID.randomUUID().toString();
+    boolean others;
     private final String line;
     Wait(String kind, String what){ line= kind+" "+id+" "+what; }
     Wait show(){

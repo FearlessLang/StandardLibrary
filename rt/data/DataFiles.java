@@ -117,6 +117,8 @@ final class DataFiles{
     try (var w= new Waits.Wait("locks", Waits.text(want))){
       for (var res= a.run(w);; res = a.run(w)){
         if (res.isPresent() || passed.getAsBoolean()){ return res; }
+        if (w.others){ w.show(); }
+        else{ w.hide(); }
         Waits.pause();
       }
     }
@@ -133,14 +135,15 @@ final class DataFiles{
     }).orElseThrow();
   }
   private static boolean take(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
-    if (current != null && want.keySet().stream().anyMatch(current::containsKey)){ w.hide(); return false; }
+    w.others = current == null || want.keySet().stream().noneMatch(current::containsKey);
+    if (!w.others){ return false; }
     var ok= false;
     try{
       release(taken);
       for (var e : want.entrySet()){
         var l= channels.computeIfAbsent(e.getKey(), DataFiles::channel).tryLock(0, Long.MAX_VALUE, !e.getValue());
         if (l != null){ taken.add(l); }
-        if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ w.show(); return false; }
+        if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ return false; }
       }
       for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getValue()); } }
       w.hide();
@@ -206,7 +209,7 @@ final class DataFiles{
   }
   private static Optional<Boolean> hold(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
     synchronized (gate){
-      if (current != null){ w.hide(); return Optional.empty(); }
+      if (current != null){ w.others = false; return Optional.empty(); }
       if (!take(want, w)){ return Optional.empty(); }
       kept.addAll(taken);
       taken.clear();
