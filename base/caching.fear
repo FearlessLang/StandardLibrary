@@ -68,13 +68,13 @@ Cache: {
 CacheReprF[A,R]: CaptureFree, Final["._uniqueCache"]{
   ._uniqueCache: Void -> _Magic!;
   #(read A): R;
-  ._get(read Repr[A]): R -> _Magic!//p0._reprCacheGet(this, ()->this#(p0 look), 1)
+  ._get(read Repr[A]): R -> _Magic!//p0._reprCache().get(this, ()->this#(p0 look), 1)
   //the cache is the field _reprCache of the Repr object p0, keyed by this
   }
 CacheReprF[A,B,R]: CaptureFree, Final["._uniqueCache"]{
   ._uniqueCache: Void -> _Magic!;
   #(read A, Norm[B]): R;
-  ._get(read Repr[A], Norm[B]): R -> _Magic!//p0._reprCacheGet(Cache2.Key(this,p1), ()->this#(p0 look, p1), 1)
+  ._get(read Repr[A], Norm[B]): R -> _Magic!//p0._reprCache().get(Cache2.Key(this,p1), ()->this#(p0 look, p1), 1)
   //the cache is the field _reprCache of the Repr object p0, keyed by this and p1
   }
 
