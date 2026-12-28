@@ -5,6 +5,7 @@ import static java.lang.foreign.ValueLayout.JAVA_CHAR;
 import static java.lang.foreign.ValueLayout.JAVA_FLOAT;
 import static java.lang.foreign.ValueLayout.JAVA_INT;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.foreign.Arena;
@@ -68,7 +69,7 @@ final class Hb{
       var bytes= in.readAllBytes();
       if (same(res, bytes)){ return res; }
       Files.createDirectories(res.getParent());
-      var tmp= Files.createTempFile(res.getParent(), lib, ".tmp");
+      var tmp= File.createTempFile(lib, ".tmp", res.getParent().toFile()).toPath();
       Files.write(tmp, bytes);
       try{ Files.move(tmp, res, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); }
       catch (IOException e){ Files.delete(tmp); if (!same(res, bytes)){ throw e; } }
