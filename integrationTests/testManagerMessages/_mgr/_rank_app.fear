@@ -6,9 +6,9 @@ use base.Void as Void;
 use base.Str as Str;
 
 Pub: base.DataRead{}
-Path: { #(s: mut base.System): base.List[base.Byte] -> s.dataRead(Pub).read(L#("path.bin")).readBytes }
-Relative: { #(s: mut base.System): base.List[base.Byte] -> s.dataRead(Pub).read(L#("relative.bin")).readBytes }
-Root: { #(s: mut base.System): base.List[base.Byte] -> s.dataRead(Pub).read(L#("root.bin")).readBytes }
+Path: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("path.bin")).readBytes) }
+Root: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("root.bin")).readBytes) }
+OtherSystem: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromStr(Path#s.bytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}) }
 
 ManagerMessageTests: UnitTests{::
   .test ManagerMessages
@@ -108,12 +108,9 @@ ManagerMessagesRefused: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The Fearless manager is not reachable."
     )}}, {t -> t.manager.forget "silent"})
-  .checkDetErrWithSys({::.isMsg{:: == (
-     `The message "Register" is not sent: the path "relative"`
-    |`is not an absolute path of this system other than the root of a drive.`
-    )}}, {t -> Block#
+  .checkDetErrWithSys({::.isMsg{::.startsWith `The message "Register" is not sent: the path Str:"`}}, {t -> Block#
       .openIso s = t
-      .return{s.manager.register(Relative#s)}
+      .return{s.manager.register(OtherSystem#s)}
       })
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Run" is not sent: a sys.locked runs, and the main that this message starts could wait for a lock of that sys.locked.`
@@ -133,7 +130,7 @@ ManagerMessagesRefused: Test{::
   }
 
 ManagerMessagesRoot: Test{::
-  .checkDetErrWithSys({::.isMsg{::.startsWith `The message "Register" is not sent: the path "`}}, {t -> Block#
+  .checkDetErrWithSys({::.isMsg{::.startsWith `The message "Register" is not sent: the path Str:"`}}, {t -> Block#
       .openIso s = t
       .return{s.manager.register(Root#s)}
       })

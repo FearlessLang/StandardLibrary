@@ -71,18 +71,16 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   private static String target(String verb, Object name){ return "Name("+word(verb, name, projectName, "a project name")+")"; }
   private static String type(String verb, Object type){ return word(verb, type, typeName, "a qualified type name, like \"hello.Main\""); }
   private static String base16(String verb, Object path){
-    var bytes= Byte$o$0Instance.unwrapAll(path);
-    var text= pathText(verb, bytes);
-    if (!absolute(text)){ throw detErr("The message \""+verb+"\" is not sent: the path \""+InputFile.portable(text)+"\"\nis not an absolute path of this system other than the root of a drive."); }
+    var p= (FsPath$2w$0)path;
+    var bytes= Byte$o$0Instance.unwrapAll(p.imm$bytes$0());
+    if (!ofThisSystem(bytes)){ throw detErr("The message \""+verb+"\" is not sent: the path "+toS(p)+"\nis not an absolute path of this system other than the root of a drive."); }
     return "Base16:"+HexFormat.of().withUpperCase().formatHex(bytes);
   }
-  private static String pathText(String verb, byte[] bytes){
-    if (!System.getProperty("os.name").startsWith("Windows")){ return new String(bytes, Charset.forName(System.getProperty("sun.jnu.encoding"))); }
-    if (bytes.length % 2 != 0){ throw detErr("The message \""+verb+"\" is not sent: a path of Windows is 16 bit units, so its bytes are an even number."); }
-    return ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asCharBuffer().toString();
-  }
-  private static boolean absolute(String path){
-    try{ var p= Path.of(path); return p.isAbsolute() && p.normalize().getFileName() != null; }
+  private static boolean ofThisSystem(byte[] bytes){
+    var windows= System.getProperty("os.name").startsWith("Windows");
+    if (windows == (bytes[0] == '/')){ return false; }
+    var text= windows ? ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asCharBuffer().toString() : new String(bytes, Charset.forName(System.getProperty("sun.jnu.encoding")));
+    try{ return Path.of(text).isAbsolute() && Path.of(text).normalize().getFileName() != null; }
     catch (InvalidPathException _){ return false; }
   }
   private static String on(String verb, Object name, String... rest){ return Stream.concat(Stream.of(verb, target(verb, name)), Stream.of(rest)).collect(Collectors.joining(" ")); }

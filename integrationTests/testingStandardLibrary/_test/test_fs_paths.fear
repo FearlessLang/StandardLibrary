@@ -1,0 +1,56 @@
+_FsPathBoth: { #(bytes: List[Byte], str: Str): Void -> Block#
+  .do{FsPaths.fromBytes(bytes).str.assertEq str}
+  .do{FsPaths.fromBytes(bytes).bytes.assertEq({::}, bytes)}
+  .do{FsPaths.fromStr(str).str.assertEq str}
+  .return{FsPaths.fromStr(str).bytes.assertEq({::}, bytes)}
+  }
+_FsPathNotBytes: { #(hex: Str): Str ->
+   "FsPaths.fromBytes: the bytes "+hex+" are not an absolute path."
+  |`The bytes of an absolute path of Windows are UTF-16 little endian; that path starts with a letter and ":\" or ":/", or with "\\".`
+  |`The bytes of an absolute path of the other systems start with 2F, the byte of "/".`
+  |`No path holds the character .u"0000".`
+  }
+_FsPathNotStr: { #(str: Str): Str -> "FsPaths.fromStr: "+(str.escape)+" is not the .str of an FsPath." }
+
+TestFsPaths:Test{::
+  .check{_FsPathBoth#("/".u.utf8, `Str:"/"`)}
+  .check{_FsPathBoth#("/home/a b".u.utf8, `Str:"/home/a b"`)}
+  .check{_FsPathBoth#("/x/C:\a".u.utf8, `Str:"/x/C:\a"`)}
+  .check{_FsPathBoth#(`/x/a"b`.u.utf8, ("Str:`/x/a"^"b`"))}
+  .check{_FsPathBoth#("/x/a`b".u.utf8, ("Str:"^"/x/a`b"^))}
+  .check{_FsPathBoth#(("/tmp/a" | "b").u.utf8, `Str:"/tmp/a" | "b"`)}
+  .check{_FsPathBoth#(("/tmp/a"|).u.utf8, `Str:"/tmp/a"|`)}
+  .check{_FsPathBoth#("/x/caf".u "00E9".utf8, `UStr:"/x/caf".u"00E9"`)}
+  .check{_FsPathBoth#(("/x/a".u "1F600" + ("b".u)).utf8, `UStr:"/x/a".u"1F600"+("b".u)`)}
+  .check{_FsPathBoth#(Lists#(47.getByte, 120.getByte, 255.getByte), "Base16:2F78FF")}
+
+  .check{_FsPathBoth#("C:\".u.utf16Le, `Str:"C:\"`)}
+  .check{_FsPathBoth#("C:\data\hello".u.utf16Le, `Str:"C:\data\hello"`)}
+  .check{_FsPathBoth#("C:/data/hello".u.utf16Le, `Str:"C:/data/hello"`)}
+  .check{_FsPathBoth#("\\server\share\a".u.utf16Le, `Str:"\\server\share\a"`)}
+  .check{_FsPathBoth#("d:\caf".u "00E9".utf16Le, `UStr:"d:\caf".u"00E9"`)}
+  .check{_FsPathBoth#(Lists#(67.getByte, 0.getByte, 58.getByte, 0.getByte, 92.getByte, 0.getByte, 0.getByte, 216.getByte), "Base16:43003A005C0000D8")}
+
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"")}}, {FsPaths.fromBytes{}})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"6162")}}, {FsPaths.fromBytes("ab".u.utf8)})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"61006200")}}, {FsPaths.fromBytes("ab".u.utf16Le)})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"2F006100")}}, {FsPaths.fromBytes("/a".u.utf16Le)})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"433A5C")}}, {FsPaths.fromBytes("C:\".u.utf8)})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"433A5C61")}}, {FsPaths.fromBytes("C:\a".u.utf8)})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"43003A006100")}}, {FsPaths.fromBytes("C:a".u.utf16Le)})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"2F6100")}}, {FsPaths.fromBytes("/a".u "0000".utf8)})
+
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"")}}, {FsPaths.fromStr ""})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"/a")}}, {FsPaths.fromStr "/a"})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`"/a"`)}}, {FsPaths.fromStr `"/a"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`Str:"a"`)}}, {FsPaths.fromStr `Str:"a"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`Str: "/a"`)}}, {FsPaths.fromStr `Str: "/a"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`Str:"/a"+"b"`)}}, {FsPaths.fromStr `Str:"/a"+"b"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`UStr:"/a".u`)}}, {FsPaths.fromStr `UStr:"/a".u`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`UStr:"/a".u"e9"`)}}, {FsPaths.fromStr `UStr:"/a".u"e9"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`UStr:"/a".u"D800"`)}}, {FsPaths.fromStr `UStr:"/a".u"D800"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#`UStr:"/a".u"110000"`)}}, {FsPaths.fromStr `UStr:"/a".u"110000"`})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"Base16:2F61")}}, {FsPaths.fromStr "Base16:2F61"})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"Base16:2f78ff")}}, {FsPaths.fromStr "Base16:2f78ff"})
+  .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"Base16:2F7")}}, {FsPaths.fromStr "Base16:2F7"})
+  }

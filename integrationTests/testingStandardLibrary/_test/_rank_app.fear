@@ -18,6 +18,7 @@ use base.Nat as Nat;
 use base.Int as Int;
 use base.Float as Float;
 use base.Byte as Byte;
+use base.FsPaths as FsPaths;
 use base.ELists as ELists;
 use base.ESparseLists as ESparseLists;
 use base.ESparseList as ESparseList;
@@ -149,6 +150,7 @@ MyTests:UnitTests{::
   .test TestPipe
   .test TestComparators
   .test TestUStr
+  .test TestFsPaths
   .test TestText
   .test AssertionTextTests
   .test MathUnitTests

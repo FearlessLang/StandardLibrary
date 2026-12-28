@@ -17,7 +17,7 @@ NoManagerMessages: Test{::
      `The message "Register" is not sent: this program was not started by the Fearless manager.`
     )}}, {t -> base.Block#
       .openIso s = t
-      .return{s.manager.register(s.dataRead(Pub).read(L#("path.bin")).readBytes)}
+      .return{s.manager.register(base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("path.bin")).readBytes))}
       })
   }
 
