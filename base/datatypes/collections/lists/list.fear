@@ -5,7 +5,7 @@
 List[E:*]: _List[E],_AssertEmpty,_AssertSize {
   .close->this;
   .size->0;
-  .isEmpty->True;
+  .isEmpty->this.size == 0;
 
   .get(i)->Error.msg("List.get: index "+i+" is out of range for an empty List.");
   .tryGet(i)->Actions.msg("List.get: index "+i+" is out of range for an empty List.");

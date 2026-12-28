@@ -107,10 +107,7 @@ ESet[E]: Sealed, Pipe[ESet[E]] {
   //>     .let eset={ESets#[Nat, Nat]{::}.add(1).add(2)}
   //>     .do{(eset.removeAll(ESets#[Nat, Nat]{::}.add(2).add(3).add(4)).size == 1) .assertTrue}
   //>     .done}
-  mut .removeAll(eset: ESet[E]): mut ESet[E] -> Block#(
-    this.removeIf{eset.contains ::},
-    this
-    );
+  mut .removeAll(eset: ESet[E]): mut ESet[E] -> this.removeIf{eset.contains ::};
 
   /// ``this.opt(e)`` returns .some of the element in `this` equal to ``e`` under this's orderHash
   /// returns .empty if no such element exists.

@@ -36,15 +36,15 @@ record List$o$1Instance(List<Object> val) implements List$o$1{
     if (xs instanceof List$o$1Instance x){ return x.val; }
     throw new AssertionError("Unexpected List impl: "+xs.getClass());
   }
-  private int idx(String m, Object p0){
+  private int idx(String m, Object p0){ return idx(m, p0, val.size()); }
+  private int idx(String m, Object p0, int bound){
     long i= natToLong(p0);
-    if (i < 0 || i >= val.size()){ throw detErr(outOfRange(m, "index "+Long.toUnsignedString(i))); }
+    if (i < 0 || i >= bound){ throw detErr(outOfRange(m, "index "+Long.toUnsignedString(i))); }
     return (int) i;
   }
   private String outOfRange(String m, String what){ return m+": "+what+" is out of range for a List of size "+val.size()+"."; }
 
   @Override public Object read$size$0(){ return Nat$c$0Instance.instance(val.size()); }
-  @Override public Object read$isEmpty$0(){ return bool(val.isEmpty()); }
   @Override public Object read$str$1(Object p0){
     var by= (ToStrBy$5u$1)p0;
     String res= val.stream().map(e -> toS(by.imm$$hash$1(e))).collect(Collectors.joining(", ", "[", "]"));
@@ -119,8 +119,6 @@ record List$o$1Instance(List<Object> val) implements List$o$1{
     return wrap(val.subList((int) s, (int) e));
   }
   @Override public Object read$subList$2(Object p0, Object p1){ return mut$subList$2(p0, p1); }
-  @Override public Object mut$subList$1(Object p0){ return mut$subList$2(p0, Nat$c$0Instance.instance(val.size())); }
-  @Override public Object read$subList$1(Object p0){ return mut$subList$1(p0); }
   @Override public Object mut$with$2(Object p0, Object p1){
     int i= idx("List.with", p0);
     var l= new ArrayList<Object>(val);
@@ -129,13 +127,11 @@ record List$o$1Instance(List<Object> val) implements List$o$1{
   }
   @Override public Object read$with$2(Object p0, Object p1){ return mut$with$2(p0, p1); }
   @Override public Object mut$withAlso$2(Object p0, Object p1){
-    long i= natToLong(p0);
-    if (i < 0 || i > val.size()){ throw detErr(outOfRange("List.withAlso", "index "+Long.toUnsignedString(i))); }
-    int index= (int) i;
+    int i= idx("List.withAlso", p0, val.size() + 1);
     var l= new ArrayList<Object>(val.size()+1);
-    l.addAll(val.subList(0, index));
+    l.addAll(val.subList(0, i));
     l.add(p1);
-    l.addAll(val.subList(index, val.size()));
+    l.addAll(val.subList(i, val.size()));
     return wrap(l);
   }
   @Override public Object read$withAlso$2(Object p0, Object p1){ return mut$withAlso$2(p0, p1); }

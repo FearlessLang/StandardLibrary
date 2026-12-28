@@ -267,13 +267,12 @@ _InfoFromStr: {
 
   .mapValue(s: Str, pos: Nat, fs: List[_InfoOpen]): _InfoParsed -> Block#
     .var[Nat] i = {pos}
-    .let acc = {ELists#[KeyElem[Str,Info]]}
-    .let keys = {ESets#[Str,Str]{::}}
+    .let acc = {Maps#[Str,Str,Info]{::}}
     .loop { Block#
       .let[Nat] at = {this.skip(s, i.get)}
       .if {at >= (s.size)} .error {this.fail(s, fs, "", pos - 1, this.last(s), this.last(s), "Unterminated map.")}
       .if {(s.sub(at, at + 1)) == "}"} .return {Block#
-        .let result = {(acc.list).seqFlow.mapping({::}, {.key e -> e.key; .elem e -> e.elem}).info {::}}
+        .let result = {acc.info {::}}
         .return {OuterReturn#(_InfoParsed {.info -> result; .pos -> at + 1})}
         }
       .let start = {(acc.size) == 0 ? {.then -> at; .else -> this.expect(s, at, ",", fs)}}
@@ -284,9 +283,8 @@ _InfoFromStr: {
       .let key = {_JsonUnescape#(s.sub(keyStart, keyEnd))}
       .let afterColon = {this.expect(s, this.skip(s, keyEnd + 1), ":", entry)}
       .let elem = {this.value(s, afterColon, entry)}
-      .if {keys.contains key} .error {this.fail(s, entry, "map key", q, keyEnd, elem.pos - 1, "Repeated key " + (key.escape) + ".")}
-      .do {keys.add(key).void}
-      .do {acc.add({.key -> key; .elem -> elem.info}).void}
+      .if {acc.containsKey key} .error {this.fail(s, entry, "map key", q, keyEnd, elem.pos - 1, "Repeated key " + (key.escape) + ".")}
+      .do {_MappingStep#(acc, key, elem.info, "Infos.fromStr: repeated key").void}
       .do {i.set(elem.pos)}
       .return {Continue#}
       }
