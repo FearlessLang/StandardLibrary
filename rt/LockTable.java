@@ -7,8 +7,11 @@ import static java.nio.file.StandardOpenOption.WRITE;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.nio.channels.FileLock;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,7 +23,6 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BooleanSupplier;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.CRC32;
@@ -29,6 +31,8 @@ import java.util.zip.CRC32;
 /// A process reads and changes the table only while it holds the lock of the byte `mutex` of the file, so each change is seen as a whole.
 /// A process holds the lock of the byte `mutex+<its number>` of the file while it runs.
 /// The table is written in the half of the file that does not hold the last table: a process ended in the middle leaves the table as it was.
+/// Who holds a lock in the table holds the lock of its lock file too: fearlessManager looks at the lock files, and not at the table.
+/// One thread makes all the changes of a process: a stack overflow or an interruption of the program never comes in the middle of a change.
 final class LockTable{
   static final String key= "fearlessProcess.number";
   sealed interface Target{}
@@ -54,10 +58,23 @@ final class LockTable{
   private record Last(Proc p, Entry e){}
   private static final long mutex= Long.MAX_VALUE/2;
   private static final int half= 1<<24;
+  private static final int reserveSize= 1<<18;
   private static final AtomicLong ids= new AtomicLong();
-  private static final FileChannel channel= open();
+  private static final Path dir= DataFiles.locks.values().stream().map(Path::getParent).findFirst().orElseGet(() -> pathProperty("fearlessUser.dir").resolve(".out", "waits"));
+  private static final FileChannel channel= open("table");
+  private static final TreeMap<String,LockFile> files= new TreeMap<>();
+  private static final Object desk= new Object();
+  private static Job<?> job= null;
+  private static byte[] reserve= new byte[reserveSize];
+  static{
+    var t= new Thread(null, LockTable::work, "locks", 1<<22);
+    t.setDaemon(true);
+    t.start();
+  }
   private static long own= 0;
   private final TreeMap<Long,Proc> procs= new TreeMap<>();
+  private final ArrayList<String> taken= new ArrayList<>();
+  private final ArrayList<String> dropped= new ArrayList<>();
   private long numbers;
   private LockTable(String text){
     var lines= text.lines().toList();
@@ -79,7 +96,7 @@ final class LockTable{
   }
   private static String text(Target t){
     return switch (t){
-      case Locks l -> l.edits().entrySet().stream().map(e -> e.getKey()+":"+e.getValue()).collect(Collectors.joining(",", "locks:", ""));
+      case Locks l -> l.edits().entrySet().stream().map(e -> URLEncoder.encode(e.getKey(), StandardCharsets.UTF_8)+":"+e.getValue()).collect(Collectors.joining(",", "locks:", ""));
       case Child c -> "child:"+c.number();
       case Event _ -> "event";
     };
@@ -88,16 +105,43 @@ final class LockTable{
     if (s.equals("event")){ return new Event(); }
     if (s.startsWith("child:")){ return new Child(Long.parseLong(s.substring(6))); }
     var locks= new TreeMap<String,Boolean>();
-    Arrays.stream(s.substring(6).split(",")).filter(l -> !l.isEmpty()).forEach(l -> locks.put(l.substring(0, l.indexOf(':')), l.endsWith(":true")));
+    Arrays.stream(s.substring(6).split(",")).filter(l -> !l.isEmpty()).forEach(l -> locks.put(URLDecoder.decode(l.substring(0, l.indexOf(':')), StandardCharsets.UTF_8), l.endsWith(":true")));
     return new Locks(locks);
   }
-  private static FileChannel open(){
+  private static FileChannel open(String name){
     try{
-      var dir= DataFiles.locks.values().stream().map(Path::getParent).findFirst().orElseGet(() -> pathProperty("fearlessUser.dir").resolve(".out", "waits"));
       Files.createDirectories(dir);
-      return FileChannel.open(dir.resolve("table"), CREATE, READ, WRITE);
+      return FileChannel.open(dir.resolve(name), CREATE, READ, WRITE);
     }
     catch (IOException e){ throw new UncheckedIOException(e); }
+  }
+  private static final class LockFile{
+    final FileChannel channel;
+    FileLock lock;
+    int users= 0;
+    LockFile(String name){ channel= open(name); }
+    boolean take(boolean edit) throws IOException{
+      if (users == 0){ lock = channel.tryLock(0, Long.MAX_VALUE, !edit); }
+      if (lock == null){ return false; }
+      users += 1;
+      return true;
+    }
+    void release() throws IOException{
+      users -= 1;
+      if (users > 0){ return; }
+      lock.release();
+      lock = null;
+    }
+  }
+  private boolean takeFiles(Locks wanted) throws IOException{
+    for (var e : wanted.edits().entrySet()){
+      if (!files.computeIfAbsent(e.getKey(), LockFile::new).take(e.getValue())){
+        dropped.addAll(taken);
+        return false;
+      }
+      taken.add(e.getKey());
+    }
+    return true;
   }
   private record Half(long at, long turn, String text){
     static Half read(long at) throws IOException{
@@ -124,13 +168,62 @@ final class LockTable{
       while (all.hasRemaining()){ channel.write(all, at+all.position()); }
     }
   }
-  private static int stackLeft(int calls){ return calls == 0 ? 0 : 1+stackLeft(calls-1); }
-  private static <T> T with(Function<LockTable,T> f){
-    stackLeft(1500);//a stack overflow comes here, and not in the middle of the change
-    return change(f);
+  private interface Change<T>{ T of(LockTable t) throws IOException; }
+  private static final class Job<T>{
+    final Change<T> change;
+    T res;
+    Throwable error;
+    boolean done= false;
+    Job(Change<T> change){ this.change= change; }
+    void run(){
+      try{ res = change(change); }
+      catch (Throwable t){ error = t; }
+      done = true;
+    }
   }
-  private static synchronized <T> T change(Function<LockTable,T> f){
-    var interrupted= Thread.interrupted();
+  private static void work(){
+    synchronized (desk){
+      while (true){
+        while (job == null){
+          try{ desk.wait(); }
+          catch (InterruptedException _){}
+        }
+        job.run();
+        job = null;
+        desk.notifyAll();
+      }
+    }
+  }
+  private static <T> T with(Change<T> change){
+    try{ return ask(change); }
+    catch (OutOfMemoryError _){ reserve = null; }
+    try{ return ask(change); }
+    finally{ reserve(); }
+  }
+  private static void reserve(){
+    try{ reserve = new byte[reserveSize]; }
+    catch (OutOfMemoryError _){}
+  }
+  private static int stackLeft(int calls){ return calls == 0 ? 0 : 1+stackLeft(calls-1); }
+  private static synchronized <T> T ask(Change<T> change){
+    stackLeft(300);
+    var mine= new Job<>(change);
+    var interrupted= false;
+    synchronized (desk){
+      job = mine;
+      desk.notifyAll();
+      while (!mine.done){
+        try{ desk.wait(); }
+        catch (InterruptedException _){ interrupted = true; }
+      }
+    }
+    if (interrupted){ Thread.currentThread().interrupt(); }
+    if (mine.error instanceof IOException e){ throw nonDetErr("The locks of the data projects and of the processes cannot be used: "+e.getClass().getSimpleName()+"."); }
+    if (mine.error instanceof Error e){ throw e; }
+    if (mine.error instanceof RuntimeException e){ throw e; }
+    return mine.res;
+  }
+  private static <T> T change(Change<T> change) throws IOException{
     try (var _= channel.lock(mutex, 1, false)){
       var a= Half.read(0);
       var b= Half.read(half);
@@ -140,13 +233,16 @@ final class LockTable{
       t.clean();
       if (System.getProperty(key) != null && (!t.procs.containsKey(own) || t.me().closed)){ Runtime.getRuntime().halt(121); }
       if (!t.procs.containsKey(own)){ throw new Error("Broken Environment"); }
-      var res= f.apply(t);
-      var text= t.toString();
-      if (!text.equals(last.text())){ (last == a ? b : a).write(last.turn()+1, text); }
-      return res;
+      var ok= false;
+      try{
+        var res= change.of(t);
+        var text= t.toString();
+        if (!text.equals(last.text())){ (last == a ? b : a).write(last.turn()+1, text); }
+        ok = true;
+        return res;
+      }
+      finally{ for (var name : ok ? t.dropped : t.taken){ files.get(name).release(); } }
     }
-    catch (IOException e){ throw nonDetErr("The locks of the data projects and of the processes cannot be used: "+e.getClass().getSimpleName()+"."); }
-    finally{ if (interrupted){ Thread.currentThread().interrupt(); } }
   }
   private Proc me(){ return procs.get(own); }
   private void join() throws IOException{
@@ -217,58 +313,59 @@ final class LockTable{
     x.ifPresent(l -> l.p().set(new Entry(l.e().id(), Phase.booked, l.e().target())));
     return Optional.of(x.isPresent() ? Booked.booked : Booked.notBooked);
   }
-  private boolean take(long id, Locks wanted, boolean lambda){
-    if (against(id, wanted)){ return false; }
+  private boolean take(long id, Locks wanted, boolean lambda) throws IOException{
+    if (against(id, wanted) || !takeFiles(wanted)){ return false; }
     me().set(new Entry(id, Phase.holds, wanted));
     if (lambda){ me().gave = Optional.empty(); }
     return true;
   }
   private void waitFor(long id, Target t, boolean giveUp){
     if (giveUp){ me().remove(id); me().gave = Optional.of(t); return; }
-    if (me().entries.stream().noneMatch(e -> e.id() == id)){ me().set(new Entry(id, Phase.waits, t)); }
+    if (me().entries.stream().noneMatch(e -> e.id() == id && e.target().equals(t))){ me().set(new Entry(id, Phase.waits, t)); }
   }
-  private static boolean until(BooleanSupplier passed, long id, Target t, Function<LockTable,Boolean> done){
-    var ok= false;
-    try{
-      while (true){
-        var giveUp= passed.getAsBoolean();
-        ok = with(x -> {
-          if (done.apply(x)){ return true; }
-          x.waitFor(id, t, giveUp);
-          return false;
-        });
-        if (ok || giveUp){ return ok; }
-        pause();
-      }
+  private void drop(long id){
+    for (var e : me().entries){
+      if (e.id() == id && e.phase() == Phase.holds){ dropped.addAll(((Locks)e.target()).edits().keySet()); }
     }
-    finally{ if (!ok){ release(id); } }
-  }
-  static Optional<Long> take(BooleanSupplier passed, Locks wanted, boolean lambda){
-    var id= ids.incrementAndGet();
-    return until(passed, id, wanted, t -> t.take(id, wanted, lambda)) ? Optional.of(id) : Optional.empty();
-  }
-  static boolean awaitEnd(BooleanSupplier passed, long number, BooleanSupplier over){
-    var id= ids.incrementAndGet();
-    return until(passed, id, new Child(number), t -> {
-      if (!t.ended(number, over)){ return false; }
-      t.me().remove(id);
-      return true;
-    });
+    me().remove(id);
   }
   private boolean ended(long number, BooleanSupplier over){
     if (!over.getAsBoolean()){ return false; }
     if (procs.containsKey(number) && !procs.get(number).joined){ procs.remove(number); }
     return !procs.containsKey(number);
   }
-  static boolean hasEnded(long number, BooleanSupplier over){ return with(t -> t.ended(number, over)); }
-  static void release(long id){ with(t -> { t.me().remove(id); return true; }); }
-  static long waitForEvent(){
-    var id= ids.incrementAndGet();
-    with(t -> { t.waitFor(id, new Event(), false); return true; });
-    return id;
+  private static boolean until(BooleanSupplier passed, long id, Target t, Change<Boolean> done){
+    while (true){
+      var giveUp= passed.getAsBoolean();
+      var ok= with(x -> {
+        if (done.of(x)){ return true; }
+        x.waitFor(id, t, giveUp);
+        return false;
+      });
+      if (ok || giveUp){ return ok; }
+      pause();
+    }
   }
-  static void event(boolean came){ with(t -> { t.me().gave = came ? Optional.empty() : Optional.of(new Event()); return true; }); }
+  static long id(){ return ids.incrementAndGet(); }
+  static boolean take(BooleanSupplier passed, long id, Locks wanted, boolean lambda){ return until(passed, id, wanted, t -> t.take(id, wanted, lambda)); }
+  static boolean awaitEnd(BooleanSupplier passed, long id, long number, BooleanSupplier over){ return until(passed, id, new Child(number), t -> t.ended(number, over)); }
+  static void release(long id){
+    try{ with(t -> { t.drop(id); return true; }); }
+    catch (Throwable t){
+      System.err.println("The locks of this program cannot be released: "+t);
+      Runtime.getRuntime().halt(121);
+    }
+  }
+  static void waitForEvent(long id){ with(t -> { t.waitFor(id, new Event(), false); return true; }); }
+  static void event(long id, boolean came){
+    with(t -> {
+      t.me().remove(id);
+      t.me().gave = came ? Optional.empty() : Optional.of(new Event());
+      return true;
+    });
+  }
   static Optional<Booked> bookIn(Locks held, long number){ return with(t -> t.book(held, number)); }
+  static boolean hasEnded(long number, BooleanSupplier over){ return with(t -> t.ended(number, over)); }
   static void joined(){ if (System.getProperty(key) != null){ with(_ -> true); } }
   static long child(){ return with(t -> t.add(own)); }
   static void close(long number){ with(t -> { if (t.procs.containsKey(number)){ close(t.procs.get(number)); } return true; }); }

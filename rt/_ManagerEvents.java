@@ -87,14 +87,20 @@ final class _ManagerEvents{
   synchronized void next(){ if (events.pollFirst() == null){ skipped += 1; } }
   Object await(long micros){
     DataFiles.notInLambda("The events of the message \""+_CapManager$18g$0.verb(message)+"\" are read in the lambda of a .locked: the main that gives those events could wait for a lock of that .locked.");
-    var res= arrived(0);
-    if (res == null && micros != 0){
-      var id= LockTable.waitForEvent();
-      try{ res = arrived(micros); }
-      finally{ LockTable.release(id); }
+    var id= LockTable.id();
+    try{
+      var res= arrived(0);
+      if (res == null && micros != 0){
+        LockTable.waitForEvent(id);
+        res = arrived(micros);
+      }
+      LockTable.event(id, res != null);
+      return res;
     }
-    LockTable.event(res != null);
-    return res;
+    catch (Throwable t){
+      LockTable.release(id);
+      throw t;
+    }
   }
   private synchronized Object arrived(long micros){
     var end= System.nanoTime()+micros*1000;

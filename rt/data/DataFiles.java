@@ -107,8 +107,9 @@ final class DataFiles{
     var l= lambda();
     if (l.isPresent()){ synchronized (l.get()){ return covered(l.get(), root, edit, body); } }
     var wanted= new LockTable.Locks(Map.of(name(root.lock()), edit));
-    var id= LockTable.take(() -> false, wanted, false).orElseThrow();
+    var id= LockTable.id();
     try{
+      LockTable.take(() -> false, id, wanted, false);
       dropTmps(wanted);
       return body.run();
     }
@@ -128,12 +129,11 @@ final class DataFiles{
     var want= new TreeMap<String,Boolean>();
     List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
     List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
-    var infos= _RunningMain$2dk$0.infos(passed, List$o$1Instance.asJava(processes));
-    if (infos.isEmpty()){ return Optional.empty(); }
     var l= new Lambda(new LockTable.Locks(want));
-    var id= LockTable.take(passed, l.locks, true);
-    if (id.isEmpty()){ return Optional.empty(); }
+    var id= LockTable.id();
     try{
+      var infos= _RunningMain$2dk$0.infos(passed, id, List$o$1Instance.asJava(processes));
+      if (infos.isEmpty() || !LockTable.take(passed, id, l.locks, true)){ return Optional.empty(); }
       dropTmps(l.locks);
       mine.set(l);
       return Optional.of(f.apply(infos.get()));
@@ -142,7 +142,7 @@ final class DataFiles{
     finally{
       mine.remove();
       l.open = false;
-      LockTable.release(id.get());
+      LockTable.release(id);
     }
   }
   private static String reached(String kind, Object data){

@@ -35,9 +35,9 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     out= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getInputStream()));
     err= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getErrorStream(), marker, tail));
   }
-  static Optional<Object> infos(BooleanSupplier passed, List<Object> processes){
+  static Optional<Object> infos(BooleanSupplier passed, long id, List<Object> processes){
     var ps= processes.stream().map(x -> (_RunningMain$2dk$0)x).toList();
-    if (!ps.stream().allMatch(x -> x.ended || LockTable.awaitEnd(passed, x.number, x::over))){ return Optional.empty(); }
+    if (!ps.stream().allMatch(x -> x.ended || LockTable.awaitEnd(passed, id, x.number, x::over))){ return Optional.empty(); }
     return Optional.of(List$o$1Instance.wrap(ps.stream().map(_RunningMain$2dk$0::outcome).toList()));
   }
   private boolean over(){ return !p.isAlive(); }

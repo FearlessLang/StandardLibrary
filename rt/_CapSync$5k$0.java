@@ -29,7 +29,10 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
   public static void main(String[] args) throws IOException{
     NativeLocale.force();
     var line= new ByteArrayOutputStream();
-    for (var b= System.in.read(); b != '\n'; b= System.in.read()){ assert b >= 0; line.write(b); }
+    for (var b= System.in.read(); b != '\n'; b= System.in.read()){
+      if (b < 0){ Runtime.getRuntime().halt(121); }
+      line.write(b);
+    }
     installParentLifeline();
     var text= line.toString(UTF_8);
     if (!topLevel(() -> ((InfoMain$aw$0)instance(args[0])).imm$main$2(system(), arg(text, args[0])))){ System.exit(1); }
