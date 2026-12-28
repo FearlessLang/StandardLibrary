@@ -71,23 +71,5 @@ _MergeStep: { #[E:*,K](a: mut List[mut _Keyed[E,K]], i: mut Var[Nat], b: mut Lis
 _MaxMerges: { #[E:*,K]: _TreeMerge[E,K] -> {a, b -> _MaxPick#((a.getFirst.key <=> (b.getFirst.key))#{ .lt -> 0; .eq -> 1; .gt -> 2 }, a, b)} }
 _MaxPick: { #[E:*,K](o: Nat, a: mut List[mut _Keyed[E,K]], b: mut List[mut _Keyed[E,K]]): mut List[mut _Keyed[E,K]] ->
   o == 0 ?{ .then -> b; .else -> o == 1 ?{ .then -> a ++ b; .else -> a } } }
-_HashedKey[K]: { read .hash: Nat; read .key: read OrderHash[K]; }
-_HashedKeys: { #[K](h: Nat, o: read OrderHash[K]): read _HashedKey[K] -> { .hash -> h; .key -> o; } }
-_Distinct: { #[E:*,K](xs: mut List[E], by: OrderHashBy[imm E,K]): mut List[E] -> Block#
-  .var[read List[read _HashedKey[K]]] keys = {{}}
-  .var[mut EList[E]] kept = {ELists#}
-  .var i = {0}
-  .loop{ i.get == (xs.size) ?{ .then -> Break#; .else -> Block#(
-    _DistinctStep#(keys, kept, by#(xs.get(i.get)), xs.get(i.get)),
-    i.set(i.get + 1),
-    Continue#) } }
-  .return{ kept.get.list } }
-_DistinctStep: { #[E:*,K](keys: mut Var[read List[read _HashedKey[K]]], kept: mut Var[mut EList[E]], o: read OrderHash[K], e: E): Void ->
-  _KeepNew#(keys, o) ?{ .then -> kept.get.add(e).void; .else -> Void } }
-_KeepNew: { #[K](keys: mut Var[read List[read _HashedKey[K]]], o: read OrderHash[K]): Bool -> _KeepHashed#(keys, o, o.hash) }
-_KeepHashed: { #[K](keys: mut Var[read List[read _HashedKey[K]]], o: read OrderHash[K], h: Nat): Bool ->
-  keys.get.seqFlow.any{kk -> kk.hash == h ?{ .then -> o == (kk.key.close); .else -> False }} ?{
-    .then -> False;
-    .else -> Block#(keys.set(keys.get +> (_HashedKeys#(h, o))), True) } }
 _Append: { #[E:*](xs: mut List[E], b: read ToFlow[E]): mut List[read/imm E] ->
   Flows#[read ToFlow[E]](xs, b).flatMap{c -> c}.list }
