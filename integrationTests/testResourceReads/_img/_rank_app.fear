@@ -81,10 +81,6 @@ ImagesWithMorePixelsThanMaxPixels: Test{::
      "Resource with path img.Pub/pic.png"
     |"is an image of 2 x 3 = 6 pixels, more than maxPixels 5"
     )}}, {t -> t.sync.read(Pub).read(L#("pic.png")).readImage(5)})
-  .checkDetErrWithSys({::.isMsg{:: == (
-     "Resource with path /_base/icons/conflict.png"
-    |"is an image of 256 x 256 = 65536 pixels, more than maxPixels 1"
-    )}}, {t -> base.IconsConflict.readImage(t.assetRead, 1)})
   }
 
 ResourcesThatCanNotBeRead: Test{::

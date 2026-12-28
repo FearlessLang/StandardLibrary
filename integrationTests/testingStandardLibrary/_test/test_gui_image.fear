@@ -1,20 +1,20 @@
 GuiImageTests: Test {::
-  .check{base.IconsConflict.consumeImage("imageOk").scale(Width#4, Height#2).scaleToWidth(8).height .assertEq(Height#4)}
-  .checkDetErr({::.isMsg{:: == "image width 0 is too small; it must be >= 1"}}, {base.IconsConflict.consumeImage("imageWidth0").scale(Width#0, Height#5)})
-  .checkDetErr({::.isMsg{:: == "image height 0 is too small; it must be >= 1"}}, {base.IconsConflict.consumeImage("imageHeight0").scale(Width#5, Height#0)})
-  .checkDetErr({::.isMsg{:: == "image width 32768 is too large; it must be <= 32767"}}, {base.IconsConflict.consumeImage("imageWidthBig").scale(Width#32768, Height#5)})
-  .checkDetErr({::.isMsg{:: == "image height 32768 is too large; it must be <= 32767"}}, {base.IconsConflict.consumeImage("imageHeightBig").scale(Width#5, Height#32768)})
-  .checkDetErr({::.isMsg{:: == "image width 0 is too small; it must be >= 1"}}, {base.IconsConflict.consumeImage("toWidth0").scaleToWidth 0})
-  .checkDetErr({::.isMsg{:: == "image height 32768 is too large; it must be <= 32767"}}, {base.IconsConflict.consumeImage("toHeightBig").scaleToHeight 32768})
-  .checkDetErr({::.isMsg{:: == "image width 32767000 is too large; it must be <= 32767"}}, {base.IconsConflict.consumeImage("toHeightWide").scale(Width#1000, Height#1).scaleToHeight 32767})
-  .checkDetErr({::.isMsg{:: == "image 20000 x 20000 has 400000000 pixels; it must have <= 268435456"}}, {base.IconsConflict.consumeImage("imageAreaBig").scale(Width#20000, Height#20000)})
-  .checkDetErr({::.isMsg{:: == "image 32767 x 16384 has 536854528 pixels; it must have <= 268435456"}}, {base.IconsConflict.consumeImage("toWidthAreaBig").scale(Width#2, Height#1).scaleToWidth 32767})
-  .check{base.IconsConflict.consumeImage("imageWidthMax").scale(Width#32767, Height#1).width .assertEq(Width#32767)}
+  .check{IconsConflict.consumeImage("imageOk").scale(Width#4, Height#2).scaleToWidth(8).height .assertEq(Height#4)}
+  .checkDetErr({::.isMsg{:: == "image width 0 is too small; it must be >= 1"}}, {IconsConflict.consumeImage("imageWidth0").scale(Width#0, Height#5)})
+  .checkDetErr({::.isMsg{:: == "image height 0 is too small; it must be >= 1"}}, {IconsConflict.consumeImage("imageHeight0").scale(Width#5, Height#0)})
+  .checkDetErr({::.isMsg{:: == "image width 32768 is too large; it must be <= 32767"}}, {IconsConflict.consumeImage("imageWidthBig").scale(Width#32768, Height#5)})
+  .checkDetErr({::.isMsg{:: == "image height 32768 is too large; it must be <= 32767"}}, {IconsConflict.consumeImage("imageHeightBig").scale(Width#5, Height#32768)})
+  .checkDetErr({::.isMsg{:: == "image width 0 is too small; it must be >= 1"}}, {IconsConflict.consumeImage("toWidth0").scaleToWidth 0})
+  .checkDetErr({::.isMsg{:: == "image height 32768 is too large; it must be <= 32767"}}, {IconsConflict.consumeImage("toHeightBig").scaleToHeight 32768})
+  .checkDetErr({::.isMsg{:: == "image width 32767000 is too large; it must be <= 32767"}}, {IconsConflict.consumeImage("toHeightWide").scale(Width#1000, Height#1).scaleToHeight 32767})
+  .checkDetErr({::.isMsg{:: == "image 20000 x 20000 has 400000000 pixels; it must have <= 268435456"}}, {IconsConflict.consumeImage("imageAreaBig").scale(Width#20000, Height#20000)})
+  .checkDetErr({::.isMsg{:: == "image 32767 x 16384 has 536854528 pixels; it must have <= 268435456"}}, {IconsConflict.consumeImage("toWidthAreaBig").scale(Width#2, Height#1).scaleToWidth 32767})
+  .check{IconsConflict.consumeImage("imageWidthMax").scale(Width#32767, Height#1).width .assertEq(Width#32767)}
   .check{base.Images#(Width#30, Height#20, Color.transparent).paint{g -> g}.width .assertEq(Width#30)}
   .check{base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.color(Color.dangerTomato).position(X#(+20), Y#(-10)).oval(Width#40, Height#40)}.height .assertEq(Height#20)}
-  .check{base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.image(base.IconsConflict.consumeImage("paintImage").scale(Width#10, Height#10)).position(X#(+5), Y#(+5)).line(X#(+25), Y#(+15))}.scale(Width#60, Height#40).width .assertEq(Width#60)}
-  .check{base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.position(X#(+5), Y#(+5)).image(base.IconsConflict.consumeImage("paintImageScaled"), Width#10, Height#10)}.width .assertEq(Width#30)}
-  .checkDetErr({::.isMsg{:: == "image width 32768 is too large; it must be <= 32767"}}, {base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.image(base.IconsConflict.consumeImage("paintImageWide"), Width#32768, Height#10)}})
+  .check{base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.image(IconsConflict.consumeImage("paintImage").scale(Width#10, Height#10)).position(X#(+5), Y#(+5)).line(X#(+25), Y#(+15))}.scale(Width#60, Height#40).width .assertEq(Width#60)}
+  .check{base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.position(X#(+5), Y#(+5)).image(IconsConflict.consumeImage("paintImageScaled"), Width#10, Height#10)}.width .assertEq(Width#30)}
+  .checkDetErr({::.isMsg{:: == "image width 32768 is too large; it must be <= 32767"}}, {base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> g.image(IconsConflict.consumeImage("paintImageWide"), Width#32768, Height#10)}})
   .checkDetErr({::.isMsg{:: == "Width[30] Height[20] Instant[0]"}}, {base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> Error.msg(g.panelWidth.str + " " + (g.panelHeight.str) + " " + (g.elapsed.str))}})
   .checkDetErr({::.isMsg{:: == "Width[0] Width[47] Height[18] Height[12] Width[93] Height[36] Width[93]"}}, {base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> Error.msg((g.textRoom("").width.str) + " " + (g.textRoom("Fearless").width.str) + " " + (g.textRoom("Fearless").height.str) + " " + (g.textRoom("Fearless").baseline.str) + " " + (g.textHeight(24).textRoom("Fearless").width.str) + " " + (g.textRoom("Fearless").height.str) + " " + (g.uTextRoom("Fearless".u).width.str))}})
   .checkDetErr({::.isMsg{:: == "TextRatio[+1.0] TextRatio[+0.5] Height[30] Height[24] TextRatio[+2.0]"}}, {base.Images#(Width#30, Height#20, Color.ghostWhite).paint{g -> Error.msg((g.aboveBaseline.str) + " " + (g.belowBaseline.str) + " " + (g.aboveBaseline(+2.0).textRoom("Latin").height.str) + " " + (g.textRoom("Latin").baseline.str) + " " + (g.aboveBaseline.str))}})
@@ -80,7 +80,7 @@ GuiImageTests: Test {::
       .info i -> i.validate{:: > "info" .isMsg{:: == "keepAspect width 39988 is too large; it must be <= 32767"}}.assertTrue{i};
       }}
   }
-PictureImage:{#(id: Str): base.Image -> base.IconsConflict.consumeImage(id).scale(Width#40, Height#20)}
+PictureImage:{#(id: Str): base.Image -> IconsConflict.consumeImage(id).scale(Width#40, Height#20)}
 PictureSize:{#(p: mut base.Picture): Str -> p.width.str + " " + (p.height.str)}
 CropPixels:{#(i: base.Image): Str -> i.width.str + " " + (i.height.str) + " " + (i.color(X#(+0), Y#(+0)).str) + " " + (i.color(X#((i.width.get - 1).getInt), Y#((i.height.get - 1).getInt)).str)}
 ImagePixels:{#(i: base.Image): Str -> i.color(X#(+5), Y#(+7)).str + " " + (i.color(X#(+6), Y#(+7)).str)}
