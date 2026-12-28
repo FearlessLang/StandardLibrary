@@ -231,7 +231,16 @@ RevokableNonPortable: { #(r: mut Revocation, u: mut CapNonPortable): mut CapNonP
   .windows -> Block#(r#, RevokableWindows#(r, u.windows));
   .linux -> Block#(r#, RevokableLinux#(r, u.linux));
   .macOs -> Block#(r#, RevokableMacOs#(r, u.macOs));
+  .desk -> Block#(r#, RevokableDesk#(r, u.desk));
   .iso -> RevokableNonPortable#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapNonPortable`
+//@Group `Revocation`
+RevokableDesk: { #(r: mut Revocation, u: mut CapDesk): mut CapDesk -> {'s
+  .open p -> Block#(r#, u.open p);
+  .openPage p -> Block#(r#, u.openPage p);
+  .iso -> RevokableDesk#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapNonPortable`

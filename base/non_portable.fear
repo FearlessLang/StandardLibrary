@@ -8,6 +8,19 @@ CapNonPortable: ToIso[CapNonPortable], WidenTo[CapNonPortable]{
   mut .windows: mut CapWindows;
   mut .linux: mut CapLinux;
   mut .macOs: mut CapMacOs;
+  ///Works on every system, but opening a program runs that program.
+  mut .desk: mut CapDesk;
+  }
+//@Group `CapNonPortable`
+///What a person can do from the desk, outside of the windows of this program.
+///When no program opens a path or a page, Windows asks the person to choose one; on the other systems that is a non deterministic error.
+CapDesk: ToIso[CapDesk], WidenTo[CapDesk]{
+  ///Opens the file or the folder at ``path`` with the program that the desk chooses, as when a person opens it from the desk.
+  ///An `FsPath` that is not a path of the system running this program is a deterministic error.
+  ///A path where nothing exists is a non deterministic error.
+  mut .open(path: FsPath): Void;
+  ///Opens ``page`` in the browser.
+  mut .openPage(page: Url): Void;
   }
 //@Group `CapNonPortable`
 CapWindows: ToIso[CapWindows], WidenTo[CapWindows]{ mut .wholeFsAccess: mut WholeFsAccess; }

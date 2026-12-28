@@ -5,6 +5,7 @@ import static java.nio.charset.StandardCharsets.ISO_8859_1;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.ProcessBuilder.Redirect;
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.ByteBuffer;
@@ -24,9 +25,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
-final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
+final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, CapDesk$5k$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
   private interface Op<T>{ Object apply(T path) throws IOException; }
   private static final Infos$1c$0 infos= Infos$1c$0.instance;
   private static final DateTimeFormatter utc= DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSSSSSSSS'Z'", Locale.ROOT).withZone(ZoneOffset.UTC);
@@ -35,6 +37,16 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   @Override public Object mut$windows$0(){ return on("Windows", "windows"); }
   @Override public Object mut$linux$0(){ return on("Linux", "linux"); }
   @Override public Object mut$macOs$0(){ return on("Mac", "macOs"); }
+  @Override public Object mut$desk$0(){ return this; }
+  @Override public Object mut$open$1(Object path){
+    var what= "file with path "+toS(path);
+    return act(path, "file", "opened", p -> { WindowsInfo.of(p); return opened(what, "explorer.exe", "\""+WindowsFile.clean(p)+"\""); }, p -> { Files.readAttributes(p, BasicFileAttributes.class); return opened(what, opener(), p.toUri().toString()); });
+  }
+  @Override public Object mut$openPage$1(Object page){
+    var url= toS(((Url$c$0)page).imm$text$0());
+    var what= "page \""+url+"\"";
+    return isWindows() ? opened(what, "rundll32.exe", "url.dll,FileProtocolHandler", url) : opened(what, opener(), url);
+  }
   @Override public Object mut$wholeFsAccess$0(){ return this; }
   @Override public Object mut$insteadOf$0(){ return this; }
   @Override public Object mut$dataRead$0(){ return this; }
@@ -53,6 +65,22 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   @Override public Object mut$info$1(Object path){
     return act(path, "file", "read", p -> info(WindowsInfo.of(p)), p -> info(runsOn("Mac") ? MacOsInfo.of(p) : LinuxInfo.of(p)));
+  }
+  private static String opener(){ return runsOn("Mac") ? "open" : "xdg-open"; }
+  /// Some openers run the program that they choose, and end only when it ends.
+  /// With MM_NOTTTY, a program that needs a terminal gets a new window of a terminal.
+  /// explorer.exe always ends with 1; Windows itself shows the person what it can not open.
+  private static Object opened(String what, String... command){
+    var opener= new ProcessBuilder(command).redirectOutput(Redirect.DISCARD).redirectError(Redirect.DISCARD);
+    opener.environment().keySet().removeIf(k -> k.startsWith("_JPACKAGE_"));
+    opener.environment().put("MM_NOTTTY", "1");
+    try{
+      var p= opener.start();
+      if (!p.waitFor(5, TimeUnit.SECONDS) || p.exitValue() == 0 || isWindows()){ return Void$o$0.instance; }
+    }
+    catch (IOException _){}
+    catch (InterruptedException _){ throw nonDetErr("The opening of the "+what+" was interrupted."); }
+    throw nonDetErr("The "+what+"\ncannot be opened: no program of this system opens it.");
   }
   private Object on(String os, String method){
     if (runsOn(os)){ return this; }
