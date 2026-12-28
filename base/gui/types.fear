@@ -313,22 +313,24 @@ Sections:_Container[Sections]{
   }
 //@Group `Sections`
 SectionHandler:{ mut #(sections: mut Sections, index: Nat): Void; }
-_Caption[S]: Widget[S]{
+_TextWidget[S]: Widget[S]{
   mut .foreground(Color):mut S;
   mut .foreground:Color;
-  mut .text(s:Str):mut S->this.uText(s.u);
-  mut .uText(UStr):mut S;
   mut .textHeight(n:Nat): mut S->this.textHeight'(HeightNat#n);
   mut .textHeight'(HeightNat):mut S;
   mut .aboveBaseline(f:Float):mut S->this.aboveBaseline'(TextRatio#f);
   mut .aboveBaseline'(TextRatio):mut S;
   mut .belowBaseline(f:Float):mut S->this.belowBaseline'(TextRatio#f);
   mut .belowBaseline'(TextRatio):mut S;
-  mut .text:Str->this.uText.getStr; ///throws if the text was set with .uText and is not a valid Str
-  mut .uText:UStr;
   mut .textHeight:HeightNat;
   mut .aboveBaseline:TextRatio;
   mut .belowBaseline:TextRatio;
+  }
+_Caption[S]: _TextWidget[S]{
+  mut .text(s:Str):mut S->this.uText(s.u);
+  mut .uText(UStr):mut S;
+  mut .text:Str->this.uText.getStr; ///throws if the text was set with .uText and is not a valid Str
+  mut .uText:UStr;
   }
 //@Group "graphics"
 TextRatio:LevelFloat[TextRatio]{.name->"TextRatio"; .getDataType -> +1.0;
@@ -449,18 +451,7 @@ CapGui: ToIso[CapGui], WidenTo[CapGui]{
 Label:_Caption[Label]{
   .self->this;
 }
-_EditText[S]: Widget[S]{
-  mut .foreground(Color):mut S;
-  mut .foreground:Color;
-  mut .textHeight(n:Nat): mut S->this.textHeight'(HeightNat#n);
-  mut .textHeight'(HeightNat):mut S;
-  mut .aboveBaseline(f:Float):mut S->this.aboveBaseline'(TextRatio#f);
-  mut .aboveBaseline'(TextRatio):mut S;
-  mut .belowBaseline(f:Float):mut S->this.belowBaseline'(TextRatio#f);
-  mut .belowBaseline'(TextRatio):mut S;
-  mut .textHeight:HeightNat;
-  mut .aboveBaseline:TextRatio;
-  mut .belowBaseline:TextRatio;
+_EditText[S]: _TextWidget[S]{
   mut .editable(Bool):mut S;
   mut .editable:Bool;
   mut .textClearsUndo(Bool):mut S;
