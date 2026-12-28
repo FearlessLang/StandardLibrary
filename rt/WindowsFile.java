@@ -17,6 +17,7 @@ import java.lang.foreign.SymbolLookup;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.VarHandle;
 import java.nio.file.AccessDeniedException;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.FileSystemException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
@@ -36,6 +37,7 @@ final class WindowsFile{
   private static final MethodHandle read= call("ReadFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
+  private static final MethodHandle makeFolder= call("CreateDirectoryW", JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
   private static final MethodHandle findFirst= call("FindFirstFileW", ADDRESS, ADDRESS, ADDRESS);
   private static final MethodHandle findNext= call("FindNextFileW", JAVA_INT, ADDRESS, ADDRESS);
@@ -62,6 +64,15 @@ final class WindowsFile{
       check(path, state, (int)write.invokeExact(state, file, arena.allocateFrom(JAVA_BYTE, content), content.length, arena.allocate(JAVA_INT), NULL));
       return content;
     });
+  }
+  static String makeFolder(String path) throws IOException{
+    try (var arena= Arena.ofConfined()){
+      var state= arena.allocate(Linker.Option.captureStateLayout());
+      check(path, state, (int)makeFolder.invokeExact(state, wide(arena, exact(path)), NULL));
+      return path;
+    }
+    catch (IOException|RuntimeException|Error e){ throw e; }
+    catch (Throwable t){ throw new Error(t); }
   }
   static List<String> list(String folder) throws IOException{
     var start= folder.replaceAll("[\\\\/]+$", "")+"\\";
@@ -104,6 +115,7 @@ final class WindowsFile{
     var code= error(state);
     if (code == 2 || code == 3){ throw new NoSuchFileException(path); }
     if (code == 5){ throw new AccessDeniedException(path); }
+    if (code == 183){ throw new FileAlreadyExistsException(path); }
     if (code == 267){ throw new NotDirectoryException(path); }
     throw new FileSystemException(path, null, "Windows error "+code);
   }

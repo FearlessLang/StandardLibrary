@@ -57,6 +57,10 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     act(path, "file", "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
     return Void$o$0.instance;
   }
+  @Override public Object mut$makeFolder$1(Object path){
+    act(path, "folder", "made", WindowsFile::makeFolder, Files::createDirectory);
+    return Void$o$0.instance;
+  }
   @Override public Object mut$list$1(Object folder){
     return act(folder, "folder", "listed", p -> paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)), p -> {
       if (!Files.readAttributes(p, BasicFileAttributes.class).isDirectory()){ throw new NotDirectoryException(p.toString()); }

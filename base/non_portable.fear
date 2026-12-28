@@ -124,7 +124,7 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .info(path: FsPath): Info;
   }
 //@Group `WholeFsAccess`
-///The errors are those of `CapWholeFsRead`; a file that can not be written is a non deterministic error too.
+///The errors are those of `CapWholeFsRead`; a file that can not be written and a folder that can not be made are non deterministic errors too.
 CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .readBytes(path: FsPath): List[Byte];
   ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
@@ -135,4 +135,7 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   ///The folder of that file must exist.
   ///When this program ends while writing, the file can hold only the start of ``content``.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
+  ///Makes an empty folder at ``path``.
+  ///The folder that will hold that folder must exist, and nothing can already be at ``path``.
+  mut .makeFolder(path: FsPath): Void;
   }
