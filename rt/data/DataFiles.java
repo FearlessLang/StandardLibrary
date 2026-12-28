@@ -51,7 +51,6 @@ final class DataFiles{
   private static Map<Path,Boolean> current= null;
   private static final InheritableThreadLocal<Map<Path,Boolean>> mine= new InheritableThreadLocal<>();
   private static final List<Waits.Stuck> booked= new ArrayList<>();
-  private static final ArrayList<FileLock> taken= new ArrayList<>();
   private static final ArrayList<FileLock> kept= new ArrayList<>();
   private static final Pattern tmpName= Pattern.compile("\\.[0-9a-f-]{36}\\.tmp");
   private static final Set<String> reserved= Set.of("con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9");
@@ -128,29 +127,23 @@ final class DataFiles{
     return until(() -> false, want, w -> {
       synchronized (gate){
         if (inside()){ return Optional.of(covered(root, edit, body)); }
-        if (!take(want, w)){ return Optional.empty(); }
-        try{ return Optional.of(body.run()); }
+        var taken= new ArrayList<FileLock>();
+        try{ return take(want, w, taken) ? Optional.of(body.run()) : Optional.empty(); }
         finally{ release(taken); }
       }
     }).orElseThrow();
   }
-  private static boolean take(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
+  private static boolean take(Map<Path,Boolean> want, Waits.Wait w, ArrayList<FileLock> taken) throws IOException{
     w.others = current == null || want.keySet().stream().noneMatch(current::containsKey);
     if (!w.others){ return false; }
-    var ok= false;
-    try{
-      release(taken);
-      for (var e : want.entrySet()){
-        var l= channels.computeIfAbsent(e.getKey(), DataFiles::channel).tryLock(0, Long.MAX_VALUE, !e.getValue());
-        if (l != null){ taken.add(l); }
-        if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ return false; }
-      }
-      for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getValue()); } }
-      w.hide();
-      ok = true;
-      return true;
+    for (var e : want.entrySet()){
+      var l= channels.computeIfAbsent(e.getKey(), DataFiles::channel).tryLock(0, Long.MAX_VALUE, !e.getValue());
+      if (l != null){ taken.add(l); }
+      if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ return false; }
     }
-    finally{ if (!ok){ release(taken); } }
+    for (var m : mounts.entrySet()){ if (want.getOrDefault(locks.get(m.getKey()), false)){ dropTmps(m.getValue()); } }
+    w.hide();
+    return true;
   }
   private static void release(ArrayList<FileLock> ls) throws IOException{
     while (!ls.isEmpty()){
@@ -207,14 +200,12 @@ final class DataFiles{
     reachable(res);
     return res.lock();
   }
-  private static Optional<Boolean> hold(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
+  private static Optional<Map<Path,Boolean>> hold(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
     synchronized (gate){
       if (current != null){ w.others = false; return Optional.empty(); }
-      if (!take(want, w)){ return Optional.empty(); }
-      kept.addAll(taken);
-      taken.clear();
-      current = want;
-      return Optional.of(true);
+      try{ if (take(want, w, kept)){ current = want; } }
+      finally{ if (current == null){ release(kept); } }
+      return Optional.ofNullable(current);
     }
   }
   static boolean book(Waits.Stuck s){
