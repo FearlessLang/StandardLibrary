@@ -10,7 +10,9 @@ NoManagerTests: UnitTests{::
   .test NonPortableFiles
   .test NonPortableNames
   .test NonPortableList
+  .test NonPortableFolders
   .test NonPortableInfo
+  .test NonPortableDesk
   }
 
 NoManagerMessages: Test{::
@@ -141,6 +143,48 @@ NonPortableList: Test{::
     .do{files.list(At#(s, "path.bin")).isEmpty.assertFalse}
     .do{root.revoke}
     .return{base.Block#(files.list(At#(s, "path.bin")), base.Void)}
+    })
+  }
+
+NonPortableFolders: Test{::
+  .checkWithSys{s -> base.Block#
+    .let path= {Child#(s, "new folder.")}
+    .do{Files#s.dataEdit.makeFolder path}
+    .do{Files#s.dataRead.list path .size.assertEq 0}
+    .do{Files#s.dataEdit.writeBytes(Inside#(path.bytes, "a"), L#(4.getByte))}
+    .return{Files#s.dataRead.readBytes(Inside#(path.bytes, "a")).assertEq({::}, L#(4.getByte))}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be made: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.makeFolder(Child#(s, "new folder."))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be made: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.makeFolder(Child#(s, "in."))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be made: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.makeFolder(Inside#(Child#(s, "none").bytes, "a"))}
+    })
+  }
+
+NonPortableDesk: Test{::
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be opened: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{s.nonPortable.desk.open(Child#(s, "none"))}
+    })
+  .checkDetErrWithSys({::.isMsg{::.endsWith "is not a path of the system running this program."}}, {t -> base.Block#
+    .openIso s = t
+    .let str= {s.sync.read(Pub).read(L#("path.bin")).readBytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}}
+    .return{s.nonPortable.desk.open(base.FsPaths.fromStr str)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{:: == "Revocation.revoke was called."}}, {t -> base.Block#
+    .openIso s = t
+    .let[mut base.CapRevocationRoot] root= {s.revocation}
+    .do{root.start}
+    .let[mut base.CapDesk] desk= {base.RevokableNonPortable#(root, s.nonPortable).desk}
+    .do{root.revoke}
+    .return{desk.openPage(base.Urls#"https://a.example/")}
     })
   }
 

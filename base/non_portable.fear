@@ -8,6 +8,24 @@ CapNonPortable: ToIso[CapNonPortable], WidenTo[CapNonPortable]{
   mut .windows: mut CapWindows;
   mut .linux: mut CapLinux;
   mut .macOs: mut CapMacOs;
+  ///Works on every system, but opening a program runs that program.
+  mut .desk: mut CapDesk;
+  }
+//@Group `CapNonPortable`
+///What a person can do from the desk, outside of the windows of this program.
+///When no program opens a path or a page, Windows asks the person to choose one; on the other systems that is a non deterministic error.
+CapDesk: ToIso[CapDesk], WidenTo[CapDesk]{
+  ///Opens the file or the folder at ``path`` with the program that the desk chooses, as when a person opens it from the desk.
+  ///An `FsPath` that is not a path of the system running this program is a deterministic error.
+  ///A path where nothing exists is a non deterministic error.
+  mut .open(path: FsPath): Void;
+  ///Opens ``page`` in the browser.
+  mut .openPage(page: Url): Void;
+  ///Shows a dialog where the person picks a folder, or a file with one of ``extensions``; an extension is as "zip", without its dot.
+  ///The result is empty when the person closes the dialog without picking.
+  ///While the dialog is open, the window of this program does not react to the person.
+  ///A person can also write a name: when nothing exists there, that is a non deterministic error.
+  mut .pick(extensions: List[Str]): Opt[FsPath];
   }
 //@Group `CapNonPortable`
 CapWindows: ToIso[CapWindows], WidenTo[CapWindows]{ mut .wholeFsAccess: mut WholeFsAccess; }
@@ -111,7 +129,7 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .info(path: FsPath): Info;
   }
 //@Group `WholeFsAccess`
-///The errors are those of `CapWholeFsRead`; a file that can not be written is a non deterministic error too.
+///The errors are those of `CapWholeFsRead`; a file that can not be written and a folder that can not be made are non deterministic errors too.
 CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .readBytes(path: FsPath): List[Byte];
   ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
@@ -122,4 +140,7 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   ///The folder of that file must exist.
   ///When this program ends while writing, the file can hold only the start of ``content``.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
+  ///Makes an empty folder at ``path``.
+  ///The folder that will hold that folder must exist, and nothing can already be at ``path``.
+  mut .makeFolder(path: FsPath): Void;
   }
