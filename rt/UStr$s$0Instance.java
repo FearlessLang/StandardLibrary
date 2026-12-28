@@ -6,7 +6,6 @@ import static java.nio.charset.StandardCharsets.UTF_16LE;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import java.nio.IntBuffer;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -100,12 +99,7 @@ public record UStr$s$0Instance(int[] val) implements UStr$s$0{
   @Override public Object imm$utf16Be$0(){ return bytes(UTF_16BE); }
   @Override public Object imm$utf32Le$0(){ return bytes(utf32le); }
   @Override public Object imm$utf32Be$0(){ return bytes(utf32be); }
-  private Object bytes(Charset cs){
-    var bs= new String(val, 0, val.length).getBytes(cs);
-    var res= new ArrayList<Object>(bs.length);
-    for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
-    return List$o$1Instance.wrap(res);
-  }
+  private Object bytes(Charset cs){ return Byte$o$0Instance.wrapAll(new String(val, 0, val.length).getBytes(cs)); }
   @Override public Object imm$norm$0(){ return myCache.computeIfAbsent(IntBuffer.wrap(val), _ -> new Norm(this)); }
   static java.util.concurrent.ConcurrentHashMap<Object,Object> myCache= new java.util.concurrent.ConcurrentHashMap<>(); 
 

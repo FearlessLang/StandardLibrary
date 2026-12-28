@@ -18,7 +18,6 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
@@ -61,7 +60,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   @Override public Object mut$insteadOf$0(){ return this; }
   @Override public Object mut$dataRead$0(){ return this; }
   @Override public Object mut$dataEdit$0(){ return this; }
-  @Override public Object mut$readBytes$1(Object path){ return act(path, "file", "read", p -> bytes(WindowsFile.read(p)), p -> bytes(Files.readAllBytes(p))); }
+  @Override public Object mut$readBytes$1(Object path){ return act(path, "file", "read", p -> Byte$o$0Instance.wrapAll(WindowsFile.read(p)), p -> Byte$o$0Instance.wrapAll(Files.readAllBytes(p))); }
   @Override public Object mut$writeBytes$2(Object path, Object content){
     var bs= Byte$o$0Instance.unwrapAll(content);
     act(path, "file", "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
@@ -109,12 +108,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     catch (IOException|UncheckedIOException e){ throw nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+"."); }
   }
   private static Error notOfThisSystem(Object path){ return detErr("The path "+toS(path)+"\nis not a path of the system running this program."); }
-  static Object bytes(byte[] bs){
-    var res= new ArrayList<Object>(bs.length);
-    for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
-    return List$o$1Instance.wrap(res);
-  }
-  private static Object fsPath(byte[] bs){ return FsPaths$5s$0.instance.imm$fromBytes$1(bytes(bs)); }
+  private static Object fsPath(byte[] bs){ return FsPaths$5s$0.instance.imm$fromBytes$1(Byte$o$0Instance.wrapAll(bs)); }
   static String str(String windowsPath){ return toS(fsPath(textUnits(windowsPath))); }
   static String str(Path path){ return toS(fsPath(units(path))); }
   static String time(long seconds, long nanos){ return utc.format(Instant.ofEpochSecond(seconds, nanos)); }

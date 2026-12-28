@@ -25,12 +25,7 @@ record InputFile(String subject, String label, Read read) implements CapInputCur
   }
   @Override public Object mut$readStr$1(Object cleaner){ return TextCleaning.run(false, cleaner, bytes()); }
   @Override public Object mut$readUStr$1(Object cleaner){ return TextCleaning.run(true, cleaner, bytes()); }
-  @Override public Object mut$readBytes$0(){
-    var bs= bytes();
-    var l= new java.util.ArrayList<Object>(bs.length);
-    for (var b : bs){ l.add(Byte$o$0Instance.instance(b)); }
-    return List$o$1Instance.wrap(l);
-  }
+  @Override public Object mut$readBytes$0(){ return Byte$o$0Instance.wrapAll(bytes()); }
   @Override public Object mut$readImage$1(Object maxPixels){
     return new Image$1c$0Instance(AssetImageRead.decode(subject, bytes(), AssetBytesRead.nat(maxPixels)));
   }

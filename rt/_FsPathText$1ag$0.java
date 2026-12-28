@@ -30,7 +30,7 @@ public interface _FsPathText$1ag$0{
   default Object imm$bytes$1(Object str){
     var s= toS(str);
     var bs= bytes(s).filter(b -> text(b).equals(Optional.of(s))).orElseThrow(() -> detErr("FsPaths.fromStr: "+Str$c$0Instance.strExpr(s)+" is not the .str of an FsPath."));
-    return _NonPortable.bytes(bs);
+    return Byte$o$0Instance.wrapAll(bs);
   }
   private static Optional<String> text(byte[] bs){
     var windows= bs.length == 0 || bs[0] != '/';

@@ -1,6 +1,7 @@
 package _base;
 
 import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.stream.IntStream;
 
 import static _base.Util.*;
@@ -38,6 +39,11 @@ public record Byte$o$0Instance(byte val, Object size1Str, Object size1UStr, Obje
     var res= new byte[bs.size()];
     for (var i= 0; i < res.length; i += 1){ res[i] = unwrap(bs.get(i)); }
     return res;
+  }
+  static Object wrapAll(byte[] bs){
+    var res= new ArrayList<Object>(bs.length);
+    for (var b : bs){ res.add(instance(b)); }
+    return List$o$1Instance.wrap(res);
   }
   private static int u8(byte b){ return Byte.toUnsignedInt(b); }
   private static int u8(Object o){ return u8(((Byte$o$0Instance)o).val); }
