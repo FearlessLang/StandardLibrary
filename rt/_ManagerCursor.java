@@ -2,10 +2,11 @@ package _base;
 
 import static _base.Util.*;
 
-public final class _CapFollowCursor$13j4$0 implements CapFollowCursor$13j4$0{
+final class _ManagerCursor implements CapFollowCursor$13j4$0, CapChangesCursor$271c$0{
   private final _ManagerEvents events;
-  _CapFollowCursor$13j4$0(String message){ events= _ManagerEvents.of(this, message, _CapFollowCursor$13j4$0::event); }
-  private static Object event(String word){
+  _ManagerCursor(String message){ events= _ManagerEvents.of(this, message); }
+  static Object event(String word){
+    if (word.equals("Changed\n")){ return Void$o$0.instance; }
     var f= FollowEvents$4rk$0.instance;
     if (word.equals("CompileError\n")){ return f.imm$compileError$0(); }
     if (word.equals("Terminated\n")){ return f.imm$terminated$0(); }

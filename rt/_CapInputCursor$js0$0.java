@@ -22,7 +22,7 @@ public final class _CapInputCursor$js0$0 implements CapInputCursor$js0$0{
   @Override public Object mut$next$0(){ at += 1; return Void$o$0.instance; }
   @Override public Object mut$await$0(){ return arrived(-1); }
   @Override public Object mut$awaitUpTo$1(Object time){
-    var file= arrived(_CapFollowCursor$13j4$0.micros(time));
+    var file= arrived(_ManagerCursor.micros(time));
     return file == null ? optEmpty() : optSome(file);
   }
   private Object arrived(long micros){

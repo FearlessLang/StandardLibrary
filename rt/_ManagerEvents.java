@@ -6,7 +6,6 @@ import java.io.ByteArrayOutputStream;
 import java.lang.ref.Cleaner;
 import java.util.ArrayDeque;
 import java.util.Arrays;
-import java.util.function.Function;
 
 /// The list of the events of the answer of one "Follow " or of one "Changes", from the position of its cursor on.
 /// The thread that reads the answer holds this object and never the cursor: a cursor that the program no longer holds ends its fearlessMessage.
@@ -20,19 +19,19 @@ final class _ManagerEvents{
   private boolean ended= false;
   final Process p;
   private _ManagerEvents(String message, Process p){ this.message= message; this.p= p; }
-  static _ManagerEvents of(Object cursor, String message, Function<String,Object> ofWord){
+  static _ManagerEvents of(Object cursor, String message){
     var p= _CapManager$18g$0.start(message);
     var in= _CapManager$18g$0.applied(p, message);
     var res= new _ManagerEvents(message, p);
-    Thread.ofPlatform().daemon().start(() -> res.read(in, ofWord));
+    Thread.ofPlatform().daemon().start(() -> res.read(in));
     dropped.register(cursor, p::destroyForcibly);
     return res;
   }
-  private void read(_ManagerAnswer in, Function<String,Object> ofWord){
+  private void read(_ManagerAnswer in){
     try{
       for (var t= in.next(); t != null; t = in.next()){
         switch (t){
-          case _ManagerAnswer.Word(var w) -> word(ofWord.apply(w));
+          case _ManagerAnswer.Word(var w) -> word(_ManagerCursor.event(w));
           case _ManagerAnswer.Text(var bytes) -> text(bytes);
         }
       }

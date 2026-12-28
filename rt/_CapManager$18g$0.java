@@ -95,6 +95,6 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   @Override public Object mut$open$1(Object path){ return send("Open "+base16("Open", path)); }
   @Override public Object mut$refreshCache$0(){ return send("RefreshCache"); }
   @Override public Object mut$quit$0(){ send("Quit"); throw new EndedByManager(); }
-  @Override public Object mut$follow$1(Object name){ return new _CapFollowCursor$13j4$0(on("Follow", name)); }
-  @Override public Object mut$changes$0(){ return new _CapChangesCursor$271c$0("Changes"); }
+  @Override public Object mut$follow$1(Object name){ return new _ManagerCursor(on("Follow", name)); }
+  @Override public Object mut$changes$0(){ return new _ManagerCursor("Changes"); }
 }

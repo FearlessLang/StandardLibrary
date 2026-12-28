@@ -62,7 +62,7 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
   @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, List$o$1.instance, reads, edits, _ -> callMF$1(f)).orElseThrow(); }
   @Override public Object mut$locked$4(Object processes, Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, processes, reads, edits, is -> callMF$2(f, is)).orElseThrow(); }
   @Override public Object mut$lockedUpTo$5(Object time, Object processes, Object reads, Object edits, Object f){
-    var micros= _CapFollowCursor$13j4$0.micros(time);
+    var micros= _ManagerCursor.micros(time);
     var start= System.nanoTime();
     return DataFiles.locked(() -> micros >= 0 && System.nanoTime()-start >= micros*1000, processes, reads, edits, is -> callMF$2(f, is)).<Object>map(Util::optSome).orElse(optEmpty());
   }
