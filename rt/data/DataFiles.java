@@ -280,7 +280,7 @@ final class DataFiles{
     if (at.isEmpty()){ throw refused(name, path, "names no resource."); }
     if (at.get() instanceof Resource){ throw refused(name, path, "names a file, not a folder."); }
     var names= names(at.get());
-    if (path.isEmpty()){ names.removeIf(n -> n.endsWith(".fearless")); }
+    names.removeIf(n -> n.endsWith(".fearless"));
     names.stream().filter(n -> !atom(n) && !fileName(n)).findFirst().ifPresent(n -> { throw nonDetErr("The folder at the "+at(name, path)+"\nholds \""+n+"\", which is not a valid resource name: the data project changed while this program runs."); });
     return List$o$1Instance.wrap(names.stream().<Object>map(Str$c$0Instance::instance).toList());
   }
