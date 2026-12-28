@@ -72,6 +72,10 @@ TestKeyTableRemove: Test {::
     })
   .check{(_UpTo#9 .flow.set({n -> n}, _Parity) - 2 - 5 + 2).list.assertEq({::}, Lists#(0, 1, 2, 3, 4, 6, 7, 8, 9))}
   }
+TestMapImmReadsTheElementsInInsertionOrder: Test {::
+  .checkDetErr({::.isMsg{:: == "2"}}, {Maps#(_Parity, 0, 0, 2, 2, 1, 1).without 0 .imm{n -> Error.msg(n.str)}})
+  .checkDetErr({::.isMsg{:: == "second"}}, {Maps#[Str,Str,Str]({::}, "Aa", "first", "BB", "second", "c", "third").without "Aa" .imm{s -> Error.msg(s.str)}})
+  }
 ///by and by.viewHash{::} give the same answers, and are two objects.
 TestKeyTableTwoObjects: Test {::
   .check{Block#
@@ -90,4 +94,5 @@ TestKeyTable: Test {::
   .test TestKeyTableStrange
   .test TestKeyTableTwoObjects
   .test TestKeyTableRemove
+  .test TestMapImmReadsTheElementsInInsertionOrder
   }
