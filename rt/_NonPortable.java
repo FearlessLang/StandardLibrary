@@ -11,7 +11,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
+import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
@@ -45,14 +47,12 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   @Override public Object mut$list$1(Object folder){
     return act(folder, "folder", "listed", p -> paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)), p -> {
+      if (!Files.readAttributes(p, BasicFileAttributes.class).isDirectory()){ throw new NotDirectoryException(p.toString()); }
       try (var ps= Files.list(p)){ return paths(ps.map(_NonPortable::units)); }
     });
   }
   @Override public Object mut$info$1(Object path){
-    return act(path, "file", "read", p -> info(WindowsInfo.of(p)), p -> {
-      if (!runsOn("Mac")){ throw nonDetErr("The .info of an FsPath is not available yet on this system."); }
-      return info(MacOsInfo.of(p));
-    });
+    return act(path, "file", "read", p -> info(WindowsInfo.of(p)), p -> info(runsOn("Mac") ? MacOsInfo.of(p) : LinuxInfo.of(p)));
   }
   private Object on(String os, String method){
     if (runsOn(os)){ return this; }
@@ -92,6 +92,21 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   static byte[] units(Path path){
     return URLDecoder.decode(path.toUri().getRawPath().replaceFirst("(?<=.)/$", "").replace("+", "%2B"), ISO_8859_1).getBytes(ISO_8859_1);
+  }
+  /// The target of a link can start from the folder of that link: the real folder, when the path of the link goes through other links.
+  /// After a name, ".." is not removed: that name can be a link to another folder.
+  static Path target(Path link) throws IOException{
+    var target= Files.readSymbolicLink(link);
+    if (target.isAbsolute()){ return target; }
+    var folder= link.getParent().toRealPath();
+    var res= folder;
+    for (var name : target){
+      if (name.toString().equals(".")){ continue; }
+      if (!name.toString().equals("..") || !res.equals(folder)){ res= res.resolve(name); continue; }
+      folder= folder.resolve("..").normalize();
+      res= folder;
+    }
+    return res;
   }
   private static byte[] raw(Object path){ return Byte$o$0Instance.unwrapAll(((FsPath$2w$0)path).imm$bytes$0()); }
   private static Optional<String> windowsText(Object path){

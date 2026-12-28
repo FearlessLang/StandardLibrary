@@ -152,7 +152,6 @@ InfoOf: { #(s: mut base.System, str: base.Str): base.Info -> Files#s.dataRead.in
 
 NonPortableInfo: Test{::
   .checkWithSys{s -> base.Block#
-    .if{OnLinux#s} .return{base.Void}
     .let i= {Files#s.dataRead.info(Child#(s, "in"))}
     .do{Key#(i, "kind").assertEq "file"}
     .do{Key#(i, "size").assertEq "1"}
@@ -164,14 +163,12 @@ NonPortableInfo: Test{::
     .return{(Key#(i, "fileId") == (Key#(Files#s.dataRead.info(Child#(s, "in.")), "fileId"))).assertFalse}
     }
   .checkWithSys{s -> base.Block#
-    .if{OnLinux#s} .return{base.Void}
     .do{Key#(Files#s.dataRead.info(At#(s, "root.bin")), "kind").assertEq "folder"}
     .let i= {Files#s.dataRead.info(Child#(s, "deep"))}
     .do{Key#(i, "kind").assertEq "folder"}
     .return{Key#(i, "size").assertEq "absent"}
     }
   .checkWithSys{s -> base.Block#
-    .if{OnLinux#s} .return{base.Void}
     .let windows= {OnWindows#s}
     .let deep= {Child#(s, "deep").bytes}
     .let folder= {Files#s.dataRead.info(Child#(s, "to_real"))}
@@ -185,12 +182,20 @@ NonPortableInfo: Test{::
     .return{Key#(Files#s.dataRead.info(Child#(s, "to_root")), "target").endsWith(windows ? {.then -> `:\none"`; .else -> `Str:"/none"`}).assertTrue}
     }
   .checkWithSys{s -> base.Block#
-    .if{OnLinux#s} .return{base.Void}
     .let none= {Child#(s, "none")}
     .return{s.try#(s.iso.close, {t -> base.Block#
       .openIso u = t
       .return{Files#u.dataRead.info none}
       }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be read: NoSuchFileException."}}}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnWindows#s} .return{base.Void}
+    .let pipe= {Child#(s, "pipe")}
+    .do{Key#(Files#s.dataRead.info pipe, "kind").assertEq "pipe"}
+    .return{s.try#(s.iso.close, {t -> base.Block#
+      .openIso u = t
+      .return{Files#u.dataRead.list pipe}
+      }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be listed: NotDirectoryException."}}}
     }
   .checkWithSys{s -> base.Block#
     .if{OnMacOs#s.not} .return{base.Void}
@@ -207,5 +212,24 @@ NonPortableInfo: Test{::
     .do{Key#(device, "creationTime").assertEq "absent"}
     .do{Key#(device, "flags").assertEq "absent"}
     .return{Key#(InfoOf#(s, `Str:"/usr/bin/sudo"`), "permissions").startsWith "4".assertTrue}
+    }
+  .checkWithSys{s -> base.Block#
+    .if{OnLinux#s.not} .return{base.Void}
+    .let root= {InfoOf#(s, `Str:"/"`)}
+    .do{Key#(root, "kind").assertEq "folder"}
+    .do{root.getMap.get "attributes" .getList.flow.any{a -> a.getMsg == "MOUNT_ROOT"}.assertTrue}
+    .let process= {InfoOf#(s, `Str:"/proc/self/exe"`)}
+    .do{Key#(process, "kind").assertEq "link"}
+    .do{Key#(process, "target").endsWith `/bin/java"`.assertTrue}
+    .do{Key#(process, "creationTime").assertEq "absent"}
+    .do{Key#(process, "volume").assertEq "absent"}
+    .do{Key#(InfoOf#(s, `Str:"/proc/self/status"`), "size").assertEq "0"}
+    .let device= {InfoOf#(s, `Str:"/dev/null"`)}
+    .do{Key#(device, "kind").assertEq "characterDevice"}
+    .do{Key#(device, "permissions").assertEq "0666"}
+    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "ownerId").assertEq "0"}
+    .do{Key#(device, "size").assertEq "absent"}
+    .return{(Files#s.dataRead.readBytes(base.FsPaths.fromStr `Str:"/proc/self/status"`).size > 0).assertTrue}
     }
   }
