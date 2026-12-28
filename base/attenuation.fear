@@ -16,7 +16,7 @@ Attenuator[C]: CaptureFree, F[mut C, mut C]{}
 ///  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
 ///  .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
 ///  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager; .process -> u.process.with NoDownload;
-///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
+///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
 ///  .iso -> NoDownload#(u.iso.close); .close -> s;
 ///  }}
 ///OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.close); .close -> s } }
@@ -41,6 +41,7 @@ ErrorSystem: System {
   .gui -> _Revoked#".gui";
   .revocation -> _Revoked#".revocation";
   .randomSeed -> _Revoked#".randomSeed";
+  .nonPortable -> _Revoked#".nonPortable";
   .locked(_, _, _) -> _Revoked#".locked";
   .iso -> ErrorSystem;
   .close -> this;
@@ -57,7 +58,7 @@ NoManager: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
   .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> Error.nonDeterministic "NoManager: System.manager is revoked.";
-  .process -> u.process.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .process -> u.process.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
   .iso -> NoManager#(u.iso.close); .close -> s;
   }}
 //@Group `SystemAttenuator`
@@ -67,8 +68,17 @@ NoManagerQuit: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
   .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> NoQuitManager#(u.manager);
-  .process -> u.process.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .process -> u.process.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
   .iso -> NoManagerQuit#(u.iso.close); .close -> s;
+  }}
+//@Group `SystemAttenuator`
+///Every method reaches the received System, but `.nonPortable` is revoked.
+NoNonPortable: SystemAttenuator { u -> {'s
+  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
+  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager;
+  .nonPortable -> Error.nonDeterministic "NoNonPortable: System.nonPortable is revoked.";
+  .process -> u.process.with NoNonPortable; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .iso -> NoNonPortable#(u.iso.close); .close -> s;
   }}
 //@Group `CapManager`
 NoQuitManager: { #(u: mut CapManager): mut CapManager -> {'s
@@ -117,6 +127,7 @@ RevokableSystem: { #(r: mut Revocation, u: mut System): mut System -> {'s
   .gui -> Block#(r#, RevokableGui#(r, u.gui));
   .revocation -> Block#(r#, u.revocation);
   .randomSeed -> Block#(r#, u.randomSeed);
+  .nonPortable -> Block#(r#, RevokableNonPortable#(r, u.nonPortable));
   .locked(rs, es, f) -> Block#(r#, u.locked(rs, es, f));
   .iso -> RevokableSystem#(r.iso.close, u.iso.close);
   .close -> s;
@@ -220,6 +231,55 @@ RevokableDataEdit: { #(r: mut Revocation, u: mut CapDataEdit): mut CapDataEdit -
   .writeImagePng(p, c) -> Block#(r#, u.writeImagePng(p, c));
   .delete(p) -> Block#(r#, u.delete(p));
   .iso -> RevokableDataEdit#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapNonPortable`
+//@Group `Revocation`
+RevokableNonPortable: { #(r: mut Revocation, u: mut CapNonPortable): mut CapNonPortable -> {'s
+  .windows -> Block#(r#, RevokableWindows#(r, u.windows));
+  .linux -> Block#(r#, RevokableLinux#(r, u.linux));
+  .macOs -> Block#(r#, RevokableMacOs#(r, u.macOs));
+  .iso -> RevokableNonPortable#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapNonPortable`
+//@Group `Revocation`
+RevokableWindows: { #(r: mut Revocation, u: mut CapWindows): mut CapWindows -> {'s
+  .wholeFsAccess -> Block#(r#, _RevokableWholeFsAccess#(r, u.wholeFsAccess));
+  .iso -> RevokableWindows#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapNonPortable`
+//@Group `Revocation`
+RevokableLinux: { #(r: mut Revocation, u: mut CapLinux): mut CapLinux -> {'s
+  .wholeFsAccess -> Block#(r#, _RevokableWholeFsAccess#(r, u.wholeFsAccess));
+  .iso -> RevokableLinux#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapNonPortable`
+//@Group `Revocation`
+RevokableMacOs: { #(r: mut Revocation, u: mut CapMacOs): mut CapMacOs -> {'s
+  .wholeFsAccess -> Block#(r#, _RevokableWholeFsAccess#(r, u.wholeFsAccess));
+  .iso -> RevokableMacOs#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+_RevokableWholeFsAccess: { #(r: mut Revocation, u: mut WholeFsAccess): mut WholeFsAccess -> {.insteadOf -> {
+  .dataRead -> Block#(r#, RevokableWholeFsRead#(r, u.insteadOf.dataRead));
+  .dataEdit -> Block#(r#, RevokableWholeFsEdit#(r, u.insteadOf.dataEdit));
+  }}}
+//@Group `WholeFsAccess`
+//@Group `Revocation`
+RevokableWholeFsRead: { #(r: mut Revocation, u: mut CapWholeFsRead): mut CapWholeFsRead -> {'s
+  .readBytes(p) -> Block#(r#, u.readBytes(p));
+  .iso -> RevokableWholeFsRead#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `WholeFsAccess`
+//@Group `Revocation`
+RevokableWholeFsEdit: { #(r: mut Revocation, u: mut CapWholeFsEdit): mut CapWholeFsEdit -> {'s
+  .readBytes(p) -> Block#(r#, u.readBytes(p));
+  .writeBytes(p, c) -> Block#(r#, u.writeBytes(p, c));
+  .iso -> RevokableWholeFsEdit#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapManager`

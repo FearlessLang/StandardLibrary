@@ -3,7 +3,7 @@ NoDownload: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
   .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
   .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager; .process -> u.process.with NoDownload;
-  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
   .iso -> NoDownload#(u.iso.close); .close -> s;
   }}
 ///Only the try and output capabilities reach the received System.
@@ -20,6 +20,10 @@ TestAttenuation: Test {::
   .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager"}}}
   .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.out}).assertOk}
   .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager: System.manager is revoked."}}}
+  .checkWithSys{sys -> sys.try#(NoNonPortable#(sys).iso.close, {s -> s.nonPortable}).assertInfo{:: > "info" .isMsg{::.contains "NoNonPortable: System.nonPortable is revoked."}}}
+  .checkWithSys{sys -> sys.try#(NoNonPortable#(sys).iso.close, {s -> s.manager}).assertOk}
+  .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.close, {s -> s.nonPortable}).assertOk}
+  .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.nonPortable}).assertInfo{:: > "info" .isMsg{::.contains "System.nonPortable is revoked."}}}
   .checkWithSys{sys -> sys.try#(FullAccessAttenuator#(sys).iso.close, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
   .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.quit}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.quit is revoked."}}}
   .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
@@ -37,6 +41,14 @@ TestAttenuation: Test {::
     .do{ s.floatMath.iso.close.pow(2.0, 3.0).assertEq 8.0 }
     .do{ root.revoke }
     .return{ s.floatMath }
+    }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+    .openIso real = r
+    .let[mut CapRevocationRoot] root= {real.revocation}
+    .do{ root.start }
+    .let[mut base.CapNonPortable] n= {RevokableSystem#(root, real).nonPortable}
+    .do{ root.revoke }
+    .return{ n.linux }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
   .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
     .openIso real = r

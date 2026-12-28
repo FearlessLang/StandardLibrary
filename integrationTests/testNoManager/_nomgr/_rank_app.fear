@@ -7,6 +7,7 @@ Pub: base.DataRead{}
 NoManagerTests: UnitTests{::
   .test NoManagerMessages
   .test NoManagerBadAttenuate
+  .test NonPortableFiles
   }
 
 NoManagerMessages: Test{::
@@ -28,4 +29,47 @@ NoManagerBadAttenuate: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Attenuate" is not sent: "Bad" is not a qualified type name, like "hello.Main".`
     )}}, {t -> t.manager.attenuate("hello", "hello.A", L#("Bad"))})
+  }
+
+Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(s.dataRead(Pub).read(L#("path.bin")).readBytes, name) }
+Inside: { #(folder: base.List[base.Byte], name: base.Str): base.FsPath ->
+  base.FsPaths.fromBytes(folder ++ (folder.get 0 == (47.getByte) ? {.then -> ("/"+name).u.utf8; .else -> ("\"+name).u.utf16Le}))
+  }
+Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
+  .ok w -> w.wholeFsAccess.insteadOf;
+  .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
+    .ok l -> l.wholeFsAccess.insteadOf;
+    .info _ -> s.nonPortable.macOs.wholeFsAccess.insteadOf;
+    };
+  }}
+Works: { #(s: mut base.System, f: base.F[iso base.CapNonPortable, base.Void]): base.Nat -> s.try#(s.nonPortable.iso.close, f).run{ .ok _ -> 1; .info _ -> 0; } }
+
+NonPortableFiles: Test{::
+  .checkWithSys{s -> (
+      (Works#(s, {n -> base.Block#(n.windows, base.Void)}))
+    + (Works#(s, {n -> base.Block#(n.linux, base.Void)}))
+    + (Works#(s, {n -> base.Block#(n.macOs, base.Void)}))
+    ).assertEq 1}
+  .checkWithSys{s -> base.Block#
+    .let path= {Child#(s, "a b.bin")}
+    .do{Files#s.dataEdit.writeBytes(path, L#(0.getByte, 255.getByte, 10.getByte))}
+    .do{Files#s.dataRead.readBytes(path).assertEq({::}, L#(0.getByte, 255.getByte, 10.getByte))}
+    .do{Files#s.dataEdit.writeBytes(path, L#(7.getByte))}
+    .do{Files#s.dataEdit.readBytes(path).assertEq({::}, L#(7.getByte))}
+    .do{Files#s.dataEdit.writeBytes(path, {})}
+    .return{Files#s.dataRead.readBytes(path).size.assertEq 0}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "none.bin")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Inside#(Child#(s, "none").bytes, "a"), {})}
+    })
+  .checkDetErrWithSys({::.isMsg{::.endsWith "is not a path of the system running this program."}}, {t -> base.Block#
+    .openIso s = t
+    .let str= {s.dataRead(Pub).read(L#("path.bin")).readBytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}}
+    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromStr str), base.Void)}
+    })
   }

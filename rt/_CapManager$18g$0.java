@@ -4,11 +4,6 @@ import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.nio.file.InvalidPathException;
-import java.nio.file.Path;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -71,17 +66,8 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   private static String target(String verb, Object name){ return "Name("+word(verb, name, projectName, "a project name")+")"; }
   private static String type(String verb, Object type){ return word(verb, type, typeName, "a qualified type name, like \"hello.Main\""); }
   private static String base16(String verb, Object path){
-    var p= (FsPath$2w$0)path;
-    var bytes= Byte$o$0Instance.unwrapAll(p.imm$bytes$0());
-    if (!ofThisSystem(bytes)){ throw detErr("The message \""+verb+"\" is not sent: the path "+toS(p)+"\nis not an absolute path of this system other than the root of a drive."); }
-    return "Base16:"+HexFormat.of().withUpperCase().formatHex(bytes);
-  }
-  private static boolean ofThisSystem(byte[] bytes){
-    var windows= System.getProperty("os.name").startsWith("Windows");
-    if (windows == (bytes[0] == '/')){ return false; }
-    var text= windows ? ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asCharBuffer().toString() : new String(bytes, Charset.forName(System.getProperty("sun.jnu.encoding")));
-    try{ return Path.of(text).isAbsolute() && Path.of(text).normalize().getFileName() != null; }
-    catch (InvalidPathException _){ return false; }
+    if (_NonPortable.path(path).map(p -> p.normalize().getFileName()).isEmpty()){ throw detErr("The message \""+verb+"\" is not sent: the path "+toS(path)+"\nis not an absolute path of this system other than the root of a drive."); }
+    return "Base16:"+HexFormat.of().withUpperCase().formatHex(Byte$o$0Instance.unwrapAll(((FsPath$2w$0)path).imm$bytes$0()));
   }
   private static String on(String verb, Object name, String... rest){ return Stream.concat(Stream.of(verb, target(verb, name)), Stream.of(rest)).collect(Collectors.joining(" ")); }
   @Override public Object mut$iso$0(){ return this; }

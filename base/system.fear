@@ -20,6 +20,7 @@ System: ToIso[System],WidenTo[System] {
   mut .dataEdit(data: DataEdit): mut CapDataEdit;
   mut .manager: mut CapManager;
   mut .process: mut CapProcess;
+  mut .nonPortable: mut CapNonPortable;
   ///Creates a reader for this in memory log.
   ///Concrete log types must be non generic.
   mut .readLog[T](InMemoryLog[T]): mut CapLogReader[T];
