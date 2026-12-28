@@ -47,6 +47,16 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var what= "page \""+url+"\"";
     return isWindows() ? opened(what, "rundll32.exe", "url.dll,FileProtocolHandler", url) : opened(what, opener(), url);
   }
+  @Override public Object mut$pick$1(Object extensions){
+    var file= PickDialog.show(List$o$1Instance.asJava(extensions).stream().map(Util::toS).toList());
+    if (file == null){ return optEmpty(); }
+    try{
+      var path= file.toPath();
+      if (Files.exists(path)){ return optSome(fsPath(isWindows() ? textUnits(path.toString()) : units(path))); }
+    }
+    catch (InvalidPathException _){}
+    throw nonDetErr("Nothing exists at the picked path\n"+InputFile.portable(file.toString())+".");
+  }
   @Override public Object mut$wholeFsAccess$0(){ return this; }
   @Override public Object mut$insteadOf$0(){ return this; }
   @Override public Object mut$dataRead$0(){ return this; }
