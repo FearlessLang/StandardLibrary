@@ -18,4 +18,8 @@ TestCapabilities: Test {::
     .run{.ok _ -> ""; .info i -> i.str}.contains(".java").assertFalse}
   .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> _CapRun#(s, _CapFails)})
     .run{.ok _ -> ""; .info i -> i.str}.contains(".java").assertFalse}
+  .checkWithSys{sys -> _CapRun#(sys.iso.close, {_, arg -> arg}).assertEq(Infos.msg "x")}
+  .checkWithSys{sys -> sys.sync.locked(Lists#(sys.sync.start({_ -> Void}, {})), {}, {}, {_ -> Void})}
+  .checkNonDetErrWithSys({:: > "info" .isMsg{:: == "NoManager: System.manager is revoked."}}, {t -> Block#.openIso s = t .return{s.sync.locked(Lists#(s.sync.start(_CapManagerProbe, Infos.msg "", Lists#[SystemAttenuator]({u -> NoManager#u}))), {}, {}, {is -> is.get(0)})}})
+  .checkNonDetErrWithSys({:: > "info" .isMsg{:: == "NoManager: System.manager is revoked."}}, {t -> Block#.openIso s = t .return{s.sync.locked(Lists#(s.sync.with({u -> NoManager#u}).start(_CapManagerProbe, Infos.msg "", {})), {}, {}, {is -> is.get(0)})}})
   }
