@@ -126,7 +126,7 @@ _InfoNotA: { #(i: Info, method: Str, variant: Str): Str ->
   }
 
 _InfoFreshKey: {
-  #(m: Map[Str,Info], base: Str, i: Nat): Str -> Block#
+  #(m: read Map[Str,Info], base: Str, i: Nat): Str -> Block#
     .let k= {i == 0 ? {.then->base; .else->base + "#" + i.str; }}
     .return { m.containsKey(k)?{
       .then -> this#(m, base, i + 1);

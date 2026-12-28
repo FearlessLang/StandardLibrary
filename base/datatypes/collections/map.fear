@@ -103,13 +103,10 @@ Map[K,E:*]: Sealed,BaseContainer[E],DataType[Map[K,E],Map[K,imm E],E,imm E],_Ass
   .info by->Block#
     .if {this.isEmpty} .return {Info}
     .let unsorted= {this.fold(
-      {Maps#[Str,Str,Info]{::}.as{::}},
-      {acc, key, e -> Block#
-        .let base= {this.keyOh#key .str}
-        .let k= {_InfoFreshKey#(acc, base, 0)}
-        .return{acc.with(k, by#e .info).as{::}}
-    })}
-    .let map= {unsorted.keys.sort({::}).fold({Maps#[Str,Str,Info]{::}.as{::}}, {acc, k -> acc.with(k, unsorted.get k).as{::}})}
+      {Maps#[Str,Str,Info]{::}},
+      {acc, key, e -> _MappingStep#(acc, _InfoFreshKey#(acc, this.keyOh#key .str, 0), by#e .info, "Map.info: two keys have the same text")}
+      ).as{::}}
+    .let map= {unsorted.keys.sort({::}).mapping({::}, {.key k -> k; .elem k -> unsorted.get k}).as{::}}
   .return{{'i //correct to make the Info object (as for List), calling .info here would go in stack overflow
     .match->::.map map;
     .map -> Opts# map;
