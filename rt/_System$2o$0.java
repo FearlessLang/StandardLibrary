@@ -23,6 +23,13 @@ public final class _System$2o$0 implements System$2o$0{
 
   @Override public Object mut$gui$0(){ return new _FluentGUI(); }
   @Override public Object mut$revocation$0(){ return new _CapRevocationRoot$4e14$0(); }
-  @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(reads, edits, () -> Util.callMF$1(f)); }
+  @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, List$o$1.instance, reads, edits, _ -> Util.callMF$1(f)).orElseThrow(); }
+  @Override public Object mut$locked$4(Object processes, Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, processes, reads, edits, is -> Util.callMF$2(f, is)).orElseThrow(); }
+  @Override public Object mut$lockedUpTo$5(Object time, Object processes, Object reads, Object edits, Object f){
+    var micros= _CapFollowCursor$13j4$0.micros(time);
+    var start= System.nanoTime();
+    return DataFiles.locked(() -> micros >= 0 && System.nanoTime()-start >= micros*1000, processes, reads, edits, is -> Util.callMF$2(f, is)).<Object>map(Util::optSome).orElse(Util.optEmpty());
+  }
+  @Override public Object mut$book$1(Object process){ return ((_RunningMain$2dk$0)process).book(); }
 
 }

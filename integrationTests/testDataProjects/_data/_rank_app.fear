@@ -232,31 +232,159 @@ DataProjectsNotReachable: Test{::
     )}}, {t -> t.dataRead(Broken).paths(L#("notes"))})
   }
 
-_LockRun: base.InfoMain{sys, arg -> Block#(sys.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "c.txt"), "run"), arg)}
-_LockStart: base.InfoMain{sys, arg -> Block#(sys.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "d.txt"), "start"), arg)}
+Write: { #(s: mut base.System, name: base.Str, text: base.Str): base.Void -> s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", name), text) }
+Read: { #(s: mut base.System, name: base.Str): base.Str -> s.dataRead(Notes).read(L#("lk", name)).readStr(base.StrCleaners.utf8) }
+Add: { #(s: mut base.System, text: base.Str): base.Void -> s.locked({}, L#[base.DataEdit](Notes), {Write#(s, "c.txt", (Read#(s, "c.txt"))+text)}) }
+Wait: { #(s: mut base.System, w: base.RunningMain): base.Str -> s.locked(L#(w), {}, {}, {is -> is.get(0).getMsg}) }
+Told: { #(b: base.Booking): base.Str -> b.match{.ended i -> "ended "+(i.getMsg); .booked -> "booked"; .notBooked -> "not booked"} }
+_LockUpper: base.InfoMain{sys, arg -> base.Infos.msg(arg.getMsg.upper)}
+_LockAdd: base.InfoMain{sys, arg -> Block#(Add#(sys, arg.getMsg), arg)}
+_LockEdit: base.InfoMain{sys, arg -> Block#(Write#(sys, "c.txt", arg.getMsg), arg)}
+_LockRead: base.InfoMain{sys, arg -> base.Infos.msg(Read#(sys, "c.txt"))}
+_LockFails: base.InfoMain{sys, arg -> base.Error.msg "the locked child fails"}
+_LockNested: base.InfoMain{sys, arg -> Block#
+  .let v= {sys.process.start(_LockAdd, arg, {})}
+  .return{base.Infos.msg("nested "+(Wait#(sys, v)))}
+  }
+_LockBooks: base.InfoMain{sys, arg -> Block#
+  .let v= {sys.process.start(_LockAdd, arg, {})}
+  .let b= {sys.locked(L#[base.DataRead](Pub), {}, {Told#(sys.book(v))})}
+  .return{base.Infos.msg(b+", "+(Wait#(sys, v)))}
+  }
+_LockTries: base.InfoMain{sys, arg -> Block#
+  .var[base.Nat] i= {0}
+  .loop(i, {_ -> sys.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> Write#(sys, "c.txt", arg.getMsg)}).match{.some _ -> base.Break#; .empty -> base.Continue#}})
+  .return{arg}
+  }
+_LockTriesProcess: base.InfoMain{sys, arg -> _LockTriesUntil#(sys, sys.process.start(_LockAdd, arg, {}))}
+_LockTriesUntil: { #(s: mut base.System, v: base.RunningMain): base.Info -> s.lockedUpTo(base.Duration.milliSeconds 20, L#(v), {}, {}, {is -> is.get(0)}).match{
+  .some i -> i;
+  .empty -> this#(s, v);
+  }}
 DataProjectLocks: Test{::
   .checkWithSys{s -> Block#
-    .do{Block#(s.locked[base.Info](L#[base.DataRead](Pub), L#[base.DataEdit](Notes), {s.process.run(_LockRun, base.Infos.msg "", {})}), base.Void)}
-    .do{(s.dataEdit(Notes).read(L#("lk", "c.txt")).readStr(base.StrCleaners.utf8)).assertEq "run"}
-    .return{s.dataEdit(Notes).delete(L#("lk", "c.txt"))}
+    .do{Write#(s, "c.txt", "a")}
+    .let w= {s.process.start(_LockAdd, base.Infos.msg "b", {})}
+    .do{Wait#(s, w).assertEq "b"}
+    .return{Read#(s, "c.txt").assertEq "ab"}
     }
   .checkWithSys{s -> Block#
-    .let[mut base.CapRunningMain[base.Info]] started= {s.locked[mut base.CapRunningMain[base.Info]](L#[base.DataRead](Pub), L#[base.DataEdit](Notes), {s.process.start(_LockStart, base.Infos.msg "", {})})}
-    .do{(s.dataEdit(Notes).read(L#("lk", "d.txt")).readStr(base.StrCleaners.utf8)).assertEq "start"}
-    .do{Block#(started.await, base.Void)}
-    .return{s.dataEdit(Notes).delete(L#("lk", "d.txt"))}
+    .do{s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let w= {s.process.start(_LockUpper, base.Infos.msg(Read#(s, "c.txt")), {})}
+      .return{Told#(s.book(w)).assertEq "ended AB"}
+      })}
+    .let r= {s.process.start(_LockRead, base.Infos.msg "", {})}
+    .return{s.locked(L#[base.DataRead](Notes), {}, {Told#(s.book(r)).assertEq "ended ab"})}
     }
+  .checkWithSys{s -> Block#
+    .let[base.List[base.RunningMain]] w1= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockAdd, base.Infos.msg "1", {})}
+      .let y= {s.process.start(_LockAdd, base.Infos.msg "2", {})}
+      .do{Told#(s.book(y)).assertEq "booked"}
+      .do{Told#(s.book(y)).assertEq "booked"}
+      .do{Told#(s.book(x)).assertEq "not booked"}
+      .do{Write#(s, "c.txt", "b")}
+      .return{L#(x, y)}
+      })}
+    .do{s.locked(w1, {}, {}, {_ -> base.Void})}
+    .return{Read#(s, "c.txt").assertEq "b21"}
+    }
+  .checkWithSys{s -> Block#
+    .let y= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockEdit, base.Infos.msg "1", {})}
+      .let y= {s.process.start(_LockEdit, base.Infos.msg "2", {})}
+      .do{Told#(s.book(x)).assertEq "booked"}
+      .do{Told#(s.book(y)).assertEq "not booked"}
+      .do{s.process.terminate(x, base.Infos.msg "stopped")}
+      .do{Told#(s.book(x)).assertEq "ended stopped"}
+      .do{Told#(s.book(y)).assertEq "booked"}
+      .return{y}
+      })}
+    .return{(Wait#(s, y)+(Read#(s, "c.txt"))).assertEq "22"}
+    }
+  .checkWithSys{s -> Block#
+    .let[base.List[base.RunningMain]] ps= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockRead, base.Infos.msg "", {})}
+      .let y= {s.process.start(_LockRead, base.Infos.msg "", {})}
+      .do{Told#(s.book(x)).assertEq "booked"}
+      .do{Told#(s.book(y)).assertEq "booked"}
+      .do{Write#(s, "c.txt", "r")}
+      .return{L#(x, y)}
+      })}
+    .return{s.locked(ps, {}, {}, {is -> ((is.get(0).getMsg)+(is.get(1).getMsg)).assertEq "rr"})}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.locked(L#[base.DataRead](Notes), {}, {Block#
+      .let x= {s.process.start(_LockEdit, base.Infos.msg "e", {})}
+      .do{Told#(s.book(x)).assertEq "not booked"}
+      .return{x}
+      })}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "ee"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "n")}
+    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockNested, base.Infos.msg "1", {})}
+      .do{Told#(s.book(x)).assertEq "booked"}
+      .return{x}
+      })}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "nested 1n1"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "n")}
+    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockBooks, base.Infos.msg "1", {})}
+      .do{Told#(s.book(x)).assertEq "booked"}
+      .return{x}
+      })}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "not booked, 1n1"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockTries, base.Infos.msg "t", {})}
+      .do{Told#(s.book(x)).assertEq "not booked"}
+      .return{x}
+      })}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "tt"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "n")}
+    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.process.start(_LockTriesProcess, base.Infos.msg "1", {})}
+      .do{Told#(s.book(x)).assertEq "booked"}
+      .return{x}
+      })}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "n")}
+    .let w= {s.process.start(_LockAdd, base.Infos.msg "1", {})}
+    .do{Block#(s.try#(s.iso.close, {t -> Block#.openIso u = t .return{u.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
+    }
+  .checkWithSys{s -> s.dataEdit(Notes).delete(L#("lk", "c.txt"))}
+  .checkDetErrWithSys({:: > "info" .isMsg{:: == "the locked child fails"}}, {t -> Block#
+    .openIso s = t
+    .return{s.locked({}, L#[base.DataEdit](Notes), {s.book(s.process.start(_LockFails, base.Infos.msg "", {}))})}
+    })
+  .checkDetErrWithSys({::.isMsg{:: == "sys.book is called outside of the lambda of a sys.locked."}}, {t -> Block#
+    .openIso s = t
+    .return{s.book(s.process.start(_LockUpper, base.Infos.msg "", {}))}
+    })
   .checkWithSys{s -> (s.locked[base.Str](L#[base.DataRead](Pub), L#[base.DataEdit](Notes), {Block#
     .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "a.txt"), "locked")}
     .return{(s.dataEdit(Notes).read(L#("lk", "a.txt")).readStr(base.StrCleaners.utf8))+(s.dataRead(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8))}
     })).assertEq "lockedhi"}
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The data project mounted on "data.Notes" is used while sys.locked runs, but it is not in the reads or the edits of that sys.locked.`
+     `The data project mounted on "data.Notes" is used in the lambda of a sys.locked that holds no lock of it: it is not in the reads or in the edits.`
     )}}, {t -> Block#.openIso s = t .return{s.locked[base.List[base.Str]](L#[base.DataRead](Pub), {}, {s.dataEdit(Notes).paths({})})}})
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The data project mounted on "data.Notes" is changed while sys.locked runs, but that sys.locked holds only a read lock of it: it is in the reads, not in the edits.`
+     `The data project mounted on "data.Notes" is changed in the lambda of a sys.locked that holds only a read lock of it: it is in the reads, not in the edits.`
     )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Notes), {}, {s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "b.txt"), "no")})}})
   .checkDetErrWithSys({::.isMsg{:: == (
-     "sys.locked is called inside the function of another sys.locked."
+     "sys.locked is called in the lambda of another sys.locked."
     )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Pub), {}, {s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})})}})
+  .checkDetErrWithSys({::.isMsg{:: == (
+     "sys.locked is called in the lambda of another sys.locked."
+    )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.RunRecursion#[base.Void]{s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})}})}})
   }

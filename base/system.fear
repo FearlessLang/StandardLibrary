@@ -28,10 +28,25 @@ System: ToIso[System],WidenTo[System] {
   mut .gui:mut CapGui;
   ///A new flag, not started: a `RevokableSystem` and the capabilities it gives check it before every call.
   mut .revocation: mut CapRevocationRoot;
-  ///Runs ``f`` holding a read lock of the data project mounted on each type of ``reads`` and the edit lock of the data project mounted on each type of ``edits``, and returns what ``f`` returns.
-  ///No other program edits those data projects while ``f`` runs, and no other program reads the data projects of ``edits``.
-  ///While ``f`` runs, an access of this program to a data project not in ``reads`` or ``edits``, an edit of a data project only in ``reads``, and a `.locked` inside ``f`` are deterministic errors.
+  ///Waits until every process of ``processes`` has ended, then until it can hold together
+  ///a read lock of the data project mounted on each type of ``reads`` and the edit lock of the data project mounted on each type of ``edits``.
+  ///Then runs ``f`` with the `Info` of each process, in the order of ``processes``, and releases the locks when ``f`` ends, also with an error.
+  ///While ``f`` runs, no other process edits those data projects, and no other process reads the data projects of ``edits``.
+  ///When some of ``processes`` ended with an error, throws the error of the first of them, and ``f`` does not run.
+  ///Outside of ``f`` each access to a data project takes its lock for a moment, and waits when it can not.
+  ///While ``f`` runs nothing takes a lock: these are deterministic errors, also when the lock is free:
+  ///- a read of a data project not in ``reads`` or ``edits``, and an edit of a data project not in ``edits``;
+  ///- a `.locked` or a `.lockedUpTo`;
+  ///- `#`, ``.await`` and ``.awaitUpTo`` of the cursors of `CapManager.follow` and `CapManager.changes`.
+  mut .locked[R:**](processes: List[RunningMain], reads: List[DataRead], edits: List[DataEdit], f: mut MF[List[Info],R]): R;
+  ///As the other `.locked`, with no processes.
   mut .locked[R:**](reads: List[DataRead], edits: List[DataEdit], f: mut MF[R]): R;
+  ///As `.locked`, but gives up when ``f`` does not start before ``time`` has passed: then ``f`` does not run, and the result is empty.
+  ///With `Duration` zero ``f`` runs only if it can start now.
+  mut .lockedUpTo[R:*](time: Duration, processes: List[RunningMain], reads: List[DataRead], edits: List[DataEdit], f: mut MF[List[Info],R]): mut Opt[R];
+  ///Waits for ``process`` inside ``f`` of a `.locked` or `.lockedUpTo`; everywhere else it is a deterministic error.
+  ///Returns when ``process`` has ended, or can not go on: see `Booking`.
+  mut .book(process: RunningMain): Booking;
   }
   
 //@Group "errors"

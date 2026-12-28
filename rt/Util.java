@@ -12,10 +12,11 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 public final class Util{
+  static final String lifelineKey= "fearless.parentLifeline";
   private static final AtomicBoolean parentLifelineStarted= new AtomicBoolean();
   public static void installParentLifeline(){
     //This allows to 'disable' this check if there is no master process
-    if (!"stdin".equals(System.getProperty("fearless.parentLifeline"))){ return; }
+    if (!"stdin".equals(System.getProperty(lifelineKey))){ return; }
     //makes sure this truly happens only one time
     if (!parentLifelineStarted.compareAndSet(false, true)){ return; }
     var t= new Thread(Util::watchParentLifeline, "FearlessParentLifeline");
@@ -97,6 +98,12 @@ public final class Util{
   }
   ///The paths a Fearless program reads from its properties are written by PathClassLoader.argOf of Commons.
   public static Path pathProperty(String key){ return pathOfArg(System.getProperty(key)); }
+  static String argOfPath(Path p){
+    if (!System.getProperty("os.name").startsWith("Windows")){ return p.toUri().toString(); }
+    var units= ByteBuffer.allocate(2*p.toString().length()).order(ByteOrder.LITTLE_ENDIAN);
+    units.asCharBuffer().put(p.toString());
+    return "Base16:"+HexFormat.of().withUpperCase().formatHex(units.array());
+  }
   static Path pathOfArg(String text){
     if (!System.getProperty("os.name").startsWith("Windows")){ return Path.of(URI.create(text)); }
     assert text.startsWith("Base16:");

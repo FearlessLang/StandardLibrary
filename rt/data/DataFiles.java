@@ -32,9 +32,9 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -48,13 +48,8 @@ final class DataFiles{
   static final Map<String,Path> locks= linked("fearlessDataLock.");
   private static final Map<Path,FileChannel> channels= new ConcurrentHashMap<>();
   private static final Object gate= new Object();
-  private static final ReentrantLock one= new ReentrantLock();
-  static final String heldKey= "fearlessDataHeld";
-  private static final String inherited= System.getProperty(heldKey);
-  private static Map<Path,Boolean> current= inherited == null ? null : heldBy(inherited);
-  private static String held= null;
-  private static final List<Process> group= new ArrayList<>();
-  static{ if (inherited != null){ Runtime.getRuntime().addShutdownHook(new Thread(DataFiles::awaitGroup)); } }
+  private static Map<Path,Boolean> current= null;
+  private static final List<Waits.Stuck> booked= new ArrayList<>();
   private static final Pattern tmpName= Pattern.compile("\\.[0-9a-f-]{36}\\.tmp");
   private static final Set<String> reserved= Set.of("con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9");
   private static final Set<String> multiDot= Set.of("tar.gz", "tar.bz2", "tar.xz", "tar.zst", "tar.lz", "tar.lz4", "d.ts", "d.ts.map", "js.map", "css.map", "min.js", "min.css");
@@ -66,7 +61,6 @@ final class DataFiles{
   record Root(String name, Path path, Path lock){}
   interface Op{ Object apply(Root root, List<String> path) throws IOException; }
   interface Locked<T>{ T run() throws IOException; }
-  record Hold(Root root, boolean edit){}
   private static Map<String,Path> linked(String prefix){
     var res= new TreeMap<String,Path>();
     for (var k : System.getProperties().stringPropertyNames()){
@@ -114,73 +108,102 @@ final class DataFiles{
     catch (IOException e){ throw failed(root.name(), p, write, e); }
     catch (UncheckedIOException e){ throw failed(root.name(), p, write, e.getCause()); }
   }
-  static boolean locked(){ synchronized (gate){ return current != null; } }
-  private static <T> T held(Root root, boolean edit, Locked<T> body) throws IOException{
-    synchronized (gate){
-      if (current != null){ return inside(root, edit, body); }
-      try (var _= take(root, edit)){ return body.run(); }
+  private interface Attempt<T>{ Optional<T> run(Waits.Wait w) throws IOException; }
+  private static <T> Optional<T> until(BooleanSupplier passed, Map<Path,Boolean> want, Attempt<T> a) throws IOException{
+    var res= a.run(Waits.none);
+    if (res.isPresent() || passed.getAsBoolean()){ return res; }
+    try (var w= Waits.on("locks", Waits.text(want))){
+      while (res.isEmpty() && !passed.getAsBoolean()){
+        Waits.pause();
+        res = a.run(w);
+      }
+      return res;
     }
   }
-  private static FileLock take(Root root, boolean edit) throws IOException{
-    var res= channels.computeIfAbsent(root.lock(), DataFiles::channel).lock(0, Long.MAX_VALUE, !edit);
-    if (edit){ dropTmps(root.path()); }
+  private static <T> T held(Root root, boolean edit, Locked<T> body) throws IOException{
+    var want= Map.of(root.lock(), edit);
+    return until(() -> false, want, w -> {
+      synchronized (gate){
+        if (current != null){ return Optional.of(inside(root, edit, body)); }
+        var taken= take(want, w);
+        if (taken.isEmpty()){ return Optional.empty(); }
+        try{ return Optional.of(body.run()); }
+        finally{ taken.forEach(DataFiles::release); }
+      }
+    }).orElseThrow();
+  }
+  private static List<FileLock> take(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
+    var res= new ArrayList<FileLock>();
+    for (var e : want.entrySet()){
+      var l= channels.computeIfAbsent(e.getKey(), DataFiles::channel).tryLock(0, Long.MAX_VALUE, !e.getValue());
+      if (l != null){ res.add(l); }
+      if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ res.forEach(DataFiles::release); return List.of(); }
+    }
+    w.close();
+    for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getValue()); } }
     return res;
   }
   private static <T> T inside(Root root, boolean edit, Locked<T> body) throws IOException{
     var locked= current.get(root.lock());
-    if (locked == null){ throw detErr("The data project mounted on \""+root.name()+"\" is used while sys.locked runs, but it is not in the reads or the edits of that sys.locked."); }
-    if (edit && !locked){ throw detErr("The data project mounted on \""+root.name()+"\" is changed while sys.locked runs, but that sys.locked holds only a read lock of it: it is in the reads, not in the edits."); }
-    try (var _= channels.computeIfAbsent(inner(root.lock()), DataFiles::channel).lock(0, Long.MAX_VALUE, !edit)){ return body.run(); }
+    if (locked == null){ throw detErr("The data project mounted on \""+root.name()+"\" is used in the lambda of a sys.locked that holds no lock of it: it is not in the reads or in the edits."); }
+    if (edit && !locked){ throw detErr("The data project mounted on \""+root.name()+"\" is changed in the lambda of a sys.locked that holds only a read lock of it: it is in the reads, not in the edits."); }
+    return body.run();
   }
-  private static Path inner(Path lock){ return lock.resolveSibling(lock.getFileName().toString().replace(".lock", "_inner.lock")); }
-  static Object locked(Object reads, Object edits, Supplier<Object> f){
-    if (inherited != null){ throw detErr("sys.locked is called by a process started while the function of a sys.locked runs."); }
-    if (one.isHeldByCurrentThread()){ throw detErr("sys.locked is called inside the function of another sys.locked."); }
-    var want= new TreeMap<Path,Hold>();
-    var types= new ArrayList<String>();
-    List$o$1Instance.asJava(reads).forEach(d -> hold(want, types, root("data project", d), false));
-    List$o$1Instance.asJava(edits).forEach(d -> hold(want, types, root("dataEdit project", d), true));
-    one.lock();
-    var taken= new ArrayList<FileLock>();
-    try{
-      synchronized (gate){
-        for (var h : want.values()){ reachable(h.root()); taken.add(take(h.root(), h.edit())); }
-        current = want.values().stream().collect(Collectors.toMap(h -> h.root().lock(), Hold::edit));
-        held = String.join(",", types);
-      }
-      return f.get();
-    }
+  static void notInLambda(String msg){
+    synchronized (gate){ if (current != null){ throw detErr(msg); } }
+  }
+  static void inLambda(String msg){
+    synchronized (gate){ if (current == null){ throw detErr(msg); } }
+  }
+  static Optional<Object> locked(BooleanSupplier passed, Object processes, Object reads, Object edits, Function<Object,Object> f){
+    notInLambda("sys.locked is called in the lambda of another sys.locked.");
+    var want= new TreeMap<Path,Boolean>();
+    List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
+    List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
+    var infos= _RunningMain$2dk$0.infos(passed, List$o$1Instance.asJava(processes));
+    if (infos.isEmpty()){ return Optional.empty(); }
+    List<FileLock> taken;
+    try{ taken= until(passed, want, w -> hold(want, w)).orElse(null); }
     catch (IOException e){ throw nonDetErr("The locks of sys.locked cannot be taken: "+e.getClass().getSimpleName()); }
+    if (taken == null){ Waits.gaveUp("locks", Waits.text(want)); return Optional.empty(); }
+    Waits.started();
+    try{ return Optional.of(f.apply(infos.get())); }
     finally{
-      awaitGroup();
-      synchronized (gate){ current = null; held = null; taken.forEach(DataFiles::release); }
-      one.unlock();
+      synchronized (gate){
+        booked.stream().filter(b -> Waits.still(b.file(), b.id())).forEach(b -> Waits.reserve(want.firstKey().getParent(), b));
+        booked.clear();
+        current = null;
+        taken.forEach(DataFiles::release);
+      }
     }
   }
-  private static void hold(TreeMap<Path,Hold> want, ArrayList<String> types, Root r, boolean edit){
-    want.merge(r.lock(), new Hold(r, edit), (a, b) -> a.edit() ? a : b);
-    types.add(r.name()+(edit ? ":edit" : ":read"));
+  private static Path reached(String kind, Object data){
+    var res= root(kind, data);
+    reachable(res);
+    return res.lock();
   }
-  private static Map<Path,Boolean> heldBy(String text){
-    var res= new TreeMap<Path,Boolean>();
-    for (var t : text.split(",")){
-      var colon= t.lastIndexOf(':');
-      res.merge(Objects.requireNonNull(locks.get(t.substring(0, colon))), t.substring(colon+1).equals("edit"), Boolean::logicalOr);
+  private static Optional<List<FileLock>> hold(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
+    synchronized (gate){
+      notInLambda("sys.locked is called while the lambda of another sys.locked of this program runs.");
+      var res= take(want, w);
+      if (res.size() < want.size()){ return Optional.empty(); }
+      current = want;
+      return Optional.of(res);
     }
-    return Collections.unmodifiableMap(res);
   }
-  static Optional<String> heldArg(){
-    synchronized (gate){ return Optional.ofNullable(held).map(h -> "-D"+heldKey+"="+h); }
+  static boolean book(Waits.Stuck s){
+    synchronized (gate){
+      booked.removeIf(b -> !Waits.still(b.file(), b.id()));
+      if (booked.stream().anyMatch(b -> b.id().equals(s.id()))){ return true; }
+      var ok= s.bookable() && s.locks().entrySet().stream().allMatch(e -> lent(e.getKey(), e.getValue()));
+      if (ok){ booked.add(s); }
+      return ok;
+    }
   }
-  static void started(Process p){
-    synchronized (gate){ if (current != null){ group.add(p); } }
+  private static boolean lent(String lock, boolean edit){
+    var mine= current.entrySet().stream().filter(e -> e.getKey().getFileName().toString().equals(lock)).map(Map.Entry::getValue).findFirst();
+    return mine.isPresent() && (mine.get() || !edit) && booked.stream().noneMatch(b -> b.locks().containsKey(lock) && (edit || b.locks().get(lock)));
   }
-  private static void awaitGroup(){
-    List<Process> ps;
-    synchronized (gate){ ps= List.copyOf(group); group.clear(); }
-    ps.forEach(p -> p.onExit().join());
-  }
-  private static void hold(TreeMap<Path,Hold> want, Root r, boolean edit){ want.merge(r.lock(), new Hold(r, edit), (a, b) -> a.edit() ? a : b); }
   private static void release(FileLock l){
     try{ l.release(); }
     catch (IOException e){ throw new UncheckedIOException(e); }
