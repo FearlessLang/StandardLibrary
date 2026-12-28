@@ -123,7 +123,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return sum(keys.entrySet().stream().map(e -> infos.imm$map$2(Str$c$0Instance.instance(e.getKey()), value(e.getValue()))));
   }
   private static Object value(Object v){
-    if (v instanceof String s){ return infos.imm$msg$1(Str$c$0Instance.instance(s)); }
+    if (v instanceof String s){ return infos.imm$msg$1(Str$c$0Instance.instance(InputFile.portable(s))); }
     return sum(((List<?>)v).stream().map(e -> infos.imm$list$1(value(e))));
   }
   private static Object sum(Stream<Object> all){ return all.reduce((a, b) -> ((Info$o$0)a).imm$$plus$1(b)).orElseThrow(); }

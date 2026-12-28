@@ -4,6 +4,7 @@ import java.awt.Window;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.stream.Collectors;
@@ -31,7 +32,7 @@ final class PickDialog{
   }
   private static FileFilter filter(List<String> extensions){
     return new FileFilter(){
-      @Override public boolean accept(File f){ return f.isDirectory() || extensions.stream().anyMatch(e -> f.getName().endsWith("."+e)); }
+      @Override public boolean accept(File f){ return f.isDirectory() || extensions.stream().anyMatch(e -> f.getName().toLowerCase(Locale.ROOT).endsWith("."+e)); }
       @Override public String getDescription(){ return Stream.concat(Stream.of("Folders"), extensions.stream().map(e -> "."+e)).collect(Collectors.joining(", ")); }
     };
   }
