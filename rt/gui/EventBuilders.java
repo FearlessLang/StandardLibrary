@@ -221,7 +221,11 @@ final class SkMouse extends MouseAdapter{
   }
 
   @Override public void mouseEntered(MouseEvent e){ if (!frame.menus.isOpen()){ updateHover(point(e)); } }
-  @Override public void mouseExited(MouseEvent e){ if (!frame.menus.isOpen()){ hoverTo(List.of()); } }
+  @Override public void mouseExited(MouseEvent e){
+    if (frame.menus.isOpen()){ return; }
+    point(e);
+    hoverTo(List.of());
+  }
 
   int cursor(Point p){
     if (frame.menus.isOpen()){ return Cursor.DEFAULT_CURSOR; }
@@ -385,7 +389,7 @@ final class SkMouse extends MouseAdapter{
 
   private SkComponent top(){ return frame.top.component; }
 
-  private AWidget deepestAt(Point p){ return deepest(frame.top, p.x, p.y); }
+  private AWidget deepestAt(Point p){ return frame.stage.cornerAt(p) ? null : deepest(frame.top, p.x, p.y); }
 
   private static AWidget deepest(AWidget w, int x, int y){
     if (!w.component.contains(x, y)){ return null; }
