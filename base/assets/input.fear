@@ -11,9 +11,9 @@ TxtFile:{
   .readUStr(cap: mut CapAssetRead, cleaner: F[UStr, mut UStrCleaner]): UStr ->
     cap.readUStr(this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner);
   .consumeStr(requestId: Str, cleaner: F[Str, mut StrCleaner]): Str ->
-    _TxtRead.consumeStr(requestId,this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner);
+    _AssetOnce#(requestId, "Str", this.path).readStr(this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner);
   .consumeUStr(requestId: Str, cleaner: F[UStr, mut UStrCleaner]): UStr ->
-    _TxtRead.consumeUStr(requestId,this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner);
+    _AssetOnce#(requestId, "UStr", this.path).readUStr(this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner);
 }
 //@Group "input and output"
 //@Group `System`
@@ -22,13 +22,7 @@ CapAssetRead: ToIso[CapAssetRead], WidenTo[CapAssetRead]{
   mut .readUStr(path: Str,diskPath: Str,zipSteps: Str,zipEntry: Str,cleaner: F[UStr, mut UStrCleaner]): UStr;
   mut .readImage(path: Str,diskPath: Str,zipSteps: Str,zipEntry: Str,maxPixels: Nat): Image;
   }
-_TxtRead:{
-  .consumeStr(requestId: Str, path: Str,diskPath: Str,zipSteps: Str,zipEntry: Str,cleaner: F[Str, mut StrCleaner]): Str -> _Magic!;
-  .consumeUStr(requestId: Str, path: Str,diskPath: Str,zipSteps: Str,zipEntry: Str,cleaner: F[UStr, mut UStrCleaner]): UStr -> _Magic!;
-  }
-_ImageRead:{
-  .consumeImage(requestId: Str, path: Str,diskPath: Str,zipSteps: Str,zipEntry: Str,maxPixels: Nat): Image -> _Magic!;
-  }
+_AssetOnce:{ #(requestId: Str, method: Str, path: Str): mut CapAssetRead -> _Magic!; }
 
 //@Group `CapAssetRead`
 //@Group `Image`
@@ -41,7 +35,7 @@ ImageFile:{
   .readImage(cap: mut CapAssetRead, maxPixels: Nat): Image ->
     cap.readImage(this.path,this.diskPath,this.zipSteps,this.zipEntry,maxPixels);
   .consumeImage(requestId: Str, maxPixels: Nat): Image ->
-    _ImageRead.consumeImage(requestId,this.path,this.diskPath,this.zipSteps,this.zipEntry,maxPixels);
+    _AssetOnce#(requestId, "Image", this.path).readImage(this.path,this.diskPath,this.zipSteps,this.zipEntry,maxPixels);
   .consumeImage(requestId: Str): Image -> this.consumeImage(requestId, Math.maxNat);
   }
 
@@ -56,7 +50,7 @@ SvgFile:{
   .readSvg(cap: mut CapAssetRead, cleaner: F[UStr, mut UStrCleaner]): Svg ->
     _SvgRead#(this.path, cap.readUStr(this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner));
   .consumeSvg(requestId: Str, cleaner: F[UStr, mut UStrCleaner]): Svg ->
-    _SvgRead#(this.path, _TxtRead.consumeUStr(requestId,this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner));
+    _SvgRead#(this.path, _AssetOnce#(requestId, "Svg", this.path).readUStr(this.path,this.diskPath,this.zipSteps,this.zipEntry,cleaner));
   .consumeSvg(requestId: Str): Svg -> this.consumeSvg(requestId, UStrCleaners.utf8);
   }
 _SvgRead:{ #(path: Str, text: UStr): Svg -> _Magic!; }

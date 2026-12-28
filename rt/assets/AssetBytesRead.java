@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import java.util.zip.ZipInputStream;
@@ -19,34 +18,11 @@ import java.util.zip.ZipInputStream;
 import static _base.Util.*;
 
 final class AssetBytesRead{
-  static final Set<Key> seen= ConcurrentHashMap.newKeySet();
-
-
-  record Key(
-    String requestId,
-    String method,
-    String path,
-    String diskPath,
-    String zipSteps,
-    String zipEntry
-    ){}
-
-  static void consumeOnce(
-    String requestId, String method, String path, String diskPath, String zipSteps, String zipEntry
-    ){
-    if (seen.add(new Key(requestId, method, path, diskPath, zipSteps, zipEntry))){ return; }
-    throw nonDetErr(
-      "Asset read consumed more than once.\n"
-      +"requestId: "+requestId+"\n"
-      +"method: "+method+"\n"
-      +"path: "+path
-      );
-  }
-
   static String str(Object o){ return ((Str$c$0Instance)o).val(); }
 
   static long nat(Object o){ return ((Nat$c$0Instance)o).val(); }
 
+  static byte[] bytes(Object path, Object diskPath, Object zipSteps, Object zipEntry){ return bytes(str(path), str(diskPath), str(zipSteps), str(zipEntry)); }
   static byte[] bytes(String path, String diskPath, String zipSteps, String zipEntry){
     checkAutoloaded(path, diskPath, zipSteps, zipEntry);
     try{

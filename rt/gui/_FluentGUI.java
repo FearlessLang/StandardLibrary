@@ -6,7 +6,6 @@ import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -149,12 +148,10 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     finally{ icon.drop(pixels); }
   }
   static Drawn drawn(Object i){
-    if (i instanceof SvgFile$5k$0 f){
-      var path= AssetBytesRead.str(f.imm$path$0());
-      return SvgRead.read("Resource with path "+path.substring("fear:".length())+"\n", new String(AssetBytesRead.bytes(path, AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0())), StandardCharsets.UTF_8));
-    }
+    var cap= new _CapAssetRead$4y0$0();
+    if (i instanceof SvgFile$5k$0 f){ return (Drawn) _SvgRead$5k$0.instance.imm$$hash$2(f.imm$path$0(), cap.mut$readUStr$5(f.imm$path$0(), f.imm$diskPath$0(), f.imm$zipSteps$0(), f.imm$zipEntry$0(), UStrCleaners$5mo$0.instance.imm$utf8$0())); }
     var f= (ImageFile$lk$0) i;
-    return (Drawn) AssetImageRead.readImage(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0()), Scopes.maxImagePixels);
+    return (Drawn) cap.mut$readImage$5(f.imm$path$0(), f.imm$diskPath$0(), f.imm$zipSteps$0(), f.imm$zipEntry$0(), Nat$c$0Instance.instance(Scopes.maxImagePixels));
   }
   static BufferedImage awtIcon(Image image){
     try (var bm= new Bitmap()){
