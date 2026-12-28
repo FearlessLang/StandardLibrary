@@ -97,8 +97,9 @@ public final class Util{
   }
   ///The paths a Fearless program reads from its properties are written by PathClassLoader.argOf of Commons.
   public static Path pathProperty(String key){ return pathOfArg(System.getProperty(key)); }
+  static boolean isWindows(){ return System.getProperty("os.name").startsWith("Windows"); }
   static Path pathOfArg(String text){
-    if (!System.getProperty("os.name").startsWith("Windows")){ return Path.of(URI.create(text)); }
+    if (!isWindows()){ return Path.of(URI.create(text)); }
     assert text.startsWith("Base16:");
     var units= HexFormat.of().parseHex(text, "Base16:".length(), text.length());
     assert units.length % 2 == 0;
