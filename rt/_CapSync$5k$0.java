@@ -20,13 +20,13 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
-public final class _CapProcess$18g$0 implements CapProcess$18g$0{
+public final class _CapSync$5k$0 implements CapSync$5k$0{
   static final String namesKey= "fearlessAttenuators";
   static final String markerKey= "fearlessProcess.resultMarker";
   private static final AtomicInteger children= new AtomicInteger();
   private final List<String> applied;
-  public _CapProcess$18g$0(){ this(List.of()); }
-  private _CapProcess$18g$0(List<String> applied){ this.applied= applied; }
+  public _CapSync$5k$0(){ this(List.of()); }
+  private _CapSync$5k$0(List<String> applied){ this.applied= applied; }
   public static void main(String[] args) throws IOException{
     NativeLocale.force();
     var line= new ByteArrayOutputStream();
@@ -72,13 +72,23 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
     var parts= instance.getClass().getInterfaces()[0].getName().substring(1).split("\\$");
     return parts.length == 3 ? parts[0] : parts[0]+"'".repeat(Integer.parseInt(parts[1].substring(1)));
   }
+  @Override public Object mut$read$1(Object data){ return new _CapDataRead$2h4$0(data); }
+  @Override public Object mut$edit$1(Object data){ return new _CapDataEdit$2h4$0(data); }
+  @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, List$o$1.instance, reads, edits, _ -> callMF$1(f)).orElseThrow(); }
+  @Override public Object mut$locked$4(Object processes, Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, processes, reads, edits, is -> callMF$2(f, is)).orElseThrow(); }
+  @Override public Object mut$lockedUpTo$5(Object time, Object processes, Object reads, Object edits, Object f){
+    var micros= _CapFollowCursor$13j4$0.micros(time);
+    var start= System.nanoTime();
+    return DataFiles.locked(() -> micros >= 0 && System.nanoTime()-start >= micros*1000, processes, reads, edits, is -> callMF$2(f, is)).<Object>map(Util::optSome).orElse(optEmpty());
+  }
+  @Override public Object mut$book$1(Object process){ return ((_RunningMain$2dk$0)process).book(); }
   @Override public Object mut$start$2(Object main, Object attenuators){ return new _RunningMain$2dk$0(name(main), names(attenuators), Optional.empty()); }
   @Override public Object mut$start$3(Object main, Object arg, Object attenuators){ return new _RunningMain$2dk$0(name(main), names(attenuators), Optional.of(toS(arg))); }
   @Override public Object mut$terminate$2(Object process, Object info){
     ((_RunningMain$2dk$0)process).terminate(info);
     return Void$o$0.instance;
   }
-  @Override public Object mut$with$1(Object attenuator){ return new _CapProcess$18g$0(Stream.concat(applied.stream(), Stream.of(name(attenuator))).toList()); }
+  @Override public Object mut$with$1(Object attenuator){ return new _CapSync$5k$0(Stream.concat(applied.stream(), Stream.of(name(attenuator))).toList()); }
   private String names(Object attenuators){
     var list= (List$o$1)attenuators;
     var size= ((Nat$c$0Instance)list.read$size$0()).val();
@@ -104,7 +114,7 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
   static List<String> command(String name, String names, String marker, Path file, boolean info){
     var cmd= new ArrayList<String>();
     cmd.add(Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString());
-    ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapProcess$18g$0::inherited).forEach(cmd::add);
+    ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapSync$5k$0::inherited).forEach(cmd::add);
     if (!names.isEmpty()){ cmd.add("-D"+namesKey+"="+names); }
     cmd.add("-D"+markerKey+"="+marker);
     cmd.add("-D"+Waits.key+"="+argOfPath(file));
@@ -112,8 +122,8 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
     cmd.add("-D"+AppLog.childKey+"=true");
     cmd.add("-cp");
     cmd.add(System.getProperty("java.class.path"));
-    cmd.add(_CapProcess$18g$0.class.getClassLoader().getClass().getName());
-    cmd.add(info ? _CapProcess$18g$0.class.getName() : "_"+name.substring(0, name.indexOf('.'))+".Main");
+    cmd.add(_CapSync$5k$0.class.getClassLoader().getClass().getName());
+    cmd.add(info ? _CapSync$5k$0.class.getName() : "_"+name.substring(0, name.indexOf('.'))+".Main");
     cmd.add(name);
     return cmd;
   }

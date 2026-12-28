@@ -5,18 +5,18 @@
 Attenuator[C]: CaptureFree, F[mut C, mut C]{}
 
 //@Group `Attenuator`
-///An attenuator of `System`. The Fearless manager and `CapProcess` apply attenuators of `System` by name, in the process
+///An attenuator of `System`. The Fearless manager and `CapSync` apply attenuators of `System` by name, in the process
 ///they start: every attenuator receives a `RevokableSystem` whose `Revocation` is not started yet, and the real System
 ///starts it only after every attenuator has run. Thus an attenuator can only build the System it gives: a call on the
 ///received System while the attenuator runs is a non deterministic error, in every process, and the System it gives calls
 ///the received System only from its own methods.
-///An attenuator that keeps `.process` gives ``u.process.with`` itself: ``u.process`` starts processes with the authority of ``u``.
+///An attenuator that keeps `.sync` gives ``u.sync.with`` itself: ``u.sync`` starts processes with the authority of ``u``.
 ///```
 ///NoDownload: SystemAttenuator { u -> {'s
 ///  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
 ///  .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
-///  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager; .process -> u.process.with NoDownload;
-///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f); .locked(ps, rs, es, f) -> u.locked(ps, rs, es, f); .lockedUpTo(t, ps, rs, es, f) -> u.lockedUpTo(t, ps, rs, es, f); .book p -> u.book p;
+///  .manager -> u.manager; .sync -> u.sync.with NoDownload;
+///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
 ///  .iso -> NoDownload#(u.iso.close); .close -> s;
 ///  }}
 ///OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.close); .close -> s } }
@@ -33,19 +33,13 @@ ErrorSystem: System {
   .inputCursor -> _Revoked#".inputCursor";
   .assetRead -> _Revoked#".assetRead";
   .download -> _Revoked#".download";
-  .dataRead _ -> _Revoked#".dataRead";
-  .dataEdit _ -> _Revoked#".dataEdit";
   .manager -> _Revoked#".manager";
-  .process -> _Revoked#".process";
+  .sync -> _Revoked#".sync";
   .readLog _ -> _Revoked#".readLog";
   .gui -> _Revoked#".gui";
   .revocation -> _Revoked#".revocation";
   .randomSeed -> _Revoked#".randomSeed";
   .nonPortable -> _Revoked#".nonPortable";
-  .locked(_, _, _) -> _Revoked#".locked";
-  .locked(_, _, _, _) -> _Revoked#".locked";
-  .lockedUpTo(_, _, _, _, _) -> _Revoked#".lockedUpTo";
-  .book _ -> _Revoked#".book";
   .iso -> ErrorSystem;
   .close -> this;
   }
@@ -59,9 +53,8 @@ FullAccessAttenuator: SystemAttenuator { u -> u }
 ///Every method reaches the received System, but `.manager` is revoked: the system capability returned by NoManager cannot call the Fearless manager.
 NoManager: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
-  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> Error.nonDeterministic "NoManager: System.manager is revoked.";
-  .process -> u.process.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f); .locked(ps, rs, es, f) -> u.locked(ps, rs, es, f); .lockedUpTo(t, ps, rs, es, f) -> u.lockedUpTo(t, ps, rs, es, f); .book p -> u.book p;
+  .sync -> u.sync.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
   .iso -> NoManager#(u.iso.close); .close -> s;
   }}
 //@Group `SystemAttenuator`
@@ -69,18 +62,17 @@ NoManager: SystemAttenuator { u -> {'s
 ///the system capability returned by NoManagerQuit cannot end the Fearless manager.
 NoManagerQuit: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
-  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> NoQuitManager#(u.manager);
-  .process -> u.process.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f); .locked(ps, rs, es, f) -> u.locked(ps, rs, es, f); .lockedUpTo(t, ps, rs, es, f) -> u.lockedUpTo(t, ps, rs, es, f); .book p -> u.book p;
+  .sync -> u.sync.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
   .iso -> NoManagerQuit#(u.iso.close); .close -> s;
   }}
 //@Group `SystemAttenuator`
 ///Every method reaches the received System, but `.nonPortable` is revoked.
 NoNonPortable: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
-  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager;
+  .manager -> u.manager;
   .nonPortable -> Error.nonDeterministic "NoNonPortable: System.nonPortable is revoked.";
-  .process -> u.process.with NoNonPortable; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f); .locked(ps, rs, es, f) -> u.locked(ps, rs, es, f); .lockedUpTo(t, ps, rs, es, f) -> u.lockedUpTo(t, ps, rs, es, f); .book p -> u.book p;
+  .sync -> u.sync.with NoNonPortable; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed;
   .iso -> NoNonPortable#(u.iso.close); .close -> s;
   }}
 //@Group `CapManager`
@@ -122,19 +114,13 @@ RevokableSystem: { #(r: mut Revocation, u: mut System): mut System -> {'s
   .inputCursor -> Block#(r#, RevokableInputCursor#(r, u.inputCursor));
   .assetRead -> Block#(r#, RevokableAssetRead#(r, u.assetRead));
   .download -> Block#(r#, RevokableDownload#(r, u.download));
-  .dataRead d -> Block#(r#, RevokableDataRead#(r, u.dataRead d));
-  .dataEdit d -> Block#(r#, RevokableDataEdit#(r, u.dataEdit d));
   .manager -> Block#(r#, RevokableManager#(r, u.manager));
-  .process -> Block#(r#, RevokableProcess#(r, u.process));
+  .sync -> Block#(r#, RevokableSync#(r, u.sync));
   .readLog l -> Block#(r#, RevokableLogReader#(r, u.readLog l));
   .gui -> Block#(r#, RevokableGui#(r, u.gui));
   .revocation -> Block#(r#, u.revocation);
   .randomSeed -> Block#(r#, u.randomSeed);
   .nonPortable -> Block#(r#, RevokableNonPortable#(r, u.nonPortable));
-  .locked(rs, es, f) -> Block#(r#, u.locked(rs, es, f));
-  .locked(ps, rs, es, f) -> Block#(r#, u.locked(ps, rs, es, f));
-  .lockedUpTo(t, ps, rs, es, f) -> Block#(r#, u.lockedUpTo(t, ps, rs, es, f));
-  .book p -> Block#(r#, u.book p);
   .iso -> RevokableSystem#(r.iso.close, u.iso.close);
   .close -> s;
   }}
@@ -346,14 +332,20 @@ RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut Cap
   .iso -> RevokableChangesCursor#(r.iso.close, u.iso.close);
   .close -> s;
   }}
-//@Group `CapProcess`
+//@Group `CapSync`
 //@Group `Revocation`
-RevokableProcess: { #(r: mut Revocation, u: mut CapProcess): mut CapProcess -> {'s
+RevokableSync: { #(r: mut Revocation, u: mut CapSync): mut CapSync -> {'s
+  .read d -> Block#(r#, RevokableDataRead#(r, u.read d));
+  .edit d -> Block#(r#, RevokableDataEdit#(r, u.edit d));
   .start(m, as) -> Block#(r#, u.start(m, as));
   .start(m, a, as) -> Block#(r#, u.start(m, a, as));
   .terminate(p, i) -> Block#(r#, u.terminate(p, i));
-  .with a -> Block#(r#, RevokableProcess#(r, u.with a));
-  .iso -> RevokableProcess#(r.iso.close, u.iso.close);
+  .locked(rs, es, f) -> Block#(r#, u.locked(rs, es, f));
+  .locked(ps, rs, es, f) -> Block#(r#, u.locked(ps, rs, es, f));
+  .lockedUpTo(t, ps, rs, es, f) -> Block#(r#, u.lockedUpTo(t, ps, rs, es, f));
+  .book p -> Block#(r#, u.book p);
+  .with a -> Block#(r#, RevokableSync#(r, u.with a));
+  .iso -> RevokableSync#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapLogReader`
@@ -383,67 +375,3 @@ RevokableGui: { #(r: mut Revocation, u: mut CapGui): mut CapGui -> {'s
   .iso -> RevokableGui#(r.iso.close, u.iso.close);
   .close -> s;
   }}
-
-//@Group `CapProcess`
-InfoMain: CaptureFree{ .main(sys: mut System, arg: Info): Info }
-
-//@Group `System`
-///The object capability to start a main of the same code project in a new process.
-///The new process starts as this program started: with the same first input file, the same data projects and the same manager.
-///Its main receives a System with the authority of this program or less: the attenuators of this program, in their order,
-///then the attenuators of `.with`, in their order, then ``attenuators`` in their order, build that System in the new process, as described in `SystemAttenuator`;
-///no object of this program reaches the new process.
-///The new process prints to the output of this program, and its error output goes to the error output of this program.
-///``.start`` returns at once a name of the new process, or throws a non deterministic error when the process can not start; `System.locked`, `System.lockedUpTo` and `System.book` wait for its end, and give its `Info` or throw its error:
-///- the `Info` that ``main`` returned, empty when ``main`` returns `Void`;
-///- the `Info` given to ``.terminate``;
-///- the error that ``main`` threw;
-///- a non deterministic error when the process ended before its main.
-///When a process ends, the processes that it started are ended too; it has ended only when all of them have.
-CapProcess: ToIso[CapProcess], WidenTo[CapProcess]{
-  mut .start(main: Main, attenuators: List[SystemAttenuator]): RunningMain;
-  mut .start(main: InfoMain, arg: Info, attenuators: List[SystemAttenuator]): RunningMain;
-  ///Ends ``process``, that then has ``info``; returns when it has ended. Does nothing on a process that has already ended.
-  mut .terminate(process: RunningMain, info: Info): Void;
-  ///This CapProcess, but its new processes also apply ``attenuator``, after the attenuators this CapProcess applies.
-  mut .with(attenuator: SystemAttenuator): mut CapProcess;
-  }
-_RunningMains: { #: RunningMain ->
-  //@Group `CapProcess`
-  RunningMain: {}
-  }
-
-//@Group `CapProcess`
-///The answer of `System.book`.
-///```
-///sys.locked({}, Lists#(Diary), {Block#
-///  .let w= {sys.process.start(Save, info, {})}
-///  .return{sys.book(w).match{
-///    .ended i -> ..;    //w has ended, and i is its Info
-///    .booked -> ..;     //w waits for Diary, and gets Diary when this lambda ends, before every other process
-///    .notBooked -> ..;  //w waits for something that this lambda can not give
-///    }}
-///  })
-///```
-///`System.book` returns when w has ended or waits for another process: for a lock, for the end of a process, or for an event of a cursor of `CapManager`.
-///While w computes, or waits for the user, `System.book` waits.
-///When w ended with an error, `System.book` throws that error.
-///
-///The answer is ``.booked`` only when this lambda holds every lock that w waits for: Save that edits Diary and Notes gives ``.notBooked`` here.
-///When w waits for the end of a process v, and v waits for Diary, the answer is ``.booked``, and v gets Diary.
-///Only one process can be booked for the edit lock of Diary: a second one gives ``.notBooked``.
-///The booking is lost when the booked process ends, or when its `System.lockedUpTo` gives up.
-///A process that repeats a `System.lockedUpTo` that gives up, or asks a cursor again and again, counts as one that waits.
-Booking: Sealed{ .match[R:**](m: mut BookingMatch[R]): R }
-//@Group `Booking`
-Bookings: Sealed{
-  .ended(info: Info): Booking -> {::.ended info};
-  .booked: Booking -> {::.booked};
-  .notBooked: Booking -> {::.notBooked};
-  }
-//@Group `Booking`
-BookingMatch[R:**]: {
-  mut .ended(info: Info): R;
-  mut .booked: R;
-  mut .notBooked: R;
-  }

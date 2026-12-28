@@ -191,7 +191,7 @@ public final class Util{
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
   public static boolean topLevel(Supplier<Object> r){
-    try{ var res= r.get(); endMarker(); _CapProcess$18g$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
+    try{ var res= r.get(); endMarker(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
     catch (Deterministic d){ uncaught("det", d.i, d); }
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
     catch (EndedByManager _){ System.exit(0); }
@@ -200,7 +200,7 @@ public final class Util{
     return false;
   }
   private static void uncaught(String kind, Info$o$0 i, Throwable d){
-    if (_CapProcess$18g$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
+    if (_CapSync$5k$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
     printInfo(i, d);
   }
   private static void endMarker(){

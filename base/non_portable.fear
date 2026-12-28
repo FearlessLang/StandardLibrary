@@ -18,7 +18,7 @@ CapMacOs: ToIso[CapMacOs], WidenTo[CapMacOs]{ mut .wholeFsAccess: mut WholeFsAcc
 
 //@Group `CapNonPortable`
 ///Access to every file that the person running this program can access.
-///Programs should use `System.dataRead` and `System.dataEdit` instead: there the person chooses the folder that the program can access, and the program works on every system.
+///Programs should use `CapSync.read` and `CapSync.edit` instead: there the person chooses the folder that the program can access, and the program works on every system.
 WholeFsAccess: { mut .insteadOf: mut WholeFsAccessInsteadOf; }
 //@Group `WholeFsAccess`
 WholeFsAccessInsteadOf: {

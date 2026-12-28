@@ -25,90 +25,90 @@ DataProjectTests: UnitTests{::
   }
 
 DataProjectReads: Test{::
-  .checkWithSys{s -> s.dataRead(Pub).paths({}).assertEq({::}, L#("notes", "pics", "readme.txt", "todo"))}
-  .checkWithSys{s -> s.dataRead(Pub).paths(L#("pics")).assertEq({::}, L#("deep", "inner", "one.txt"))}
-  .checkWithSys{s -> s.dataRead(Pub).paths(L#("pics", "inner")).assertEq({::}, L#("three.txt"))}
-  .checkWithSys{s -> s.dataRead(Pub).read(L#("readme.txt")).label.assertEq "data.Pub/readme.txt"}
-  .checkWithSys{s -> (s.dataRead(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
-  .checkWithSys{s -> s.dataRead(Pub).read(L#("readme.txt")).readBytes.size.assertEq 2}
-  .checkWithSys{s -> (s.dataRead(Pub).read(L#("notes", "a.txt")).readStr(base.StrCleaners.utf8)).assertEq "first"}
-  .checkWithSys{s -> (s.dataRead(Pub).read(L#("pics", "deep", "two.txt")).readStr(base.StrCleaners.utf8)).assertEq "deeper"}
-  .checkWithSys{s -> (s.dataRead(Pub).read(L#("pics", "inner", "three.txt")).readStr(base.StrCleaners.utf8)).assertEq "nested"}
-  .checkWithSys{s -> (s.dataRead(Notes).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
+  .checkWithSys{s -> s.sync.read(Pub).paths({}).assertEq({::}, L#("notes", "pics", "readme.txt", "todo"))}
+  .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics")).assertEq({::}, L#("deep", "inner", "one.txt"))}
+  .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics", "inner")).assertEq({::}, L#("three.txt"))}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).label.assertEq "data.Pub/readme.txt"}
+  .checkWithSys{s -> (s.sync.read(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).readBytes.size.assertEq 2}
+  .checkWithSys{s -> (s.sync.read(Pub).read(L#("notes", "a.txt")).readStr(base.StrCleaners.utf8)).assertEq "first"}
+  .checkWithSys{s -> (s.sync.read(Pub).read(L#("pics", "deep", "two.txt")).readStr(base.StrCleaners.utf8)).assertEq "deeper"}
+  .checkWithSys{s -> (s.sync.read(Pub).read(L#("pics", "inner", "three.txt")).readStr(base.StrCleaners.utf8)).assertEq "nested"}
+  .checkWithSys{s -> (s.sync.read(Notes).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
   }
 
 DataProjectReadErrors: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/none"
     |"names no resource."
-    )}}, {t -> t.dataRead(Pub).paths(L#("none"))})
+    )}}, {t -> t.sync.read(Pub).paths(L#("none"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/.hidden"
     |`is not valid: ".hidden" is not a valid folder name. A folder name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
-    )}}, {t -> t.dataRead(Pub).paths(L#(".hidden"))})
+    )}}, {t -> t.sync.read(Pub).paths(L#(".hidden"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/notes/b.txt"
     |"names no resource."
-    )}}, {t -> t.dataRead(Pub).read(L#("notes", "b.txt"))})
+    )}}, {t -> t.sync.read(Pub).read(L#("notes", "b.txt"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/"
     |"names the root folder, not a file."
-    )}}, {t -> t.dataRead(Pub).read({})})
+    )}}, {t -> t.sync.read(Pub).read({})})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/data.fearless"
     |`is not valid: "data.fearless" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
     |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
     |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
-    )}}, {t -> t.dataRead(Pub).read(L#("data.fearless"))})
+    )}}, {t -> t.sync.read(Pub).read(L#("data.fearless"))})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `No data project is mounted on "data.Nope".`
-    )}}, {t -> t.dataRead(Nope).paths({})})
+    )}}, {t -> t.sync.read(Nope).paths({})})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `No dataEdit project is mounted on "data.Nope".`
-    )}}, {t -> t.dataEdit(Nope).read(L#("readme.txt"))})
+    )}}, {t -> t.sync.edit(Nope).read(L#("readme.txt"))})
   }
 
 DataProjectWrites: Test{::
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("w1", "b.txt"), "second")}
-    .return{(s.dataEdit(Notes).read(L#("w1", "b.txt")).readStr(base.StrCleaners.utf8)).assertEq "second"}
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("w1", "b.txt"), "second")}
+    .return{(s.sync.edit(Notes).read(L#("w1", "b.txt")).readStr(base.StrCleaners.utf8)).assertEq "second"}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("fresh", "deeper", "c.txt"), "third")}
-    .return{(s.dataEdit(Notes).read(L#("fresh", "deeper", "c.txt")).readStr(base.StrCleaners.utf8)).assertEq "third"}
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("fresh", "deeper", "c.txt"), "third")}
+    .return{(s.sync.edit(Notes).read(L#("fresh", "deeper", "c.txt")).readStr(base.StrCleaners.utf8)).assertEq "third"}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("wz", "deep", "four.txt"), "zipped")}
-    .return{s.dataEdit(Notes).paths(L#("wz", "deep")).assertEq({::}, L#("four.txt", "two.txt"))}
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("wz", "deep", "four.txt"), "zipped")}
+    .return{s.sync.edit(Notes).paths(L#("wz", "deep")).assertEq({::}, L#("four.txt", "two.txt"))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("wn", "inner", "three.txt"), "renested")}
-    .return{(s.dataEdit(Notes).read(L#("wn", "inner", "three.txt")).readStr(base.StrCleaners.utf8)).assertEq "renested"}
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("wn", "inner", "three.txt"), "renested")}
+    .return{(s.sync.edit(Notes).read(L#("wn", "inner", "three.txt")).readStr(base.StrCleaners.utf8)).assertEq "renested"}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("wf", "new", "five.txt"), "in a new folder of a zip")}
-    .return{s.dataEdit(Notes).paths(L#("wf")).assertEq({::}, L#("new", "one.txt"))}
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("wf", "new", "five.txt"), "in a new folder of a zip")}
+    .return{s.sync.edit(Notes).paths(L#("wf")).assertEq({::}, L#("new", "one.txt"))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeUStrUtf16Le(L#("u16.txt"), "caf".u("00E9"))}
-    .return{s.dataEdit(Notes).read(L#("u16.txt")).readBytes.assertEq({::}, L#(99.getByte, 0.getByte, 97.getByte, 0.getByte, 102.getByte, 0.getByte, 233.getByte, 0.getByte))}
+    .do{s.sync.edit(Notes).writeUStrUtf16Le(L#("u16.txt"), "caf".u("00E9"))}
+    .return{s.sync.edit(Notes).read(L#("u16.txt")).readBytes.assertEq({::}, L#(99.getByte, 0.getByte, 97.getByte, 0.getByte, 102.getByte, 0.getByte, 233.getByte, 0.getByte))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeBytes(L#("raw.bin"), L#(72.getByte, 105.getByte))}
-    .return{(s.dataEdit(Notes).read(L#("raw.bin")).readStr(base.StrCleaners.utf8)).assertEq "Hi"}
+    .do{s.sync.edit(Notes).writeBytes(L#("raw.bin"), L#(72.getByte, 105.getByte))}
+    .return{(s.sync.edit(Notes).read(L#("raw.bin")).readStr(base.StrCleaners.utf8)).assertEq "Hi"}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeStrUtf32Be(L#("u32.txt"), "A")}
-    .return{s.dataEdit(Notes).read(L#("u32.txt")).readBytes.assertEq({::}, L#(0.getByte, 0.getByte, 0.getByte, 65.getByte))}
+    .do{s.sync.edit(Notes).writeStrUtf32Be(L#("u32.txt"), "A")}
+    .return{s.sync.edit(Notes).read(L#("u32.txt")).readBytes.assertEq({::}, L#(0.getByte, 0.getByte, 0.getByte, 65.getByte))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeUStrAscii(L#("ascii.txt"), "caf".u("00E9"), Q)}
-    .return{(s.dataEdit(Notes).read(L#("ascii.txt")).readStr(base.StrCleaners.utf8)).assertEq "caf?"}
+    .do{s.sync.edit(Notes).writeUStrAscii(L#("ascii.txt"), "caf".u("00E9"), Q)}
+    .return{(s.sync.edit(Notes).read(L#("ascii.txt")).readStr(base.StrCleaners.utf8)).assertEq "caf?"}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).writeUStrLatin1(L#("latin1.txt"), "caf".u("00E9 1F600"), Q)}
-    .return{s.dataEdit(Notes).read(L#("latin1.txt")).readBytes.assertEq({::}, L#(99.getByte, 97.getByte, 102.getByte, 233.getByte, 63.getByte))}
+    .do{s.sync.edit(Notes).writeUStrLatin1(L#("latin1.txt"), "caf".u("00E9 1F600"), Q)}
+    .return{s.sync.edit(Notes).read(L#("latin1.txt")).readBytes.assertEq({::}, L#(99.getByte, 97.getByte, 102.getByte, 233.getByte, 63.getByte))}
     }
   }
 
@@ -119,83 +119,83 @@ DataProjectWriteErrors: Test{::
     |"A file name is a name, a dot and an extension."
     |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
     |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
-    )}}, {t -> t.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("Bad.txt"), "no")})
+    )}}, {t -> t.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("Bad.txt"), "no")})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/wz/x.zip"
     |`is not valid: "x.zip" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
     |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
     |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
-    )}}, {t -> t.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("wz", "x.zip"), "no")})
+    )}}, {t -> t.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("wz", "x.zip"), "no")})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/other.fearless"
     |`is not valid: "other.fearless" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
     |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
     |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
-    )}}, {t -> t.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("other.fearless"), "no")})
+    )}}, {t -> t.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("other.fearless"), "no")})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `No dataEdit project is mounted on "data.Nope".`
-    )}}, {t -> t.dataEdit(Nope).writeStrAsciiUtf8Latin1(L#("x.txt"), "no")})
+    )}}, {t -> t.sync.edit(Nope).writeStrAsciiUtf8Latin1(L#("x.txt"), "no")})
   }
 
 DataProjectDeletes: Test{::
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("d1", "inner", "three.txt"))}
-    .return{s.dataEdit(Notes).paths(L#("d1")).assertEq({::}, L#("keep.txt"))}
+    .do{s.sync.edit(Notes).delete(L#("d1", "inner", "three.txt"))}
+    .return{s.sync.edit(Notes).paths(L#("d1")).assertEq({::}, L#("keep.txt"))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("d2", "one.txt"))}
-    .return{s.dataEdit(Notes).paths(L#("d2")).assertEq({::}, L#("two.txt"))}
+    .do{s.sync.edit(Notes).delete(L#("d2", "one.txt"))}
+    .return{s.sync.edit(Notes).paths(L#("d2")).assertEq({::}, L#("two.txt"))}
     }
-  .checkWithSys{s -> s.dataEdit(Notes).delete(L#("d3", "one.txt"))}
-  .checkWithSys{s -> s.dataEdit(Notes).delete(L#("d4", "a.txt"))}
+  .checkWithSys{s -> s.sync.edit(Notes).delete(L#("d3", "one.txt"))}
+  .checkWithSys{s -> s.sync.edit(Notes).delete(L#("d4", "a.txt"))}
   .checkWithSys{s -> Block#
-    .let n= {s.dataEdit(Notes).read(L#("mv", "one.txt"))}
+    .let n= {s.sync.edit(Notes).read(L#("mv", "one.txt"))}
     .do{(n.readStr(base.StrCleaners.utf8)).assertEq "inside"}
-    .do{s.dataEdit(Notes).delete(L#("mv", "one.txt"))}
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("mv", "one.txt"), "again")}
+    .do{s.sync.edit(Notes).delete(L#("mv", "one.txt"))}
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("mv", "one.txt"), "again")}
     .return{(n.readStr(base.StrCleaners.utf8)).assertEq "again"}
     }
   }
 
 DataProjectFolderDeletes: Test{::
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("of", "sub"))}
-    .return{s.dataEdit(Notes).paths(L#("of")).assertEq({::}, L#("keep.txt"))}
+    .do{s.sync.edit(Notes).delete(L#("of", "sub"))}
+    .return{s.sync.edit(Notes).paths(L#("of")).assertEq({::}, L#("keep.txt"))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("zf", "sub"))}
-    .return{s.dataEdit(Notes).paths(L#("zf")).assertEq({::}, L#("keep.txt"))}
+    .do{s.sync.edit(Notes).delete(L#("zf", "sub"))}
+    .return{s.sync.edit(Notes).paths(L#("zf")).assertEq({::}, L#("keep.txt"))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("zn", "inner"))}
-    .return{s.dataEdit(Notes).paths(L#("zn")).assertEq({::}, L#("keep.txt"))}
+    .do{s.sync.edit(Notes).delete(L#("zn", "inner"))}
+    .return{s.sync.edit(Notes).paths(L#("zn")).assertEq({::}, L#("keep.txt"))}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("ow"))}
-    .return{Try#(s.iso.close, {t -> t.dataEdit(Notes).paths(L#("ow"))}).assertInfo{::.isMsg{:: == (
+    .do{s.sync.edit(Notes).delete(L#("ow"))}
+    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("ow"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/ow"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("zw"))}
-    .return{Try#(s.iso.close, {t -> t.dataEdit(Notes).paths(L#("zw"))}).assertInfo{::.isMsg{:: == (
+    .do{s.sync.edit(Notes).delete(L#("zw"))}
+    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("zw"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/zw"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("op", "sub"))}
-    .return{Try#(s.iso.close, {t -> t.dataEdit(Notes).paths(L#("op"))}).assertInfo{::.isMsg{:: == (
+    .do{s.sync.edit(Notes).delete(L#("op", "sub"))}
+    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("op"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/op"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
-    .do{s.dataEdit(Notes).delete(L#("zp", "sub"))}
-    .return{Try#(s.iso.close, {t -> t.dataEdit(Notes).paths(L#("zp"))}).assertInfo{::.isMsg{:: == (
+    .do{s.sync.edit(Notes).delete(L#("zp", "sub"))}
+    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("zp"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/zp"
       |"names no resource."
       )}}}
@@ -206,205 +206,205 @@ DataProjectDeleteErrors: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/d5/b.txt"
     |"names no resource."
-    )}}, {t -> t.dataEdit(Notes).delete(L#("d5", "b.txt"))})
+    )}}, {t -> t.sync.edit(Notes).delete(L#("d5", "b.txt"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/data.fearless"
     |`is not valid: "data.fearless" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
     |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
     |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
-    )}}, {t -> t.dataEdit(Notes).delete(L#("data.fearless"))})
+    )}}, {t -> t.sync.edit(Notes).delete(L#("data.fearless"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/"
     |"names the root folder, which cannot be deleted."
-    )}}, {t -> t.dataEdit(Notes).delete({})})
+    )}}, {t -> t.sync.edit(Notes).delete({})})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `No dataEdit project is mounted on "data.Nope".`
-    )}}, {t -> t.dataEdit(Nope).delete(L#("readme.txt"))})
+    )}}, {t -> t.sync.edit(Nope).delete(L#("readme.txt"))})
   }
 
 DataProjectsNotReachable: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `The root folder of the data project mounted on "data.Gone" cannot be reached.`
-    )}}, {t -> t.dataRead(Gone).paths({})})
+    )}}, {t -> t.sync.read(Gone).paths({})})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The folder at the path data.Broken/notes"
     |`holds "Bad.txt", which is not a valid resource name: the data project changed while this program runs.`
-    )}}, {t -> t.dataRead(Broken).paths(L#("notes"))})
+    )}}, {t -> t.sync.read(Broken).paths(L#("notes"))})
   }
 
-Write: { #(s: mut base.System, name: base.Str, text: base.Str): base.Void -> s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", name), text) }
-Read: { #(s: mut base.System, name: base.Str): base.Str -> s.dataRead(Notes).read(L#("lk", name)).readStr(base.StrCleaners.utf8) }
-Add: { #(s: mut base.System, text: base.Str): base.Void -> s.locked({}, L#[base.DataEdit](Notes), {Write#(s, "c.txt", (Read#(s, "c.txt"))+text)}) }
-Wait: { #(s: mut base.System, w: base.RunningMain): base.Str -> s.locked(L#(w), {}, {}, {is -> is.get(0).getMsg}) }
+Write: { #(s: mut base.System, name: base.Str, text: base.Str): base.Void -> s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("lk", name), text) }
+Read: { #(s: mut base.System, name: base.Str): base.Str -> s.sync.read(Notes).read(L#("lk", name)).readStr(base.StrCleaners.utf8) }
+Add: { #(s: mut base.System, text: base.Str): base.Void -> s.sync.locked({}, L#[base.DataEdit](Notes), {Write#(s, "c.txt", (Read#(s, "c.txt"))+text)}) }
+Wait: { #(s: mut base.System, w: base.RunningMain): base.Str -> s.sync.locked(L#(w), {}, {}, {is -> is.get(0).getMsg}) }
 Told: { #(b: base.Booking): base.Str -> b.match{.ended i -> "ended "+(i.getMsg); .booked -> "booked"; .notBooked -> "not booked"} }
 _LockUpper: base.InfoMain{sys, arg -> base.Infos.msg(arg.getMsg.upper)}
 _LockAdd: base.InfoMain{sys, arg -> Block#(Add#(sys, arg.getMsg), arg)}
-_LockBoth: base.InfoMain{sys, arg -> sys.locked({}, L#[base.DataEdit](Notes, Diary), {Block#(Write#(sys, "c.txt", (Read#(sys, "c.txt"))+(arg.getMsg)), arg)})}
+_LockBoth: base.InfoMain{sys, arg -> sys.sync.locked({}, L#[base.DataEdit](Notes, Diary), {Block#(Write#(sys, "c.txt", (Read#(sys, "c.txt"))+(arg.getMsg)), arg)})}
 _LockEdit: base.InfoMain{sys, arg -> Block#(Write#(sys, "c.txt", arg.getMsg), arg)}
 _LockRead: base.InfoMain{sys, arg -> base.Infos.msg(Read#(sys, "c.txt"))}
 _LockFails: base.InfoMain{sys, arg -> base.Error.msg "the locked child fails"}
 _LockNested: base.InfoMain{sys, arg -> Block#
-  .let v= {sys.process.start(_LockAdd, arg, {})}
+  .let v= {sys.sync.start(_LockAdd, arg, {})}
   .return{base.Infos.msg("nested "+(Wait#(sys, v)))}
   }
 _LockBooks: base.InfoMain{sys, arg -> Block#
-  .let v= {sys.process.start(_LockAdd, arg, {})}
-  .let b= {sys.locked(L#[base.DataRead](Pub), {}, {Told#(sys.book(v))})}
+  .let v= {sys.sync.start(_LockAdd, arg, {})}
+  .let b= {sys.sync.locked(L#[base.DataRead](Pub), {}, {Told#(sys.sync.book(v))})}
   .return{base.Infos.msg(b+", "+(Wait#(sys, v)))}
   }
 _LockTries: base.InfoMain{sys, arg -> Block#
   .var[base.Nat] i= {0}
-  .loop(i, {_ -> sys.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> Write#(sys, "c.txt", arg.getMsg)}).match{.some _ -> base.Break#; .empty -> base.Continue#}})
+  .loop(i, {_ -> sys.sync.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> Write#(sys, "c.txt", arg.getMsg)}).match{.some _ -> base.Break#; .empty -> base.Continue#}})
   .return{arg}
   }
-_LockTriesProcess: base.InfoMain{sys, arg -> _LockTriesUntil#(sys, sys.process.start(_LockAdd, arg, {}))}
-_LockTriesUntil: { #(s: mut base.System, v: base.RunningMain): base.Info -> s.lockedUpTo(base.Duration.milliSeconds 20, L#(v), {}, {}, {is -> is.get(0)}).match{
+_LockTriesProcess: base.InfoMain{sys, arg -> _LockTriesUntil#(sys, sys.sync.start(_LockAdd, arg, {}))}
+_LockTriesUntil: { #(s: mut base.System, v: base.RunningMain): base.Info -> s.sync.lockedUpTo(base.Duration.milliSeconds 20, L#(v), {}, {}, {is -> is.get(0)}).match{
   .some i -> i;
   .empty -> this#(s, v);
   }}
 DataProjectLocks: Test{::
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "a")}
-    .let w= {s.process.start(_LockAdd, base.Infos.msg "b", {})}
+    .let w= {s.sync.start(_LockAdd, base.Infos.msg "b", {})}
     .do{Wait#(s, w).assertEq "b"}
     .return{Read#(s, "c.txt").assertEq "ab"}
     }
   .checkWithSys{s -> Block#
-    .do{s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let w= {s.process.start(_LockUpper, base.Infos.msg(Read#(s, "c.txt")), {})}
-      .return{Told#(s.book(w)).assertEq "ended AB"}
+    .do{s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let w= {s.sync.start(_LockUpper, base.Infos.msg(Read#(s, "c.txt")), {})}
+      .return{Told#(s.sync.book(w)).assertEq "ended AB"}
       })}
-    .let r= {s.process.start(_LockRead, base.Infos.msg "", {})}
-    .return{s.locked(L#[base.DataRead](Notes), {}, {Told#(s.book(r)).assertEq "ended ab"})}
+    .let r= {s.sync.start(_LockRead, base.Infos.msg "", {})}
+    .return{s.sync.locked(L#[base.DataRead](Notes), {}, {Told#(s.sync.book(r)).assertEq "ended ab"})}
     }
   .checkWithSys{s -> Block#
-    .let[base.List[base.RunningMain]] w1= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockAdd, base.Infos.msg "1", {})}
-      .let y= {s.process.start(_LockAdd, base.Infos.msg "2", {})}
-      .do{Told#(s.book(y)).assertEq "booked"}
-      .do{Told#(s.book(y)).assertEq "booked"}
-      .do{Told#(s.book(x)).assertEq "not booked"}
+    .let[base.List[base.RunningMain]] w1= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockAdd, base.Infos.msg "1", {})}
+      .let y= {s.sync.start(_LockAdd, base.Infos.msg "2", {})}
+      .do{Told#(s.sync.book(y)).assertEq "booked"}
+      .do{Told#(s.sync.book(y)).assertEq "booked"}
+      .do{Told#(s.sync.book(x)).assertEq "not booked"}
       .do{Write#(s, "c.txt", "b")}
       .return{L#(x, y)}
       })}
-    .do{s.locked(w1, {}, {}, {_ -> base.Void})}
+    .do{s.sync.locked(w1, {}, {}, {_ -> base.Void})}
     .return{Read#(s, "c.txt").assertEq "b21"}
     }
   .checkWithSys{s -> Block#
-    .let y= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockEdit, base.Infos.msg "1", {})}
-      .let y= {s.process.start(_LockEdit, base.Infos.msg "2", {})}
-      .do{Told#(s.book(x)).assertEq "booked"}
-      .do{Told#(s.book(y)).assertEq "not booked"}
-      .do{s.process.terminate(x, base.Infos.msg "stopped")}
-      .do{Told#(s.book(x)).assertEq "ended stopped"}
-      .do{Told#(s.book(y)).assertEq "booked"}
+    .let y= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockEdit, base.Infos.msg "1", {})}
+      .let y= {s.sync.start(_LockEdit, base.Infos.msg "2", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
+      .do{Told#(s.sync.book(y)).assertEq "not booked"}
+      .do{s.sync.terminate(x, base.Infos.msg "stopped")}
+      .do{Told#(s.sync.book(x)).assertEq "ended stopped"}
+      .do{Told#(s.sync.book(y)).assertEq "booked"}
       .return{y}
       })}
     .return{(Wait#(s, y)+(Read#(s, "c.txt"))).assertEq "22"}
     }
   .checkWithSys{s -> Block#
-    .let[base.List[base.RunningMain]] ps= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockRead, base.Infos.msg "", {})}
-      .let y= {s.process.start(_LockRead, base.Infos.msg "", {})}
-      .do{Told#(s.book(x)).assertEq "booked"}
-      .do{Told#(s.book(y)).assertEq "booked"}
+    .let[base.List[base.RunningMain]] ps= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockRead, base.Infos.msg "", {})}
+      .let y= {s.sync.start(_LockRead, base.Infos.msg "", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
+      .do{Told#(s.sync.book(y)).assertEq "booked"}
       .do{Write#(s, "c.txt", "r")}
       .return{L#(x, y)}
       })}
-    .return{s.locked(ps, {}, {}, {is -> ((is.get(0).getMsg)+(is.get(1).getMsg)).assertEq "rr"})}
+    .return{s.sync.locked(ps, {}, {}, {is -> ((is.get(0).getMsg)+(is.get(1).getMsg)).assertEq "rr"})}
     }
   .checkWithSys{s -> Block#
-    .let w= {s.locked(L#[base.DataRead](Notes), {}, {Block#
-      .let x= {s.process.start(_LockEdit, base.Infos.msg "e", {})}
-      .do{Told#(s.book(x)).assertEq "not booked"}
+    .let w= {s.sync.locked(L#[base.DataRead](Notes), {}, {Block#
+      .let x= {s.sync.start(_LockEdit, base.Infos.msg "e", {})}
+      .do{Told#(s.sync.book(x)).assertEq "not booked"}
       .return{x}
       })}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "ee"}
     }
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "n")}
-    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockNested, base.Infos.msg "1", {})}
-      .do{Told#(s.book(x)).assertEq "booked"}
+    .let w= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockNested, base.Infos.msg "1", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
       .return{x}
       })}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "nested 1n1"}
     }
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "n")}
-    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockBooks, base.Infos.msg "1", {})}
-      .do{Told#(s.book(x)).assertEq "booked"}
+    .let w= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockBooks, base.Infos.msg "1", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
       .return{x}
       })}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "not booked, 1n1"}
     }
   .checkWithSys{s -> Block#
-    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockTries, base.Infos.msg "t", {})}
-      .do{Told#(s.book(x)).assertEq "not booked"}
+    .let w= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockTries, base.Infos.msg "t", {})}
+      .do{Told#(s.sync.book(x)).assertEq "not booked"}
       .return{x}
       })}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "tt"}
     }
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "n")}
-    .let w= {s.locked({}, L#[base.DataEdit](Notes), {Block#
-      .let x= {s.process.start(_LockTriesProcess, base.Infos.msg "1", {})}
-      .do{Told#(s.book(x)).assertEq "booked"}
+    .let w= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockTriesProcess, base.Infos.msg "1", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
       .return{x}
       })}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
     }
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "n")}
-    .let w= {s.process.start(_LockAdd, base.Infos.msg "1", {})}
-    .do{Block#(s.try#(s.iso.close, {t -> Block#.openIso u = t .return{u.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
+    .let w= {s.sync.start(_LockAdd, base.Infos.msg "1", {})}
+    .do{Block#(s.try#(s.iso.close, {t -> Block#.openIso u = t .return{u.sync.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.sync.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
     }
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "b")}
-    .let[base.List[base.RunningMain]] ps= {s.locked({}, L#[base.DataEdit](Notes, Diary), {Block#
-      .let x= {s.process.start(_LockBoth, base.Infos.msg "1", {})}
-      .let y= {s.process.start(_LockAdd, base.Infos.msg "2", {})}
-      .do{Told#(s.book(x)).assertEq "booked"}
-      .do{Told#(s.book(y)).assertEq "not booked"}
+    .let[base.List[base.RunningMain]] ps= {s.sync.locked({}, L#[base.DataEdit](Notes, Diary), {Block#
+      .let x= {s.sync.start(_LockBoth, base.Infos.msg "1", {})}
+      .let y= {s.sync.start(_LockAdd, base.Infos.msg "2", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
+      .do{Told#(s.sync.book(y)).assertEq "not booked"}
       .return{L#(x, y)}
       })}
-    .do{s.locked(ps, {}, {}, {_ -> base.Void})}
+    .do{s.sync.locked(ps, {}, {}, {_ -> base.Void})}
     .return{Read#(s, "c.txt").assertEq "b12"}
     }
   .checkWithSys{s -> Block#
-    .let w= {s.process.start(_LockRead, base.Infos.msg "", {})}
-    .do{s.locked({}, L#[base.DataEdit](Notes), {Told#(s.book(w))}).assertEq "booked"}
-    .do{s.locked(L#[base.DataRead](Notes), {}, {Block#(Told#(s.book(w)), base.Void)})}
+    .let w= {s.sync.start(_LockRead, base.Infos.msg "", {})}
+    .do{s.sync.locked({}, L#[base.DataEdit](Notes), {Told#(s.sync.book(w))}).assertEq "booked"}
+    .do{s.sync.locked(L#[base.DataRead](Notes), {}, {Block#(Told#(s.sync.book(w)), base.Void)})}
     .return{Wait#(s, w).assertEq "b12"}
     }
-  .checkWithSys{s -> s.dataEdit(Notes).delete(L#("lk", "c.txt"))}
+  .checkWithSys{s -> s.sync.edit(Notes).delete(L#("lk", "c.txt"))}
   .checkDetErrWithSys({:: > "info" .isMsg{:: == "the locked child fails"}}, {t -> Block#
     .openIso s = t
-    .return{s.locked({}, L#[base.DataEdit](Notes), {s.book(s.process.start(_LockFails, base.Infos.msg "", {}))})}
+    .return{s.sync.locked({}, L#[base.DataEdit](Notes), {s.sync.book(s.sync.start(_LockFails, base.Infos.msg "", {}))})}
     })
-  .checkDetErrWithSys({::.isMsg{:: == "sys.book is called outside of the lambda of a sys.locked."}}, {t -> Block#
+  .checkDetErrWithSys({::.isMsg{:: == ".book is called outside of the lambda of a .locked."}}, {t -> Block#
     .openIso s = t
-    .return{s.book(s.process.start(_LockUpper, base.Infos.msg "", {}))}
+    .return{s.sync.book(s.sync.start(_LockUpper, base.Infos.msg "", {}))}
     })
-  .checkWithSys{s -> (s.locked[base.Str](L#[base.DataRead](Pub), L#[base.DataEdit](Notes), {Block#
-    .do{s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "a.txt"), "locked")}
-    .return{(s.dataEdit(Notes).read(L#("lk", "a.txt")).readStr(base.StrCleaners.utf8))+(s.dataRead(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8))}
+  .checkWithSys{s -> (s.sync.locked[base.Str](L#[base.DataRead](Pub), L#[base.DataEdit](Notes), {Block#
+    .do{s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "a.txt"), "locked")}
+    .return{(s.sync.edit(Notes).read(L#("lk", "a.txt")).readStr(base.StrCleaners.utf8))+(s.sync.read(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8))}
     })).assertEq "lockedhi"}
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The data project mounted on "data.Notes" is used in the lambda of a sys.locked that holds no lock of it: it is not in the reads or in the edits.`
-    )}}, {t -> Block#.openIso s = t .return{s.locked[base.List[base.Str]](L#[base.DataRead](Pub), {}, {s.dataEdit(Notes).paths({})})}})
+     `The data project mounted on "data.Notes" is used in the lambda of a .locked that holds no lock of it: it is not in the reads or in the edits.`
+    )}}, {t -> Block#.openIso s = t .return{s.sync.locked[base.List[base.Str]](L#[base.DataRead](Pub), {}, {s.sync.edit(Notes).paths({})})}})
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The data project mounted on "data.Notes" is changed in the lambda of a sys.locked that holds only a read lock of it: it is in the reads, not in the edits.`
-    )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Notes), {}, {s.dataEdit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "b.txt"), "no")})}})
+     `The data project mounted on "data.Notes" is changed in the lambda of a .locked that holds only a read lock of it: it is in the reads, not in the edits.`
+    )}}, {t -> Block#.openIso s = t .return{s.sync.locked[base.Void](L#[base.DataRead](Notes), {}, {s.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("lk", "b.txt"), "no")})}})
   .checkDetErrWithSys({::.isMsg{:: == (
-     "sys.locked is called in the lambda of another sys.locked."
-    )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Pub), {}, {s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})})}})
+     ".locked is called in the lambda of another .locked."
+    )}}, {t -> Block#.openIso s = t .return{s.sync.locked[base.Void](L#[base.DataRead](Pub), {}, {s.sync.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})})}})
   .checkDetErrWithSys({::.isMsg{:: == (
-     "sys.locked is called in the lambda of another sys.locked."
-    )}}, {t -> Block#.openIso s = t .return{s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.RunRecursion#[base.Void]{s.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})}})}})
+     ".locked is called in the lambda of another .locked."
+    )}}, {t -> Block#.openIso s = t .return{s.sync.locked[base.Void](L#[base.DataRead](Pub), {}, {base.RunRecursion#[base.Void]{s.sync.locked[base.Void](L#[base.DataRead](Pub), {}, {base.Void})}})}})
   }

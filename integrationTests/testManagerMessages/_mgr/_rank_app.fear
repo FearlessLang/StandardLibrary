@@ -6,8 +6,8 @@ use base.Void as Void;
 use base.Str as Str;
 
 Pub: base.DataRead{}
-Path: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("path.bin")).readBytes) }
-Root: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("root.bin")).readBytes) }
+Path: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("path.bin")).readBytes) }
+Root: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("root.bin")).readBytes) }
 OtherSystem: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromStr(Path#s.bytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}) }
 
 ManagerMessageTests: UnitTests{::
@@ -113,13 +113,13 @@ ManagerMessagesRefused: Test{::
       .return{s.manager.register(OtherSystem#s)}
       })
   .checkDetErrWithSys({::.isMsg{:: == (
-     `The events of the message "Follow" are read in the lambda of a sys.locked: the main that gives those events could wait for a lock of that sys.locked.`
+     `The events of the message "Follow" are read in the lambda of a .locked: the main that gives those events could wait for a lock of that .locked.`
     )}}, {t -> Block#
       .openIso s = t
       .let[mut base.CapFollowCursor] c= {s.manager.follow "ended"}
-      .return{s.locked[Void](L#[base.DataRead](Pub), {}, {Block#(c.awaitUpTo(base.Duration.seconds 0), Void)})}
+      .return{s.sync.locked[Void](L#[base.DataRead](Pub), {}, {Block#(c.awaitUpTo(base.Duration.seconds 0), Void)})}
       })
-  .checkWithSys{s -> s.locked(L#[base.DataRead](Pub), {}, {s.manager.run("hello", "hello.A")})}
+  .checkWithSys{s -> s.sync.locked(L#[base.DataRead](Pub), {}, {s.manager.run("hello", "hello.A")})}
   .checkDetErrWithSys({::.isMsg{:: == (
      `The message "Forget" is not sent: "Hello" is not a project name.`
     )}}, {t -> t.manager.forget "Hello"})

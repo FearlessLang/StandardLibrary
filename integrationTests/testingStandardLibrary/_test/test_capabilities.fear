@@ -5,16 +5,16 @@ _CapFails: base.InfoMain{sys, arg -> Error.msg "the child fails"}
 _CapEcho: base.InfoMain{sys, arg -> arg}
 _CapRun: { #(sys: iso System, main: base.InfoMain): Info -> Block#
   .openIso s = sys
-  .let w= {s.process.start(main, Infos.msg "x", {})}
-  .return{s.locked(Lists#(w), {}, {}, {is -> is.get(0)})}
+  .let w= {s.sync.start(main, Infos.msg "x", {})}
+  .return{s.sync.locked(Lists#(w), {}, {}, {is -> is.get(0)})}
   }
 TestCapabilities: Test {::
   .checkWithSys{sys -> sys.try#(sys.gui.iso, {g -> Block#(g.close.name "iso", Void)}).run{.ok _ -> "ok"; .info i -> i.str}.assertEq "ok"}
   .checkWithSys{sys -> (sys.randomSeed == (sys.randomSeed)).assertFalse}
-  .checkWithSys{sys -> sys.lockedUpTo[Info](Duration#(Math.maxNat), Lists#(sys.process.start(_CapEcho, Infos.msg "x", {})), {}, {}, {is -> is.get(0)}).isSome.assertTrue}
+  .checkWithSys{sys -> sys.sync.lockedUpTo[Info](Duration#(Math.maxNat), Lists#(sys.sync.start(_CapEcho, Infos.msg "x", {})), {}, {}, {is -> is.get(0)}).isSome.assertTrue}
   .checkNonDetErrWithSys({:: > "info" .isMsg{:: == "NoManager: System.manager is revoked."}}, {t -> _CapRun#(NoManager#(t), _CapManagerProbe)})
   .checkNonDetErrWithSys({:: > "info" .isMsg{:: == "NoManagerQuit: CapManager.quit is revoked."}}, {t -> _CapRun#(NoManagerQuit#(t), _CapQuitProbe)})
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> Block#(s.dataRead(_CapNoMount), Void)})
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> Block#(s.sync.read(_CapNoMount), Void)})
     .run{.ok _ -> ""; .info i -> i.str}.contains(".java").assertFalse}
   .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> _CapRun#(s, _CapFails)})
     .run{.ok _ -> ""; .info i -> i.str}.contains(".java").assertFalse}

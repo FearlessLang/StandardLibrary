@@ -21,7 +21,7 @@ NoManagerMessages: Test{::
      `The message "Register" is not sent: this program was not started by the Fearless manager.`
     )}}, {t -> base.Block#
       .openIso s = t
-      .return{s.manager.register(base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("path.bin")).readBytes))}
+      .return{s.manager.register(base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("path.bin")).readBytes))}
       })
   }
 
@@ -34,7 +34,7 @@ NoManagerBadAttenuate: Test{::
     )}}, {t -> t.manager.attenuate("hello", "hello.A", L#("Bad"))})
   }
 
-At: { #(s: mut base.System, file: base.Str): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#(file)).readBytes) }
+At: { #(s: mut base.System, file: base.Str): base.FsPath -> base.FsPaths.fromBytes(s.sync.read(Pub).read(L#(file)).readBytes) }
 Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(At#(s, "path.bin").bytes, name) }
 Inside: { #(folder: base.List[base.Byte], name: base.Str): base.FsPath ->
   base.FsPaths.fromBytes(folder ++ (folder.get 0 == (47.getByte) ? {.then -> ("/"+name).u.utf8; .else -> ("\"+name).u.utf16Le}))
@@ -73,7 +73,7 @@ NonPortableFiles: Test{::
     })
   .checkDetErrWithSys({::.isMsg{::.endsWith "is not a path of the system running this program."}}, {t -> base.Block#
     .openIso s = t
-    .let str= {s.dataRead(Pub).read(L#("path.bin")).readBytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}}
+    .let str= {s.sync.read(Pub).read(L#("path.bin")).readBytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}}
     .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromStr str), base.Void)}
     })
   }
@@ -93,7 +93,7 @@ NonPortableNames: Test{::
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readBytes; .empty -> {}}.assertEq({::}, L#(2.getByte))}
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be read: "}}, {t -> base.Block#
     .openIso s = t
-    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromBytes(s.dataRead(Pub).read(L#("root.bin")).readBytes)), base.Void)}
+    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("root.bin")).readBytes)), base.Void)}
     })
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be written: "}}, {t -> base.Block#
     .openIso s = t

@@ -26,24 +26,24 @@ ImagesThatCanNotBeDecoded: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path img.Pub/text.png"
     |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
-    )}}, {t -> t.dataRead(Pub).read(L#("text.png")).readImage(1000000)})
+    )}}, {t -> t.sync.read(Pub).read(L#("text.png")).readImage(1000000)})
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path img.Pub/cut.png"
     |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
-    )}}, {t -> t.dataRead(Pub).read(L#("cut.png")).readImage(1000000)})
+    )}}, {t -> t.sync.read(Pub).read(L#("cut.png")).readImage(1000000)})
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path /_img/junk.png"
     |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
     )}}, {t -> Junk.readImage(t.assetRead, 1000000)})
   .checkWithSys{s -> Block#
-    .let path= {s.dataRead(Pub).read(L#("in_path.txt")).readStr(base.StrCleaners.utf8OrElse{Recover})}
+    .let path= {s.sync.read(Pub).read(L#("in_path.txt")).readStr(base.StrCleaners.utf8OrElse{Recover})}
     .return{Try#(s.iso.close, {t -> t.inputCursor#.match{.some n -> n.readImage(1000000); .empty -> base.Error.msg "no opened file"}}).assertInfo{::.isMsg{:: == (
        "File with absolute path "+path
       |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
       )}}}
     }
   .checkWithSys{s -> Block#
-    .let url= {s.dataRead(Pub).read(L#("url.txt")).readStr(base.StrCleaners.utf8)}
+    .let url= {s.sync.read(Pub).read(L#("url.txt")).readStr(base.StrCleaners.utf8)}
     .return{Try#(s.iso.close, {t -> t.download.downloadImage(base.Urls#url, 1000, 1000000)}).assertInfo{::.isMsg{:: == (
        "Resource with url "+url
       |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
@@ -66,21 +66,21 @@ ImagesTooLarge: Test{::
     |"Height must be strictly less than 32768."
     |"Width must be strictly less than 32768."
     |"Height * Width must be strictly less than 268435457."
-    )}}, {t -> t.dataRead(Pub).read(L#("wide.png")).readImage(1000000)})
+    )}}, {t -> t.sync.read(Pub).read(L#("wide.png")).readImage(1000000)})
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path img.Pub/big.png"
     |"is an image of 20000 x 20000, which is too large."
     |"Height must be strictly less than 32768."
     |"Width must be strictly less than 32768."
     |"Height * Width must be strictly less than 268435457."
-    )}}, {t -> t.dataRead(Pub).read(L#("big.png")).readImage(1000000)})
+    )}}, {t -> t.sync.read(Pub).read(L#("big.png")).readImage(1000000)})
   }
 
 ImagesWithMorePixelsThanMaxPixels: Test{::
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path img.Pub/pic.png"
     |"is an image of 2 x 3 = 6 pixels, more than maxPixels 5"
-    )}}, {t -> t.dataRead(Pub).read(L#("pic.png")).readImage(5)})
+    )}}, {t -> t.sync.read(Pub).read(L#("pic.png")).readImage(5)})
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path /_base/icons/conflict.png"
     |"is an image of 256 x 256 = 65536 pixels, more than maxPixels 1"
@@ -93,8 +93,8 @@ ResourcesThatCanNotBeRead: Test{::
     |"cannot be read as bytes"
     )}}, {t -> Block#
       .openIso s = t
-      .let n= {s.dataEdit(Notes).read(L#("gone.txt"))}
-      .do{s.dataEdit(Notes).delete(L#("gone.txt"))}
+      .let n= {s.sync.edit(Notes).read(L#("gone.txt"))}
+      .do{s.sync.edit(Notes).delete(L#("gone.txt"))}
       .return{n.readStr(base.StrCleaners.utf8)}
       })
   .checkNonDetErrWithSys({::.isMsg{:: == (
@@ -102,8 +102,8 @@ ResourcesThatCanNotBeRead: Test{::
     |"cannot be read as bytes"
     )}}, {t -> Block#
       .openIso s = t
-      .let n= {s.dataEdit(Notes).read(L#("gone.png"))}
-      .do{s.dataEdit(Notes).delete(L#("gone.png"))}
+      .let n= {s.sync.edit(Notes).read(L#("gone.png"))}
+      .do{s.sync.edit(Notes).delete(L#("gone.png"))}
       .return{n.readImage(1000)}
       })
   .checkNonDetErrWithSys({::.isMsg{:: == (
@@ -111,7 +111,7 @@ ResourcesThatCanNotBeRead: Test{::
     |"cannot be read as bytes"
     )}}, {t -> Block#
       .openIso s = t
-      .do{s.dataEdit(Self).delete(L#("_img", "note.txt"))}
+      .do{s.sync.edit(Self).delete(L#("_img", "note.txt"))}
       .return{Note.readStr(s.assetRead, base.StrCleaners.utf8)}
       })
   .checkNonDetErrWithSys({::.isMsg{:: == (
@@ -119,7 +119,7 @@ ResourcesThatCanNotBeRead: Test{::
     |"cannot be read as bytes"
     )}}, {t -> Block#
       .openIso s = t
-      .do{s.dataEdit(Self).delete(L#("_img", "pics", "one.txt"))}
+      .do{s.sync.edit(Self).delete(L#("_img", "pics", "one.txt"))}
       .return{PicsOne.readStr(s.assetRead, base.StrCleaners.utf8)}
       })
   .checkNonDetErrWithSys({::.isMsg{:: == (
@@ -127,29 +127,29 @@ ResourcesThatCanNotBeRead: Test{::
     |"cannot be read as bytes"
     )}}, {t -> Block#
       .openIso s = t
-      .do{s.dataEdit(Self).delete(L#("_img", "box", "three.txt"))}
+      .do{s.sync.edit(Self).delete(L#("_img", "box", "three.txt"))}
       .return{BoxThree.readStr(s.assetRead, base.StrCleaners.utf8)}
       })
   }
 
 ImagesWritten: Test{::
-  .checkWithSys{s -> s.dataEdit(Notes).writeImagePng(L#("copy.png"), s.dataRead(Pub).read(L#("pic.png")).readImage(1000))}
-  .checkWithSys{s -> s.dataEdit(Notes).writeImagePng(L#("painted.png"), base.Images#(base.WidthNat#4, base.HeightNat#3, base.Color.rgb(0, 0, 255))
+  .checkWithSys{s -> s.sync.edit(Notes).writeImagePng(L#("copy.png"), s.sync.read(Pub).read(L#("pic.png")).readImage(1000))}
+  .checkWithSys{s -> s.sync.edit(Notes).writeImagePng(L#("painted.png"), base.Images#(base.WidthNat#4, base.HeightNat#3, base.Color.rgb(0, 0, 255))
     .paint{g -> g.color(base.Color.rgb(255, 0, 0)).position(base.XInt#(+1), base.YInt#(+1)).rect(base.WidthNat#2, base.HeightNat#5)})}
   .checkWithSys{s -> Block#
     .let img= {base.Images#(base.WidthNat#5, base.HeightNat#1, base.Color.rgb(0, 0, 0)).paint{g -> g
       .color(base.Color.rgb(255, 255, 255)).position(base.XInt#(+1), base.YInt#(+0)).rect(base.WidthNat#1, base.HeightNat#1)
       .color(base.Color.rgb(255, 0, 0)).position(base.XInt#(+3), base.YInt#(+0)).rect(base.WidthNat#1, base.HeightNat#1)}}
-    .return{s.dataEdit(Notes).writeImagePng(L#("same.png"), img.scale(img.width, img.height))}
+    .return{s.sync.edit(Notes).writeImagePng(L#("same.png"), img.scale(img.width, img.height))}
     }
   .checkWithSys{s -> Block#
     .let img= {base.Images#(base.WidthNat#1024, base.HeightNat#16, base.Color.rgb(0, 0, 0)).paint{g -> Columns#(g.color(base.Color.rgb(255, 255, 255)), 0, 8, 1024, 16)}}
-    .return{s.dataEdit(Notes).writeImagePng(L#("thin.png"), img.scale(base.WidthNat#8, base.HeightNat#16))}
+    .return{s.sync.edit(Notes).writeImagePng(L#("thin.png"), img.scale(base.WidthNat#8, base.HeightNat#16))}
     }
   .checkWithSys{s -> Block#
     .let big= {base.Images#(base.WidthNat#512, base.HeightNat#512, base.Color.rgb(0, 0, 0)).paint{g -> Columns#(g.color(base.Color.rgb(255, 255, 255)), 0, 2, 512, 512)}}
-    .return{s.dataEdit(Notes).writeImagePng(L#("small.png"), base.Images#(base.WidthNat#60, base.HeightNat#60, base.Color.rgb(0, 0, 0)).paint{g -> g.image(big, base.WidthNat#60, base.HeightNat#60)})}
+    .return{s.sync.edit(Notes).writeImagePng(L#("small.png"), base.Images#(base.WidthNat#60, base.HeightNat#60, base.Color.rgb(0, 0, 0)).paint{g -> g.image(big, base.WidthNat#60, base.HeightNat#60)})}
     }
-  .checkWithSys{s -> s.dataEdit(Notes).writeImagePng(L#("upright.png"), s.dataRead(Pub).read(L#("turned.jpg")).readImage(1000))}
-  .checkWithSys{s -> s.dataEdit(Notes).writeImagePng(L#("srgb.png"), s.dataRead(Pub).read(L#("linear.jpg")).readImage(1000))}
+  .checkWithSys{s -> s.sync.edit(Notes).writeImagePng(L#("upright.png"), s.sync.read(Pub).read(L#("turned.jpg")).readImage(1000))}
+  .checkWithSys{s -> s.sync.edit(Notes).writeImagePng(L#("srgb.png"), s.sync.read(Pub).read(L#("linear.jpg")).readImage(1000))}
   }

@@ -86,10 +86,10 @@ final class _ManagerEvents{
   }
   synchronized void next(){ if (events.pollFirst() == null){ skipped += 1; } }
   Object await(long micros){
-    DataFiles.notInLambda("The events of the message \""+_CapManager$18g$0.verb(message)+"\" are read in the lambda of a sys.locked: the main that gives those events could wait for a lock of that sys.locked.");
+    DataFiles.notInLambda("The events of the message \""+_CapManager$18g$0.verb(message)+"\" are read in the lambda of a .locked: the main that gives those events could wait for a lock of that .locked.");
     var res= arrived(0);
     if (res == null && micros != 0){
-      try (var _= Waits.on("event", "")){ res = arrived(micros); }
+      try (var _= new Waits.Wait("event", "").show()){ res = arrived(micros); }
     }
     if (res == null){ Waits.gaveUp("event", ""); }
     else{ Waits.started(); }

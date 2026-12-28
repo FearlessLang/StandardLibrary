@@ -97,17 +97,17 @@ final class Waits{
     boolean still(){ return Waits.still(file, id); }
   }
   static final class Wait implements AutoCloseable{
-    final String id;
-    private Wait(String id){ this.id= id; }
-    @Override public void close(){
+    final String id= UUID.randomUUID().toString();
+    private final String line;
+    Wait(String kind, String what){ line= kind+" "+id+" "+what; }
+    Wait show(){
+      synchronized (now){ if (now.put(id, line) == null){ write(); } }
+      return this;
+    }
+    void hide(){
       synchronized (now){ if (now.remove(id) != null){ write(); } }
     }
-  }
-  static final Wait none= new Wait("");
-  static Wait on(String kind, String what){
-    var id= UUID.randomUUID().toString();
-    synchronized (now){ now.put(id, kind+" "+id+" "+what); write(); }
-    return new Wait(id);
+    @Override public void close(){ hide(); }
   }
   static void gaveUp(String kind, String what){ gaveUp(kind+" - "+what); }
   static void started(){ gaveUp(""); }
