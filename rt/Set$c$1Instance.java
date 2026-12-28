@@ -88,7 +88,7 @@ public final class Set$c$1Instance implements Set$c$1{
   @Override public Object imm$union$2(Object p0, Object p1){
     return fromUnsortedList(ordering(p0), Stream.concat(sortedList.stream(), toSet(p1).sortedList.stream()).toList());
   }
-  /// Without two elements of the same hash no element is compared with another one, so the table does not depend on the order of insertion.
+  /// When no two elements have the same hash, this table gives the same answers as a new one.
   private KeyTable under(OrderHashBy$2ea$2 by){ return by == ordering && !set.sharedHash ? set : KeyTable.of(by, sortedList.stream()); }
   @Override public Object imm$difference$2(Object p0, Object p1){
     var newOrdering= ordering(p0);
