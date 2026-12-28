@@ -124,7 +124,12 @@ final class LockTable{
       while (all.hasRemaining()){ channel.write(all, at+all.position()); }
     }
   }
-  private static synchronized <T> T with(Function<LockTable,T> f){
+  private static int stackLeft(int calls){ return calls == 0 ? 0 : 1+stackLeft(calls-1); }
+  private static <T> T with(Function<LockTable,T> f){
+    stackLeft(1500);//a stack overflow comes here, and not in the middle of the change
+    return change(f);
+  }
+  private static synchronized <T> T change(Function<LockTable,T> f){
     var interrupted= Thread.interrupted();
     try (var _= channel.lock(mutex, 1, false)){
       var a= Half.read(0);
