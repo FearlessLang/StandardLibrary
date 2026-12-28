@@ -3,7 +3,6 @@ package _base;
 import java.awt.Cursor;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -62,7 +61,7 @@ final class CMouseBuilder implements Mouse$1c$0{
 //   references below without firing Exited: removal is not an exit (DOM
 //   semantics), and firing events for widgets that no longer exist would be
 //   misleading.
-final class SkMouse extends MouseAdapter{
+final class SkMouse{
   sealed interface Gesture{ AWidget widget(); }
   record Press(AWidget widget, boolean inside) implements Gesture{}
   record Thumb(AWidget widget, boolean vert, int grab) implements Gesture{}
@@ -150,7 +149,7 @@ final class SkMouse extends MouseAdapter{
     return null;
   }
 
-  @Override public void mousePressed(MouseEvent e){
+  void mousePressed(MouseEvent e){
     tipOff = true;
     var p= point(e);
     boolean left= SwingUtilities.isLeftMouseButton(e);
@@ -176,7 +175,7 @@ final class SkMouse extends MouseAdapter{
     dispatch(d, Pressed, p);
   }
 
-  @Override public void mouseReleased(MouseEvent e){
+  void mouseReleased(MouseEvent e){
     edge.stop();
     var p= point(e);
     boolean left= SwingUtilities.isLeftMouseButton(e);
@@ -196,7 +195,7 @@ final class SkMouse extends MouseAdapter{
     gesture = null;
   }
 
-  @Override public void mouseMoved(MouseEvent e){
+  void mouseMoved(MouseEvent e){
     if (tipOff || tipAt == null){ tipOff = false; tipSince = System.nanoTime(); tipAt = null; }
     var p= point(e);
     if (frame.menus.moved(p)){ return; }
@@ -204,7 +203,7 @@ final class SkMouse extends MouseAdapter{
     dispatch(deepestAt(p), Moved, p);
   }
 
-  @Override public void mouseDragged(MouseEvent e){
+  void mouseDragged(MouseEvent e){
     var p= point(e);
     if (frame.menus.moved(p)){ return; }
     if (gesture instanceof Swallowed){ return; }
@@ -220,8 +219,8 @@ final class SkMouse extends MouseAdapter{
     dispatch(t == null ? deepestAt(p) : t, Dragged, p);
   }
 
-  @Override public void mouseEntered(MouseEvent e){ if (!frame.menus.isOpen()){ updateHover(point(e)); } }
-  @Override public void mouseExited(MouseEvent e){
+  void mouseEntered(MouseEvent e){ if (!frame.menus.isOpen()){ updateHover(point(e)); } }
+  void mouseExited(MouseEvent e){
     if (frame.menus.isOpen()){ return; }
     point(e);
     hoverTo(List.of());

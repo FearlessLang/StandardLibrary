@@ -320,24 +320,24 @@ final class Stage extends MouseAdapter{
   }
   private void keepVisible(){
     if (f.getX() == kept.x && f.getY() == kept.y || Desk.busy()){ return; }
-    var w= workArea();
-    int vw= Math.min(screen.width/3, f.getWidth());
-    int vh= Math.min(screen.height/3, f.getHeight());
-    kept = new Point(within(f.getX(), w.x+vw-f.getWidth(), w.x+w.width-vw), within(f.getY(), w.y+vh-f.getHeight(), w.y+w.height-vh));
+    kept = visible(f.getBounds());
     f.setLocation(kept);
+  }
+  private Point visible(Rectangle b){
+    var w= workArea();
+    int vw= Math.min(screen.width/3, b.width);
+    int vh= Math.min(screen.height/3, b.height);
+    return new Point(within(b.x, w.x+vw-b.width, w.x+w.width-vw), within(b.y, w.y+vh-b.height, w.y+w.height-vh));
   }
   private void keepVisibleSeen(){
     if (watched != f){ watched = f; Desk.watch(f); still = 0; settled = false; }
     if (Desk.changed()){ still = 0; settled = false; return; }
     if (settled || ++still < 10){ return; }
     still = 0;
-    var w= workArea();
     var c= Desk.bounds(f);
     var e= f.isUndecorated() ? new Insets(0, 0, 0, 0) : Desk.extents(f);//KWin gives an undecorated window no _NET_FRAME_EXTENTS
     var b= new Rectangle(c.x-e.left, c.y-e.top, c.width+e.left+e.right, c.height+e.top+e.bottom);
-    int vw= Math.min(screen.width/3, b.width);
-    int vh= Math.min(screen.height/3, b.height);
-    var to= new Point(within(b.x, w.x+vw-b.width, w.x+w.width-vw), within(b.y, w.y+vh-b.height, w.y+w.height-vh));
+    var to= visible(b);
     settled = to.equals(b.getLocation());
     if (!settled){ Desk.move(f, to); }
   }
@@ -422,30 +422,22 @@ final class Stage extends MouseAdapter{
   private int tip(){ return legs()/5; }
   private boolean inCorner(Point p){ return (mode != Mode.decorated || Desk.managed) && p.x+p.y < legs(); }
   private boolean inTip(Point p){ return mode == Mode.fearless && p.x < tip() && p.y < tip(); }
-  private void forward(MouseEvent e){
+  private MouseEvent inCanvas(MouseEvent e){
     var p= canvasPoint(e.getPoint());
-    var v= new MouseEvent(owner.top.component, e.getID(), e.getWhen(), e.getModifiersEx(), p.x, p.y, clicks, false, e.getButton());
-    switch (e.getID()){
-      case MouseEvent.MOUSE_PRESSED -> owner.mouse.mousePressed(v);
-      case MouseEvent.MOUSE_RELEASED -> owner.mouse.mouseReleased(v);
-      case MouseEvent.MOUSE_MOVED -> owner.mouse.mouseMoved(v);
-      case MouseEvent.MOUSE_DRAGGED -> owner.mouse.mouseDragged(v);
-      case MouseEvent.MOUSE_ENTERED -> owner.mouse.mouseEntered(v);
-      default -> owner.mouse.mouseExited(v);
-    }
+    return new MouseEvent(owner.top.component, e.getID(), e.getWhen(), e.getModifiersEx(), p.x, p.y, clicks, false, e.getButton());
   }
 
   @Override public void mouseWheelMoved(MouseWheelEvent e){
     if (inCorner(e.getPoint())){ return; }
     owner.mouse.wheel(canvasPoint(e.getPoint()), e.getPreciseWheelRotation(), e.isShiftDown());
   }
-  @Override public void mouseEntered(MouseEvent e){ forward(e); }
-  @Override public void mouseExited(MouseEvent e){ forward(e); }
+  @Override public void mouseEntered(MouseEvent e){ owner.mouse.mouseEntered(inCanvas(e)); }
+  @Override public void mouseExited(MouseEvent e){ owner.mouse.mouseExited(inCanvas(e)); }
   @Override public void mouseMoved(MouseEvent e){
     var p= e.getPoint();
     int cursor= !inCorner(p) ? owner.mouse.cursor(canvasPoint(p)) : inTip(p) ? Cursor.NW_RESIZE_CURSOR : Cursor.MOVE_CURSOR;
     owner.surface.setCursor(Cursor.getPredefinedCursor(cursor));
-    forward(e);
+    owner.mouse.mouseMoved(inCanvas(e));
   }
   private void count(MouseEvent e){
     var again= e.getButton() == clickButton && e.getWhen() - clickWhen <= 500 && e.getLocationOnScreen().distance(clickAt) <= 4;
@@ -456,7 +448,7 @@ final class Stage extends MouseAdapter{
   }
   @Override public void mousePressed(MouseEvent e){
     count(e);
-    if (e.getButton() != MouseEvent.BUTTON1 || !inCorner(e.getPoint())){ forward(e); return; }
+    if (e.getButton() != MouseEvent.BUTTON1 || !inCorner(e.getPoint())){ owner.mouse.mousePressed(inCanvas(e)); return; }
     owner.menus.close(0);
     owner.pressed(null);
     if (clicks == 2 || Desk.managed){ return; }
@@ -466,7 +458,7 @@ final class Stage extends MouseAdapter{
     dragged = false;
   }
   @Override public void mouseDragged(MouseEvent e){
-    if (pressAt == null){ forward(e); return; }
+    if (pressAt == null){ owner.mouse.mouseDragged(inCanvas(e)); return; }
     var p= e.getLocationOnScreen();
     if (!dragged && p.distance(pressAt) <= 4){ return; }
     dragged = true;
@@ -479,7 +471,7 @@ final class Stage extends MouseAdapter{
     boolean corner= e.getButton() == MouseEvent.BUTTON1 && clicks == 2 && inCorner(e.getPoint());
     if (corner && Desk.managed){ Desk.fullScreen(f, mode != Mode.fullScreen); return; }
     if (corner){ realize(Mode.decorated); return; }
-    if (e.getButton() != MouseEvent.BUTTON1 || pressAt == null){ forward(e); return; }
+    if (e.getButton() != MouseEvent.BUTTON1 || pressAt == null){ owner.mouse.mouseReleased(inCanvas(e)); return; }
     pressAt = null;
     handed = false;
     if (Desk.cosmic && dragged && mode == Mode.fearless){ pending = resizing ? compacted(bounds()) : bounds(); }
