@@ -54,11 +54,15 @@ final class Entry{
   private static <E extends Throwable,T> T sneakyThrow(Throwable t) throws E{ throw (E)t; }
 }
 interface Cache{
+  Entry found(Object k);
   Entry former(Object k, Entry candidate);
   default Object get(Object k, Supplier<Object> f, long time){
-    var fresh= new Entry();
-    var e= former(k, fresh);
-    if (e == null){ return fresh.computeNow(f); }
+    var e= found(k);
+    if (e == null){
+      var fresh= new Entry();
+      e = former(k, fresh);
+      if (e == null){ return fresh.computeNow(f); }
+    }
     return e.joinWait(time, f);
   }
 }
