@@ -2,7 +2,7 @@
 ///The object capability to send Messages to the Fearless manager running this program.
 ///Each method sends the Message written in its documentation, in the notation of the design of the Fearless manager, as the program fearlessMessage does when started with that Message as its one argument.
 ///``name`` and ``data`` are ProjectNames: the Target of the Message is ``"Name(" name ")"``.
-///``path`` is the path that the Base16 of the Message encodes: an absolute path of this system, other than the root of a drive.
+///``path`` is an element of the brittle type `base.FsPath`.
 ///``main``, ``type`` and each attenuator are TypeNames; ``package`` is a PackageName.
 ///Arguments that do not make a Message are a deterministic error, and no Message is sent.
 ///A method returns when the answer of the Message ends; an `Info` result is the Info of that answer.
