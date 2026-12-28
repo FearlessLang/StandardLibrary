@@ -27,14 +27,18 @@ WholeFsAccessInsteadOf: {
   }
 //@Group `WholeFsAccess`
 ///An `FsPath` that is not a path of the system running this program is a deterministic error.
-///A file that can not be read is a non deterministic error.
+///A file or a folder that can not be read is a non deterministic error.
 CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .readBytes(path: FsPath): List[Byte];
+  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
+  mut .list(folder: FsPath): List[FsPath];
   }
 //@Group `WholeFsAccess`
 ///The errors are those of `CapWholeFsRead`; a file that can not be written is a non deterministic error too.
 CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .readBytes(path: FsPath): List[Byte];
+  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
+  mut .list(folder: FsPath): List[FsPath];
   ///Makes a file with the content ``content``, or replaces the whole content of the file at ``path``.
   ///The folder of that file must exist.
   ///When this program ends while writing, the file can hold only the start of ``content``.

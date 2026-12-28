@@ -1,17 +1,22 @@
 package _base;
 
 import static _base.Util.*;
+import static java.nio.charset.StandardCharsets.ISO_8859_1;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URI;
+import java.net.URLDecoder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
   private interface Op<T>{ Object apply(T path) throws IOException; }
@@ -24,28 +29,44 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   @Override public Object mut$insteadOf$0(){ return this; }
   @Override public Object mut$dataRead$0(){ return this; }
   @Override public Object mut$dataEdit$0(){ return this; }
-  @Override public Object mut$readBytes$1(Object path){ return act(path, "read", p -> bytes(WindowsFile.read(p)), p -> bytes(Files.readAllBytes(p))); }
+  @Override public Object mut$readBytes$1(Object path){ return act(path, "file", "read", p -> bytes(WindowsFile.read(p)), p -> bytes(Files.readAllBytes(p))); }
   @Override public Object mut$writeBytes$2(Object path, Object content){
     var bs= Byte$o$0Instance.unwrapAll(content);
-    act(path, "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
+    act(path, "file", "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
     return Void$o$0.instance;
+  }
+  @Override public Object mut$list$1(Object folder){
+    return act(folder, "folder", "listed", p -> paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)), p -> {
+      try (var ps= Files.list(p)){ return paths(ps.map(_NonPortable::units)); }
+    });
   }
   private Object on(String os, String method){
     if (System.getProperty("os.name").startsWith(os)){ return this; }
     throw nonDetErr("CapNonPortable."+method+": this program runs on another system.");
   }
-  private static Object act(Object path, String done, Op<String> onWindows, Op<Path> elsewhere){
+  private static Object act(Object path, String kind, String done, Op<String> onWindows, Op<Path> elsewhere){
     try{
       if (isWindows()){ return onWindows.apply(windowsText(path).filter(WindowsFile::isPath).orElseThrow(() -> notOfThisSystem(path))); }
       return elsewhere.apply(path(path).orElseThrow(() -> notOfThisSystem(path)));
     }
-    catch (IOException e){ throw nonDetErr("The file with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+"."); }
+    catch (IOException|UncheckedIOException e){ throw nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+"."); }
   }
   private static Error notOfThisSystem(Object path){ return detErr("The path "+toS(path)+"\nis not a path of the system running this program."); }
   static Object bytes(byte[] bs){
     var res= new ArrayList<Object>(bs.length);
     for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
     return List$o$1Instance.wrap(res);
+  }
+  private static Object paths(Stream<byte[]> all){
+    return List$o$1Instance.wrap(all.map(p -> FsPaths$5s$0.instance.imm$fromBytes$1(bytes(p))).sorted(Comparator.comparing(Util::toS)).toList());
+  }
+  private static byte[] textUnits(String path){
+    var res= ByteBuffer.allocate(2*path.length()).order(ByteOrder.LITTLE_ENDIAN);
+    res.asCharBuffer().put(path);
+    return res.array();
+  }
+  private static byte[] units(Path path){
+    return URLDecoder.decode(path.toUri().getRawPath().replaceFirst("/$", "").replace("+", "%2B"), ISO_8859_1).getBytes(ISO_8859_1);
   }
   private static byte[] raw(Object path){ return Byte$o$0Instance.unwrapAll(((FsPath$2w$0)path).imm$bytes$0()); }
   private static Optional<String> windowsText(Object path){

@@ -19,7 +19,9 @@ import java.lang.invoke.VarHandle;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.FileSystemException;
 import java.nio.file.NoSuchFileException;
+import java.nio.file.NotDirectoryException;
 import java.util.ArrayList;
+import java.util.List;
 
 /// At the path "a." Java opens the file "a", and Java refuses the path "a ".
 /// Windows takes each name of a path as it is when that path starts with "\\?\".
@@ -34,6 +36,9 @@ final class WindowsFile{
   private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
   private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
+  private static final MethodHandle findFirst= call("FindFirstFileW", ADDRESS, ADDRESS, ADDRESS);
+  private static final MethodHandle findNext= call("FindNextFileW", JAVA_INT, ADDRESS, ADDRESS);
+  private static final MethodHandle findClose= call("FindClose", JAVA_INT, ADDRESS);
   private static MethodHandle call(String name, MemoryLayout res, MemoryLayout... args){
     return linker.downcallHandle(kernel32.findOrThrow(name), FunctionDescriptor.of(res, args), Linker.Option.captureCallState("GetLastError"));
   }
@@ -57,10 +62,30 @@ final class WindowsFile{
       return content;
     });
   }
+  static List<String> list(String folder) throws IOException{
+    var start= folder.endsWith("\\") || folder.endsWith("/") ? folder : folder+"\\";
+    try (var arena= Arena.ofConfined()){
+      var state= arena.allocate(Linker.Option.captureStateLayout());
+      var entry= arena.allocate(592, 4);
+      var found= (MemorySegment)findFirst.invokeExact(state, wide(arena, exact(start+"*")), entry);
+      if (found.address() == -1L && error(state) == 2){ return List.of(); }
+      check(folder, state, found.address() == -1L ? 0 : 1);
+      try{
+        var res= new ArrayList<String>();
+        do{ res.add(start+new String(entry.asSlice(44, 520).toArray(JAVA_CHAR)).split("\0", 2)[0]); } while ((int)findNext.invokeExact(state, found, entry) != 0);
+        check(folder, state, error(state) == 18 ? 1 : 0);
+        res.removeAll(List.of(start+".", start+".."));
+        return res;
+      }
+      finally{ var _= (int)findClose.invokeExact(state, found); }
+    }
+    catch (IOException|RuntimeException|Error e){ throw e; }
+    catch (Throwable t){ throw new Error(t); }
+  }
   private static byte[] use(String path, int access, int creation, Use use) throws IOException{
     try (var arena= Arena.ofConfined()){
       var state= arena.allocate(Linker.Option.captureStateLayout());
-      var file= (MemorySegment)open.invokeExact(state, arena.allocateFrom(JAVA_CHAR, (exact(path)+"\0").toCharArray()), access, 7, NULL, creation, 0, NULL);
+      var file= (MemorySegment)open.invokeExact(state, wide(arena, exact(path)), access, 7, NULL, creation, 0, NULL);
       check(path, state, file.address() == -1L ? 0 : 1);
       try{ return use.apply(arena, state, file); }
       finally{ var _= (int)close.invokeExact(state, file); }
@@ -68,11 +93,14 @@ final class WindowsFile{
     catch (IOException|RuntimeException|Error e){ throw e; }
     catch (Throwable t){ throw new Error(t); }
   }
+  private static MemorySegment wide(Arena arena, String s){ return arena.allocateFrom(JAVA_CHAR, (s+"\0").toCharArray()); }
+  private static int error(MemorySegment state){ return (int)lastError.get(state, 0L); }
   private static void check(String path, MemorySegment state, int ok) throws IOException{
     if (ok != 0){ return; }
-    var code= (int)lastError.get(state, 0L);
+    var code= error(state);
     if (code == 2 || code == 3){ throw new NoSuchFileException(path); }
     if (code == 5){ throw new AccessDeniedException(path); }
+    if (code == 267){ throw new NotDirectoryException(path); }
     throw new FileSystemException(path, null, "Windows error "+code);
   }
   /// After "\\?\" also "." and ".." are plain names, and "C:" with no "\" is the whole disk.

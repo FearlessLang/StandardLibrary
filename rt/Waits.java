@@ -26,9 +26,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /// What each process waits for.
-/// A process that was started by another one has a file, made by the process that started it: p<uuid>_<n>.waits,
-/// and p<uuid>_<n>_<m>.waits for the m-th process that it starts. The process holds a lock of its file while it runs.
-/// Each line of the file is one wait: "w" for a wait of now, "g" for the last one that gave up; its kind; its id; what it waits for.
+/// A process that starts others has the file p<uuid>.waits; the n-th process that it starts has the file p<uuid>_<n>.waits, the m-th process that this one starts has p<uuid>_<n>_<m>.waits.
+/// Each process holds a lock of its file while it runs.
+/// Each line of a file is one wait: "w" for a wait of now, "g" for the last one that gave up; its kind; its id; what it waits for.
+/// A booked lock is an empty file: <name of the lock file>.<edit or read>.<id of the wait>.<name of the file of the process that waits>.booked
 final class Waits{
   static final String key= "fearlessWaits.file";
   record Stuck(Path file, String id, Map<String,Boolean> locks){}
