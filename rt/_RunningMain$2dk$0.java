@@ -15,7 +15,7 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
   private static final Set<_RunningMain$2dk$0> running= ConcurrentHashMap.newKeySet();
   private final String name;
   private final Path file= Waits.child();
-  private final String marker= _CapSync$5k$0.marker();
+  private final String marker= argOfPath(file);
   private final Process p;
   private final Thread out;
   private final Thread err;
@@ -28,7 +28,7 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     System.err.flush();
     AppLog.start();
     try{
-      p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, file, arg.isPresent())).start();
+      p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, arg.isPresent())).start();
       running.add(this);
       p.onExit().thenRun(() -> running.remove(this));
       if (arg.isPresent()){ p.getOutputStream().write((arg.get()+"\n").getBytes(UTF_8)); p.getOutputStream().flush(); }
@@ -81,8 +81,7 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     }
     var nl= text.indexOf('\n');
     var kind= text.substring(0, nl);
-    var rest= text.substring(nl+1, text.length()-marker.length()-1).stripTrailing();
-    var info= (Info$o$0)(rest.isEmpty() ? Infos$1c$0.instance.imm$msg$1(new Str$c$0Instance("")) : Infos$1c$0.instance.imm$fromStr$1(strOf(rest, "The result of the process running "+name)));
+    var info= (Info$o$0)Infos$1c$0.instance.imm$fromStr$1(strOf(text.substring(nl+1, text.length()-marker.length()-2), "The result of the process running "+name));
     if (kind.equals("ok")){ return info; }
     if (kind.equals("det")){ throw deterministic(info); }
     assert kind.equals("nondet");

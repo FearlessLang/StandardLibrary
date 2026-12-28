@@ -29,8 +29,7 @@ public final class AppLog{
   private static final ConcurrentLinkedQueue<AppLog> all= new ConcurrentLinkedQueue<>();
   private static final AtomicBoolean closing= new AtomicBoolean();
   public static final Path errPath= Util.pathProperty("fearlessUser.dir").resolve(".out", "logs", "err.log");
-  public static final String childKey= "fearlessChild";
-  private static final boolean child= Boolean.getBoolean(childKey);
+  private static final boolean child= System.getProperty(Waits.key) != null;
   private static final Path logs= errPath.getParent();
   private static boolean started= child;
   static{

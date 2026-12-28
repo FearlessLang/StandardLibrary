@@ -172,7 +172,7 @@ public final class Util{
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
   public static boolean topLevel(Supplier<Object> r){
-    try{ var res= r.get(); endMarker(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
+    try{ if (!_CapSync$5k$0.result("ok", r.get() instanceof Info$o$0 i ? i : (Info$o$0)Infos$1c$0.instance.imm$msg$1(new Str$c$0Instance("")))){ endMarker(); } return true; }
     catch (Deterministic d){ uncaught("det", d.i, d); }
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
     catch (EndedByManager _){ System.exit(0); }

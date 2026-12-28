@@ -14,17 +14,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
-import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
 public final class _CapSync$5k$0 implements CapSync$5k$0{
   static final String namesKey= "fearlessAttenuators";
-  static final String markerKey= "fearlessProcess.resultMarker";
-  private static final AtomicInteger children= new AtomicInteger();
   private final List<String> applied;
-  public _CapSync$5k$0(){ this(List.of()); }
+  public _CapSync$5k$0(){ this(Stream.ofNullable(System.getProperty(namesKey)).toList()); }
   private _CapSync$5k$0(List<String> applied){ this.applied= applied; }
   public static void main(String[] args) throws IOException{
     NativeLocale.force();
@@ -47,9 +43,9 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     return u;
   }
   static boolean result(String kind, Info$o$0 i){
-    var marker= System.getProperty(markerKey);
+    var marker= System.getProperty(Waits.key);
     if (marker == null){ return false; }
-    System.err.print(marker+"\n"+kind+"\n"+(i == null ? "" : toS(i)+"\n")+marker+"\n");
+    System.err.print(marker+"\n"+kind+"\n"+toS(i)+"\n"+marker+"\n");
     System.err.flush();
     return true;
   }
@@ -78,13 +74,7 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     return Void$o$0.instance;
   }
   @Override public Object mut$with$1(Object attenuator){ return new _CapSync$5k$0(Stream.concat(applied.stream(), Stream.of(name(attenuator))).toList()); }
-  private String names(Object attenuators){
-    var list= (List$o$1)attenuators;
-    var size= ((Nat$c$0Instance)list.read$size$0()).val();
-    var extra= LongStream.range(0, size).mapToObj(i -> name(list.read$get$1(Nat$c$0Instance.instance(i))));
-    return Stream.of(Stream.ofNullable(System.getProperty(namesKey)), applied.stream(), extra).flatMap(s -> s).collect(Collectors.joining(","));
-  }
-  static String marker(){ return "fearless result "+ProcessHandle.current().pid()+" "+children.incrementAndGet(); }
+  private String names(Object attenuators){ return Stream.concat(applied.stream(), List$o$1Instance.asJava(attenuators).stream().map(_CapSync$5k$0::name)).collect(Collectors.joining(",")); }
   static void forward(InputStream in){
     try (in){ in.transferTo(System.out); }
     catch (IOException e){ throw new UncheckedIOException(e); }
@@ -100,24 +90,19 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     catch (IOException e){ throw new UncheckedIOException(e); }
     finally{ System.err.flush(); }
   }
-  static List<String> command(String name, String names, String marker, Path file, boolean info){
+  static List<String> command(String name, String names, String file, boolean info){
     var cmd= new ArrayList<String>();
-    cmd.add(Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString());
-    ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapSync$5k$0::inherited).forEach(cmd::add);
+    cmd.add(Path.of(System.getProperty("java.home"), "bin", isWindows() ? "java.exe" : "java").toString());
+    cmd.addAll(ManagementFactory.getRuntimeMXBean().getInputArguments());
     if (!names.isEmpty()){ cmd.add("-D"+namesKey+"="+names); }
-    cmd.add("-D"+markerKey+"="+marker);
-    cmd.add("-D"+Waits.key+"="+argOfPath(file));
+    cmd.add("-D"+Waits.key+"="+file);
     cmd.add("-D"+lifelineKey+"=stdin");
-    cmd.add("-D"+AppLog.childKey+"=true");
     cmd.add("-cp");
     cmd.add(System.getProperty("java.class.path"));
     cmd.add(_CapSync$5k$0.class.getClassLoader().getClass().getName());
     cmd.add(info ? _CapSync$5k$0.class.getName() : "_"+name.substring(0, name.indexOf('.'))+".Main");
     cmd.add(name);
     return cmd;
-  }
-  private static boolean inherited(String arg){
-    return !arg.startsWith("-D"+namesKey+"=") && !arg.startsWith("-D"+markerKey+"=") && !arg.startsWith("-Dfearless.endMarker=") && !arg.startsWith("-D"+Waits.key+"=") && !arg.startsWith("-D"+lifelineKey+"=") && !arg.startsWith("-D"+AppLog.childKey+"=");
   }
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
