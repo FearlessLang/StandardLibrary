@@ -12,6 +12,7 @@ NoManagerTests: UnitTests{::
   .test NonPortableList
   .test NonPortableFolders
   .test NonPortableInfo
+  .test NonPortableZip
   .test NonPortableDesk
   }
 
@@ -165,6 +166,38 @@ NonPortableFolders: Test{::
   .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be made: NoSuchFileException."}}, {t -> base.Block#
     .openIso s = t
     .return{Files#s.dataEdit.makeFolder(Inside#(Child#(s, "none").bytes, "a"))}
+    })
+  }
+
+NoFiles: { #: base.List[base.Byte] -> L#(80.getByte, 75.getByte, 5.getByte, 6.getByte) ++ ((0 =~~ 18).seqFlow.map{_ -> 0.getByte}.list) }
+NonPortableZip: Test{::
+  .checkWithSys{s -> base.Block#
+    .let zip= {Child#(s, "files.zip")}
+    .do{Files#s.dataEdit.writeBytes(zip, NoFiles#)}
+    .do{Files#s.dataEdit.writeBytes(zip, "", "a/b.txt", L#(1.getByte, 2.getByte))}
+    .do{Files#s.dataEdit.writeBytes(zip, "", "libs/in.zip", NoFiles#)}
+    .do{Files#s.dataEdit.writeBytes(zip, "libs/in.zip", "c.txt", L#(3.getByte))}
+    .do{Files#s.dataEdit.writeBytes(zip, "libs/in.zip", "c.txt", L#(4.getByte))}
+    .do{Files#s.dataRead.readBytes(zip, "", "a/b.txt").assertEq({::}, L#(1.getByte, 2.getByte))}
+    .do{Files#s.dataEdit.readBytes(zip, "libs/in.zip", "c.txt").assertEq({::}, L#(4.getByte))}
+    .do{Files#s.dataRead.readBytes(zip, "", "").assertEq({::}, Files#s.dataRead.readBytes zip)}
+    .return{Files#s.dataRead.list(At#(s, "path.bin")).flow.any{p -> p.str.contains ".tmp"}.assertFalse}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "", "none.txt"), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: ZipException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "in."), "", "a"), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "none"), "", "a", {})}
+    })
+  .checkDetErrWithSys({::.isMsg{::.contains "zipSteps without zipEntry"}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "in.zip", ""), base.Void)}
     })
   }
 

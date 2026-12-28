@@ -48,6 +48,10 @@ WholeFsAccessInsteadOf: {
 ///A file or a folder that can not be read is a non deterministic error.
 CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .readBytes(path: FsPath): List[Byte];
+  ///The content of the file ``zipEntry``, as "hello/a.txt", inside the zip file at ``path``.
+  ///When that file is in a zip file that is inside another zip file, ``zipSteps`` holds the zip files to go through, from the outside in, separated by ";", as "libs/a.zip;b.zip".
+  ///An empty ``zipSteps`` stands for no such zip file. With ``zipEntry`` empty too, the content is that of the file at ``path``.
+  mut .readBytes(path: FsPath, zipSteps: Str, zipEntry: Str): List[Byte];
   ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
   mut .list(folder: FsPath): List[FsPath];
   ///The metadata of ``path``. A link is not followed: the metadata is that of the link.
@@ -132,6 +136,8 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
 ///The errors are those of `CapWholeFsRead`; a file that can not be written and a folder that can not be made are non deterministic errors too.
 CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .readBytes(path: FsPath): List[Byte];
+  ///The content of a file inside a zip file, as `CapWholeFsRead.readBytes` gives it.
+  mut .readBytes(path: FsPath, zipSteps: Str, zipEntry: Str): List[Byte];
   ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
   mut .list(folder: FsPath): List[FsPath];
   ///The metadata of ``path``, as `CapWholeFsRead.info` gives it.
@@ -140,6 +146,9 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   ///The folder of that file must exist.
   ///When this program ends while writing, the file can hold only the start of ``content``.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
+  ///Makes or replaces the file that `CapWholeFsRead.readBytes` reads with the same ``path``, ``zipSteps`` and ``zipEntry``. Every zip file on the way must exist.
+  ///The zip file at ``path`` is replaced in one step: it is never half written.
+  mut .writeBytes(path: FsPath, zipSteps: Str, zipEntry: Str, content: List[Byte]): Void;
   ///Makes an empty folder at ``path``.
   ///The folder that will hold that folder must exist, and nothing can already be at ``path``.
   mut .makeFolder(path: FsPath): Void;

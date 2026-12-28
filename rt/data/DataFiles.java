@@ -408,8 +408,9 @@ final class DataFiles{
     return res;
   }
   private static String unzipped(String name, boolean regular){ return regular && name.endsWith(".zip") ? name.substring(0, name.length()-4) : name; }
-  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{
-    var res= items(Files.readAllBytes(zip));
+  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{ return items(Files.readAllBytes(zip), steps); }
+  static LinkedHashMap<String,Item> items(byte[] zip, List<String> steps) throws IOException{
+    var res= items(zip);
     for (var s : steps){ res = items(item(res, s).bytes()); }
     return res;
   }
@@ -425,7 +426,7 @@ final class DataFiles{
     }
     return res;
   }
-  private static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
+  static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
     var res= items.get(name);
     if (res == null){ throw new NoSuchFileException(name); }
     return res;
@@ -437,7 +438,7 @@ final class DataFiles{
     Files.write(tmp, bytes, CREATE_NEW);
     Files.move(tmp, zip, ATOMIC_MOVE);
   }
-  private static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
+  static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
     var items= items(zip);
     if (steps.isEmpty()){ op.accept(items); }
     else{

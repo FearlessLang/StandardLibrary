@@ -23,6 +23,7 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 /// At the path "a." Java opens the file "a", and Java refuses the path "a ".
@@ -30,6 +31,7 @@ import java.util.function.Consumer;
 @SuppressWarnings("restricted")
 final class WindowsFile{
   interface Use<T>{ T apply(Arena arena, MemorySegment state, MemorySegment file) throws Throwable; }
+  private interface Change{ int apply(Arena arena, MemorySegment state) throws Throwable; }
   private static final Linker linker= Linker.nativeLinker();
   private static final SymbolLookup kernel32= SymbolLookup.libraryLookup("kernel32.dll", Arena.global());
   private static final VarHandle lastError= Linker.Option.captureStateLayout().varHandle(MemoryLayout.PathElement.groupElement("GetLastError"));
@@ -38,6 +40,8 @@ final class WindowsFile{
   private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
   private static final MethodHandle makeFolder= call("CreateDirectoryW", JAVA_INT, ADDRESS, ADDRESS);
+  private static final MethodHandle move= call("MoveFileExW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
+  private static final MethodHandle delete= call("DeleteFileW", JAVA_INT, ADDRESS);
   private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
   private static final MethodHandle findFirst= call("FindFirstFileW", ADDRESS, ADDRESS, ADDRESS);
   private static final MethodHandle findNext= call("FindNextFileW", JAVA_INT, ADDRESS, ADDRESS);
@@ -65,10 +69,21 @@ final class WindowsFile{
       return content;
     });
   }
-  static String makeFolder(String path) throws IOException{
+  static String makeFolder(String path) throws IOException{ return change(path, (arena, state) -> (int)makeFolder.invokeExact(state, wide(arena, exact(path)), NULL)); }
+  static String replace(String path, byte[] content) throws IOException{
+    var file= clean(path);
+    var tmp= file.substring(0, file.lastIndexOf('\\')+1)+"."+UUID.randomUUID()+".tmp";
+    write(tmp, content);
+    try{ return change(path, (arena, state) -> (int)move.invokeExact(state, wide(arena, exact(tmp)), wide(arena, exact(path)), 1)); }
+    catch (IOException e){
+      change(tmp, (arena, state) -> (int)delete.invokeExact(state, wide(arena, exact(tmp))));
+      throw e;
+    }
+  }
+  private static String change(String path, Change change) throws IOException{
     try (var arena= Arena.ofConfined()){
       var state= arena.allocate(Linker.Option.captureStateLayout());
-      check(path, state, (int)makeFolder.invokeExact(state, wide(arena, exact(path)), NULL));
+      check(path, state, change.apply(arena, state));
       return path;
     }
     catch (IOException|RuntimeException|Error e){ throw e; }

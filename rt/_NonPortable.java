@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
@@ -66,6 +68,26 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var bs= Byte$o$0Instance.unwrapAll(content);
     act(path, "file", "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
     return Void$o$0.instance;
+  }
+  @Override public Object mut$readBytes$3(Object path, Object zipSteps, Object zipEntry){
+    var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
+    var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
+    if (entry.isEmpty()){ return mut$readBytes$1(path); }
+    return act(path, "file", "read", p -> inZip(WindowsFile.read(p), steps, entry), p -> inZip(Files.readAllBytes(p), steps, entry));
+  }
+  private static Object inZip(byte[] zip, List<String> steps, String entry) throws IOException{ return bytes(DataFiles.item(DataFiles.items(zip, steps), entry).bytes()); }
+  @Override public Object mut$writeBytes$4(Object path, Object zipSteps, Object zipEntry, Object content){
+    var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
+    var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
+    if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
+    var item= new DataFiles.Item(System.currentTimeMillis(), Byte$o$0Instance.unwrapAll(content));
+    act(path, "file", "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> m.put(entry, item))), p -> replace(p, DataFiles.edit(Files.readAllBytes(p), steps, m -> m.put(entry, item))));
+    return Void$o$0.instance;
+  }
+  private static Path replace(Path file, byte[] content) throws IOException{
+    var tmp= file.resolveSibling("."+UUID.randomUUID()+".tmp");
+    try{ Files.write(tmp, content); return Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE); }
+    finally{ Files.deleteIfExists(tmp); }
   }
   @Override public Object mut$makeFolder$1(Object path){
     act(path, "folder", "made", WindowsFile::makeFolder, Files::createDirectory);
