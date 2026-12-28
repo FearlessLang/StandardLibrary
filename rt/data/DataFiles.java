@@ -19,7 +19,6 @@ import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -56,8 +55,9 @@ final class DataFiles{
   private static final Set<String> reserved= Set.of("con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9");
   private static final Set<String> multiDot= Set.of("tar.gz", "tar.bz2", "tar.xz", "tar.zst", "tar.lz", "tar.lz4", "d.ts", "d.ts.map", "js.map", "css.map", "min.js", "min.css");
   sealed interface Node{}
-  record Dir(Path path) implements Node{}
-  record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,Item> items) implements Node{}
+  sealed interface Folder extends Node{}
+  record Dir(Path path) implements Folder{}
+  record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,Item> items) implements Folder{}
   record Resource(Path path, List<String> steps, String entry) implements Node{}
   record Item(long time, byte[] bytes){}
   record Root(String name, Path path, Path lock){}
@@ -95,9 +95,10 @@ final class DataFiles{
   static Object delete(Root root, Object path){ return act(root, path, true, (r, p) -> delete(r.name(), r.path(), p)); }
   private static byte[] bytes(Root root, List<String> path) throws IOException{
     reachable(root);
-    if (!(resolve(root.path(), path).orElse(null) instanceof Resource f)){ throw new NoSuchFileException(root.name()+"/"+String.join("/", path)); }
-    if (f.entry().isEmpty()){ return Files.readAllBytes(f.path()); }
-    return item(items(f.path(), f.steps()), f.entry()).bytes();
+    var at= resolve(root.path(), path.subList(0, path.size()-1)).orElse(null);
+    if (at instanceof Dir d){ return Files.readAllBytes(d.path().resolve(path.getLast())); }
+    if (at instanceof ZipDir z){ return item(z.items(), z.prefix()+path.getLast()).bytes(); }
+    throw new NoSuchFileException(String.join("/", path));
   }
   static void reachable(Root root){
     if (!Files.isDirectory(root.path())){ throw nonDetErr("The root folder of the data project mounted on \""+root.name()+"\" cannot be reached."); }
@@ -269,9 +270,8 @@ final class DataFiles{
     folders(name, path, path);
     var at= resolve(root, path);
     if (at.isEmpty()){ throw refused(name, path, "names no resource."); }
-    if (at.get() instanceof Resource){ throw refused(name, path, "names a file, not a folder."); }
-    var names= names(at.get());
-    names.removeIf(n -> n.endsWith(".fearless"));
+    if (!(at.get() instanceof Folder f)){ throw refused(name, path, "names a file, not a folder."); }
+    var names= names(f);
     names.stream().filter(n -> !atom(n) && !fileName(n)).findFirst().ifPresent(n -> { throw nonDetErr("The folder at the "+at(name, path)+"\nholds \""+n+"\", which is not a valid resource name: the data project changed while this program runs."); });
     return List$o$1Instance.wrap(names.stream().<Object>map(Str$c$0Instance::instance).toList());
   }
@@ -290,17 +290,14 @@ final class DataFiles{
     for (; i < path.size()-1; i += 1){
       var next= child(at, path.get(i));
       if (next.isEmpty()){ break; }
-      if (next.get() instanceof Resource){ throw refused(name, path, "is not valid: \""+path.get(i)+"\" is a file, not a folder."); }
-      at = next.get();
+      if (!(next.get() instanceof Folder f)){ throw refused(name, path, "is not valid: \""+path.get(i)+"\" is a file, not a folder."); }
+      at = f;
     }
-    if (i == path.size()-1){ clash(name, path, at); }
+    if (i == path.size()-1 && child(at, path.getLast()).filter(n -> n instanceof Folder).isPresent()){ throw refused(name, path, "names a folder, not a file."); }
     put(at, path.subList(i, path.size()), bytes, root);
     return Void$o$0.instance;
   }
-  private static void clash(String name, List<String> path, Node at) throws IOException{
-    if (child(at, path.getLast()).filter(n -> !(n instanceof Resource)).isPresent()){ throw refused(name, path, "names a folder, not a file."); }
-  }
-  private static void put(Node at, List<String> rest, byte[] bytes, Path root) throws IOException{
+  private static void put(Folder at, List<String> rest, byte[] bytes, Path root) throws IOException{
     switch (at){
       case Dir d -> {
         var tmp= tmp(root);
@@ -311,7 +308,6 @@ final class DataFiles{
         Files.move(tmp, d.path().resolve(rest.getFirst()), ATOMIC_MOVE);
       }
       case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), new Item(System.currentTimeMillis(), bytes)), root);
-      case Resource _ -> throw new AssertionError(at);
     }
   }
   private static Object delete(String name, Path root, List<String> path) throws IOException{
@@ -334,31 +330,20 @@ final class DataFiles{
     if (isDir(p)){ try (var s= Files.list(p)){ for (var c : s.toList()){ deleteTree(c); } } }
     Files.delete(p);
   }
-  private static boolean isDir(Path p){ return Files.isDirectory(p, NOFOLLOW_LINKS) && !isLink(p); }
-  // A junction or a drive mounted in a folder of Windows is a reparse point (isOther) that resolves elsewhere, or nowhere.
-  // A OneDrive placeholder is a reparse point too, but it resolves to itself.
-  static boolean isLink(Path p){
-    BasicFileAttributes a;
-    try{ a= Files.readAttributes(p, BasicFileAttributes.class, NOFOLLOW_LINKS); }
-    catch (IOException _){ return false; }
-    if (a.isSymbolicLink()){ return true; }
-    if (!a.isOther()){ return false; }
-    try{ return !p.toRealPath().equals(p.toAbsolutePath().getParent().toRealPath().resolve(p.getFileName())); }
-    catch (IOException _){ return true; }
-  }
-  private static Node top(Path root) throws IOException{
+  private static boolean isDir(Path p){ return Files.isDirectory(p, NOFOLLOW_LINKS) && !AssetBytesRead.isLink(p); }
+  private static Folder top(Path root) throws IOException{
     var zip= AssetBytesRead.zippedProject(root);
     return zip.isEmpty() ? new Dir(root) : new ZipDir(zip.get(), List.of(), "", items(Files.readAllBytes(zip.get())));
   }
   private static Optional<Node> resolve(Path root, List<String> path) throws IOException{
     Optional<Node> at= Optional.of(top(root));
     for (var s : path){
-      if (at.isEmpty()){ return at; }
-      at = child(at.get(), s);
+      if (!(at.orElse(null) instanceof Folder f)){ return Optional.empty(); }
+      at = child(f, s);
     }
     return at;
   }
-  private static Optional<Node> child(Node at, String s) throws IOException{
+  private static Optional<Node> child(Folder at, String s) throws IOException{
     switch (at){
       case Dir d -> {
         var p= d.path().resolve(s);
@@ -374,10 +359,9 @@ final class DataFiles{
         if (items.containsKey(name+".zip")){ return Optional.of(new ZipDir(z.zip(), Stream.concat(z.steps().stream(), Stream.of(name+".zip")).toList(), "", items(items.get(name+".zip").bytes()))); }
         return items.keySet().stream().anyMatch(k -> k.startsWith(name+"/")) ? Optional.of(new ZipDir(z.zip(), z.steps(), name+"/", items)) : Optional.empty();
       }
-      case Resource _ -> { return Optional.empty(); }
     }
   }
-  private static TreeSet<String> names(Node folder) throws IOException{
+  private static TreeSet<String> names(Folder folder) throws IOException{
     var res= new TreeSet<String>();
     switch (folder){
       case Dir d -> {
@@ -393,17 +377,11 @@ final class DataFiles{
           res.add(slash < 0 ? unzipped(rest, true) : rest.substring(0, slash));
         }
       }
-      case Resource _ -> throw new AssertionError(folder);
     }
-    res.removeIf(n -> n.startsWith("."));
+    res.removeIf(n -> n.startsWith(".") || n.endsWith(".fearless"));
     return res;
   }
   private static String unzipped(String name, boolean regular){ return regular && name.endsWith(".zip") ? name.substring(0, name.length()-4) : name; }
-  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{
-    var res= items(Files.readAllBytes(zip));
-    for (var s : steps){ res = items(item(res, s).bytes()); }
-    return res;
-  }
   private static LinkedHashMap<String,Item> items(byte[] zip) throws IOException{
     var res= new LinkedHashMap<String,Item>();
     try (var in= new ZipInputStream(new ByteArrayInputStream(zip), UTF_8)){
