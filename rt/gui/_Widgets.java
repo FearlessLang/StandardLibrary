@@ -26,7 +26,6 @@ import io.github.humbleui.skija.Bitmap;
 import io.github.humbleui.skija.Canvas;
 import io.github.humbleui.skija.ColorAlphaType;
 import io.github.humbleui.skija.ColorType;
-import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.ImageInfo;
 import io.github.humbleui.skija.Paint;
 import io.github.humbleui.skija.Path;
@@ -143,7 +142,7 @@ final class _Label extends ACaption implements Label$1c$0{
 }
 
 final class _Picture extends AWidget implements Picture$5c$0{
-  Image image;
+  Drawn image;
   final Sk.Kept kept= new Sk.Kept();
   boolean keepAspect= true;
   boolean byHeight;
@@ -152,29 +151,31 @@ final class _Picture extends AWidget implements Picture$5c$0{
 
   @Override Dimension need(){
     if (image == null){ return new Dimension(edgeW(), edgeH()); }
-    return new Dimension(image.getWidth() + edgeW(), image.getHeight() + edgeH());
+    return new Dimension(image.wide() + edgeW(), image.high() + edgeH());
   }
   @Override void fit(){
     if (!keepAspect || image == null){ return; }
-    if (byHeight){ width = extent(edgeW() + Math.round((double) (height - edgeH()) * image.getWidth() / image.getHeight()), "keepAspect width"); return; }
-    height = extent(edgeH() + Math.round((double) (width - edgeW()) * image.getHeight() / image.getWidth()), "keepAspect height");
+    if (byHeight){ width = extent(edgeW() + Math.round((height - edgeH()) * image.width() / image.height()), "keepAspect width"); return; }
+    height = extent(edgeH() + Math.round((width - edgeW()) * image.height() / image.width()), "keepAspect height");
   }
   @Override void sk(Canvas cv){
     Sk.background(cv, this);
     if (image == null){ return; }
     int cw= viewW();
     int ch= viewH();
-    float s= Math.min((float) cw / image.getWidth(), (float) ch / image.getHeight());
-    float iw= keepAspect ? image.getWidth() * s : cw;
-    float ih= keepAspect ? image.getHeight() * s : ch;
+    float s= Math.min((float) (cw / image.width()), (float) (ch / image.height()));
+    float iw= keepAspect ? (float) (image.width() * s) : cw;
+    float ih= keepAspect ? (float) (image.height() * s) : ch;
     int save= cv.save();
     Sk.clip(cv, left, top, cw, ch, Math.min(radius, Math.min(cw, ch) / 2f));
     Sk.image(cv, image, kept, Rect.makeXYWH(left + (cw - iw) / 2, top + (ch - ih) / 2, iw, ih), Rect.makeXYWH(left, top, cw, ch));
     cv.restoreToCount(save);
   }
   @Override public Object mut$image$1(Object i){
-    var img= ((Image$1c$0Instance) i).image;
-    return reStyle(() -> { image = img; kept.image = null; grow(img.getWidth() + edgeW(), img.getHeight() + edgeH()); });
+    var img= (Drawn) i;
+    int w= img.wide();
+    int h= img.high();
+    return reStyle(() -> { image = img; kept.image = null; grow(w + edgeW(), h + edgeH()); });
   }
   @Override public Object mut$keepAspect$1(Object b){ return reStyle(() -> keepAspect = Util.isTrue(b)); }
   @Override public Object mut$keepAspect$0(){ return Util.bool(keepAspect); }
@@ -1051,11 +1052,10 @@ final class _Frame implements Frame$1c$0{
     });
   }
   @Override public Object mut$icon$1(Object i){
-    var image= ((Image$1c$0Instance) i).image;
-    int w= image.getWidth();
-    int h= image.getHeight();
-    if (w != h || w < 64 || w > 1024){ throw Util.detErr("Frame.icon is given an image of " + w + "x" + h + " pixels: the icon of a window is a square image with a side from 64 to 1024 pixels. Image.scale gives an image of another size"); }
-    var awt= _FluentGUI.awtIcon(image);
+    var icons= (Drawn) i;
+    var pixels= icons.icon();
+    var awt= _FluentGUI.awtIcon(pixels);
+    icons.drop(pixels);
     return onEdt(() -> {
       icon = awt;
       if (started){ stage.icon(); }

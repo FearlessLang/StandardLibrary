@@ -190,10 +190,10 @@ final class SvgRead{
     if (!refers || target.contains(ended.getOrDefault(value.substring(hash+1).replace(")", ""), ""))){ return; }
     throw refused(what, "is not accepted: no element with that id ends before it.\nThe accepted elements with that id are: "+quoted(target)+".");
   }
-  static Image draw(byte[] text, int width, int height){
-    try (var data= Data.makeFromBytes(text); var dom= new SVGDOM(data); var root= dom.getRoot(); var surf= Surface.makeRaster(ImageInfo.makeN32Premul(width, height))){
-      root.setWidth(new SVGLength(width)).setHeight(new SVGLength(height));
-      dom.setContainerSize(width, height).render(surf.getCanvas());
+  static Image draw(byte[] text, double width, double height, int w, int h){
+    try (var data= Data.makeFromBytes(text); var dom= new SVGDOM(data); var root= dom.getRoot(); var surf= Surface.makeRaster(ImageInfo.makeN32Premul(w, h))){
+      root.setWidth(new SVGLength((float)width)).setHeight(new SVGLength((float)height));
+      dom.setContainerSize((float)width, (float)height).render(surf.getCanvas().scale((float)(w/width), (float)(h/height)));
       return surf.makeImageSnapshot();
     }
   }
