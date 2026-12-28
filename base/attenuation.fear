@@ -414,14 +414,26 @@ _RunningMains: { #: RunningMain ->
   }
 
 //@Group `CapProcess`
-///What `System.book` found about a process.
-///A process can not go on when it waits for a lock that another process holds, for an event of a cursor of `CapManager`,
-///or, in a `System.locked` or `System.lockedUpTo`, for the end of a process that can not go on.
-///A `System.lockedUpTo` that gave up, or a cursor that gave no event, counts as still waiting while the process waits for nothing else, until it starts another ``f`` or receives an event.
-///- ``.ended``: the process has ended, with this `Info`; when it ended with an error, `System.book` throws that error.
-///- ``.booked``: a process waits for locks that this `System.locked` holds, all of them, each in the same mode or as the edit lock, and not already booked for another process in a way that excludes it, and the process can not go on for this reason only.
-///  That process is the one given to `System.book`, or the one that it waits for. It takes those locks when ``f`` ends, before every other process that excludes it, unless it stops waiting before.
-///- ``.notBooked``: the process can not go on, in any other way.
+///The answer of `System.book`.
+///```
+///sys.locked({}, Lists#(Diary), {Block#
+///  .let w= {sys.process.start(Save, info, {})}
+///  .return{sys.book(w).match{
+///    .ended i -> ..;    //w has ended, and i is its Info
+///    .booked -> ..;     //w waits for Diary, and gets Diary when this lambda ends, before every other process
+///    .notBooked -> ..;  //w waits for something that this lambda can not give
+///    }}
+///  })
+///```
+///`System.book` returns when w has ended or waits for another process: for a lock, for the end of a process, or for an event of a cursor of `CapManager`.
+///While w computes, or waits for the user, `System.book` waits.
+///When w ended with an error, `System.book` throws that error.
+///
+///The answer is ``.booked`` only when this lambda holds every lock that w waits for: Save that edits Diary and Notes gives ``.notBooked`` here.
+///When w waits for the end of a process v, and v waits for Diary, the answer is ``.booked``, and v gets Diary.
+///Only one process can be booked for the edit lock of Diary: a second one gives ``.notBooked``.
+///The booking is lost when the booked process ends, or when its `System.lockedUpTo` gives up.
+///A process that repeats a `System.lockedUpTo` that gives up, or asks a cursor again and again, counts as one that waits.
 Booking: Sealed{ .match[R:**](m: mut BookingMatch[R]): R }
 //@Group `Booking`
 Bookings: Sealed{
