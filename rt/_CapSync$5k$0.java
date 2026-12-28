@@ -20,13 +20,13 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
-public final class _CapProcess$18g$0 implements CapProcess$18g$0{
+public final class _CapSync$5k$0 implements CapSync$5k$0{
   static final String namesKey= "fearlessAttenuators";
   static final String markerKey= "fearlessProcess.resultMarker";
   private static final AtomicInteger children= new AtomicInteger();
   private final List<String> applied;
-  public _CapProcess$18g$0(){ this(List.of()); }
-  private _CapProcess$18g$0(List<String> applied){ this.applied= applied; }
+  public _CapSync$5k$0(){ this(List.of()); }
+  private _CapSync$5k$0(List<String> applied){ this.applied= applied; }
   public static void main(String[] args) throws IOException{
     NativeLocale.force();
     var line= new ByteArrayOutputStream();
@@ -37,6 +37,7 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
   }
   private static Object arg(String text, String main){ return Infos$1c$0.instance.imm$fromStr$1(strOf(text, "The argument of the main "+main)); }
   public static Object system(){
+    Waits.started();
     var sys= new _System$2o$0();
     var names= System.getProperty(namesKey);
     if (names == null){ return sys; }
@@ -49,7 +50,7 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
   static boolean result(String kind, Info$o$0 i){
     var marker= System.getProperty(markerKey);
     if (marker == null){ return false; }
-    System.err.print(marker+"\n"+kind+"\n"+(i == null ? "" : toS(i)+"\n"));
+    System.err.print(marker+"\n"+kind+"\n"+(i == null ? "" : toS(i)+"\n")+marker+"\n");
     System.err.flush();
     return true;
   }
@@ -71,11 +72,23 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
     var parts= instance.getClass().getInterfaces()[0].getName().substring(1).split("\\$");
     return parts.length == 3 ? parts[0] : parts[0]+"'".repeat(Integer.parseInt(parts[1].substring(1)));
   }
-  @Override public Object mut$run$2(Object main, Object attenuators){ return ((_CapRunningMain$jrc$1)mut$start$2(main, attenuators)).mut$await$0(); }
-  @Override public Object mut$run$3(Object main, Object arg, Object attenuators){ return ((_CapRunningMain$jrc$1)mut$start$3(main, arg, attenuators)).mut$await$0(); }
-  @Override public Object mut$start$2(Object main, Object attenuators){ return new _CapRunningMain$jrc$1(name(main), names(attenuators), Optional.empty()); }
-  @Override public Object mut$start$3(Object main, Object arg, Object attenuators){ return new _CapRunningMain$jrc$1(name(main), names(attenuators), Optional.of(toS(arg))); }
-  @Override public Object mut$with$1(Object attenuator){ return new _CapProcess$18g$0(Stream.concat(applied.stream(), Stream.of(name(attenuator))).toList()); }
+  @Override public Object mut$read$1(Object data){ return new _CapDataRead$2h4$0(data); }
+  @Override public Object mut$edit$1(Object data){ return new _CapDataEdit$2h4$0(data); }
+  @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, List$o$1.instance, reads, edits, _ -> callMF$1(f)).orElseThrow(); }
+  @Override public Object mut$locked$4(Object processes, Object reads, Object edits, Object f){ return DataFiles.locked(() -> false, processes, reads, edits, is -> callMF$2(f, is)).orElseThrow(); }
+  @Override public Object mut$lockedUpTo$5(Object time, Object processes, Object reads, Object edits, Object f){
+    var micros= _CapFollowCursor$13j4$0.micros(time);
+    var start= System.nanoTime();
+    return DataFiles.locked(() -> micros >= 0 && System.nanoTime()-start >= micros*1000, processes, reads, edits, is -> callMF$2(f, is)).<Object>map(Util::optSome).orElse(optEmpty());
+  }
+  @Override public Object mut$book$1(Object process){ return ((_RunningMain$2dk$0)process).book(); }
+  @Override public Object mut$start$2(Object main, Object attenuators){ return new _RunningMain$2dk$0(name(main), names(attenuators), Optional.empty()); }
+  @Override public Object mut$start$3(Object main, Object arg, Object attenuators){ return new _RunningMain$2dk$0(name(main), names(attenuators), Optional.of(toS(arg))); }
+  @Override public Object mut$terminate$2(Object process, Object info){
+    ((_RunningMain$2dk$0)process).terminate(info);
+    return Void$o$0.instance;
+  }
+  @Override public Object mut$with$1(Object attenuator){ return new _CapSync$5k$0(Stream.concat(applied.stream(), Stream.of(name(attenuator))).toList()); }
   private String names(Object attenuators){
     var list= (List$o$1)attenuators;
     var size= ((Nat$c$0Instance)list.read$size$0()).val();
@@ -98,23 +111,24 @@ public final class _CapProcess$18g$0 implements CapProcess$18g$0{
     catch (IOException e){ throw new UncheckedIOException(e); }
     finally{ System.err.flush(); }
   }
-  static List<String> command(String name, String names, String marker, boolean info){
+  static List<String> command(String name, String names, String marker, Path file, boolean info){
     var cmd= new ArrayList<String>();
     cmd.add(Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString());
-    ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapProcess$18g$0::inherited).forEach(cmd::add);
+    ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapSync$5k$0::inherited).forEach(cmd::add);
     if (!names.isEmpty()){ cmd.add("-D"+namesKey+"="+names); }
     cmd.add("-D"+markerKey+"="+marker);
-    DataFiles.heldArg().ifPresent(cmd::add);
+    cmd.add("-D"+Waits.key+"="+argOfPath(file));
+    cmd.add("-D"+lifelineKey+"=stdin");
     cmd.add("-D"+AppLog.childKey+"=true");
     cmd.add("-cp");
     cmd.add(System.getProperty("java.class.path"));
-    cmd.add(_CapProcess$18g$0.class.getClassLoader().getClass().getName());
-    cmd.add(info ? _CapProcess$18g$0.class.getName() : "_"+name.substring(0, name.indexOf('.'))+".Main");
+    cmd.add(_CapSync$5k$0.class.getClassLoader().getClass().getName());
+    cmd.add(info ? _CapSync$5k$0.class.getName() : "_"+name.substring(0, name.indexOf('.'))+".Main");
     cmd.add(name);
     return cmd;
   }
   private static boolean inherited(String arg){
-    return !arg.startsWith("-D"+namesKey+"=") && !arg.startsWith("-D"+markerKey+"=") && !arg.startsWith("-Dfearless.endMarker=") && !arg.startsWith("-D"+AppLog.childKey+"=");
+    return !arg.startsWith("-D"+namesKey+"=") && !arg.startsWith("-D"+markerKey+"=") && !arg.startsWith("-Dfearless.endMarker=") && !arg.startsWith("-D"+Waits.key+"=") && !arg.startsWith("-D"+lifelineKey+"=") && !arg.startsWith("-D"+AppLog.childKey+"=");
   }
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }

@@ -11,10 +11,11 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 public final class Util{
+  static final String lifelineKey= "fearless.parentLifeline";
   private static final AtomicBoolean parentLifelineStarted= new AtomicBoolean();
   public static void installParentLifeline(){
     //This allows to 'disable' this check if there is no master process
-    if (!"stdin".equals(System.getProperty("fearless.parentLifeline"))){ return; }
+    if (!"stdin".equals(System.getProperty(lifelineKey))){ return; }
     //makes sure this truly happens only one time
     if (!parentLifelineStarted.compareAndSet(false, true)){ return; }
     var t= new Thread(Util::watchParentLifeline, "FearlessParentLifeline");
@@ -96,6 +97,12 @@ public final class Util{
   }
   ///The paths a Fearless program reads from its properties are written by PathClassLoader.argOf of Commons.
   public static Path pathProperty(String key){ return pathOfArg(System.getProperty(key)); }
+  static String argOfPath(Path p){
+    if (!isWindows()){ return p.toUri().toString(); }
+    var units= ByteBuffer.allocate(2*p.toString().length()).order(ByteOrder.LITTLE_ENDIAN);
+    units.asCharBuffer().put(p.toString());
+    return "Base16:"+HexFormat.of().withUpperCase().formatHex(units.array());
+  }
   static boolean isWindows(){ return System.getProperty("os.name").startsWith("Windows"); }
   static Path pathOfArg(String text){
     if (!isWindows()){ return Path.of(URI.create(text)); }
@@ -165,7 +172,7 @@ public final class Util{
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
   public static boolean topLevel(Supplier<Object> r){
-    try{ var res= r.get(); endMarker(); _CapProcess$18g$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
+    try{ var res= r.get(); endMarker(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
     catch (Deterministic d){ uncaught("det", d.i, d); }
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
     catch (EndedByManager _){ System.exit(0); }
@@ -174,7 +181,7 @@ public final class Util{
     return false;
   }
   private static void uncaught(String kind, Info$o$0 i, Throwable d){
-    if (_CapProcess$18g$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
+    if (_CapSync$5k$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
     printInfo(i, d);
   }
   private static void endMarker(){

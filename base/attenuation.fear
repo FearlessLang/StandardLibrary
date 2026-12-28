@@ -5,18 +5,18 @@
 Attenuator[C]: CaptureFree, F[mut C, mut C]{}
 
 //@Group `Attenuator`
-///An attenuator of `System`. The Fearless manager and `CapProcess` apply attenuators of `System` by name, in the process
+///An attenuator of `System`. The Fearless manager and `CapSync` apply attenuators of `System` by name, in the process
 ///they start: every attenuator receives a `RevokableSystem` whose `Revocation` is not started yet, and the real System
 ///starts it only after every attenuator has run. Thus an attenuator can only build the System it gives: a call on the
 ///received System while the attenuator runs is a non deterministic error, in every process, and the System it gives calls
 ///the received System only from its own methods.
-///An attenuator that keeps `.process` gives ``u.process.with`` itself: ``u.process`` starts processes with the authority of ``u``.
+///An attenuator that keeps `.sync` gives ``u.sync.with`` itself: ``u.sync`` starts processes with the authority of ``u``.
 ///```
 ///NoDownload: SystemAttenuator { u -> {'s
 ///  .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead;
 ///  .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
-///  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager; .process -> u.process.with NoDownload;
-///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
+///  .manager -> u.manager; .sync -> u.sync.with NoDownload;
+///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
 ///  .iso -> NoDownload#(u.iso.close); .close -> s;
 ///  }}
 ///OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.close); .close -> s } }
@@ -33,16 +33,13 @@ ErrorSystem: System {
   .inputCursor -> _Revoked#".inputCursor";
   .assetRead -> _Revoked#".assetRead";
   .download -> _Revoked#".download";
-  .dataRead _ -> _Revoked#".dataRead";
-  .dataEdit _ -> _Revoked#".dataEdit";
   .manager -> _Revoked#".manager";
-  .process -> _Revoked#".process";
+  .sync -> _Revoked#".sync";
   .readLog _ -> _Revoked#".readLog";
   .gui -> _Revoked#".gui";
   .revocation -> _Revoked#".revocation";
   .randomSeed -> _Revoked#".randomSeed";
   .nonPortable -> _Revoked#".nonPortable";
-  .locked(_, _, _) -> _Revoked#".locked";
   .iso -> ErrorSystem;
   .close -> this;
   }
@@ -56,9 +53,8 @@ FullAccessAttenuator: SystemAttenuator { u -> u }
 ///Every method reaches the received System, but `.manager` is revoked: the system capability returned by NoManager cannot call the Fearless manager.
 NoManager: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
-  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> Error.nonDeterministic "NoManager: System.manager is revoked.";
-  .process -> u.process.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .sync -> u.sync.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
   .iso -> NoManager#(u.iso.close); .close -> s;
   }}
 //@Group `SystemAttenuator`
@@ -66,18 +62,17 @@ NoManager: SystemAttenuator { u -> {'s
 ///the system capability returned by NoManagerQuit cannot end the Fearless manager.
 NoManagerQuit: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
-  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d;
   .manager -> NoQuitManager#(u.manager);
-  .process -> u.process.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .sync -> u.sync.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
   .iso -> NoManagerQuit#(u.iso.close); .close -> s;
   }}
 //@Group `SystemAttenuator`
 ///Every method reaches the received System, but `.nonPortable` is revoked.
 NoNonPortable: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
-  .dataRead d -> u.dataRead d; .dataEdit d -> u.dataEdit d; .manager -> u.manager;
+  .manager -> u.manager;
   .nonPortable -> Error.nonDeterministic "NoNonPortable: System.nonPortable is revoked.";
-  .process -> u.process.with NoNonPortable; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .locked(rs, es, f) -> u.locked(rs, es, f);
+  .sync -> u.sync.with NoNonPortable; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed;
   .iso -> NoNonPortable#(u.iso.close); .close -> s;
   }}
 //@Group `CapManager`
@@ -119,16 +114,13 @@ RevokableSystem: { #(r: mut Revocation, u: mut System): mut System -> {'s
   .inputCursor -> Block#(r#, RevokableInputCursor#(r, u.inputCursor));
   .assetRead -> Block#(r#, RevokableAssetRead#(r, u.assetRead));
   .download -> Block#(r#, RevokableDownload#(r, u.download));
-  .dataRead d -> Block#(r#, RevokableDataRead#(r, u.dataRead d));
-  .dataEdit d -> Block#(r#, RevokableDataEdit#(r, u.dataEdit d));
   .manager -> Block#(r#, RevokableManager#(r, u.manager));
-  .process -> Block#(r#, RevokableProcess#(r, u.process));
+  .sync -> Block#(r#, RevokableSync#(r, u.sync));
   .readLog l -> Block#(r#, RevokableLogReader#(r, u.readLog l));
   .gui -> Block#(r#, RevokableGui#(r, u.gui));
   .revocation -> Block#(r#, u.revocation);
   .randomSeed -> Block#(r#, u.randomSeed);
   .nonPortable -> Block#(r#, RevokableNonPortable#(r, u.nonPortable));
-  .locked(rs, es, f) -> Block#(r#, u.locked(rs, es, f));
   .iso -> RevokableSystem#(r.iso.close, u.iso.close);
   .close -> s;
   }}
@@ -340,25 +332,20 @@ RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut Cap
   .iso -> RevokableChangesCursor#(r.iso.close, u.iso.close);
   .close -> s;
   }}
-//@Group `CapProcess`
+//@Group `CapSync`
 //@Group `Revocation`
-RevokableProcess: { #(r: mut Revocation, u: mut CapProcess): mut CapProcess -> {'s
-  .run(m, as) -> Block#(r#, u.run(m, as));
-  .run(m, a, as) -> Block#(r#, u.run(m, a, as));
-  .start(m, as) -> Block#(r#, RevokableRunningMain#(r, u.start(m, as)));
-  .start(m, a, as) -> Block#(r#, RevokableRunningMain#(r, u.start(m, a, as)));
-  .with a -> Block#(r#, RevokableProcess#(r, u.with a));
-  .iso -> RevokableProcess#(r.iso.close, u.iso.close);
-  .close -> s;
-  }}
-//@Group `CapRunningMain`
-//@Group `Revocation`
-RevokableRunningMain: { #[R](r: mut Revocation, u: mut CapRunningMain[R]): mut CapRunningMain[R] -> {'s
-  # -> Block#(r#, u#);
-  .await -> Block#(r#, u.await);
-  .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
-  .terminate -> Block#(r#, u.terminate);
-  .iso -> RevokableRunningMain#(r.iso.close, u.iso.close);
+RevokableSync: { #(r: mut Revocation, u: mut CapSync): mut CapSync -> {'s
+  .read d -> Block#(r#, RevokableDataRead#(r, u.read d));
+  .edit d -> Block#(r#, RevokableDataEdit#(r, u.edit d));
+  .start(m, as) -> Block#(r#, u.start(m, as));
+  .start(m, a, as) -> Block#(r#, u.start(m, a, as));
+  .terminate(p, i) -> Block#(r#, u.terminate(p, i));
+  .locked(rs, es, f) -> Block#(r#, u.locked(rs, es, f));
+  .locked(ps, rs, es, f) -> Block#(r#, u.locked(ps, rs, es, f));
+  .lockedUpTo(t, ps, rs, es, f) -> Block#(r#, u.lockedUpTo(t, ps, rs, es, f));
+  .book p -> Block#(r#, u.book p);
+  .with a -> Block#(r#, RevokableSync#(r, u.with a));
+  .iso -> RevokableSync#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapLogReader`
@@ -388,40 +375,3 @@ RevokableGui: { #(r: mut Revocation, u: mut CapGui): mut CapGui -> {'s
   .iso -> RevokableGui#(r.iso.close, u.iso.close);
   .close -> s;
   }}
-
-//@Group `CapProcess`
-InfoMain: CaptureFree{ .main(sys: mut System, arg: Info): Info }
-
-//@Group `System`
-///The object capability to run another main of this program in a new process.
-///The new process starts as this program started: with the same first input file, the same data projects and the same manager.
-///Its main receives a System with the authority of this program or less: the attenuators of this program, in their order,
-///then the attenuators of `.with`, in their order, then ``attenuators`` in their order, build that System in the new process, as described in `SystemAttenuator`;
-///no object of this program reaches the new process.
-///The new process prints to the output of this program, and its error output goes to the error output of this program.
-///``.run`` ends as ``main`` ended: it returns when ``main`` completes, it throws the deterministic error ``main`` threw,
-///it throws the non deterministic error ``main`` threw.
-///A new process that cannot start, or that ends before its main ends, is a non deterministic error.
-///``.start`` starts the new process and returns at once; the `CapRunningMain` it gives is how this program waits for the process or ends it.
-///``.run`` is ``.start`` then `CapRunningMain.await`.
-CapProcess: ToIso[CapProcess], WidenTo[CapProcess]{
-  mut .run(main: Main, attenuators: List[SystemAttenuator]): Void;
-  mut .run(main: InfoMain, arg: Info, attenuators: List[SystemAttenuator]): Info;
-  mut .start(main: Main, attenuators: List[SystemAttenuator]): mut CapRunningMain[Void];
-  mut .start(main: InfoMain, arg: Info, attenuators: List[SystemAttenuator]): mut CapRunningMain[Info];
-  ///This CapProcess, but its new processes also apply ``attenuator``, after the attenuators this CapProcess applies.
-  mut .with(attenuator: SystemAttenuator): mut CapProcess;
-  }
-
-//@Group `CapProcess`
-CapRunningMain[R]: ToIso[CapRunningMain[R]], WidenTo[CapRunningMain[R]]{
-  ///The result of the main: empty until the main ends, then always that result.
-  ///A main that threw makes `#`, `CapRunningMain.await` and `CapRunningMain.awaitUpTo` throw what that main threw, at every call.
-  mut #: Opt[R];
-  ///Waits until the main ends, and returns the result of the main.
-  mut .await: R;
-  ///Waits until the main ends, or until ``time`` has passed: empty when the main did not end.
-  mut .awaitUpTo(time: Duration): Opt[R];
-  ///Ends the main; does nothing when the main ended.
-  mut .terminate: Void;
-  }

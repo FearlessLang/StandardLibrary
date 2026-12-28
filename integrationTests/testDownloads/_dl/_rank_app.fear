@@ -7,7 +7,7 @@ use base.Urls as Urls;
 
 Recover: base.StrFixer { reason, byteOffset, byteLength, rejectedValue -> "?" }
 Pub: base.DataRead{}
-Base: { #(s: mut base.System): base.Str -> s.dataRead(Pub).read(L#("base.txt")).readStr(base.StrCleaners.utf8) }
+Base: { #(s: mut base.System): base.Str -> s.sync.read(Pub).read(L#("base.txt")).readStr(base.StrCleaners.utf8) }
 At: { #(s: mut base.System, path: base.Str): base.Url -> Urls#(Base#s+path) }
 Refused: { #(text: base.Str, reason: base.Str): base.Str -> "Urls#: "+(text.escape)+" is refused: "+reason }
 Label: { #(host: base.Str, label: base.Str): base.Str -> "its host "+(host.escape)+" has the label "+(label.escape)+` that is not a label of a host name: a label is 1 to 63 lowercase letters a-z, digits and "-", and does not start or end with "-"` }

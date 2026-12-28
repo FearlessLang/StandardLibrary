@@ -1,0 +1,84 @@
+//@Group `CapSync`
+InfoMain: CaptureFree{ .main(sys: mut System, arg: Info): Info }
+
+//@Group `System`
+///What can make a program wait for another process: the data projects, that the processes share, and the processes themselves.
+///```
+///.let w= {sys.sync.start(Upper, info, {})}
+///.return{sys.sync.locked(Lists#(w), Lists#(Pub), Lists#(Diary), {infos -> ..})}
+///```
+///The lambda starts when w has ended, no other process edits Pub, and no other process reads or edits Diary. Nobody else can do that until the lambda ends.
+///``infos`` holds the `Info` of w. When w ended with an error, `.locked` throws that error, and the lambda does not run.
+///Inside the lambda nothing takes a lock. These are deterministic errors, also when no other process uses that data:
+///- to edit Pub, that is only in the reads, and to read or edit a data project that is in no list;
+///- another `.locked` or `.lockedUpTo`;
+///- to read a cursor of `CapManager.follow` or `CapManager.changes`.
+///
+///Outside of the lambda, each read or edit of a data project takes its lock for a moment, and waits when it can not.
+///
+///A new process runs a main of the same code project. It starts as this program started: with the same first input file, the same data projects and the same manager.
+///Its main receives a System with the authority of this program or less: the attenuators of this program, in their order,
+///then the attenuators of `.with`, in their order, then ``attenuators`` in their order, build that System in the new process, as described in `SystemAttenuator`;
+///no object of this program reaches the new process.
+///The new process prints to the output of this program, and its error output goes to the error output of this program.
+///The `Info` of a process is the one that its main returned, empty for a `Main`, or the one given to `.terminate`.
+///A process that ends before its main, and not by `.terminate`, ended with a non deterministic error.
+///When a process ends, the processes that it started are ended too; it has ended only when all of them have.
+CapSync: ToIso[CapSync], WidenTo[CapSync]{
+  mut .read(data: DataRead): mut CapDataRead;
+  mut .edit(data: DataEdit): mut CapDataEdit;
+  ///Starts ``main`` in a new process and returns at once.
+  mut .start(main: Main, attenuators: List[SystemAttenuator]): RunningMain;
+  mut .start(main: InfoMain, arg: Info, attenuators: List[SystemAttenuator]): RunningMain;
+  ///Ends ``process``, that then has ``info``; returns when it has ended. Does nothing on a process that has already ended.
+  mut .terminate(process: RunningMain, info: Info): Void;
+  ///This CapSync, but the processes that it starts also apply ``attenuator``, after the attenuators this CapSync applies.
+  mut .with(attenuator: SystemAttenuator): mut CapSync;
+  ///Runs ``f`` when all of ``processes`` have ended, holding a read lock of each data project of ``reads`` and the edit lock of each one of ``edits``.
+  mut .locked[R:**](processes: List[RunningMain], reads: List[DataRead], edits: List[DataEdit], f: mut MF[List[Info],R]): R;
+  ///As the other `.locked`, with no processes.
+  mut .locked[R:**](reads: List[DataRead], edits: List[DataEdit], f: mut MF[R]): R;
+  ///As `.locked`, but gives up when ``f`` can not start within ``time``: then the result is empty. With no time at all, ``f`` runs only if it can start now.
+  mut .lockedUpTo[R:*](time: Duration, processes: List[RunningMain], reads: List[DataRead], edits: List[DataEdit], f: mut MF[List[Info],R]): mut Opt[R];
+  ///The wait for a process inside the lambda of a `.locked`, and an error everywhere else: see `Booking`.
+  mut .book(process: RunningMain): Booking;
+  }
+_RunningMains: { #: RunningMain ->
+  //@Group `CapSync`
+  RunningMain: {}
+  }
+
+//@Group `CapSync`
+///The answer of `CapSync.book`.
+///```
+///sys.sync.locked({}, Lists#(Diary), {Block#
+///  .let w= {sys.sync.start(Save, info, {})}
+///  .return{sys.sync.book(w).match{
+///    .ended i -> ..;    //w has ended, and i is its Info
+///    .booked -> ..;     //w waits for Diary, and gets Diary when this lambda ends, before every other process
+///    .notBooked -> ..;  //w waits for something that this lambda can not give
+///    }}
+///  })
+///```
+///`CapSync.book` returns when w has ended or waits for another process: for a lock, for the end of a process, or for an event of a cursor of `CapManager`.
+///While w computes, or waits for the user, `CapSync.book` waits.
+///When w ended with an error, `CapSync.book` throws that error.
+///
+///The answer is ``.booked`` only when this lambda holds every lock that w waits for: Save that edits Diary and Notes gives ``.notBooked`` here.
+///When w waits for the end of a process v, and v waits for Diary, the answer is ``.booked``, and v gets Diary.
+///Only one process can be booked for the edit lock of Diary: a second one gives ``.notBooked``.
+///The booking is lost when the booked process ends, or when its `CapSync.lockedUpTo` gives up.
+///A process that repeats a `CapSync.lockedUpTo` that gives up, or asks a cursor again and again, counts as one that waits.
+Booking: Sealed{ .match[R:**](m: mut BookingMatch[R]): R }
+//@Group `Booking`
+Bookings: Sealed{
+  .ended(info: Info): Booking -> {::.ended info};
+  .booked: Booking -> {::.booked};
+  .notBooked: Booking -> {::.notBooked};
+  }
+//@Group `Booking`
+BookingMatch[R:**]: {
+  mut .ended(info: Info): R;
+  mut .booked: R;
+  mut .notBooked: R;
+  }

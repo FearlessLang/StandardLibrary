@@ -79,12 +79,23 @@ final class _ManagerEvents{
     if (events.isEmpty() && ended){ throw nonDetErr("The list of the events of the message \""+_CapManager$18g$0.verb(message)+"\" ended."); }
     return events.peekFirst();
   }
-  synchronized Object now(){
-    var e= head();
+  Object now(){ return awaitUpTo(0); }
+  Object awaitUpTo(long micros){
+    var e= await(micros);
     return e == null ? optEmpty() : optSome(e);
   }
   synchronized void next(){ if (events.pollFirst() == null){ skipped += 1; } }
-  synchronized Object await(long micros){
+  Object await(long micros){
+    DataFiles.notInLambda("The events of the message \""+_CapManager$18g$0.verb(message)+"\" are read in the lambda of a .locked: the main that gives those events could wait for a lock of that .locked.");
+    var res= arrived(0);
+    if (res == null && micros != 0){
+      try (var _= new Waits.Wait("event", "").show()){ res = arrived(micros); }
+    }
+    if (res == null){ Waits.gaveUp("event", ""); }
+    else{ Waits.started(); }
+    return res;
+  }
+  private synchronized Object arrived(long micros){
     var end= System.nanoTime()+micros*1000;
     try{
       for (var e= head(); e == null; e = head()){
