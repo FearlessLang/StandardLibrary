@@ -8,25 +8,22 @@ import static _base.Util.*;
 public final class Set$c$1Instance implements Set$c$1{
   private final OrderHashBy$2ea$2 ordering;
   private final KeyTable set;
-  private final List<KeyTable.Elem> sorted;
   private final List<Object> sortedList;
 
   static Set$c$1Instance fromUnsortedList(OrderHashBy$2ea$2 ordering, List<Object> unsortedList){
     return new Set$c$1Instance(ordering, KeyTable.of(ordering, unsortedList.stream()));
   }
-  private Set$c$1Instance(OrderHashBy$2ea$2 ordering, List<KeyTable.Elem> sorted, KeyTable set){
+  private Set$c$1Instance(OrderHashBy$2ea$2 ordering, List<Object> sortedList, KeyTable set){
     this.ordering= ordering;
     this.set= set;
-    this.sorted= sorted;
-    sortedList= sorted.stream().map(KeyTable.Elem::key).toList();
+    this.sortedList= sortedList;
   }
 
   Set$c$1Instance(OrderHashBy$2ea$2 ordering, KeyTable set){ this(ordering, sorted(ordering, set), set); }
-  private static List<KeyTable.Elem> sorted(OrderHashBy$2ea$2 ordering, KeyTable set){
-    try{ return set.elems().stream().sorted(byKey(ordering)).toList(); }
+  private static List<Object> sorted(OrderHashBy$2ea$2 ordering, KeyTable set){
+    try{ return set.keys().sorted((a, b) -> cmp(ordering, a, b)).toList(); }
     catch (IllegalArgumentException _){ throw detErr("Set: the OrderHash does not give a consistent order to the elements"); }
   }
-  private static Comparator<KeyTable.Elem> byKey(OrderHashBy$2ea$2 ordering){ return (a, b) -> cmp(ordering, a.key(), b.key()); }
 
   @Override public Object read$seqFlow$0(){ return Flow$o$1Instance.of(sortedList, FlowMode.Seq); }
   @Override public Object mut$seqFlow$0(){ return read$seqFlow$0(); }
@@ -50,19 +47,16 @@ public final class Set$c$1Instance implements Set$c$1{
   }
   private String absent(Object p0){ return "Set.get: Tried to get value "+toStringBy(ordering, p0)+" that is not contained in this set."; }
   @Override public Object imm$opt$1(Object p0){ return optNullable(key(p0)); }
-  private Object key(Object p0){
-    var e= set.get(ordering, p0);
-    return e == null ? null : e.key();
-  }
+  private Object key(Object p0){ return set.key(ordering, p0); }
   @Override public Object imm$$plus$1(Object p0){
     if (set.get(ordering, p0) != null){ return this; }
     var map= set.copy();
     map.put(ordering, p0, p0);
-    var list= new ArrayList<>(sorted);
-    list.add(insertionPosition(sorted, map.last(), byKey(ordering)), map.last());
+    var list= new ArrayList<>(sortedList);
+    list.add(insertionPosition(p0), p0);
     return new Set$c$1Instance(ordering, list, map);
   }
-  static <T> int insertionPosition(List<T> list, T t, Comparator<T> comparator){
+  private int insertionPosition(Object k){
     /*
     the index of the search key, if it is contained in the list; otherwise:
     (-(insertion point) - 1). The insertion point is defined as the point at which
@@ -71,8 +65,8 @@ public final class Set$c$1Instance implements Set$c$1{
     i = -insertion_point - 1
     => insertion_point = -(i+1)
      */
-    int index= Collections.binarySearch(list, t, comparator);
-    if (index >= 0){ throw Util.detErr("Set+: the OrderHash does not give a consistent order and hash to the elements"); }
+    int index= Collections.binarySearch(sortedList, k, (a, b) -> cmp(ordering, a, b));
+    if (index >= 0){ throw detErr("Set+: the OrderHash does not give a consistent order and hash to the elements"); }
     return -(index+1);
   }
   @Override public Object imm$$dash$1(Object p0){
@@ -80,9 +74,9 @@ public final class Set$c$1Instance implements Set$c$1{
     // Hashes twice 2*O(1) - but doesn't allocate the memory if the set O(n) if the element doesn't exist
     if (set.get(ordering, p0) == null){ return this; }
     var s= set.copy();
-    var old= s.remove(ordering, p0);
-    var list= new ArrayList<>(sorted);
-    list.removeIf(e -> e == old);
+    var old= s.remove(ordering, p0).key();
+    var list= new ArrayList<>(sortedList);
+    list.removeIf(k -> k == old);
     return new Set$c$1Instance(ordering, list, s);
   }
   @Override public Object imm$union$2(Object p0, Object p1){

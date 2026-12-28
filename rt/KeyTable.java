@@ -26,7 +26,6 @@ final class KeyTable{
     return res;
   }
   int size(){ return elems.size(); }
-  Elem last(){ return elems.lastEntry().getValue(); }
   Collection<Elem> elems(){ return elems.values(); }
   Stream<Object> keys(){ return elems.values().stream().map(Elem::key); }
   private Slot slot(OrderHash$lk$1 k){
@@ -35,6 +34,10 @@ final class KeyTable{
     return s;
   }
   Elem get(OrderHashBy$2ea$2 by, Object k){ return elems.get(slot((OrderHash$lk$1)by.imm$$hash$1(k))); }
+  Object key(OrderHashBy$2ea$2 by, Object k){
+    var e= get(by, k);
+    return e == null ? null : e.key();
+  }
   Elem put(OrderHashBy$2ea$2 by, Object k, Object val){
     var ord= (OrderHash$lk$1)by.imm$$hash$1(k);
     var s= slot(ord);

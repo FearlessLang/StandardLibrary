@@ -49,10 +49,7 @@ final class ESet$s$1Instance implements ESet$s$1{
         return this;
     }
     @Override public Object mut$opt$1(Object p0){ return optNullable(key(p0)); }
-    private Object key(Object p0){
-        var e= set.get(ordering, p0);
-        return e == null ? null : e.key();
-    }
+    private Object key(Object p0){ return set.key(ordering, p0); }
     @Override public Object mut$get$1(Object p0){
         Object key= key(p0);
         if (key != null){ return key; }
