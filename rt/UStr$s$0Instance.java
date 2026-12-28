@@ -3,6 +3,8 @@ package _base;
 import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.UTF_16BE;
 import static java.nio.charset.StandardCharsets.UTF_16LE;
+import static java.nio.charset.StandardCharsets.UTF_32BE;
+import static java.nio.charset.StandardCharsets.UTF_32LE;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import java.nio.IntBuffer;
 import java.nio.charset.Charset;
@@ -16,8 +18,6 @@ public record UStr$s$0Instance(int[] val) implements UStr$s$0{
   private static final Pattern uCodeText= Pattern.compile("[0-9A-F]{1,6}(?: [0-9A-F]{1,6})*+");
   private static final int[] empty= {};
   private static final int[] nl= {'\n'};
-  private static final Charset utf32le= Charset.forName("UTF-32LE");
-  private static final Charset utf32be= Charset.forName("UTF-32BE");
   private static final int[] quote= {'"'};
   private static final String strChars=
     "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+-*/=<>,.;:()[]{}`'\"!?@#$%^&_|~\\ \n";
@@ -63,18 +63,12 @@ public record UStr$s$0Instance(int[] val) implements UStr$s$0{
 
   @Override public Object imm$scalarHex$0(){ return Str$c$0Instance.instance(strUCode(val)); }
 
-  @Override public Object imm$isStr$0(){ return bool(isStr(val)); }
+  @Override public Object imm$isStr$0(){ return bool(run(val, 0, true) == val.length); }
 
   @Override public Object imm$tryGetStr$0(){
-    if (isStr(val)){ return ok(Str$c$0Instance.instance(new String(val, 0, val.length))); }
-    int i= 0;
-    while (isStrScalar(val[i])){ i += 1; }
+    int i= run(val, 0, true);
+    if (i == val.length){ return ok(Str$c$0Instance.instance(new String(val, 0, i))); }
     return fail(String.format(Locale.ROOT, "UStr.getStr: the scalar value .u`%04X` at index %d is not a character of Str; the characters of Str are .u`000A` and .u`0020` to .u`007E`.", val[i], i));
-  }
-  @Override public Object imm$str$0(){
-    return isStr(val)
-      ? optSome(Str$c$0Instance.instance(new String(val, 0, val.length)))
-      : optEmpty();
   }
   @Override public Object imm$flow$0(){
     return Flow$o$1Instance.of(Arrays.stream(val).mapToObj(e -> (Object)Nat$c$0Instance.instance((long)e)), FlowMode.ParImm);
@@ -97,8 +91,8 @@ public record UStr$s$0Instance(int[] val) implements UStr$s$0{
   @Override public Object imm$utf8$0(){ return bytes(UTF_8); }
   @Override public Object imm$utf16Le$0(){ return bytes(UTF_16LE); }
   @Override public Object imm$utf16Be$0(){ return bytes(UTF_16BE); }
-  @Override public Object imm$utf32Le$0(){ return bytes(utf32le); }
-  @Override public Object imm$utf32Be$0(){ return bytes(utf32be); }
+  @Override public Object imm$utf32Le$0(){ return bytes(UTF_32LE); }
+  @Override public Object imm$utf32Be$0(){ return bytes(UTF_32BE); }
   private Object bytes(Charset cs){ return Byte$o$0Instance.wrapAll(new String(val, 0, val.length).getBytes(cs)); }
   @Override public Object imm$norm$0(){ return myCache.computeIfAbsent(IntBuffer.wrap(val), _ -> new Norm(this)); }
   static java.util.concurrent.ConcurrentHashMap<Object,Object> myCache= new java.util.concurrent.ConcurrentHashMap<>(); 
@@ -133,11 +127,6 @@ public record UStr$s$0Instance(int[] val) implements UStr$s$0{
     }
     return res;
   }
-  private static boolean isStr(int[] cps){
-    for (int cp : cps){ if (!isStrScalar(cp)){ return false; } }
-    return true;
-  }
-
   private static String strUCode(int[] cps){
     if (cps.length==0){ return ""; }
     var res= new StringBuilder();
