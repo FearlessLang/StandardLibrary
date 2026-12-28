@@ -249,11 +249,16 @@ public final class Util{
 }
 @SuppressWarnings("serial")
 final class Deterministic extends RuntimeException{
-  Info$o$0 i;Deterministic(Info$o$0 i){this.i= i;}
+  final Info$o$0 i;Deterministic(Info$o$0 i){this.i= i;}
+  Deterministic plus(Object more){
+    var res= new Deterministic((Info$o$0)i.imm$$plus$1(more));
+    res.setStackTrace(getStackTrace());
+    return res;
+  }
 }
 @SuppressWarnings("serial")
 final class NonDeterministic extends RuntimeException{
-  Info$o$0 i;NonDeterministic(Info$o$0 i){this.i= i;}
+  final Info$o$0 i;NonDeterministic(Info$o$0 i){this.i= i;}
 }
 @SuppressWarnings("serial")
 final class EndedByManager extends Error{}

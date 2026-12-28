@@ -74,10 +74,7 @@ final class TextCleaning{
       catch (Deterministic d){ throw at(d); }
     }
     Object end(){ return u ? ((UStrCleaner$2tc$0) cur).mut$end$0() : ((StrCleaner$18g$0) cur).mut$end$0(); }
-    Deterministic at(Deterministic d){
-      d.i= (Info$o$0) d.i.imm$$plus$1(Infos$1c$0.instance.imm$map$4(Str$c$0Instance.instance("line"), nat(line), Str$c$0Instance.instance("col"), nat(col + 1)));
-      return d;
-    }
+    Deterministic at(Deterministic d){ return d.plus(Infos$1c$0.instance.imm$map$4(Str$c$0Instance.instance("line"), nat(line), Str$c$0Instance.instance("col"), nat(col + 1))); }
     boolean cut(Object r){
       if (!u){
         var s= ((Str$c$0Instance) r).val();
