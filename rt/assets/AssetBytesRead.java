@@ -2,13 +2,13 @@ package _base;
 
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -49,26 +49,18 @@ final class AssetBytesRead{
 
   static byte[] bytes(String path, String diskPath, String zipSteps, String zipEntry){
     checkAutoloaded(path, diskPath, zipSteps, zipEntry);
-    var steps= zipStepList(zipSteps);
-    var entry= canonicalZipEntry(zipEntry);
-    if (entry.isEmpty() && !steps.isEmpty()){ throw invalidAssetDescriptor("zipSteps without zipEntry: "+zipSteps); }
     try{
-      var full= localAssetPath(path, diskPath);
-      if (entry.isEmpty()){ return Files.readAllBytes(full); }
-      var res= new ReadZip(
-        n -> { throw nonDetErr("Files under project root has been altered.\nBad zip entry name: "+n); },
-        n -> { throw nonDetErr("Files under project root has been altered.\nDuplicate zip entry name: "+n); },
-        n -> { throw nonDetErr("Files under project root has been altered.\nZip entry too large: "+n); }
-        ).readEntry(
-          () -> new ZipInputStream(Files.newInputStream(full), StandardCharsets.UTF_8),
-          steps,
-          entry,
-          StandardCharsets.UTF_8
-          );
-      if (res == null){ throw unreadable(path); }
+      var res= Files.readAllBytes(localAssetPath(path, diskPath));
+      for (var name : (zipSteps+";"+zipEntry).split(";")){ if (!name.isEmpty()){ res = unzipped(res, name); } }
       return res;
     }
-    catch (IOException|UncheckedIOException _){ throw unreadable(path); }
+    catch (IOException _){ throw unreadable(path); }
+  }
+  private static byte[] unzipped(byte[] zip, String name) throws IOException{
+    try (var in= new ZipInputStream(new ByteArrayInputStream(zip), StandardCharsets.UTF_8)){
+      for (var e= in.getNextEntry(); e != null; e = in.getNextEntry()){ if (e.getName().equals(name)){ return in.readAllBytes(); } }
+      throw new NoSuchFileException(name);
+    }
   }
   static Error unreadable(String path){ return nonDetErr("Resource with path "+path.substring("fear:".length())+"\ncannot be read as bytes"); }
 
@@ -104,9 +96,7 @@ final class AssetBytesRead{
       return Stream.of(((String)field.get(null)).split(" ")).map(row -> List.of(row.split(",", -1))).toList();
     }
     catch (ClassNotFoundException e){ return List.of(); }
-    catch (ReflectiveOperationException|ClassCastException e){
-      throw invalidAssetDescriptor("Cannot resolve auto-imported assets for package \""+javaPkg+"\": "+e);
-    }
+    catch (ReflectiveOperationException e){ throw new Error(e); }
   }
 
   static Optional<Path> zippedProject(Path root) throws IOException{
@@ -120,22 +110,12 @@ final class AssetBytesRead{
     var dirKey= autoloadJavaPackage(path).equals("_base") ? "fearlessBase.dir" : "fearlessUser.dir";
     var root= pathProperty(dirKey).toAbsolutePath().normalize();
     if (diskPath.isEmpty()){ return zippedProject(root).orElseThrow(() -> unreadable(path)); }
-    var segments= portableSegments("diskPath", diskPath);
-    var full= root;
-    for (var s : segments){ full = full.resolve(s); }
-    full = full.normalize();
-    if (!full.startsWith(root)){ throw invalidAssetDescriptor("diskPath escapes root: "+diskPath); }
-    rejectSymlinks(full, root, segments, diskPath);
-    return full;
-  }
-
-  static void rejectSymlinks(Path full, Path root, List<String> segments, String original){
-    var p= root;
-    for (var s : segments){
-      p = p.resolve(s);
-      if (isLink(p)){ throw invalidAssetDescriptor("asset path contains symbolic link/junction: "+original); }
+    var res= root;
+    for (var s : diskPath.split("/")){
+      res = res.resolve(s);
+      if (isLink(res)){ throw invalidAssetDescriptor("asset path contains symbolic link/junction: "+diskPath); }
     }
-    assert full.startsWith(root);
+    return res;
   }
 
   // A junction or a drive mounted in a folder of Windows is a reparse point (isOther) that resolves elsewhere, or nowhere.
@@ -148,40 +128,6 @@ final class AssetBytesRead{
     if (!a.isOther()){ return false; }
     try{ return !p.toRealPath().equals(p.toAbsolutePath().getParent().toRealPath().resolve(p.getFileName())); }
     catch (IOException _){ return true; }
-  }
-  static List<String> zipStepList(String zipSteps){
-    if (zipSteps.isEmpty()){ return List.of(); }
-    var res= new ArrayList<String>();
-    for (var step : zipSteps.split(";", -1)){ res.add(canonicalSlashPath("zipSteps", step)); }
-    return res;
-  }
-
-  static String canonicalZipEntry(String zipEntry){
-    if (zipEntry.isEmpty()){ return ""; }
-    return canonicalSlashPath("zipEntry", zipEntry);
-  }
-
-  static String canonicalSlashPath(String field, String path){
-    return String.join("/", portableSegments(field, path));
-  }
-
-  static List<String> portableSegments(String field, String path){
-    if (path.isEmpty()){ throw invalidAssetDescriptor(field+" is empty"); }
-    var res= new ArrayList<String>();
-    for (var s : path.split("/", -1)){
-      checkPortableSegment(field, s, path);
-      res.add(s);
-    }
-    return res;
-  }
-
-  static void checkPortableSegment(String field, String s, String path){
-    if (
-      s.isEmpty()
-      || s.startsWith(".")
-      || s.indexOf('\\') >= 0
-      || s.indexOf(';') >= 0
-      ){ throw invalidAssetDescriptor("bad "+field+" segment in "+path+"\nsegment: "+s); }
   }
   static RuntimeException invalidAssetDescriptor(String msg){
     throw detErr("Invalid asset descriptor.\n"+msg);
