@@ -84,6 +84,30 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   ///  }
   ///```
   ///An alias made with the Finder is a file.
+  ///
+  ///On Linux:
+  ///```
+  ///{
+  ///  "allocatedSize": "4096",                              // only of a file: how many bytes the content takes on the disk
+  ///  "attributes": ["IMMUTABLE"],                          // only when there is one: the constants STATX_ATTR_ of Linux, without that prefix
+  ///  "changeTime": "2026-12-28T02:09:44.935480000Z",       // the last change of the content or of the metadata
+  ///  "creationTime": "2026-12-28T02:09:44.935480000Z",     // each time is in UTC, always with 9 decimals
+  ///  "device": "259:2",                                    // the disk; can be another number after that disk is connected again
+  ///  "fileId": "8522898",                                  // same device and same fileId: the same file
+  ///  "group": "users",                                     // the name of the group, or groupId when there is no name
+  ///  "groupId": "100",
+  ///  "hardLinks": "1",                                     // only of what is not a folder: how many names it has
+  ///  "kind": "file",                                       // "file", "folder", "link", "socket", "pipe", "characterDevice" or "blockDevice"
+  ///  "lastAccessTime": "2026-12-28T02:09:44.935480000Z",
+  ///  "lastModifiedTime": "2026-12-28T02:09:44.935480000Z", // the last change of the content
+  ///  "owner": "root",                                      // the name of the owner, or ownerId when there is no name
+  ///  "ownerId": "0",
+  ///  "permissions": "0644",                                // 4 octal digits
+  ///  "size": "5",                                          // only of a file: how many bytes the content has
+  ///  "target": "Str:\"/data/a.txt\"",                      // only of a link: the FsPath.str of the path where the link leads
+  ///  "volume": "e6dbd825-851a-44e9-a39b-7d3978d25325"      // the UUID of the disk; a copy of the whole disk can have the same
+  ///  }
+  ///```
   mut .info(path: FsPath): Info;
   }
 //@Group `WholeFsAccess`

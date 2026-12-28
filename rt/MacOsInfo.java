@@ -50,7 +50,7 @@ final class MacOsInfo{
     info.res.put("group", names.group().getName());
     info.itself(attributes(path, common, 0, file));
     info.volume(attributes(path, returned, volume, 0));
-    if (info.is("link")){ info.res.put("target", _NonPortable.str(target(path))); }
+    if (info.is("link")){ info.res.put("target", _NonPortable.str(_NonPortable.target(path))); }
     return info.res;
   }
   private void itself(ByteBuffer b){
@@ -95,20 +95,5 @@ final class MacOsInfo{
     }
     catch (IOException|RuntimeException|Error e){ throw e; }
     catch (Throwable t){ throw new Error(t); }
-  }
-  /// The target of a link can start from the folder of that link: the real folder, when the path of the link goes through other links.
-  /// After a name, ".." is not removed: that name can be a link to another folder.
-  private static Path target(Path link) throws IOException{
-    var target= Files.readSymbolicLink(link);
-    if (target.isAbsolute()){ return target; }
-    var folder= link.getParent().toRealPath();
-    var res= folder;
-    for (var name : target){
-      if (name.toString().equals(".")){ continue; }
-      if (!name.toString().equals("..") || !res.equals(folder)){ res= res.resolve(name); continue; }
-      folder= folder.resolve("..").normalize();
-      res= folder;
-    }
-    return res;
   }
 }
