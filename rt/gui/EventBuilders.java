@@ -73,8 +73,7 @@ final class SkMouse{
   private Point at= new Point();
   private Gesture gesture;
   private AEditText edgeOf;
-  private int edgeX;
-  private int edgeY;
+  private Point edgeAt;
   private final Timer edge= new Timer(50, _ -> edgeStep());
   private AWidget secondary;
   private AWidget tip;
@@ -214,7 +213,7 @@ final class SkMouse{
     }
     var t= pressTarget();
     if (t instanceof _Button b){ gesture = new Press(b, inside(b, p)); }
-    if (t instanceof AEditText a){ dragText(a, content(a, p)); }
+    if (t instanceof AEditText a){ dragText(a, p); }
     updateHover(p);
     dispatch(t == null ? deepestAt(p) : t, Dragged, p);
   }
@@ -242,16 +241,20 @@ final class SkMouse{
 
   private void dragText(AEditText a, Point p){
     edgeOf = a;
-    edgeX = a.barBottom() ? past(p.x, a.scrollX, a.viewW()) : 0;
-    edgeY = a.barRight() ? past(p.y, a.scrollY, a.viewH()) : 0;
-    if (edgeX == 0 && edgeY == 0){ edge.stop(); a.press(p, true); return; }
+    edgeAt = p;
+    a.press(near(a, p), true);
+    if (new Rectangle(a.scrollX, a.scrollY, a.viewW(), a.viewH()).contains(content(a, p))){ edge.stop(); return; }
     if (!edge.isRunning()){ edge.start(); }
   }
   private void edgeStep(){
     if (frame.guiRun.completed()){ edge.stop(); return; }
-    edgeOf.step(edgeX, edgeY);
+    edgeOf.press(near(edgeOf, edgeAt), true);
   }
-  private static int past(int at, int from, int size){ return at < from ? -1 : at >= from + size ? 1 : 0; }
+  private Point near(AEditText a, Point p){
+    var q= content(a, p);
+    int past= a.textSettings.size();
+    return new Point(Math.clamp(q.x, a.scrollX - past, a.scrollX + a.viewW() + past), Math.clamp(q.y, a.scrollY - past, a.scrollY + a.viewH() + past));
+  }
   private Point content(AEditText t, Point p){
     var q= SwingUtilities.convertPoint(top(), p, t.component);
     return new Point(q.x - t.left + t.scrollX, q.y - t.top + t.scrollY);
@@ -389,7 +392,7 @@ final class SkMouse{
     return w;
   }
 
-  private boolean inside(AWidget t, Point p){ return t.component.contains(local(t, p)); }
+  private boolean inside(AWidget t, Point p){ return chainOf(deepestAt(p)).contains(t); }
 
   private Point local(AWidget t, Point p){ return SwingUtilities.convertPoint(top(), p, t.component); }
 

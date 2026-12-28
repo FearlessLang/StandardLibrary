@@ -442,7 +442,6 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   private void move(Runnable onEdt){ submit(() -> { onEdt.run(); return null; }); }
   void input(String s){ change(() -> new Req(selA(), selB(), s)); }
   void press(Point p, boolean extend){ move(() -> pointTo(p.x, p.y, extend)); }
-  void step(int dx, int dy){ move(dy != 0 ? () -> vertical(dy, true) : () -> horizontal(dx > 0, true)); }
   void commit(){
     submit(() -> {
       if (committed == null || committed.contentEquals(buf)){ return null; }
@@ -498,10 +497,11 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     catch (IllegalStateException | UnsupportedFlavorException | IOException _){ return null; }
   }
 
+  private float caretX(VLine v){ return wrap ? Math.min(xOf(v, caret), viewW() - 2) : xOf(v, caret); }
   Rectangle caretRect(){
     layout();
     var v= lines.get(caretLine());
-    return new Rectangle((int) (left - scrollX + xOf(v, caret)), top - scrollY + v.y(), 2 + (int) Math.ceil(composingWidth()), v.h());
+    return new Rectangle((int) (left - scrollX + caretX(v)), top - scrollY + v.y(), 2 + (int) Math.ceil(composingWidth()), v.h());
   }
   Rectangle caretOnScreen(){
     var c= caretRect();
@@ -535,7 +535,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     }
     if (focused && frame.keyboard){
       var v= lines.get(at);
-      Sk.at(cv, xOf(v, caret), v.y(), 1);
+      Sk.at(cv, caretX(v), v.y(), 1);
       caret(cv, v.h());
     }
     cv.restoreToCount(save);
