@@ -23,11 +23,11 @@ GuiSetterTests: Test {::
       .ok _ -> Error.msg "An empty virtual pixel space always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "The virtual pixel space 0x80 is empty: a virtual pixel space has at least one virtual pixel in each direction"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(base.IconsConflict.consumeImage("iconWide").scale(Width#128, Height#64)).content.pane{::}}}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(IconsConflict.consumeImage("iconWide").scale(Width#128, Height#64)).content.pane{::}}}).run{
       .ok _ -> Error.msg "An icon that is not square always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Frame.icon is given an image of 128x64 pixels: the icon of a window is a square image with a side from 64 to 1024 pixels. Image.scale gives an image of another size"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(base.IconsConflict.consumeImage("iconSmall").scale(Width#32, Height#32)).content.pane{::}}}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(IconsConflict.consumeImage("iconSmall").scale(Width#32, Height#32)).content.pane{::}}}).run{
       .ok _ -> Error.msg "An icon with a side under 64 pixels always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Frame.icon is given an image of 32x32 pixels: the icon of a window is a square image with a side from 64 to 1024 pixels. Image.scale gives an image of another size"}}.assertTrue{i};
       }}

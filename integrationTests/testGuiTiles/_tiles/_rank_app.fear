@@ -37,7 +37,7 @@ TileGrid:Main{sys -> Block#
   .let grid= {Slots#[mut Pane]}
   .let status= {Slots#[mut Label]}
   .let frame= {Slots#[mut Frame]}
-  .let m= {Managers#(grid, status, frame, base.IconsFearless.consumeImage "tour")}
+  .let m= {Managers#(grid, status, frame, base.IconsFearless.consumeSvg "tour" .imageToWidth 256)}
   .return{sys.gui.name "Tiles" .run{f -> Block#(f
     .save frame
     .virtualPixelSpace(Width#660, Height#420)
