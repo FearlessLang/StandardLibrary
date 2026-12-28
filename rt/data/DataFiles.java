@@ -13,6 +13,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.Charset;
@@ -408,24 +410,32 @@ final class DataFiles{
     return res;
   }
   private static String unzipped(String name, boolean regular){ return regular && name.endsWith(".zip") ? name.substring(0, name.length()-4) : name; }
-  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{
-    var res= items(Files.readAllBytes(zip));
+  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{ return items(Files.readAllBytes(zip), steps); }
+  static LinkedHashMap<String,Item> items(byte[] zip, List<String> steps) throws IOException{
+    var res= items(zip);
     for (var s : steps){ res = items(item(res, s).bytes()); }
     return res;
   }
   private static LinkedHashMap<String,Item> items(byte[] zip) throws IOException{
     var res= new LinkedHashMap<String,Item>();
+    var count= 0;
     try (var in= new ZipInputStream(new ByteArrayInputStream(zip), UTF_8)){
-      var first= in.getNextEntry();
-      var emptyZip= zip.length >= 4 && zip[0] == 'P' && zip[1] == 'K' && zip[2] == 5 && zip[3] == 6;
-      if (first == null && !emptyZip){ throw new ZipException("not a zip"); }
-      for (var e= first; e != null; e = in.getNextEntry()){
-        if (!e.isDirectory()){ res.put(e.getName(), new Item(e.getTime(), in.readAllBytes())); }
+      for (var e= in.getNextEntry(); e != null; e = in.getNextEntry()){
+        count += 1;
+        if (!e.isDirectory() && res.put(e.getName(), new Item(e.getTime(), in.readAllBytes())) != null){ throw new ZipException("two files have the name "+e.getName()); }
       }
     }
+    if (Math.min(count, 0xFFFF) != listed(zip)){ throw new ZipException("not a zip, or a zip that is cut or damaged"); }
     return res;
   }
-  private static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
+  private static int listed(byte[] zip){
+    var b= ByteBuffer.wrap(zip).order(ByteOrder.LITTLE_ENDIAN);
+    for (var end= zip.length-22; end >= 0; end -= 1){
+      if (b.getInt(end) == 0x06054b50 && (b.getShort(end+20) & 0xFFFF) == zip.length-end-22){ return b.getShort(end+10) & 0xFFFF; }
+    }
+    return -1;
+  }
+  static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
     var res= items.get(name);
     if (res == null){ throw new NoSuchFileException(name); }
     return res;
@@ -437,7 +447,7 @@ final class DataFiles{
     Files.write(tmp, bytes, CREATE_NEW);
     Files.move(tmp, zip, ATOMIC_MOVE);
   }
-  private static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
+  static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
     var items= items(zip);
     if (steps.isEmpty()){ op.accept(items); }
     else{

@@ -49,9 +49,8 @@ final class AssetBytesRead{
 
   static byte[] bytes(String path, String diskPath, String zipSteps, String zipEntry){
     checkAutoloaded(path, diskPath, zipSteps, zipEntry);
-    var steps= zipStepList(zipSteps);
+    var steps= zipSteps(zipSteps, zipEntry);
     var entry= canonicalZipEntry(zipEntry);
-    if (entry.isEmpty() && !steps.isEmpty()){ throw invalidAssetDescriptor("zipSteps without zipEntry: "+zipSteps); }
     try{
       var full= localAssetPath(path, diskPath);
       if (entry.isEmpty()){ return Files.readAllBytes(full); }
@@ -153,7 +152,12 @@ final class AssetBytesRead{
     try{ return !p.toRealPath().equals(p.toAbsolutePath().getParent().toRealPath().resolve(p.getFileName())); }
     catch (IOException _){ return true; }
   }
-  static List<String> zipStepList(String zipSteps){
+  static List<String> zipSteps(String zipSteps, String zipEntry){
+    var res= zipStepList(zipSteps);
+    if (zipEntry.isEmpty() && !res.isEmpty()){ throw invalidAssetDescriptor("zipSteps without zipEntry: "+zipSteps); }
+    return res;
+  }
+  private static List<String> zipStepList(String zipSteps){
     if (zipSteps.isEmpty()){ return List.of(); }
     var res= new ArrayList<String>();
     for (var step : zipSteps.split(";", -1)){ res.add(canonicalSlashPath("zipSteps", step)); }

@@ -19,7 +19,7 @@ final class PickDialog{
     var shown= new FutureTask<>(() -> shown(extensions));
     try{ SwingUtilities.invokeAndWait(shown); return shown.get(); }
     catch (InterruptedException _){ throw Util.nonDetErr("The wait for the person to pick was interrupted."); }
-    catch (InvocationTargetException|ExecutionException e){ throw new Error(e); }
+    catch (InvocationTargetException|ExecutionException e){ throw Util.asFearlessError(e.getCause()); }
   }
   private static File shown(List<String> extensions){
     var chooser= new JFileChooser();
@@ -27,11 +27,14 @@ final class PickDialog{
     chooser.setAcceptAllFileFilterUsed(false);
     chooser.setFileFilter(filter(extensions));
     var window= Stream.of(Window.getWindows()).filter(w -> w instanceof Stage.Win && w.isShowing()).findFirst().orElse(null);
-    return chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION ? chooser.getSelectedFile() : null;
+    if (chooser.showOpenDialog(window) != JFileChooser.APPROVE_OPTION){ return null; }
+    if (chooser.getSelectedFile() == null){ throw Util.nonDetErr("What was picked is not a folder."); }
+    return chooser.getSelectedFile();
   }
+  static boolean accepts(File f, List<String> extensions){ return f.isDirectory() || extensions.stream().anyMatch(e -> f.getName().endsWith("."+e)); }
   private static FileFilter filter(List<String> extensions){
     return new FileFilter(){
-      @Override public boolean accept(File f){ return f.isDirectory() || extensions.stream().anyMatch(e -> f.getName().endsWith("."+e)); }
+      @Override public boolean accept(File f){ return accepts(f, extensions); }
       @Override public String getDescription(){ return Stream.concat(Stream.of("Folders"), extensions.stream().map(e -> "."+e)).collect(Collectors.joining(", ")); }
     };
   }

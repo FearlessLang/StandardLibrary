@@ -3,6 +3,7 @@ package _base;
 import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.ProcessBuilder.Redirect;
@@ -10,10 +11,12 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -25,7 +28,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, CapDesk$5k$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
@@ -48,14 +53,15 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return isWindows() ? opened(what, "rundll32.exe", "url.dll,FileProtocolHandler", url) : opened(what, opener(), url);
   }
   @Override public Object mut$pick$1(Object extensions){
-    var file= PickDialog.show(List$o$1Instance.asJava(extensions).stream().map(Util::toS).toList());
+    var es= List$o$1Instance.asJava(extensions).stream().map(Util::toS).toList();
+    var file= PickDialog.show(es);
     if (file == null){ return optEmpty(); }
     try{
       var path= file.toPath();
-      if (Files.exists(path)){ return optSome(fsPath(isWindows() ? textUnits(path.toString()) : units(path))); }
+      if (PickDialog.accepts(file, es) && Files.exists(path)){ return optSome(fsPath(isWindows() ? textUnits(path.toString()) : units(path))); }
     }
     catch (InvalidPathException _){}
-    throw nonDetErr("Nothing exists at the picked path\n"+InputFile.portable(file.toString())+".");
+    throw nonDetErr("No folder"+es.stream().map(e -> " and no file ."+e).collect(Collectors.joining())+" is at the picked path\n"+InputFile.portable(file.toString())+".");
   }
   @Override public Object mut$wholeFsAccess$0(){ return this; }
   @Override public Object mut$insteadOf$0(){ return this; }
@@ -66,6 +72,35 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var bs= Byte$o$0Instance.unwrapAll(content);
     act(path, "file", "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
     return Void$o$0.instance;
+  }
+  @Override public Object mut$readBytes$3(Object path, Object zipSteps, Object zipEntry){
+    var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
+    var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
+    if (entry.isEmpty()){ return mut$readBytes$1(path); }
+    return act(path, inZip(entry), "read", p -> inZip(WindowsFile.read(p), steps, entry), p -> inZip(Files.readAllBytes(p), steps, entry));
+  }
+  private static String inZip(String entry){ return "file "+Str$c$0Instance.strExpr(entry)+" inside the zip file"; }
+  private static Object inZip(byte[] zip, List<String> steps, String entry) throws IOException{ return bytes(DataFiles.item(DataFiles.items(zip, steps), entry).bytes()); }
+  @Override public Object mut$writeBytes$4(Object path, Object zipSteps, Object zipEntry, Object content){
+    var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
+    var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
+    if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
+    var item= new DataFiles.Item(System.currentTimeMillis(), Byte$o$0Instance.unwrapAll(content));
+    act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item))), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item))));
+    return Void$o$0.instance;
+  }
+  private static void put(Map<String,DataFiles.Item> items, String entry, DataFiles.Item item){
+    if (items.keySet().stream().anyMatch(k -> k.startsWith(entry+"/") || entry.startsWith(k+"/"))){ throw new UncheckedIOException(new FileAlreadyExistsException(entry)); }
+    items.put(entry, item);
+  }
+  private static Path replace(Path file, byte[] content) throws IOException{
+    var tmp= file.resolveSibling("."+UUID.randomUUID()+".tmp");
+    try{
+      Files.copy(file, tmp, StandardCopyOption.COPY_ATTRIBUTES);
+      Files.write(tmp, content);
+      return Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE);
+    }
+    finally{ Files.deleteIfExists(tmp); }
   }
   @Override public Object mut$makeFolder$1(Object path){
     act(path, "folder", "made", WindowsFile::makeFolder, Files::createDirectory);
@@ -88,6 +123,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var opener= new ProcessBuilder(command).redirectOutput(Redirect.DISCARD).redirectError(Redirect.DISCARD);
     opener.environment().keySet().removeIf(k -> k.startsWith("_JPACKAGE_"));
     opener.environment().put("MM_NOTTTY", "1");
+    opener.directory(new File(System.getProperty("user.home")));
     try{
       var p= opener.start();
       if (!p.waitFor(5, TimeUnit.SECONDS) || p.exitValue() == 0 || isWindows()){ return Void$o$0.instance; }
@@ -106,7 +142,10 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
       if (isWindows()){ return onWindows.apply(windowsText(path).filter(WindowsFile::isPath).orElseThrow(() -> notOfThisSystem(path))); }
       return elsewhere.apply(path(path).orElseThrow(() -> notOfThisSystem(path)));
     }
-    catch (IOException|UncheckedIOException e){ throw nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+"."); }
+    catch (UncheckedIOException e){ throw failed(path, kind, done, e.getCause()); }
+    catch (IOException e){ throw failed(path, kind, done, e); }
+  }
+  private static Error failed(Object path, String kind, String done, IOException e){ return nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+".");
   }
   private static Error notOfThisSystem(Object path){ return detErr("The path "+toS(path)+"\nis not a path of the system running this program."); }
   static Object bytes(byte[] bs){
