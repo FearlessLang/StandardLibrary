@@ -8,45 +8,45 @@ Norm[T]:Sealed,BaseContainer[T]{ .get: T; read .as[T2](f: BaseId[read/imm T,T2])
 CacheF[R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type implementing CacheF will be a singleton (because of CaptureFree)
   ._uniqueCache: Void -> _Magic!;
   #: R;
-  ._get: R -> _Magic!//this._cache().get()
+  ._get: R -> _Magic!//this._cache0().get()
   //via magic it defines
-  //Cache _cache= new Cache();
+  //Cache0 _cache= new Cache0(1, instance);
   }
 CacheF[A,R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type implementing CacheF will be a singleton (because of CaptureFree)
   ._uniqueCache: Void -> _Magic!;
   #(Norm[A]): R;
-  ._get(a: Norm[A]): R -> _Magic!//this._cache().get(a)
+  ._get(a: Norm[A]): R -> _Magic!//this._cache1().get(a)
   //via magic it defines
-  //Cache _cache= new Cache();
+  //Cache1 _cache= new Cache1(1, instance);
   }
 CacheF[A,B,R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type implementing CacheF will be a singleton (because of CaptureFree)
   ._uniqueCache: Void -> _Magic!;
   #(Norm[A], Norm[B]): R;
-  ._get(a: Norm[A], b: Norm[B]): R -> _Magic!//this._cache().get(a,b)
+  ._get(a: Norm[A], b: Norm[B]): R -> _Magic!//this._cache2().get(a,b)
   //via magic it defines
-  //Cache _cache= new Cache();
+  //Cache2 _cache= new Cache2(1, instance);
   }
 //@Group `Cache`
 CacheMemo[R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type implementing CacheMemo will be a singleton (because of CaptureFree)
   ._uniqueCache: Void -> _Magic!;
   #: R;
-  ._get: Norm[R] -> _Magic!//this._cache().get()
+  ._get: Norm[R] -> _Magic!//this._cache0().get()
   //via magic it defines
-  //Cache _cache= new Cache();
+  //Cache0 _cache= new Cache0(1, instance);
   }
 CacheMemo[A,R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type implementing CacheMemo will be a singleton (because of CaptureFree)
   ._uniqueCache: Void -> _Magic!;
   #(Norm[A]): R;
-  ._get(a: Norm[A]): Norm[R] -> _Magic!//this._cache().get(a)
+  ._get(a: Norm[A]): Norm[R] -> _Magic!//this._cache1().get(a)
   //via magic it defines
-  //Cache _cache= new Cache();
+  //Cache1 _cache= new Cache1(1, instance);
   }
 CacheMemo[A,B,R]: CacheHandler, Final["._uniqueCache"]{//Any instantiated type implementing CacheMemo will be a singleton (because of CaptureFree)
   ._uniqueCache: Void -> _Magic!;
   #(Norm[A], Norm[B]): R;
-  ._get(a: Norm[A], b: Norm[B]): Norm[R] -> _Magic!//this._cache().get(a,b)
+  ._get(a: Norm[A], b: Norm[B]): Norm[R] -> _Magic!//this._cache2().get(a,b)
   //via magic it defines
-  //Cache _cache= new Cache();
+  //Cache2 _cache= new Cache2(1, instance);
   }
 //@Group "state and caching"
 ///Intended behaviour: a cache remembers a stack overflow forever, and gives it to every later caller.
@@ -68,13 +68,13 @@ Cache: {
 CacheReprF[A,R]: CaptureFree, Final["._uniqueCache"]{
   ._uniqueCache: Void -> _Magic!;
   #(read A): R;
-  ._get(read Repr[A]): R -> _Magic!//p0._reprCache().get(this, ()->this#(p0 look))
+  ._get(read Repr[A]): R -> _Magic!//p0._reprCacheGet(this, ()->this#(p0 look), 1)
   //the cache is the field _reprCache of the Repr object p0, keyed by this
   }
 CacheReprF[A,B,R]: CaptureFree, Final["._uniqueCache"]{
   ._uniqueCache: Void -> _Magic!;
   #(read A, Norm[B]): R;
-  ._get(read Repr[A], Norm[B]): R -> _Magic!//p0._reprCache().get(Cache.Key(this,p1), ()->this#(p0 look, p1))
+  ._get(read Repr[A], Norm[B]): R -> _Magic!//p0._reprCacheGet(Cache2.Key(this,p1), ()->this#(p0 look, p1), 1)
   //the cache is the field _reprCache of the Repr object p0, keyed by this and p1
   }
 
