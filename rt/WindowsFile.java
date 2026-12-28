@@ -64,7 +64,7 @@ final class WindowsFile{
     });
   }
   static List<String> list(String folder) throws IOException{
-    var start= folder.endsWith("\\") || folder.endsWith("/") ? folder : folder+"\\";
+    var start= folder.replaceAll("[\\\\/]+$", "")+"\\";
     var res= new ArrayList<String>();
     find(folder, start+"*", entry -> res.add(start+new String(entry.asSlice(44, 520).toArray(JAVA_CHAR)).split("\0", 2)[0]));
     res.removeAll(List.of(start+".", start+".."));
