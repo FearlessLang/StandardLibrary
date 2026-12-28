@@ -28,7 +28,7 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     for (var b= System.in.read(); b != '\n'; b= System.in.read()){ assert b >= 0; line.write(b); }
     installParentLifeline();
     var text= line.toString(UTF_8);
-    if (!topLevel(() -> ((InfoMain$aw$0)instance(args[0])).imm$main$2(system(), arg(text, args[0])))){ System.exit(1); }
+    System.exit(topLevel(() -> ((InfoMain$aw$0)instance(args[0])).imm$main$2(system(), arg(text, args[0]))) ? 0 : 1);
   }
   private static Object arg(String text, String main){ return Infos$1c$0.instance.imm$fromStr$1(strOf(text, "The argument of the main "+main)); }
   public static Object system(){
