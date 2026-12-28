@@ -90,11 +90,6 @@ public final class Set$c$1Instance implements Set$c$1{
   }
   /// When no two elements have the same hash, this table gives the same answers as a new one.
   private KeyTable under(OrderHashBy$2ea$2 by){ return by == ordering && !set.sharedHash ? set : KeyTable.of(by, sortedList.stream()); }
-  @Override public Object imm$difference$2(Object p0, Object p1){
-    var newOrdering= ordering(p0);
-    var other= toSet(p1).under(newOrdering);
-    return fromUnsortedList(newOrdering, sortedList.stream().filter(e -> other.get(newOrdering, e) == null).toList());
-  }
   @Override public Object imm$intersection$2(Object p0, Object p1){
     var newOrdering= ordering(p0);
     var other= toSet(p1).under(newOrdering);

@@ -91,8 +91,6 @@ Order[T,E:*]: {                      /// environment-dependent ordering of T (E 
 
 //@Group "data types"
 OrderHash[T]: Order[T],ToStr {            /// OrderHash adds hashing and ToStr.
-  ///Two equal values must have the same hash: a `Map` or a `Set` finds a key by its hash.
-  ///If they do not, or if ``==`` is not a real equality, a `Map` or a `Set` can give a wrong result or an error, but always the same for the same calls.
   read .hash: Nat;
   
   read .assertEq(expected: read OrderHash[T]): Void -> this.assertEq(expected,{""});

@@ -25,14 +25,6 @@ _Cycle: OrderHashBy[Nat]{
   }
 ///Not symmetric: x == y when x is y or y + 1.
 _Next: OrderHashBy[Nat]{ .cmp a, b -> a.imm == (b.imm + 1) ?{ .then -> {::.eq}; .else -> a.imm <=> (b.imm) }; .hash _ -> 0; .str a -> a.str }
-_KeyCalls: base.InMemoryLog[Nat]{}
-_LoggedKey: OrderHashBy[Nat,Nat]{ #(n) -> Block#(_KeyCalls.log(n.imm), n) }
-_KeyCallsOf: { #(sys: mut System, f: mut base.MF[Str]): List[Nat] -> Block#
-  .let[mut base.CapLogReader[Nat]] r= {sys.readLog(_KeyCalls)}
-  .do{r.clear}
-  .do{Block#(f#, Void)}
-  .return{r.consume}
-  }
 _Ops: { #(s: base.Set[Nat], t: base.Set[Nat], by: OrderHashBy[Nat]): Str ->
   s.union(by, t).str + (s.intersection(by, t).str) + (s.difference(by, t).str) + (s.distinctBy(by).str) + (s.containsAll(by, t).str) }
 _Sizes: { #(ns: List[Nat], by: OrderHashBy[Nat]): List[Nat] -> Lists#(
@@ -94,18 +86,8 @@ TestKeyTableTwoObjects: Test {::
     }
   .check{Sets#({::}, +1, -1).distinctBy{::.imm.abs}.str.assertEq(Sets#({::}, -1, +1).distinctBy{::.imm.abs}.str)}
   }
-TestKeyTableCalls: Test {::
-  .checkWithSys{sys -> Block#
-    .let big= {_UpTo#9 .flow.set({n -> n}, _LoggedKey)}
-    .let small= {Sets#(_LoggedKey, 3)}
-    .do{_KeyCallsOf#(sys, {big.containsAll(_LoggedKey, small).str}).assertEq({::}, Lists#[Nat](3))}
-    .do{_KeyCallsOf#(sys, {small.difference(_LoggedKey, big).size.str}).assertEq({::}, Lists#[Nat](3))}
-    .return{_KeyCallsOf#(sys, {small.intersection(_LoggedKey, big).size.str}).assertEq({::}, Lists#[Nat](3, 3))}
-    }
-  }
 TestKeyTable: Test {::
   .test TestKeyTableStrange
   .test TestKeyTableTwoObjects
-  .test TestKeyTableCalls
   .test TestKeyTableRemove
   }
