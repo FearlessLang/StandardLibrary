@@ -1,0 +1,9 @@
+use base.Main as Main;
+use base.WidthNat as WidthNat;
+use base.HeightNat as HeightNat;
+
+Spaces: Main{ sys -> sys.gui.run{f -> f
+  .title "GuiSpaces: a line that ends with more spaces than the area is wide"
+  .virtualPixelSpace(WidthNat#400, HeightNat#200)
+  .content.pane{:: .textArea{:: .width 100 .height 100 .text "word                                                            "} }
+  }}
