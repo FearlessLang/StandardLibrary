@@ -56,15 +56,18 @@ _Rest: { #[E:*,K](blocks: mut List[mut List[mut _Keyed[E,K]]], m: _TreeMerge[E,K
     .then -> blocks.getLast;
     .else -> _Rest#(blocks.subList(0, blocks.size - 2) +> (m#(blocks.get(blocks.size - 2), blocks.getLast)), m) } }
 _Elems: { #[E:*,K](ks: mut List[mut _Keyed[E,K]]): mut List[E] -> ks.seqFlow.map{k -> k.elem}.list }
-_Merges: { #[E:*,K](k: Nat): _TreeMerge[E,K] -> {a, b -> _MergeFrom#(a, 0, b, 0, k, ELists#)} }
-_MergeFrom: { #[E:*,K](a: mut List[mut _Keyed[E,K]], i: Nat, b: mut List[mut _Keyed[E,K]], j: Nat, k: Nat, res: mut EList[mut _Keyed[E,K]]): mut List[mut _Keyed[E,K]] ->
-  res.size == k ?{ .then -> res.list; .else ->
-  i == (a.size) ?{
-    .then -> j == (b.size) ?{ .then -> res.list; .else -> _MergeFrom#(a, i, b, j + 1, k, res.add(b.get j)) };
-    .else -> j == (b.size) ?{ .then -> _MergeFrom#(a, i + 1, b, j, k, res.add(a.get i)); .else ->
-      a.get(i).key <= (b.get(j).key.close) ?{
-        .then -> _MergeFrom#(a, i + 1, b, j, k, res.add(a.get i));
-        .else -> _MergeFrom#(a, i, b, j + 1, k, res.add(b.get j)) } } } } }
+_Merges: { #[E:*,K](k: Nat): _TreeMerge[E,K] -> {a, b -> Block#
+  .let res = {ELists#[mut _Keyed[E,K]]}
+  .var i = {0}
+  .loop{ (res.size == k) || {res.size == (a.size + (b.size))} ?{
+    .then -> Break#;
+    .else -> Block#(_MergeStep#(a, i, b, res.size - (i.get), res), Continue#)
+    } }
+  .return{ res.list } } }
+_MergeStep: { #[E:*,K](a: mut List[mut _Keyed[E,K]], i: mut Var[Nat], b: mut List[mut _Keyed[E,K]], j: Nat, res: mut EList[mut _Keyed[E,K]]): Void ->
+  j == (b.size) || {i.get < (a.size) && {a.get(i.get).key <= (b.get(j).key.close)}} ?{
+    .then -> Block#(res.add(a.get(i.get)), i.set(i.get + 1), Void);
+    .else -> res.add(b.get j).void } }
 _MaxMerges: { #[E:*,K]: _TreeMerge[E,K] -> {a, b -> _MaxPick#((a.getFirst.key <=> (b.getFirst.key))#{ .lt -> 0; .eq -> 1; .gt -> 2 }, a, b)} }
 _MaxPick: { #[E:*,K](o: Nat, a: mut List[mut _Keyed[E,K]], b: mut List[mut _Keyed[E,K]]): mut List[mut _Keyed[E,K]] ->
   o == 0 ?{ .then -> b; .else -> o == 1 ?{ .then -> a ++ b; .else -> a } } }

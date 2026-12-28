@@ -83,7 +83,16 @@ final class SvgRead{
   private static Kind words(String... ws){ return new Kind(quoted(List.of(ws)), List.of(ws)::contains); }
   private static Map.Entry<String,List<String>> list(String name, String words){ return Map.entry(name, words.isEmpty() ? List.of() : List.of(words.split(" "))); }
   private static String quoted(List<String> ws){ return ws.stream().map(w -> "\""+w+"\"").collect(Collectors.joining(", ")); }
-  private static double side(String list, int i){ return Double.parseDouble(list.trim().split("\\s*,\\s*|\\s+")[i]); }
+  private static String numbers(String list){ return number.matcher(list).replaceAll(" $1").strip(); }
+  private static double side(String list, int i){ return Double.parseDouble(numbers(list).split(" ")[i]); }
+  private static String plain(String a, String value){
+    return switch (a){
+      case "viewBox", "points", "stroke-dasharray" -> numbers(value);
+      case "transform", "gradientTransform" -> function.matcher(value).replaceAll(m -> " "+m.group(1)+"("+numbers(m.group(2))+")").strip();
+      case "stroke-width" -> side(value, 0) == 0 ? "0.000001" : value;
+      default -> value;
+    };
+  }
   private static int count(String list, boolean arc, int min){
     var m= number.matcher(list);
     for (int n= 0, at= 0; ; n += 1, at = m.end()){
@@ -122,6 +131,7 @@ final class SvgRead{
   private final ArrayDeque<Open> open= new ArrayDeque<>(List.of(new Open("", "")));
   private final HashSet<String> ids= new HashSet<>();
   private final HashMap<String,String> ended= new HashMap<>();
+  private final StringBuilder plain= new StringBuilder();
   private String viewBox;
   private SvgRead(String subject, String text, XMLStreamReader xml){ this.subject= subject; this.text= text; this.xml= xml; }
   private Error refused(String what, String then){
@@ -139,7 +149,7 @@ final class SvgRead{
     try{
       var res= new SvgRead(subject, text, factory.createXMLStreamReader(new StringReader(text)));
       while (res.xml.hasNext()){ res.next(); }
-      return new Svg$c$0Instance(text.substring(text.startsWith("<?xml") ? text.indexOf("?>")+2 : 0).getBytes(UTF_8), side(res.viewBox, 2), side(res.viewBox, 3));
+      return new Svg$c$0Instance(res.plain.toString().getBytes(UTF_8), side(res.viewBox, 2), side(res.viewBox, 3));
     }
     catch (XMLStreamException e){
       throw Util.detErr(subject+"This text is not an SVG image: it is not well formed XML at line "+e.getLocation().getLineNumber()+", column "+e.getLocation().getColumnNumber()+".");
@@ -149,7 +159,7 @@ final class SvgRead{
     before = xml.getLocation();
     switch (xml.next()){
       case START_ELEMENT -> start();
-      case END_ELEMENT -> { var e= open.pop(); ended.put(e.id(), e.name()); }
+      case END_ELEMENT -> { var e= open.pop(); ended.put(e.id(), e.name()); plain.append("</"+e.name()+">"); }
       case COMMENT, SPACE, END_DOCUMENT -> {}
       case CHARACTERS, CDATA -> { if (!xml.isWhiteSpace()){ throw refused("The text \""+xml.getText().strip()+"\"", "is not accepted: an SVG image of Fearless has no text."); } }
       default -> throw refused("The XML", "is not accepted: an SVG image of Fearless has no DOCTYPE and no processing instruction.");
@@ -166,12 +176,14 @@ final class SvgRead{
     }
     var isSvg= "http://www.w3.org/2000/svg".equals(xml.getNamespaceURI());
     if (!isSvg){ throw refused("The SVG element \"<"+name+">\"", "is not accepted: the element \"<svg>\" needs the attribute xmlns=\"http://www.w3.org/2000/svg\"."); }
+    plain.append("<"+name+(name.equals("svg") ? " xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"" : ""));
     var found= new HashSet<String>();
     for (int i= 0; i < xml.getAttributeCount(); i += 1){
       var a= name(xml.getAttributePrefix(i), xml.getAttributeLocalName(i));
       found.add(a);
       attribute(name, a, xml.getAttributeValue(i));
     }
+    plain.append(">");
     needed.get(name).stream().filter(a -> !found.contains(a)).findFirst().ifPresent(a -> { throw refused("The SVG element \"<"+name+">\"", "needs the attribute \""+a+"\"."); });
     open.push(new Open(name, found.contains("id") ? xml.getAttributeValue(null, "id") : ""));
   }
@@ -187,7 +199,7 @@ final class SvgRead{
     var hash= value.indexOf('#');
     var target= targets.get(a);
     var refers= target != null && (value.startsWith("url") || a.equals("xlink:href"));
-    if (!refers || target.contains(ended.getOrDefault(value.substring(hash+1).replace(")", ""), ""))){ return; }
+    if (!refers || target.contains(ended.getOrDefault(value.substring(hash+1).replace(")", ""), ""))){ plain.append(" "+a+"=\""+plain(a, value)+"\""); return; }
     throw refused(what, "is not accepted: no element with that id ends before it.\nThe accepted elements with that id are: "+quoted(target)+".");
   }
   static Image draw(byte[] text, double width, double height, int w, int h){

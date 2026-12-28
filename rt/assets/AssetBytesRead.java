@@ -92,13 +92,9 @@ final class AssetBytesRead{
   static String autoloadJavaPackage(String path){
     var prefix= "fear:/";
     if (!path.startsWith(prefix)){ throw invalidAssetDescriptor("path does not start with "+prefix+"\npath: "+path); }
-    var rest= path.substring(prefix.length());
-    var slash= rest.indexOf('/');
-    var folder= slash < 0 ? rest : rest.substring(0, slash);
-    if (folder.length() < 2 || folder.charAt(0) != '_'){
-      throw invalidAssetDescriptor("path has no valid package folder: "+path);
-    }
-    return folder;
+    var names= path.split("/");
+    return Stream.of(names).limit(names.length-1).filter(n -> n.startsWith("_")).findFirst()
+      .orElseThrow(() -> invalidAssetDescriptor("path has no valid package folder: "+path));
   }
 
   static List<List<String>> loadAutoloaded(String javaPkg){
