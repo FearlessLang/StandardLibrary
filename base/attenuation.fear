@@ -390,11 +390,11 @@ InfoMain: CaptureFree{ .main(sys: mut System, arg: Info): Info }
 ///then the attenuators of `.with`, in their order, then ``attenuators`` in their order, build that System in the new process, as described in `SystemAttenuator`;
 ///no object of this program reaches the new process.
 ///The new process prints to the output of this program, and its error output goes to the error output of this program.
-///``.start`` returns at once a name of the new process; `System.locked`, `System.lockedUpTo` and `System.book` wait for its end, and give its `Info` or throw its error:
+///``.start`` returns at once a name of the new process, or throws a non deterministic error when the process can not start; `System.locked`, `System.lockedUpTo` and `System.book` wait for its end, and give its `Info` or throw its error:
 ///- the `Info` that ``main`` returned, empty when ``main`` returns `Void`;
 ///- the `Info` given to ``.terminate``;
 ///- the error that ``main`` threw;
-///- a non deterministic error when the process could not start, or ended before its main.
+///- a non deterministic error when the process ended before its main.
 ///When a process ends, the processes that it started are ended too; it has ended only when all of them have.
 CapProcess: ToIso[CapProcess], WidenTo[CapProcess]{
   mut .start(main: Main, attenuators: List[SystemAttenuator]): RunningMain;
@@ -415,7 +415,7 @@ _RunningMains: { #: RunningMain ->
 ///or, in a `System.locked` or `System.lockedUpTo`, for the end of a process that can not go on.
 ///A `System.lockedUpTo` that gave up, or a cursor that gave no event, counts as still waiting while the process waits for nothing else, until it starts another ``f`` or receives an event.
 ///- ``.ended``: the process has ended, with this `Info`; when it ended with an error, `System.book` throws that error.
-///- ``.booked``: a process waits for locks that this `System.locked` holds, all of them, each in the same mode or as the edit lock, and not already booked for another process in a way that excludes it.
+///- ``.booked``: a process waits for locks that this `System.locked` holds, all of them, each in the same mode or as the edit lock, and not already booked for another process in a way that excludes it, and the process can not go on for this reason only.
 ///  That process is the one given to `System.book`, or the one that it waits for. It takes those locks when ``f`` ends, before every other process that excludes it, unless it stops waiting before.
 ///- ``.notBooked``: the process can not go on, in any other way.
 Booking: Sealed{ .match[R:**](m: mut BookingMatch[R]): R }

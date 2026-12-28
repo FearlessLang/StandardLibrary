@@ -50,6 +50,7 @@ final class DataFiles{
   private static final Object gate= new Object();
   private static Map<Path,Boolean> current= null;
   private static final List<Waits.Stuck> booked= new ArrayList<>();
+  private static final ArrayList<FileLock> taken= new ArrayList<>();
   private static final Pattern tmpName= Pattern.compile("\\.[0-9a-f-]{36}\\.tmp");
   private static final Set<String> reserved= Set.of("con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9");
   private static final Set<String> multiDot= Set.of("tar.gz", "tar.bz2", "tar.xz", "tar.zst", "tar.lz", "tar.lz4", "d.ts", "d.ts.map", "js.map", "css.map", "min.js", "min.css");
@@ -124,24 +125,35 @@ final class DataFiles{
     var want= Map.of(root.lock(), edit);
     return until(() -> false, want, w -> {
       synchronized (gate){
-        if (current != null){ return Optional.of(inside(root, edit, body)); }
-        var taken= take(want, w);
-        if (taken.isEmpty()){ return Optional.empty(); }
+        if (current != null){ return w == Waits.none ? Optional.of(inside(root, edit, body)) : Optional.empty(); }
+        if (!take(want, w)){ return Optional.empty(); }
         try{ return Optional.of(body.run()); }
-        finally{ taken.forEach(DataFiles::release); }
+        finally{ release(); }
       }
     }).orElseThrow();
   }
-  private static List<FileLock> take(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
-    var res= new ArrayList<FileLock>();
-    for (var e : want.entrySet()){
-      var l= channels.computeIfAbsent(e.getKey(), DataFiles::channel).tryLock(0, Long.MAX_VALUE, !e.getValue());
-      if (l != null){ res.add(l); }
-      if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ res.forEach(DataFiles::release); return List.of(); }
+  private static boolean take(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
+    var ok= false;
+    try{
+      release();
+      for (var e : want.entrySet()){
+        var l= channels.computeIfAbsent(e.getKey(), DataFiles::channel).tryLock(0, Long.MAX_VALUE, !e.getValue());
+        if (l == null){ return false; }
+        taken.add(l);
+        if (!Waits.free(e.getKey(), e.getValue(), w.id)){ return false; }
+      }
+      for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getValue()); } }
+      w.close();
+      ok = true;
+      return true;
     }
-    w.close();
-    for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getValue()); } }
-    return res;
+    finally{ if (!ok){ release(); } }
+  }
+  private static void release() throws IOException{
+    while (!taken.isEmpty()){
+      taken.getLast().release();
+      taken.removeLast();
+    }
   }
   private static <T> T inside(Root root, boolean edit, Locked<T> body) throws IOException{
     var locked= current.get(root.lock());
@@ -162,18 +174,26 @@ final class DataFiles{
     List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
     var infos= _RunningMain$2dk$0.infos(passed, List$o$1Instance.asJava(processes));
     if (infos.isEmpty()){ return Optional.empty(); }
-    List<FileLock> taken;
-    try{ taken= until(passed, want, w -> hold(want, w)).orElse(null); }
+    try{
+      if (until(passed, want, w -> hold(want, w)).isEmpty()){
+        Waits.gaveUp("locks", Waits.text(want));
+        return Optional.empty();
+      }
+    }
     catch (IOException e){ throw nonDetErr("The locks of sys.locked cannot be taken: "+e.getClass().getSimpleName()); }
-    if (taken == null){ Waits.gaveUp("locks", Waits.text(want)); return Optional.empty(); }
-    Waits.started();
-    try{ return Optional.of(f.apply(infos.get())); }
+    try{
+      Waits.started();
+      return Optional.of(f.apply(infos.get()));
+    }
     finally{
       synchronized (gate){
-        booked.stream().filter(b -> Waits.still(b.file(), b.id())).forEach(b -> Waits.reserve(want.firstKey().getParent(), b));
-        booked.clear();
-        current = null;
-        taken.forEach(DataFiles::release);
+        try{ booked.stream().filter(b -> Waits.still(b.file(), b.id())).forEach(b -> Waits.reserve(want.firstKey().getParent(), b)); }
+        finally{
+          booked.clear();
+          current = null;
+          try{ release(); }
+          catch (IOException e){ throw new UncheckedIOException(e); }
+        }
       }
     }
   }
@@ -182,20 +202,18 @@ final class DataFiles{
     reachable(res);
     return res.lock();
   }
-  private static Optional<List<FileLock>> hold(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
+  private static Optional<Boolean> hold(Map<Path,Boolean> want, Waits.Wait w) throws IOException{
     synchronized (gate){
-      notInLambda("sys.locked is called while the lambda of another sys.locked of this program runs.");
-      var res= take(want, w);
-      if (res.size() < want.size()){ return Optional.empty(); }
+      if (current != null || !take(want, w)){ return Optional.empty(); }
       current = want;
-      return Optional.of(res);
+      return Optional.of(true);
     }
   }
   static boolean book(Waits.Stuck s){
     synchronized (gate){
       booked.removeIf(b -> !Waits.still(b.file(), b.id()));
       if (booked.stream().anyMatch(b -> b.id().equals(s.id()))){ return true; }
-      var ok= s.bookable() && s.locks().entrySet().stream().allMatch(e -> lent(e.getKey(), e.getValue()));
+      var ok= !s.locks().isEmpty() && s.locks().entrySet().stream().allMatch(e -> lent(e.getKey(), e.getValue()));
       if (ok){ booked.add(s); }
       return ok;
     }
@@ -203,10 +221,6 @@ final class DataFiles{
   private static boolean lent(String lock, boolean edit){
     var mine= current.entrySet().stream().filter(e -> e.getKey().getFileName().toString().equals(lock)).map(Map.Entry::getValue).findFirst();
     return mine.isPresent() && (mine.get() || !edit) && booked.stream().noneMatch(b -> b.locks().containsKey(lock) && (edit || b.locks().get(lock)));
-  }
-  private static void release(FileLock l){
-    try{ l.release(); }
-    catch (IOException e){ throw new UncheckedIOException(e); }
   }
   private static FileChannel channel(Path lock){
     try{ return FileChannel.open(lock, CREATE, READ, WRITE); }

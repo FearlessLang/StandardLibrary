@@ -20,9 +20,8 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
   private final Thread out;
   private final Thread err;
   private final StringBuilder tail= new StringBuilder();
-  private Object given;
-  private Object result;
-  private Error failure;
+  private volatile Object given;
+  private volatile boolean ended= false;
   _RunningMain$2dk$0(String name, String names, Optional<String> arg){
     this.name= name;
     System.out.flush();
@@ -67,16 +66,11 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     p.toHandle().destroyForcibly();
     while (!ended()){ Waits.pause(); }
   }
-  private boolean ended(){ return !p.isAlive() && Waits.ended(file); }
-  private synchronized Object outcome(){
-    if (result == null && failure == null){
-      try{ result = settled(); }
-      catch (Error e){ failure = e; }
-    }
-    if (failure != null){ throw failure; }
-    return result;
+  private boolean ended(){
+    ended = ended || !p.isAlive() && Waits.ended(file);
+    return ended;
   }
-  private Object settled(){
+  private Object outcome(){
     try{ out.join(); err.join(); }
     catch (InterruptedException _){ throw nonDetErr("The wait for the process running "+name+" was interrupted."); }
     var text= tail.toString();

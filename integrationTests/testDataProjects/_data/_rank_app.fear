@@ -7,6 +7,7 @@ use base.Lists as L;
 Q: base.UnencodableRecover{ scalar, index -> L#(63.getByte) }
 Pub: base.DataRead{}
 Notes: base.DataEdit{}
+Diary: base.DataEdit{}
 Broken: base.DataRead{}
 Gone: base.DataRead{}
 Nope: base.DataEdit{}
@@ -239,6 +240,7 @@ Wait: { #(s: mut base.System, w: base.RunningMain): base.Str -> s.locked(L#(w), 
 Told: { #(b: base.Booking): base.Str -> b.match{.ended i -> "ended "+(i.getMsg); .booked -> "booked"; .notBooked -> "not booked"} }
 _LockUpper: base.InfoMain{sys, arg -> base.Infos.msg(arg.getMsg.upper)}
 _LockAdd: base.InfoMain{sys, arg -> Block#(Add#(sys, arg.getMsg), arg)}
+_LockBoth: base.InfoMain{sys, arg -> sys.locked({}, L#[base.DataEdit](Notes, Diary), {Block#(Write#(sys, "c.txt", (Read#(sys, "c.txt"))+(arg.getMsg)), arg)})}
 _LockEdit: base.InfoMain{sys, arg -> Block#(Write#(sys, "c.txt", arg.getMsg), arg)}
 _LockRead: base.InfoMain{sys, arg -> base.Infos.msg(Read#(sys, "c.txt"))}
 _LockFails: base.InfoMain{sys, arg -> base.Error.msg "the locked child fails"}
@@ -361,6 +363,24 @@ DataProjectLocks: Test{::
     .let w= {s.process.start(_LockAdd, base.Infos.msg "1", {})}
     .do{Block#(s.try#(s.iso.close, {t -> Block#.openIso u = t .return{u.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "b")}
+    .let[base.List[base.RunningMain]] ps= {s.locked({}, L#[base.DataEdit](Notes, Diary), {Block#
+      .let x= {s.process.start(_LockBoth, base.Infos.msg "1", {})}
+      .let y= {s.process.start(_LockAdd, base.Infos.msg "2", {})}
+      .do{Told#(s.book(x)).assertEq "booked"}
+      .do{Told#(s.book(y)).assertEq "not booked"}
+      .return{L#(x, y)}
+      })}
+    .do{s.locked(ps, {}, {}, {_ -> base.Void})}
+    .return{Read#(s, "c.txt").assertEq "b12"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.process.start(_LockRead, base.Infos.msg "", {})}
+    .do{s.locked({}, L#[base.DataEdit](Notes), {Told#(s.book(w))}).assertEq "booked"}
+    .do{s.locked(L#[base.DataRead](Notes), {}, {Block#(Told#(s.book(w)), base.Void)})}
+    .return{Wait#(s, w).assertEq "b12"}
     }
   .checkWithSys{s -> s.dataEdit(Notes).delete(L#("lk", "c.txt"))}
   .checkDetErrWithSys({:: > "info" .isMsg{:: == "the locked child fails"}}, {t -> Block#
