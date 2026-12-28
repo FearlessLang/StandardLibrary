@@ -9,6 +9,7 @@ NoManagerTests: UnitTests{::
   .test NoManagerBadAttenuate
   .test NonPortableFiles
   .test NonPortableNames
+  .test NonPortableList
   }
 
 NoManagerMessages: Test{::
@@ -32,7 +33,8 @@ NoManagerBadAttenuate: Test{::
     )}}, {t -> t.manager.attenuate("hello", "hello.A", L#("Bad"))})
   }
 
-Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(s.dataRead(Pub).read(L#("path.bin")).readBytes, name) }
+At: { #(s: mut base.System, file: base.Str): base.FsPath -> base.FsPaths.fromBytes(s.dataRead(Pub).read(L#(file)).readBytes) }
+Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(At#(s, "path.bin").bytes, name) }
 Inside: { #(folder: base.List[base.Byte], name: base.Str): base.FsPath ->
   base.FsPaths.fromBytes(folder ++ (folder.get 0 == (47.getByte) ? {.then -> ("/"+name).u.utf8; .else -> ("\"+name).u.utf16Le}))
   }
@@ -95,5 +97,47 @@ NonPortableNames: Test{::
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be written: "}}, {t -> base.Block#
     .openIso s = t
     .return{Files#s.dataEdit.writeBytes(Child#(s, "sub."), {})}
+    })
+  }
+
+Texts: { #(ps: base.List[base.FsPath]): base.List[base.Str] -> ps.flow.map{p -> p.str}.list }
+Has: { #(ps: base.List[base.FsPath], p: base.FsPath): base.Bool -> Texts#ps.flow.any{t -> t == (p.str)} }
+
+NonPortableList: Test{::
+  .checkWithSys{s -> base.Block#
+    .let pub= {Child#(s, "pub").bytes}
+    .let expected= {L#(Inside#(pub, "data.fearless").str, Inside#(pub, "path.bin").str, Inside#(pub, "relative.bin").str, Inside#(pub, "root.bin").str)}
+    .do{Texts#(Files#s.dataRead.list(Child#(s, "pub"))).assertEq({::}, expected)}
+    .do{Texts#(Files#s.dataEdit.list(Inside#(pub, ""))).assertEq({::}, expected)}
+    .return{Files#s.dataRead.readBytes(Files#s.dataRead.list(Child#(s, "pub")).get 1).assertEq({::}, At#(s, "path.bin").bytes)}
+    }
+  .checkWithSys{s -> base.Block#
+    .let b= {Child#(s, "a+b %41~caf").bytes}
+    .let accent= {base.FsPaths.fromBytes(b ++ (b.get 0 == (47.getByte) ? {.then -> ("".u "00E9".utf8); .else -> ("".u "045C".utf16Le)}))}
+    .do{Files#s.dataEdit.writeBytes(accent, {})}
+    .let all= {Files#s.dataRead.list(At#(s, "path.bin"))}
+    .do{Has#(all, accent).assertTrue}
+    .do{Has#(all, Child#(s, "in")).assertTrue}
+    .do{Has#(all, Child#(s, "in.")).assertTrue}
+    .return{Has#(all, Child#(s, "sub.")).assertTrue}
+    }
+  .checkWithSys{s -> Texts#(Files#s.dataRead.list(Child#(s, "sub."))).assertEq({::}, L#(Inside#(Child#(s, "sub.").bytes, "a").str))}
+  .checkWithSys{s -> (Files#s.dataRead.list(At#(s, "root.bin")).size > 0).assertTrue}
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.list(Child#(s, "none")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NotDirectoryException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.list(Child#(s, "in.")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{:: == "Revocation.revoke was called."}}, {t -> base.Block#
+    .openIso s = t
+    .let[mut base.CapRevocationRoot] root= {s.revocation}
+    .let[mut base.CapWholeFsRead] files= {base.RevokableWholeFsRead#(root, Files#s.dataRead)}
+    .do{root.start}
+    .do{files.list(At#(s, "path.bin")).isEmpty.assertFalse}
+    .do{root.revoke}
+    .return{base.Block#(files.list(At#(s, "path.bin")), base.Void)}
     })
   }

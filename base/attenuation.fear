@@ -271,6 +271,7 @@ _RevokableWholeFsAccess: { #(r: mut Revocation, u: mut WholeFsAccess): mut Whole
 //@Group `Revocation`
 RevokableWholeFsRead: { #(r: mut Revocation, u: mut CapWholeFsRead): mut CapWholeFsRead -> {'s
   .readBytes(p) -> Block#(r#, u.readBytes(p));
+  .list(p) -> Block#(r#, u.list(p));
   .iso -> RevokableWholeFsRead#(r.iso.close, u.iso.close);
   .close -> s;
   }}
@@ -278,6 +279,7 @@ RevokableWholeFsRead: { #(r: mut Revocation, u: mut CapWholeFsRead): mut CapWhol
 //@Group `Revocation`
 RevokableWholeFsEdit: { #(r: mut Revocation, u: mut CapWholeFsEdit): mut CapWholeFsEdit -> {'s
   .readBytes(p) -> Block#(r#, u.readBytes(p));
+  .list(p) -> Block#(r#, u.list(p));
   .writeBytes(p, c) -> Block#(r#, u.writeBytes(p, c));
   .iso -> RevokableWholeFsEdit#(r.iso.close, u.iso.close);
   .close -> s;
