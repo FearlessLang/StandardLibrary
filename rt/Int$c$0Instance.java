@@ -31,11 +31,6 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
   static long unwrap(Object o){ return ((Int$c$0Instance)o).val; }
   private static long unsignedLongFromNat(Object o){ return ((Nat$c$0Instance)o).val(); }
 
-  private static byte clampByte(long x){
-    if (x < 0){ return 0; }
-    if (x > 255){ return (byte)255; }
-    return (byte)x;
-  }
 
   private static Error outOfRange(String op, long a, String b, boolean over){
     var bound= over ? "greater than Math.maxInt ("+MAX_VALUE+")" : "less than Math.minInt ("+MIN_VALUE+")";
@@ -59,7 +54,7 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
     return instance(val - 1);
   }
   @Override public Object imm$softNat$0(){ return Nat$c$0Instance.instance(val < 0 ? 0 : val); }
-  @Override public Object imm$softByte$0(){ return Byte$o$0Instance.instance(clampByte(val)); }
+  @Override public Object imm$softByte$0(){ return Byte$o$0Instance.instance((byte)Math.clamp(val, 0, 255)); }
   @Override public Object imm$softFloat$0(){ return Float$1c$0Instance.instance((double)val); }
   @Override public Object imm$softSqrt$0(){ return Float$1c$0Instance.instance(Math.sqrt((double)val)); }
   @Override public Object imm$num$0(){ return Num$c$0Instance.instance(BigInteger.valueOf(val), BigInteger.ONE); }
@@ -115,23 +110,10 @@ public record Int$c$0Instance(long val) implements Int$c$0,Norm$o$1{
     return Nat$c$0Instance.instance(Math.abs(val));
   }
 
-  @Override public Object imm$negAbs$0(){
-    // Long.MIN_VALUE correctly converted to Long.MAX_VALUE + 1
-    if (val < 0){
-      return this;
-    }
-    return Int$c$0Instance.instance(-val);
-  }
+  // Long.MIN_VALUE correctly converted to Long.MAX_VALUE + 1
+  @Override public Object imm$negAbs$0(){ return val < 0 ? this : instance(-val); }
 
-  @Override public Object imm$sign$0(){
-    if (val == 0L){
-      return Int$c$0Instance.instance(0L);
-    }
-    if (val < 0L){
-      return Int$c$0Instance.instance(-1L);
-    }
-    return Int$c$0Instance.instance(1L);
-  }
+  @Override public Object imm$sign$0(){ return instance(Long.signum(val)); }
 
   @Override public Object read$str$0(){ return Str$c$0Instance.instance((val < 0 ? "" : "+")+val); }
 

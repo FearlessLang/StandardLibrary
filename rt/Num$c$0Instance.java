@@ -51,33 +51,16 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
   }
   private static boolean lt(Num$c$0Instance a, Num$c$0Instance b){ return cmp(a, b) < 0; }
   private static boolean le(Num$c$0Instance a, Num$c$0Instance b){ return cmp(a, b) <= 0; }
-  private static BigInteger trunc0Z(BigInteger n, BigInteger d){ return n.divide(d); }
   private static BigInteger floorZ(BigInteger n, BigInteger d){
     var qr= n.divideAndRemainder(d);
     var q= qr[0];
     if (qr[1].signum() == 0){ return q; }
     return n.signum() < 0 ? q.subtract(one) : q;
   }
-  private static BigInteger ceilZ(BigInteger n, BigInteger d){
-    var qr= n.divideAndRemainder(d);
-    var q= qr[0];
-    if (qr[1].signum() == 0){ return q; }
-    return n.signum() > 0 ? q.add(one) : q;
-  }
-  private static long clampIntZ(BigInteger z){
-    if (z.compareTo(minInt) < 0){ return Long.MIN_VALUE; }
-    if (z.compareTo(maxInt) > 0){ return Long.MAX_VALUE; }
-    return z.longValue();
-  }
   private static long clampNatBitsZ(BigInteger z){
     if (z.signum() <= 0){ return 0; }
     if (z.compareTo(maxNat) >= 0){ return -1; } // 0xFFFF_FFFF_FFFF_FFFF
     return z.longValue();
-  }
-  private static byte clampByteBitsZ(BigInteger z){
-    if (z.signum() <= 0){ return 0; }
-    if (z.compareTo(maxByte) >= 0){ return (byte)255; }
-    return (byte)z.intValue();
   }
   @Override public Object imm$$plus$1(Object p0){
     var o= num(p0);
@@ -123,26 +106,19 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
   @Override public Object imm$abs$0(){ return numerator.signum() < 0 ? instance(numerator.negate(), denominator) : this; }
   @Override public Object imm$absNeg$0(){ return numerator.signum() > 0 ? instance(numerator.negate(), denominator) : this; }
   @Override public Object imm$floor$0(){ return instance(floorZ(numerator, denominator), one); }
-  @Override public Object imm$ceil$0(){ return instance(ceilZ(numerator, denominator), one); }
-  @Override public Object imm$trunc0$0(){ return instance(trunc0Z(numerator, denominator), one); }
+  @Override public Object imm$ceil$0(){ return instance(floorZ(numerator.negate(), denominator).negate(), one); }
+  @Override public Object imm$trunc0$0(){ return instance(numerator.divide(denominator), one); }
 
   @Override public Object imm$sign$0(){
     return NumCache.get(numerator.signum());
   }
 
   @Override public Object imm$round$0(){
-    if (numerator.signum() == 0){ return this; }
-    var n= numerator.abs();
-    var q= n.divide(denominator);
-    var r= n.remainder(denominator);
-    int c= r.shiftLeft(1).compareTo(denominator); // compare 2*r with d
-    if (c >= 0){ q = q.add(one); } // always round up
-    if (numerator.signum() < 0){ q = q.negate(); }
-    return instance(q, one);
+    var q= numerator.abs().shiftLeft(1).add(denominator).divide(denominator.shiftLeft(1));
+    return instance(numerator.signum() < 0 ? q.negate() : q, one);
   }
 
   @Override public Object imm$roundTiesEven$0(){
-    if (numerator.signum() == 0){ return this; }
     var n= numerator.abs();
     var q= n.divide(denominator); //
 
@@ -193,18 +169,9 @@ public record Num$c$0Instance(BigInteger numerator, BigInteger denominator) impl
   @Override public Object imm$getFloat$0(){ var x= nearestDouble(); return getUnless(notFloat(x), Float$1c$0Instance.instance(x)); }
   @Override public Object imm$tryGetFloat$0(){ var x= nearestDouble(); return tryUnless(notFloat(x), Float$1c$0Instance.instance(x)); }
 
-  @Override public Object imm$softInt$0(){
-    var z= trunc0Z(numerator, denominator);
-    return Int$c$0Instance.instance(clampIntZ(z));
-  }
-  @Override public Object imm$softNat$0(){
-    var z= trunc0Z(numerator, denominator);
-    return Nat$c$0Instance.instance(clampNatBitsZ(z));
-  }
-  @Override public Object imm$softByte$0(){
-    var z= trunc0Z(numerator, denominator);
-    return Byte$o$0Instance.instance(clampByteBitsZ(z));
-  }
+  @Override public Object imm$softInt$0(){ return Int$c$0Instance.instance(numerator.divide(denominator).max(minInt).min(maxInt).longValue()); }
+  @Override public Object imm$softNat$0(){ return Nat$c$0Instance.instance(clampNatBitsZ(numerator.divide(denominator))); }
+  @Override public Object imm$softByte$0(){ return Byte$o$0Instance.instance(numerator.divide(denominator).max(zero).min(maxByte).byteValue()); }
   @Override public Object imm$softFloat$0(){
     return Float$1c$0Instance.instance(nearestDouble());
   }

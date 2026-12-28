@@ -19,11 +19,6 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
     return Double.compare(a, b);
   }
   private static long natBits(double x){ return x < 0x1p63 ? (long)x : (long)(x - 0x1p63) ^ Long.MIN_VALUE; }
-  private static byte clampTrunc0ToByteBits(double x){
-    if (Double.isNaN(x) || x <= 0.0d){ return 0; }
-    if (x >= 255.0d){ return (byte)255; }
-    return (byte)((int)x);
-  }
   private static boolean isIntegral(double x){
     if (!Double.isFinite(x)){ return false; }
     return x == Math.rint(x);
@@ -66,16 +61,8 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   }
   @Override public Object imm$softInt$0(){ return Int$c$0Instance.instance((long) val); }
   /// clamp+trunc0; NaN->0; +Inf->maxNat; -Inf->0 (never throws)
-  @Override public Object imm$softNat$0(){
-    if (Double.isNaN(val) || val <= 0.0d){
-      return Nat$c$0Instance.instance(0);
-    }
-    if (val >= 0x1p64){
-      return Nat$c$0Instance.instance(Nat$c$0Instance.MAX_UNSIGNED_VALUE);
-    }
-    return Nat$c$0Instance.instance(natBits(val));
-  }
-  @Override public Object imm$softByte$0(){ return Byte$o$0Instance.instance(clampTrunc0ToByteBits(val)); }
+  @Override public Object imm$softNat$0(){ return Nat$c$0Instance.instance(val > 0 ? natBits(val) : 0); }
+  @Override public Object imm$softByte$0(){ return Byte$o$0Instance.instance((byte)Math.clamp((long)val, 0, 255)); }
   static Num$c$0 numExactFinite(double x){
     if (x == 0.0d){ return Num$c$0Instance.instance(BigInteger.ZERO, BigInteger.ONE); } // also -0.0
     long b= Double.doubleToRawLongBits(x);
@@ -164,12 +151,7 @@ public record Float$1c$0Instance(double val) implements Float$1c$0{
   }
   @Override public Object imm$softCeil$0(){ return instance(Math.ceil(val)); }
   @Override public Object imm$softFloor$0(){ return instance(Math.floor(val)); }
-  @Override public Object imm$softTrunc0$0(){
-    if (val < 0){
-      return instance(Math.ceil(val));
-    }
-    return instance(Math.floor(val));
-  }
+  @Override public Object imm$softTrunc0$0(){ return instance(val < 0 ? Math.ceil(val) : Math.floor(val)); }
   @Override public Object imm$isNaN$0(){ return bool(Double.isNaN(val)); }
   @Override public Object imm$isInfinite$0(){ return bool(Double.isInfinite(val)); }
   @Override public Object imm$isFinite$0(){ return bool(Double.isFinite(val)); }
