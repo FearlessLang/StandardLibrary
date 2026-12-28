@@ -38,7 +38,7 @@ final class GuiRun{
   final SerialQueue queue= new SerialQueue(this::high);
   private Timer timer;
   private Timer modelTimer;
-  private enum Life{ running, closing, closingOnHighFailure, completed }
+  private enum Life{ running, closing, completed }
   private Throwable failure;
   private Life life= Life.running;
   // Frame-loss / backlog detection state; all EDT confined (all starters and
@@ -80,7 +80,7 @@ final class GuiRun{
     tickLast = runtimeStartNs;
     timer = new Timer(delayMillis, _ -> {
       long now= System.nanoTime();
-      warnIfLost("repaint", now, now - tickLast, tickPeriodNs);
+      warnIfLost(now - tickLast);
       tickLast = now;
       try{ tick.run(); }
       catch (Throwable t){ low(t); }
@@ -125,8 +125,7 @@ final class GuiRun{
       long todo= due - modelTicks;
       if (todo > ModelCatchupMax){
         long dropped= todo - ModelCatchupMax;
-        System.err.println("Warning [t=" + (now - runtimeStartNs) / 1_000_000 + "ms]: "
-          + dropped + " model tick(s) dropped: stall longer than "
+        warn(dropped + " model tick(s) dropped: stall longer than "
           + ModelCatchupMax + " periods (" + ModelCatchupMax * modelPeriodNs / 1_000_000
           + "ms); catch-up capped");
         modelTicks += dropped;
@@ -141,8 +140,7 @@ final class GuiRun{
       // then 10000, ... and re-arm once the queue fully drains.
       int backlog= queue.q().size();
       if (backlog >= modelWarnAt){
-        System.err.println("Warning [t=" + (now - runtimeStartNs) / 1_000_000
-          + "ms]: model queue backlog at " + backlog + " tasks");
+        warn("model queue backlog at " + backlog + " tasks");
         modelWarnAt *= 10;
       }
       else if (backlog == 0){ modelWarnAt = 1_000; }
@@ -160,12 +158,9 @@ final class GuiRun{
   // skipped beyond jitter) is reported. The model timer needs no gap
   // warning: a late firing is absorbed by fixed-rate catch-up, and true
   // losses (cap exceeded) are reported above.
-  private void warnIfLost(String what, long nowNs, long gapNs, long periodNs){
-    long lost= gapNs / periodNs - 1;// integer division: only whole skipped periods count
-    if (lost <= 0){ return; }
-    System.err.println("Warning [t=" + (nowNs - runtimeStartNs) / 1_000_000 + "ms]: "
-      + lost + " " + what + " frame(s) lost ("
-      + gapNs / 1_000_000 + "ms gap, period " + periodNs / 1_000_000 + "ms)");
+  private void warnIfLost(long gapNs){
+    long lost= gapNs / tickPeriodNs - 1;// integer division: only whole skipped periods count
+    if (lost > 0){ warn(lost + " repaint frame(s) lost (" + gapNs / 1_000_000 + "ms gap, period " + tickPeriodNs / 1_000_000 + "ms)"); }
   }
 
   // A failure from the user queue has higher priority than an EDT/painting/
@@ -174,22 +169,18 @@ final class GuiRun{
   // progress can still report a higher priority failure.
   void high(Throwable e){
     assert !SwingUtilities.isEventDispatchThread();
-    Throwable discarded;
-    boolean accepted;
+    Throwable discarded= e;
+    boolean late;
     synchronized (this){
-      if (life == Life.closingOnHighFailure || life == Life.completed){
-        discarded= e;
-        accepted= false;
-      }
-      else{
-        discarded= failure;
+      late= life == Life.completed;
+      if (!late){
+        discarded = failure;
         failure = e;
-        life = Life.closingOnHighFailure;
-        accepted= true;
+        life = Life.closing;
       }
     }
     if (discarded != null){ printDiscarded(discarded); }
-    if (!accepted){ return; }
+    if (late){ return; }
     SwingUtilities.invokeLater(this::stopSwingOnEdt);
     finish();
   }
@@ -243,7 +234,7 @@ final class GuiRun{
   private void finish(){
     Throwable e;
     synchronized (this){
-      if (life == Life.completed){ return; }
+      assert life != Life.completed;
       life = Life.completed;
       e= failure;
     }
