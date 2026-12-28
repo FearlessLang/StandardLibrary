@@ -8,11 +8,11 @@ import java.util.stream.Stream;
 public interface Sets$o$0 extends Sealed$2o$0{
   default Object imm$$hash$1(Object p0){
     var ordering= Set$c$1Instance.ordering(p0);
-    return new Set$c$1Instance(ordering, List.of());
+    return Set$c$1Instance.fromUnsortedList(ordering, List.of());
   }
   default Object imm$$hash$2(Object p0, Object p1){
     var ordering= Set$c$1Instance.ordering(p0);
-    return new Set$c$1Instance(ordering, List.of(p1));
+    return Set$c$1Instance.fromUnsortedList(ordering, List.of(p1));
   }
   default Object imm$$hash$3(Object p0, Object p1, Object p2){
     var ordering= Set$c$1Instance.ordering(p0);
