@@ -107,13 +107,13 @@ final class DataFiles{
     var l= lambda();
     if (l.isPresent()){ synchronized (l.get()){ return covered(l.get(), root, edit, body); } }
     var wanted= new LockTable.Locks(Map.of(name(root.lock()), edit));
-    var id= LockTable.id();
+    var w= new LockTable.Wait();
     try{
-      LockTable.take(() -> false, id, wanted, false);
+      LockTable.take(() -> false, w, wanted, false);
       dropTmps(wanted);
       return body.run();
     }
-    finally{ LockTable.release(id); }
+    finally{ LockTable.release(w); }
   }
   private static String name(Path lock){ return lock.getFileName().toString(); }
   private static <T> T covered(Lambda l, Root root, boolean edit, Locked<T> body) throws IOException{
@@ -130,10 +130,10 @@ final class DataFiles{
     List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
     List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
     var l= new Lambda(new LockTable.Locks(want));
-    var id= LockTable.id();
+    var w= new LockTable.Wait();
     try{
-      var infos= _RunningMain$2dk$0.infos(passed, id, List$o$1Instance.asJava(processes));
-      if (infos.isEmpty() || !LockTable.take(passed, id, l.locks, true)){ return Optional.empty(); }
+      var infos= _RunningMain$2dk$0.infos(passed, w, List$o$1Instance.asJava(processes));
+      if (infos.isEmpty() || !LockTable.take(passed, w, l.locks, true)){ return Optional.empty(); }
       dropTmps(l.locks);
       mine.set(l);
       return Optional.of(f.apply(infos.get()));
@@ -142,7 +142,7 @@ final class DataFiles{
     finally{
       mine.remove();
       l.open = false;
-      LockTable.release(id);
+      LockTable.release(w);
     }
   }
   private static String reached(String kind, Object data){

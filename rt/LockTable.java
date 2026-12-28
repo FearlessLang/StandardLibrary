@@ -33,6 +33,7 @@ import java.util.zip.CRC32;
 /// The table is written in the half of the file that does not hold the last table: a process ended in the middle leaves the table as it was.
 /// Who holds a lock in the table holds the lock of its lock file too: fearlessManager looks at the lock files, and not at the table.
 /// One thread makes all the changes of a process: a stack overflow or an interruption of the program never comes in the middle of a change.
+/// A release allocates nothing, since the memory can be full: the release that can not be made then is made a moment later.
 final class LockTable{
   static final String key= "fearlessProcess.number";
   sealed interface Target{}
@@ -58,14 +59,13 @@ final class LockTable{
   private record Last(Proc p, Entry e){}
   private static final long mutex= Long.MAX_VALUE/2;
   private static final int half= 1<<24;
-  private static final int reserveSize= 1<<18;
   private static final AtomicLong ids= new AtomicLong();
   private static final Path dir= DataFiles.locks.values().stream().map(Path::getParent).findFirst().orElseGet(() -> pathProperty("fearlessUser.dir").resolve(".out", "waits"));
   private static final FileChannel channel= open("table");
   private static final TreeMap<String,LockFile> files= new TreeMap<>();
   private static final Object desk= new Object();
   private static Job<?> job= null;
-  private static byte[] reserve= new byte[reserveSize];
+  private static Wait late= null;
   static{
     var t= new Thread(null, LockTable::work, "locks", 1<<22);
     t.setDaemon(true);
@@ -173,55 +173,57 @@ final class LockTable{
     final Change<T> change;
     T res;
     Throwable error;
-    boolean done= false;
     Job(Change<T> change){ this.change= change; }
     void run(){
+      error = null;
       try{ res = change(change); }
       catch (Throwable t){ error = t; }
-      done = true;
     }
+  }
+  /// A wait, from its request to its end, or to the release of what it took.
+  static final class Wait{
+    private final long id= ids.incrementAndGet();
+    private final Job<Boolean> end= new Job<>(t -> t.drop(id));
+    private Wait next;
   }
   private static void work(){
     synchronized (desk){
       while (true){
-        while (job == null){
-          try{ desk.wait(); }
-          catch (InterruptedException _){}
+        try{ if (job == null){ desk.wait(late == null ? 0 : 10); } }
+        catch (InterruptedException _){}
+        if (job != null){
+          job.run();
+          job = null;
+          desk.notifyAll();
         }
-        job.run();
-        job = null;
-        desk.notifyAll();
+        if (late != null){
+          late.end.run();
+          if (late.end.error == null){ late = late.next; }
+        }
       }
     }
   }
-  private static <T> T with(Change<T> change){
-    try{ return ask(change); }
-    catch (OutOfMemoryError _){ reserve = null; }
-    try{ return ask(change); }
-    finally{ reserve(); }
-  }
-  private static void reserve(){
-    try{ reserve = new byte[reserveSize]; }
-    catch (OutOfMemoryError _){}
-  }
   private static int stackLeft(int calls){ return calls == 0 ? 0 : 1+stackLeft(calls-1); }
-  private static synchronized <T> T ask(Change<T> change){
+  private static <T> T with(Change<T> change){
     stackLeft(300);
     var mine= new Job<>(change);
+    ask(mine);
+    if (mine.error instanceof IOException e){ throw nonDetErr("The locks of the data projects and of the processes cannot be used: "+e.getClass().getSimpleName()+"."); }
+    if (mine.error instanceof Error e){ throw e; }
+    if (mine.error instanceof RuntimeException e){ throw e; }
+    return mine.res;
+  }
+  private static synchronized void ask(Job<?> mine){
     var interrupted= false;
     synchronized (desk){
       job = mine;
       desk.notifyAll();
-      while (!mine.done){
+      while (job == mine){
         try{ desk.wait(); }
         catch (InterruptedException _){ interrupted = true; }
       }
     }
     if (interrupted){ Thread.currentThread().interrupt(); }
-    if (mine.error instanceof IOException e){ throw nonDetErr("The locks of the data projects and of the processes cannot be used: "+e.getClass().getSimpleName()+"."); }
-    if (mine.error instanceof Error e){ throw e; }
-    if (mine.error instanceof RuntimeException e){ throw e; }
-    return mine.res;
   }
   private static <T> T change(Change<T> change) throws IOException{
     try (var _= channel.lock(mutex, 1, false)){
@@ -323,43 +325,45 @@ final class LockTable{
     if (giveUp){ me().remove(id); me().gave = Optional.of(t); return; }
     if (me().entries.stream().noneMatch(e -> e.id() == id && e.target().equals(t))){ me().set(new Entry(id, Phase.waits, t)); }
   }
-  private void drop(long id){
+  private boolean drop(long id){
     for (var e : me().entries){
       if (e.id() == id && e.phase() == Phase.holds){ dropped.addAll(((Locks)e.target()).edits().keySet()); }
     }
     me().remove(id);
+    return true;
   }
   private boolean ended(long number, BooleanSupplier over){
     if (!over.getAsBoolean()){ return false; }
     if (procs.containsKey(number) && !procs.get(number).joined){ procs.remove(number); }
     return !procs.containsKey(number);
   }
-  private static boolean until(BooleanSupplier passed, long id, Target t, Change<Boolean> done){
+  private static boolean until(BooleanSupplier passed, Wait w, Target t, Change<Boolean> done){
     while (true){
       var giveUp= passed.getAsBoolean();
       var ok= with(x -> {
         if (done.of(x)){ return true; }
-        x.waitFor(id, t, giveUp);
+        x.waitFor(w.id, t, giveUp);
         return false;
       });
       if (ok || giveUp){ return ok; }
       pause();
     }
   }
-  static long id(){ return ids.incrementAndGet(); }
-  static boolean take(BooleanSupplier passed, long id, Locks wanted, boolean lambda){ return until(passed, id, wanted, t -> t.take(id, wanted, lambda)); }
-  static boolean awaitEnd(BooleanSupplier passed, long id, long number, BooleanSupplier over){ return until(passed, id, new Child(number), t -> t.ended(number, over)); }
-  static void release(long id){
-    for (var i= 0; i < 2; i += 1){
-      try{ with(t -> { t.drop(id); return true; }); return; }
-      catch (Throwable _){ reserve = null; }
+  static boolean take(BooleanSupplier passed, Wait w, Locks wanted, boolean lambda){ return until(passed, w, wanted, t -> t.take(w.id, wanted, lambda)); }
+  static boolean awaitEnd(BooleanSupplier passed, Wait w, long number, BooleanSupplier over){ return until(passed, w, new Child(number), t -> t.ended(number, over)); }
+  static void release(Wait w){
+    ask(w.end);
+    if (w.end.error == null){ return; }
+    synchronized (desk){
+      w.next = late;
+      late = w;
+      desk.notifyAll();
     }
-    Runtime.getRuntime().halt(121);
   }
-  static void waitForEvent(long id){ with(t -> { t.waitFor(id, new Event(), false); return true; }); }
-  static void event(long id, boolean came){
+  static void waitForEvent(Wait w){ with(t -> { t.waitFor(w.id, new Event(), false); return true; }); }
+  static void event(Wait w, boolean came){
     with(t -> {
-      t.me().remove(id);
+      t.me().remove(w.id);
       t.me().gave = came ? Optional.empty() : Optional.of(new Event());
       return true;
     });
