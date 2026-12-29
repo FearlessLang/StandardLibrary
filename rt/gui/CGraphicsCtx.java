@@ -52,7 +52,7 @@ class CGraphicsCtx implements Graphics$ao$0{
     var res= new ArrayList<Object>();
     for (var p : Scopes.ustr(text).split("\n", -1)){
       int from= 0;
-      for (int to : Sk.wrap(p, textSettings, ww)){
+      for (int to : Sk.wrap(p, textSettings, ww, true)){
         res.add(UStr$s$0Instance.instance(p.substring(from, to == p.length() ? to : Sk.trimmed(p, from, to))));
         from = to;
       }
