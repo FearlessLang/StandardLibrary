@@ -5,7 +5,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class _CapOutput$m8$0 implements CapOutput$m8$0{
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$print$1(Object p0){
     print(toS(p0));
     return Void$o$0.instance;

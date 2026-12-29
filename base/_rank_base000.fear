@@ -36,7 +36,7 @@ Void: Sealed {}
 WidenTo[T]: {}
 
 //@Group "system"
-ToIso[R]: {mut .iso: iso ToIso[R]; mut .close: mut R;}
+ToIso[R]: {mut .iso: iso ToIso[R]; mut .self: mut R;}
 
 //@Group "errors"
 Abort: Sealed {![R:**]: R -> _Throw.nonDeterministic(Infos.msg "Abort reached");}

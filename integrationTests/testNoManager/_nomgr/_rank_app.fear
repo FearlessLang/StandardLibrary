@@ -52,14 +52,14 @@ Root: { #(s: mut base.System): base.FsPath -> base.Block#
 InZip: { #(zip: base.FsPath, name: base.Str): base.FsPath ->
   base.FsPaths.fromBytes(zip.bytes ++ (zip.bytes.get 0 == (47.getByte) ? {.then -> ("//"+name).u.utf8; .else -> ("//"+name).u.utf16Le}))
   }
-Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
+Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.self, {n -> n.windows.iso.self}).run{
   .ok w -> w.wholeFsAccess.insteadOf;
-  .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
+  .info _ -> s.try#(s.nonPortable.iso.self, {n -> n.linux.iso.self}).run{
     .ok l -> l.wholeFsAccess.insteadOf;
     .info _ -> s.nonPortable.macOs.wholeFsAccess.insteadOf;
     };
   }}
-Works: { #(s: mut base.System, f: base.F[iso base.CapNonPortable, base.Void]): base.Nat -> s.try#(s.nonPortable.iso.close, f).run{ .ok _ -> 1; .info _ -> 0; } }
+Works: { #(s: mut base.System, f: base.F[iso base.CapNonPortable, base.Void]): base.Nat -> s.try#(s.nonPortable.iso.self, f).run{ .ok _ -> 1; .info _ -> 0; } }
 
 NonPortableFiles: Test{::
   .checkWithSys{s -> (
@@ -432,7 +432,7 @@ NonPortableInfo: Test{::
     }
   .checkWithSys{s -> base.Block#
     .let none= {Child#(s, "none")}
-    .return{s.try#(s.iso.close, {t -> base.Block#
+    .return{s.try#(s.iso.self, {t -> base.Block#
       .openIso u = t
       .return{Files#u.dataRead.info none}
       }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be read: NoSuchFileException."}}}
@@ -441,7 +441,7 @@ NonPortableInfo: Test{::
     .if{OnWindows#s} .return{base.Void}
     .let pipe= {Child#(s, "pipe")}
     .do{Key#(Files#s.dataRead.info pipe, "kind").assertEq "pipe"}
-    .return{s.try#(s.iso.close, {t -> base.Block#
+    .return{s.try#(s.iso.self, {t -> base.Block#
       .openIso u = t
       .return{Files#u.dataRead.list pipe}
       }).assertInfo{:: > "info" .isMsg{::.endsWith "cannot be listed: NotDirectoryException."}}}

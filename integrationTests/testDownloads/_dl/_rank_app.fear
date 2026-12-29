@@ -22,7 +22,7 @@ Fake: { #: mut base.CapDownload -> {'s
   .downloadUStr(u, n, c, f) -> (f#)#(u, "/next").text.u;
   .downloadImage(u, n, px, f) -> Block#((f#)#(u, "/next"), base.Images#(base.WidthNat#1, base.HeightNat#1, base.Color.rgb(0, 0, 0)).paint{g -> g});
   .iso -> Fake#;
-  .close -> s;
+  .self -> s;
   }}
 To: { #(text: base.Str): base.F[mut base.RedirectFollower] -> {mut base.RedirectFollower{ from, location -> Urls#text }} }
 From: { #: base.Url -> Urls#"http://a.b/x/y?q=1" }
@@ -206,7 +206,7 @@ DownloadsThatSucceed: Test{::
 DownloadsThatFail: Test{::
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadBytes(Urls#(b+"/big"), 4)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadBytes(Urls#(b+"/big"), 4)}).assertInfo{::.isMsg{:: == (
        "Download exceeds maxBytes."
       |"url: "+b+"/big"
       |"maxBytes: 4"
@@ -214,7 +214,7 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadBytes(Urls#(b+"/chunked"), 4)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadBytes(Urls#(b+"/chunked"), 4)}).assertInfo{::.isMsg{:: == (
        "Download exceeds maxBytes."
       |"url: "+b+"/chunked"
       |"maxBytes: 4"
@@ -222,19 +222,19 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/accent"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == "StrCleaners.utf8: notInStr: the byte sequence C3 A9 at byte offset 3 of the line encodes .u`00E9`, which is not a character of Str; the characters of Str are .u`000A` and .u`0020` to .u`007E`"} & > "line" .isMsg{:: == "1"} & > "col" .isMsg{:: == "5"}}}
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/accent"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == "StrCleaners.utf8: notInStr: the byte sequence C3 A9 at byte offset 3 of the line encodes .u`00E9`, which is not a character of Str; the characters of Str are .u`000A` and .u`0020` to .u`007E`"} & > "line" .isMsg{:: == "1"} & > "col" .isMsg{:: == "5"}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/loop"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == "DefaultRedirectFollowers: a download follows at most 5 redirects"} & > "from" .isMsg{:: == (b+"/loop")} & > "location" .isMsg{:: == "/loop"}}}
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/loop"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == "DefaultRedirectFollowers: a download follows at most 5 redirects"} & > "from" .isMsg{:: == (b+"/loop")} & > "location" .isMsg{:: == "/loop"}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/file"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == (Refused#("file:///etc/passwd", `it does not start with "http://" or "https://"`))} & > "from" .isMsg{:: == (b+"/file")} & > "location" .isMsg{:: == "file:///etc/passwd"}}}
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/file"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == (Refused#("file:///etc/passwd", `it does not start with "http://" or "https://"`))} & > "from" .isMsg{:: == (b+"/file")} & > "location" .isMsg{:: == "file:///etc/passwd"}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/missing"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/missing"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
        "Download failed."
       |"url: "+b+"/missing"
       |"HTTP status: 404"
@@ -242,7 +242,7 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/back"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/back"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
        "Download failed."
       |"url: "+b+"/missing"
       |"HTTP status: 404"
@@ -250,11 +250,11 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/space"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == (Refused#(b+"/a b", "its path "+("/a b".escape)+" holds the character "+(" ".escape)+"; a path holds only the characters "+(PathChars#)))} & > "from" .isMsg{:: == (b+"/space")} & > "location" .isMsg{:: == "/a b"}}}
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/space"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == (Refused#(b+"/a b", "its path "+("/a b".escape)+" holds the character "+(" ".escape)+"; a path holds only the characters "+(PathChars#)))} & > "from" .isMsg{:: == (b+"/space")} & > "location" .isMsg{:: == "/a b"}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/accentLocation"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/accentLocation"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
        "Download failed."
       |"url: "+b+"/accentLocation"
       |"the Location of the redirect holds the byte E9, which is not a character of Str; the characters of Str are .u`000A` and .u`0020` to .u`007E`"
@@ -262,7 +262,7 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/twoLocations"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/twoLocations"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
        "Download failed."
       |"url: "+b+"/twoLocations"
       |"HTTP status: 302"
@@ -271,7 +271,7 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/noLocation"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/noLocation"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (
        "Download failed."
       |"url: "+b+"/noLocation"
       |"HTTP status: 302"
@@ -280,18 +280,18 @@ DownloadsThatFail: Test{::
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/start"), 1000, base.StrCleaners.utf8, {mut base.RedirectFollower{ from, location -> (location == "/final") ? {.then -> base.Error.msg "no final"; .else -> Urls.resolve(from, location)}}})}).assertInfo{:: > "msg" .isMsg{:: == "no final"} & > "from" .isMsg{:: == (b+"/next")} & > "location" .isMsg{:: == "/final"}}}
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/start"), 1000, base.StrCleaners.utf8, {mut base.RedirectFollower{ from, location -> (location == "/final") ? {.then -> base.Error.msg "no final"; .else -> Urls.resolve(from, location)}}})}).assertInfo{:: > "msg" .isMsg{:: == "no final"} & > "from" .isMsg{:: == (b+"/next")} & > "location" .isMsg{:: == "/final"}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> t.download.downloadStr(Urls#(b+"/start"), 1000, base.StrCleaners.utf8, {mut base.RedirectFollower{ from, location -> base.Error.msg "no redirects"}})}).assertInfo{:: > "msg" .isMsg{:: == "no redirects"} & > "from" .isMsg{:: == (b+"/start")} & > "location" .isMsg{:: == "/next"}}}
+    .return{Try#(s.iso.self, {t -> t.download.downloadStr(Urls#(b+"/start"), 1000, base.StrCleaners.utf8, {mut base.RedirectFollower{ from, location -> base.Error.msg "no redirects"}})}).assertInfo{:: > "msg" .isMsg{:: == "no redirects"} & > "from" .isMsg{:: == (b+"/start")} & > "location" .isMsg{:: == "/next"}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> base.StrUrls#(t.download).downloadStr(Urls#(b+"/caf%C3%A9"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (StrUrlsRefused#(b+"/caf%C3%A9", "path", "/caf%C3%A9", "%C3"))}}}
+    .return{Try#(s.iso.self, {t -> base.StrUrls#(t.download).downloadStr(Urls#(b+"/caf%C3%A9"), 1000, base.StrCleaners.utf8)}).assertInfo{::.isMsg{:: == (StrUrlsRefused#(b+"/caf%C3%A9", "path", "/caf%C3%A9", "%C3"))}}}
     }
   .checkWithSys{s -> Block#
     .let b= {Base#s}
-    .return{Try#(s.iso.close, {t -> base.StrUrls#(t.download).downloadStr(Urls#(b+"/toAccent"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == (StrUrlsRefused#(b+"/caf%C3%A9", "path", "/caf%C3%A9", "%C3"))} & > "from" .isMsg{:: == (b+"/toAccent")} & > "location" .isMsg{:: == "/caf%C3%A9"}}}
+    .return{Try#(s.iso.self, {t -> base.StrUrls#(t.download).downloadStr(Urls#(b+"/toAccent"), 1000, base.StrCleaners.utf8)}).assertInfo{:: > "msg" .isMsg{:: == (StrUrlsRefused#(b+"/caf%C3%A9", "path", "/caf%C3%A9", "%C3"))} & > "from" .isMsg{:: == (b+"/toAccent")} & > "location" .isMsg{:: == "/caf%C3%A9"}}}
     }
   }

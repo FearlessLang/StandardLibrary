@@ -18,5 +18,5 @@ public final class _CapRevocationRoot$4e14$0 implements CapRevocationRoot$4e14$0
     return Void$o$0.instance;
   }
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
 }

@@ -1,5 +1,5 @@
 GuiLiveTests: Test {::
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .let[mut Slot[mut ModelFps]] old = {Slots#[mut ModelFps]}
     .do{Block#(f.modelFps(100, {:: .save old}), Void)}
     .do{Block#(f.modelFps(100, {::}), Void)}
@@ -9,7 +9,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "Changing a replaced ModelFps always fails";
       .info i -> i.validate{:: > "info" .isMsg{:: == "This ModelFps was replaced by a later .modelFps, so an action set now would never run"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .var started = {False}
     .var[Nat] a = {0}
     .var[Nat] b = {0}
@@ -33,7 +33,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "A model action always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "The actions of a .modelFps ran only once its scope finished"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .var started = {False}
     .let[mut Slot[mut Pane]] root = {Slots#[mut Pane]}
     .do{Block#(f.modelFps(100, {:: .action{Block#
@@ -50,7 +50,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "A painter always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "A widget was painted only once its scope finished"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .var started = {False}
     .let[mut Slot[mut Pane]] root = {Slots#[mut Pane]}
     .do{Block#(f.modelFps(100, {:: .action{Block#
@@ -67,7 +67,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "A painter always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Painted once its task refilled it"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .var started = {False}
     .let[mut Slot[mut Pane]] root = {Slots#[mut Pane]}
     .do{Block#(f.modelFps(100, {:: .action{Block#
@@ -86,7 +86,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "A painter always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Painted at Width[200]"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .var started = {False}
     .let[mut Slot[mut Pane]] inner = {Slots#[mut Pane]}
     .do{Block#(f.modelFps(100, {:: .action{Block#
@@ -104,7 +104,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "A painter always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Painted once its task filled it"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .do{Block#(f.modelFps(100, {::
       .action{Error.msg "The first model action ran after a second .action replaced it"}
       .action{Error.msg "The second model action ran"}
@@ -114,7 +114,7 @@ GuiLiveTests: Test {::
       .ok _ -> Error.msg "A model action always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "The second model action ran"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {t -> Block#.openIso s = t .return{s.sync.locked[Void]({}, {}, {s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {t -> Block#.openIso s = t .return{s.sync.locked[Void]({}, {}, {s.gui.run{f -> Block#
     .do{Block#(f.modelFps(100, {:: .action{s.sync.locked[Void]({}, {}, {Void})}}), Void)}
     .return{f.content.pane{::}}
     }})}}).run{

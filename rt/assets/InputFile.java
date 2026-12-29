@@ -18,7 +18,7 @@ record InputFile(String subject, Path path, List<String> inZips, Read read) impl
       .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
   }
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$path$0(){ return _NonPortable.fsPath(path, inZips); }
   byte[] bytes(){
     try{ return read.bytes(); }

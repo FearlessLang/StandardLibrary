@@ -22,19 +22,19 @@ GuiSvgTests: Test {::
   .check{SvgPainted#(Width#96, Height#96, {g -> g.image(SvgBox#, Width#96, Height#96)}, {p -> p#(+24, +15) + (p#(+24, +16)) + (p#(+24, +79)) + (p#(+24, +80))}).assertEq "-kk-"}
   .check{SvgPainted#(Width#96, Height#48, {g -> Block#(g.image(SvgBox#, Width#24, Height#12), g.position(X#(+48), Y#(+0)).image(SvgBox#, Width#48, Height#24))}, {p -> p#(+3, +6) + (p#(+4, +6)) + (p#(+55, +12)) + (p#(+56, +12))}).assertEq "-k-k"}
   .check{SvgPainted#(Width#4096, Height#2048, {g -> g.image(SvgBox#, Width#4096, Height#2048)}, {p -> p#(+600, +1000) + (p#(+1000, +1000)) + (p#(+2200, +1000))}).assertEq "-k-"}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.content.pane{:: .picture{p -> Error.msg(PictureSize#(p.image(SvgBox#)))}}}}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.content.pane{:: .picture{p -> Error.msg(PictureSize#(p.image(SvgBox#)))}}}}).run{
       .ok _ -> Error.msg "The picture always stops the Gui before its window is shown";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Width[108] Height[60]"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.content.pane{:: .picture{p -> Error.msg(PictureSize#(p.image(SvgBox#).height(96)))}}}}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.content.pane{:: .picture{p -> Error.msg(PictureSize#(p.image(SvgBox#).height(96)))}}}}).run{
       .ok _ -> Error.msg "The picture always stops the Gui before its window is shown";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Width[180] Height[96]"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(SvgBox#).content.pane{::}}}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.icon(SvgBox#).content.pane{::}}}).run{
       .ok _ -> Error.msg "An icon that is not square always stops the Gui";
       .info i -> i.validate{:: > "info" .isMsg{:: == "Frame.icon is given an SVG with a viewBox of 96 x 48: the icon of a window is square"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> f.icon(base.IconsAnimalKiwiSleeping.consumeSvg "svgIcon").content.pane{:: .label{l -> Error.msg "after the icon"}}}}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.icon(base.IconsAnimalKiwiSleeping.consumeSvg "svgIcon").content.pane{:: .label{l -> Error.msg "after the icon"}}}}).run{
       .ok _ -> Error.msg "The label always stops the Gui before its window is shown";
       .info i -> i.validate{:: > "info" .isMsg{:: == "after the icon"}}.assertTrue{i};
       }}

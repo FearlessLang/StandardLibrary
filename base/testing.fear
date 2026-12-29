@@ -78,7 +78,7 @@ StackFrames: F[Str,Str,Str,Nat,StackFrame] { fn,tn,mn,ln ->
 ///.check{SomethingThatShouldSucceed#}
 ///```
 UnitTests: Main {
-  .main sys->sys.try#(sys.iso.close, {r -> Block#
+  .main sys->sys.try#(sys.iso.self, {r -> Block#
     .openIso s = r
     .let[mut RTestCap] ts= {_TestCaps#(s,ELists#)}
     .do {Block#(this.tests(ts),Void)}
@@ -132,13 +132,13 @@ TestCap: Sealed {//by making it sealed we can guaranteed the output of the funct
        }
      };
   mut .checkDetErrWithSys[T:*](errorMatch: F[InfoValidator, InfoCheck], f: F[iso System, T]): mut TestCap -> this.checkWithSys{
-    sys -> Try#(sys.iso.close, f).run {
+    sys -> Try#(sys.iso.self, f).run {
      .ok _ -> Error.msg "Expected an error, but got success.";
      .info i -> _ErrMatch#(i, errorMatch)
      }
     };
   mut .checkNonDetErrWithSys[T:*](errorMatch: F[InfoValidator, InfoCheck], f: F[iso System, T]): mut TestCap -> this.checkWithSys{
-    sys -> sys.try#(sys.iso.close, {s -> Try#(s, f).run {
+    sys -> sys.try#(sys.iso.self, {s -> Try#(s, f).run {
       .ok _ -> "Expected an error, but got success.";
       .info i -> "Expected a non-deterministic error, but got the deterministic error " + (i.str)
     }}).run {
@@ -188,7 +188,7 @@ _TestCaps: {
 
     mut .run: Void ->
       ts.seqFlow.forEach(Void, { _, ci->
-        UnitTestLog.log(_AddToLog#(ci.stackTrace,sys.try#(sys.iso.close,{ t: iso System -> ci.check#t })))
+        UnitTestLog.log(_AddToLog#(ci.stackTrace,sys.try#(sys.iso.self,{ t: iso System -> ci.check#t })))
       })
     }}
   }

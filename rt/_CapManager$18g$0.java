@@ -67,7 +67,7 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   }
   private static String on(String verb, Object name, String... rest){ return Stream.concat(Stream.of(verb, target(verb, name)), Stream.of(rest)).collect(Collectors.joining(" ")); }
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$metadata$0(){ return info("Metadata"); }
   @Override public Object mut$editMetadata$1(Object metadata){ return send("EditMetadata "+toS(metadata)); }
   @Override public Object mut$editMetadataFile$1(Object path){ return send("EditMetadata "+base16("EditMetadata", path)); }

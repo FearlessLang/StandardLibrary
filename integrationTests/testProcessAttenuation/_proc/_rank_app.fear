@@ -23,16 +23,16 @@ NoDownload: SystemAttenuator { u -> {'s
   .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
   .manager -> u.manager; .sync -> u.sync.with NoDownload;
   .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
-  .iso -> NoDownload#(u.iso.close); .self -> s;
+  .iso -> NoDownload#(u.iso.self); .self -> s;
   }}
 ///Prints which of the download and manager capabilities it can reach.
 Child: Main { sys -> Block#
   .do{ sys.out.println "child starts" }
-  .do{ sys.try#(sys.iso.close, {s -> s.download}).run{
+  .do{ sys.try#(sys.iso.self, {s -> s.download}).run{
     .ok _ -> sys.out.println "child: download ok";
     .info _ -> sys.out.println "child: download revoked";
     }}
-  .do{ sys.try#(sys.iso.close, {s -> s.manager}).run{
+  .do{ sys.try#(sys.iso.self, {s -> s.manager}).run{
     .ok _ -> sys.out.println "child: manager ok";
     .info _ -> sys.out.println "child: manager revoked";
     }}
@@ -49,19 +49,19 @@ Failing: Main { sys -> Error.msg "the failing main throws" }
 ///Runs Child with no attenuator and with NoDownload, then Failing: the output shows that every new process keeps the attenuators of this one.
 Parent: Main { sys -> Block#
   .do{ sys.out.println "parent starts" }
-  .do{ sys.try#(sys.iso.close, {s -> s.manager}).run{
+  .do{ sys.try#(sys.iso.self, {s -> s.manager}).run{
     .ok _ -> sys.out.println "parent: manager ok";
     .info _ -> sys.out.println "parent: manager revoked";
     }}
-  .do{ sys.try#(sys.iso.close, {s -> Run#(s, Child, {})}).run{
+  .do{ sys.try#(sys.iso.self, {s -> Run#(s, Child, {})}).run{
     .ok _ -> sys.out.println "parent: child ok";
     .info i -> sys.out.println("parent: child failed: "+((i.getMap.get "info").getMap.get "info" .getMsg));
     }}
-  .do{ sys.try#(sys.iso.close, {s -> Run#(s, Child, Lists#[SystemAttenuator](NoDownload))}).run{
+  .do{ sys.try#(sys.iso.self, {s -> Run#(s, Child, Lists#[SystemAttenuator](NoDownload))}).run{
     .ok _ -> sys.out.println "parent: child ok";
     .info i -> sys.out.println("parent: child failed: "+((i.getMap.get "info").getMap.get "info" .getMsg));
     }}
-  .do{ sys.try#(sys.iso.close, {s -> Run#(s, Failing, {})}).run{
+  .do{ sys.try#(sys.iso.self, {s -> Run#(s, Failing, {})}).run{
     .ok _ -> sys.out.println "parent: failing ok";
     .info i -> sys.out.println("parent: failing failed: "+((i.getMap.get "info").getMap.get "info" .getMsg));
     }}
@@ -81,23 +81,23 @@ Read: { #(a: mut Action[Info]): Str -> a.run{.ok i -> i.str; .info i -> (i.getMa
 Starter: Main { sys -> Block#
   .do{ sys.out.println "starter starts" }
   .let child= {sys.sync.start(Child, {})}
-  .do{ sys.out.println("child: "+(Read#(sys.try#(sys.iso.close, {s -> Wait#(s, child)})))) }
-  .do{ sys.out.println("child again: "+(Read#(sys.try#(sys.iso.close, {s -> Wait#(s, child)})))) }
+  .do{ sys.out.println("child: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, child)})))) }
+  .do{ sys.out.println("child again: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, child)})))) }
   .let one= {sys.sync.start(Twice, Infos.map("line", Infos.msg `a "quoted" word`), {})}
   .let two= {sys.sync.start(Twice, Infos.msg "ab", {})}
   .do{ sys.sync.locked(Lists#(two, one, child), {}, {}, {is -> sys.out.println("three: "+(is.str{::}))}) }
   .let failingInfo= {sys.sync.start(FailingInfo, Infos.msg "x", {})}
   .let failing= {sys.sync.start(Failing, {})}
-  .do{ sys.out.println("failing info: "+(Read#(sys.try#(sys.iso.close, {s -> Wait#(s, failingInfo)})))) }
-  .do{ sys.out.println("first of two: "+(Read#(sys.try#(sys.iso.close, {t -> Block#.openIso s = t .return{s.sync.locked(Lists#(one, failing, failingInfo), {}, {}, {is -> is.get(0)})}})))) }
+  .do{ sys.out.println("failing info: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, failingInfo)})))) }
+  .do{ sys.out.println("first of two: "+(Read#(sys.try#(sys.iso.self, {t -> Block#.openIso s = t .return{s.sync.locked(Lists#(one, failing, failingInfo), {}, {}, {is -> is.get(0)})}})))) }
   .let spin= {sys.sync.start(Spin, {})}
   .do{ sys.out.println("spin now: "+(sys.sync.lockedUpTo(Duration.milliSeconds 0, Lists#(spin), {}, {}, {is -> is.get(0)}).isSome.str)) }
   .do{ sys.out.println("spin and failing: "+(sys.sync.lockedUpTo(Duration.milliSeconds 1, Lists#(failing, spin), {}, {}, {is -> is.get(0)}).isSome.str)) }
   .do{ sys.sync.terminate(spin, Infos.msg "stopped") }
-  .do{ sys.out.println("spin terminated: "+(Read#(sys.try#(sys.iso.close, {s -> Wait#(s, spin)})))) }
+  .do{ sys.out.println("spin terminated: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, spin)})))) }
   .do{ sys.sync.terminate(spin, Infos.msg "again") }
   .do{ sys.out.println("spin again: "+(sys.sync.lockedUpTo(Duration.milliSeconds 0, Lists#(spin), {}, {}, {is -> is.get(0).str}).str{::})) }
   .do{ sys.sync.terminate(failing, Infos.msg "too late") }
-  .do{ sys.out.println("failing: "+(Read#(sys.try#(sys.iso.close, {s -> Wait#(s, failing)})))) }
+  .do{ sys.out.println("failing: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, failing)})))) }
   .return{ sys.out.println "starter ends" }
   }

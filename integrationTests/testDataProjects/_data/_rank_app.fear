@@ -29,9 +29,9 @@ AgainByPath: { #(s: mut base.System, path: base.List[base.Str]): base.Void -> Bl
   .let bytes= {node.readBytes}
   .return{Files#s.dataRead.readBytes(node.path).assertEq({::}, bytes)}
   }
-Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
+Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.self, {n -> n.windows.iso.self}).run{
   .ok w -> w.wholeFsAccess.insteadOf;
-  .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
+  .info _ -> s.try#(s.nonPortable.iso.self, {n -> n.linux.iso.self}).run{
     .ok l -> l.wholeFsAccess.insteadOf;
     .info _ -> s.nonPortable.macOs.wholeFsAccess.insteadOf;
     };
@@ -191,28 +191,28 @@ DataProjectFolderDeletes: Test{::
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("ow"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("ow"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("ow"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/ow"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("zw"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("zw"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("zw"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/zw"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("op", "sub"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("op"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("op"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/op"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("zp", "sub"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("zp"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("zp"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/zp"
       |"names no resource."
       )}}}
@@ -378,7 +378,7 @@ DataProjectLocks: Test{::
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "n")}
     .let w= {s.sync.start(_LockAdd, base.Infos.msg "1", {})}
-    .do{Block#(s.try#(s.iso.close, {t -> Block#.openIso u = t .return{u.sync.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.sync.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
+    .do{Block#(s.try#(s.iso.self, {t -> Block#.openIso u = t .return{u.sync.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.sync.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
     }
   .checkWithSys{s -> Block#
