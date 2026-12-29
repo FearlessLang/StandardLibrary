@@ -104,7 +104,12 @@ Image: Sealed, Drawable {
 //@Group `Image`
 ///``Images#(width, height, background)`` is a builder of images of ``width`` x ``height`` pixels, each of the color ``background``.
 ///Each side is between 1 and 32767, and the image has at most 268435456 pixels.
-Images:{ #(width: WidthNat, height: HeightNat, background: Color): ImageBuilder -> _Magic!; }
+Images:{
+  #(width: WidthNat, height: HeightNat, background: Color): ImageBuilder -> _Magic!;
+  ///The picture in ``bytes``, the content of an image file as `CapAssetRead.readImage` reads it.
+  ///Bytes that are not such a picture, and a picture with more than ``maxPixels`` pixels, are a deterministic error.
+  .fromBytes(bytes: List[Byte], maxPixels: Nat): Image -> _Magic!;
+  }
 //@Group `Image`
 ///Each `.paint` of an `ImageBuilder` makes the pixels of one image.
 ImageBuilder:{
