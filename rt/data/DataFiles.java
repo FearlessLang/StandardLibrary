@@ -248,28 +248,28 @@ final class DataFiles{
   private static String at(String name, List<String> path){ return "path "+name+"/"+String.join("/", path); }
   private static Error refused(String name, List<String> path, String why){ return detErr("The "+at(name, path)+"\n"+why); }
   private static Error invalid(String name, List<String> path, String why){ return detErr("The "+at(name, path)+"\nis not valid: "+why); }
-  private static boolean atom(String s){ return s.matches("[a-z_][a-z0-9_]*") && !reserved.contains(s); }
+  private static boolean atom(String s){ return s.length() <= 191 && s.matches("[a-z_][a-z0-9_]*") && !reserved.contains(s); }
   private static boolean fileName(String s){
     var dot= s.indexOf('.');
     if (dot < 0){ return false; }
     var ext= s.substring(dot+1);
-    return atom(s.substring(0, dot)) && !ext.equals("zip") && !ext.equals("fearless") && (multiDot.contains(ext) || ext.matches("[a-z0-9]{1,16}"));
+    return atom(s.substring(0, dot)) && !ext.equals("zip") && (multiDot.contains(ext) || ext.matches("[a-z0-9]{1,16}"));
   }
   private static void folders(String name, List<String> path, List<String> folders){
     for (var s : folders){
-      if (!atom(s)){ throw invalid(name, path, "\""+s+"\" is not a valid folder name. A folder name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not \"con\", \"prn\", \"aux\", \"nul\", \"com1\" to \"com9\" or \"lpt1\" to \"lpt9\"."); }
+      if (!atom(s)){ throw invalid(name, path, "\""+s+"\" is not a valid folder name. A folder name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not \"con\", \"prn\", \"aux\", \"nul\", \"com1\" to \"com9\" or \"lpt1\" to \"lpt9\"."); }
     }
   }
   private static void resource(String name, List<String> path){
     if (path.isEmpty()){ throw refused(name, path, "names the root folder, not a file."); }
     folders(name, path, path.subList(0, path.size()-1));
-    if (!fileName(path.getLast())){ throw notFileName(name, path); }
+    if (!fileName(path.getLast()) || path.size() == 1 && path.getLast().endsWith(".fearless")){ throw notFileName(name, path); }
   }
   private static Error notFileName(String name, List<String> path){
     return invalid(name, path, "\""+path.getLast()+"\" is not a valid file name.\n"
       +"A file name is a name, a dot and an extension.\n"
-      +"The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not \"con\", \"prn\", \"aux\", \"nul\", \"com1\" to \"com9\" or \"lpt1\" to \"lpt9\".\n"
-      +"The extension is 1 to 16 lowercase letters or digits, other than \"zip\" and \"fearless\", or one of "+quoted(multiDot)+".");
+      +"The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not \"con\", \"prn\", \"aux\", \"nul\", \"com1\" to \"com9\" or \"lpt1\" to \"lpt9\".\n"
+      +"The extension is 1 to 16 lowercase letters or digits, other than \"zip\" and, in the root folder, \"fearless\", or one of "+quoted(multiDot)+".");
   }
   private static String quoted(Set<String> names){ return String.join(", ", names.stream().sorted().map(n -> "\""+n+"\"").toList()); }
   private static void writable(String name, List<String> path){
