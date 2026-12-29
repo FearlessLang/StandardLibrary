@@ -27,10 +27,6 @@ CapDesk: ToIso[CapDesk], WidenTo[CapDesk]{
   ///While the dialog is open, the window of this program does not react to the person.
   ///A person can also write a name: when that is not the name of such a folder or file, that is a non deterministic error.
   mut .pick(extensions: List[Str]): Opt[FsPath];
-  ///The paths of all the files and folders dropped on the windows of this program so far, in the order they arrived.
-  ///Each dropped file is also in `System.inputCursor`; a folder is only here.
-  ///A window refuses a drop with a folder until this program calls this method.
-  mut .dropped: List[FsPath];
   }
 //@Group `CapNonPortable`
 CapWindows: ToIso[CapWindows], WidenTo[CapWindows]{ mut .wholeFsAccess: mut WholeFsAccess; }

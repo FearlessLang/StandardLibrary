@@ -25,8 +25,8 @@ OpenedFileTests: UnitTests{::
 
 TheOpenedFile: Test{::
   .checkWithSys{s -> s.inputCursor#.isSome.assertTrue}
-  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.label; .empty -> "none"}.assertEq "not?s.txt"}
-  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readStr(base.StrCleaners.utf8OrElse{Recover}); .empty -> "none"}.assertEq "caf? time"}
+  .checkWithSys{s -> s.inputCursor# !.content.match{.some n -> n.label; .empty -> "none"}.assertEq "not?s.txt"}
+  .checkWithSys{s -> s.inputCursor# !.content.match{.some n -> n.readStr(base.StrCleaners.utf8OrElse{Recover}); .empty -> "none"}.assertEq "caf? time"}
   .checkWithSys{s -> base.Block#.let c= {s.inputCursor} .do{c.next} .return{c#.isSome.assertFalse}}
   }
 

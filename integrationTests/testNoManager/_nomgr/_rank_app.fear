@@ -92,8 +92,9 @@ NonPortableNames: Test{::
     }
   .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Child#(s, "sub.").bytes, "a")).assertEq({::}, L#(3.getByte))}
   .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Inside#(Inside#(Child#(s, "sub.").bytes, ".").bytes, "..").bytes, "in.")).assertEq({::}, L#(2.getByte))}
-  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.label; .empty -> "none"}.assertEq "in."}
-  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readBytes; .empty -> {}}.assertEq({::}, L#(2.getByte))}
+  .checkWithSys{s -> s.inputCursor# !.content!.label.assertEq "in."}
+  .checkWithSys{s -> s.inputCursor# !.content!.readBytes.assertEq({::}, L#(2.getByte))}
+  .checkWithSys{s -> Files#s.dataRead.readBytes(s.inputCursor# !.path).assertEq({::}, L#(2.getByte))}
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be read: "}}, {t -> base.Block#
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("root.bin")).readBytes)), base.Void)}
@@ -240,7 +241,6 @@ NonPortableDesk: Test{::
     .do{root.revoke}
     .return{desk.openPage(base.Urls#"https://a.example/")}
     })
-  .checkWithSys{s -> s.nonPortable.desk.dropped.size.assertEq 0}
   }
 
 Key: { #(i: base.Info, key: base.Str): base.Str -> i.getMap.opt key .match{.some v -> v.getMsg; .empty -> "absent"} }

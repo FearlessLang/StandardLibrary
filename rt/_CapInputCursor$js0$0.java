@@ -1,5 +1,6 @@
 package _base;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,7 @@ public final class _CapInputCursor$js0$0 implements CapInputCursor$js0$0{
   private int at= 0;
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
-  @Override public Object mut$$hash$0(){ synchronized (files){ return at < files.size() ? optSome(new InputFile(files.get(at))) : optEmpty(); } }
+  @Override public Object mut$$hash$0(){ synchronized (files){ return at < files.size() ? optSome(new Input(files.get(at))) : optEmpty(); } }
   @Override public Object mut$next$0(){ at += 1; return Void$o$0.instance; }
   @Override public Object mut$await$0(){ return arrived(-1); }
   @Override public Object mut$awaitUpTo$1(Object time){
@@ -36,7 +37,13 @@ public final class _CapInputCursor$js0$0 implements CapInputCursor$js0$0{
         }
       }
       catch (InterruptedException _){ throw nonDetErr("The wait for an input file was interrupted."); }
-      return new InputFile(files.get(at));
+      return new Input(files.get(at));
     }
+  }
+  private record Input(Path at) implements CapInput$b4$0{
+    @Override public Object mut$iso$0(){ return this; }
+    @Override public Object mut$close$0(){ return this; }
+    @Override public Object mut$path$0(){ return _NonPortable.fsPath(at.toAbsolutePath()); }
+    @Override public Object mut$content$0(){ return Files.isDirectory(at) ? optEmpty() : optSome(new InputFile(at)); }
   }
 }

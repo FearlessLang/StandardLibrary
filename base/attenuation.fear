@@ -157,11 +157,19 @@ RevokableOutput: { #(r: mut Revocation, u: mut CapOutput): mut CapOutput -> {'s
 //@Group `CapInputCursor`
 //@Group `Revocation`
 RevokableInputCursor: { #(r: mut Revocation, u: mut CapInputCursor): mut CapInputCursor -> {'s
-  # -> Block#(r#, u#.match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
+  # -> Block#(r#, u#.match{.some i -> Opts#(RevokableInput#(r, i)); .empty -> {}});
   .next -> Block#(r#, u.next);
-  .await -> Block#(r#, RevokableInputCursorNode#(r, u.await));
-  .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
+  .await -> Block#(r#, RevokableInput#(r, u.await));
+  .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some i -> Opts#(RevokableInput#(r, i)); .empty -> {}});
   .iso -> RevokableInputCursor#(r.iso.close, u.iso.close);
+  .close -> s;
+  }}
+//@Group `CapInput`
+//@Group `Revocation`
+RevokableInput: { #(r: mut Revocation, u: mut CapInput): mut CapInput -> {'s
+  .path -> Block#(r#, u.path);
+  .content -> Block#(r#, u.content.match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
+  .iso -> RevokableInput#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapInputCursorNode`
@@ -241,7 +249,6 @@ RevokableDesk: { #(r: mut Revocation, u: mut CapDesk): mut CapDesk -> {'s
   .open p -> Block#(r#, u.open p);
   .openPage p -> Block#(r#, u.openPage p);
   .pick es -> Block#(r#, u.pick es);
-  .dropped -> Block#(r#, u.dropped);
   .iso -> RevokableDesk#(r.iso.close, u.iso.close);
   .close -> s;
   }}
