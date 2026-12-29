@@ -4,13 +4,14 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import static _base.Util.*;
 
-record InputFile(String subject, String label, Read read) implements CapInputCursorNode$8sg8$0{
+record InputFile(String subject, Path path, List<String> inZips, Read read) implements CapInputCursorNode$8sg8$0{
   interface Read{ byte[] bytes() throws IOException; }
   //TODO: we will need to have System or something have some callback to do masking on the paths if the user wants to prevent the program to see OS paths
-  InputFile(Path path){ this("File with absolute path "+portable(path.toAbsolutePath().toString()), portable(path.getFileName().toString()), () -> isWindows() ? WindowsFile.read(path.toAbsolutePath().toString()) : Files.readAllBytes(path)); }
+  InputFile(Path path){ this((Files.isDirectory(path) ? "Folder" : "File")+" with absolute path "+portable(path.toAbsolutePath().toString()), path, List.of(), () -> isWindows() ? WindowsFile.read(path.toAbsolutePath().toString()) : Files.readAllBytes(path)); }
   static String portable(String name){
     return name.codePoints()
       .map(c -> UStr$s$0Instance.isStrScalar(c) ? c : '?')
@@ -18,7 +19,7 @@ record InputFile(String subject, String label, Read read) implements CapInputCur
   }
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$close$0(){ return this; }
-  @Override public Object mut$label$0(){ return Str$c$0Instance.instance(label); }
+  @Override public Object mut$path$0(){ return _NonPortable.fsPath(path, inZips); }
   byte[] bytes(){
     try{ return read.bytes(); }
     catch (IOException|UncheckedIOException _){ throw nonDetErr(subject+"\ncannot be read as bytes"); }

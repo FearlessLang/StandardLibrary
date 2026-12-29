@@ -167,7 +167,7 @@ RevokableInputCursor: { #(r: mut Revocation, u: mut CapInputCursor): mut CapInpu
 //@Group `CapInputCursorNode`
 //@Group `Revocation`
 RevokableInputCursorNode: { #(r: mut Revocation, u: mut CapInputCursorNode): mut CapInputCursorNode -> {'s
-  .label -> Block#(r#, u.label);
+  .path -> Block#(r#, u.path);
   .readStr c -> Block#(r#, u.readStr c);
   .readUStr c -> Block#(r#, u.readUStr c);
   .readBytes -> Block#(r#, u.readBytes);

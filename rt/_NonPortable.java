@@ -61,7 +61,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     if (file == null){ return optEmpty(); }
     try{
       var path= file.toPath().normalize();
-      if (PickDialog.accepts(file, es) && Files.exists(path)){ return optSome(fsPath(isWindows() ? textUnits(path.toString()) : units(path))); }
+      if (PickDialog.accepts(file, es) && Files.exists(path)){ return optSome(fsPath(path, List.of())); }
     }
     catch (InvalidPathException _){}
     throw nonDetErr("No folder"+es.stream().map(e -> " and no file ."+e).collect(Collectors.joining())+" is at the picked path\n"+InputFile.portable(file.toString())+".");
@@ -168,6 +168,15 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var res= new ArrayList<Object>(bs.length);
     for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
     return List$o$1Instance.wrap(res);
+  }
+  /// Each of names is in the zip file before, the first one in the file at path.
+  static Object fsPath(Path path, List<String> names){
+    var inZips= names.stream().map(n -> "//"+n).collect(Collectors.joining());
+    if (isWindows()){ return fsPath(textUnits(path+inZips)); }
+    var res= new ByteArrayOutputStream();
+    res.writeBytes(units(path));
+    res.writeBytes(inZips.getBytes(UTF_8));
+    return fsPath(res.toByteArray());
   }
   private static Object fsPath(byte[] bs){ return FsPaths$5s$0.instance.imm$fromBytes$1(bytes(bs)); }
   static String str(String windowsPath){ return toS(fsPath(textUnits(windowsPath))); }

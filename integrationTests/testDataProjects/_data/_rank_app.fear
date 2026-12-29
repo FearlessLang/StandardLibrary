@@ -24,11 +24,28 @@ DataProjectTests: UnitTests{::
   .test DataProjectsNotReachable
   }
 
+AgainByPath: { #(s: mut base.System, path: base.List[base.Str]): base.Void -> Block#
+  .let node= {s.sync.read(Pub).read path}
+  .let bytes= {node.readBytes}
+  .return{Files#s.dataRead.readBytes(node.path).assertEq({::}, bytes)}
+  }
+Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
+  .ok w -> w.wholeFsAccess.insteadOf;
+  .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
+    .ok l -> l.wholeFsAccess.insteadOf;
+    .info _ -> s.nonPortable.macOs.wholeFsAccess.insteadOf;
+    };
+  }}
+
 DataProjectReads: Test{::
   .checkWithSys{s -> s.sync.read(Pub).paths({}).assertEq({::}, L#("notes", "pics", "readme.txt", "todo"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics")).assertEq({::}, L#("deep", "inner", "one.txt"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics", "inner")).assertEq({::}, L#("three.txt"))}
-  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).label.assertEq "data.Pub/readme.txt"}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).path.str.endsWith `/readme.txt"`.assertTrue}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("pics", "inner", "three.txt")).path.str.endsWith `/inner.zip//three.txt"`.assertTrue}
+  .checkWithSys{s -> AgainByPath#(s, L#("readme.txt"))}
+  .checkWithSys{s -> AgainByPath#(s, L#("pics", "deep", "two.txt"))}
+  .checkWithSys{s -> AgainByPath#(s, L#("pics", "inner", "three.txt"))}
   .checkWithSys{s -> (s.sync.read(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
   .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).readBytes.size.assertEq 2}
   .checkWithSys{s -> (s.sync.read(Pub).read(L#("notes", "a.txt")).readStr(base.StrCleaners.utf8)).assertEq "first"}

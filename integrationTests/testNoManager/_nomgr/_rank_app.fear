@@ -104,7 +104,7 @@ NonPortableNames: Test{::
     .return{Files#s.dataRead.readBytes(Child#(s, "dot ")).assertEq({::}, L#(3.getByte))}
     }
   .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Child#(s, "sub.").bytes, "a")).assertEq({::}, L#(3.getByte))}
-  .checkWithSys{s -> s.inputCursor#.match{.some n -> n.label; .empty -> "none"}.assertEq "in."}
+  .checkWithSys{s -> Files#s.dataRead.readBytes(s.inputCursor# !.path).assertEq({::}, L#(2.getByte))}
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readBytes; .empty -> {}}.assertEq({::}, L#(2.getByte))}
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be read: "}}, {t -> base.Block#
     .openIso s = t
