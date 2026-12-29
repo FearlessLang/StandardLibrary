@@ -241,6 +241,7 @@ RevokableDesk: { #(r: mut Revocation, u: mut CapDesk): mut CapDesk -> {'s
   .open p -> Block#(r#, u.open p);
   .openPage p -> Block#(r#, u.openPage p);
   .pick es -> Block#(r#, u.pick es);
+  .dropped -> Block#(r#, u.dropped);
   .iso -> RevokableDesk#(r.iso.close, u.iso.close);
   .close -> s;
   }}

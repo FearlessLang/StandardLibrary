@@ -66,8 +66,9 @@ final class GuiRun{
     List<?> dropped;
     try{ dropped= (List<?>) e.getTransferable().getTransferData(DataFlavor.javaFileListFlavor); }
     catch (UnsupportedFlavorException|IOException ex){ throw new Error("Broken Environment", ex); }
-    var files= dropped.stream().map(f -> ((File) f).toPath()).toList();
-    var ok= files.stream().allMatch(Files::isRegularFile);
+    var paths= dropped.stream().map(f -> ((File) f).toPath()).toList();
+    var files= paths.stream().filter(Files::isRegularFile).toList();
+    var ok= _NonPortable.drop(paths, files.size() == paths.size());
     if (ok){ _CapInputCursor$js0$0.add(files); }
     e.dropComplete(ok);
   }

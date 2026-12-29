@@ -240,6 +240,7 @@ NonPortableDesk: Test{::
     .do{root.revoke}
     .return{desk.openPage(base.Urls#"https://a.example/")}
     })
+  .checkWithSys{s -> s.nonPortable.desk.dropped.size.assertEq 0}
   }
 
 Key: { #(i: base.Info, key: base.Str): base.Str -> i.getMap.opt key .match{.some v -> v.getMsg; .empty -> "absent"} }

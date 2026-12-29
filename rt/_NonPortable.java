@@ -58,10 +58,25 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     if (file == null){ return optEmpty(); }
     try{
       var path= file.toPath();
-      if (PickDialog.accepts(file, es) && Files.exists(path)){ return optSome(fsPath(isWindows() ? textUnits(path.toString()) : units(path))); }
+      if (PickDialog.accepts(file, es) && Files.exists(path)){ return optSome(fsPath(path)); }
     }
     catch (InvalidPathException _){}
     throw nonDetErr("No folder"+es.stream().map(e -> " and no file ."+e).collect(Collectors.joining())+" is at the picked path\n"+InputFile.portable(file.toString())+".");
+  }
+  private static final ArrayList<Object> dropped= new ArrayList<>();
+  private static boolean foldersAccepted;
+  static boolean drop(List<Path> paths, boolean onlyFiles){
+    synchronized (dropped){
+      if (!onlyFiles && !foldersAccepted){ return false; }
+      paths.forEach(p -> dropped.add(fsPath(p)));
+      return true;
+    }
+  }
+  @Override public Object mut$dropped$0(){
+    synchronized (dropped){
+      foldersAccepted = true;
+      return List$o$1Instance.wrap(new ArrayList<>(dropped));
+    }
   }
   @Override public Object mut$wholeFsAccess$0(){ return this; }
   @Override public Object mut$insteadOf$0(){ return this; }
@@ -153,6 +168,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     for (var b : bs){ res.add(Byte$o$0Instance.instance(b)); }
     return List$o$1Instance.wrap(res);
   }
+  private static Object fsPath(Path path){ return fsPath(isWindows() ? textUnits(path.toString()) : units(path)); }
   private static Object fsPath(byte[] bs){ return FsPaths$5s$0.instance.imm$fromBytes$1(bytes(bs)); }
   static String str(String windowsPath){ return toS(fsPath(textUnits(windowsPath))); }
   static String str(Path path){ return toS(fsPath(units(path))); }
