@@ -125,16 +125,16 @@ Logs: Test{::
 DataZips: Test{::
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The path leak.Zips/bad"
-    |"cannot be read."
+    |"cannot be read: it is not a zip."
     )}}, {t -> t.sync.read(Zips).paths(L#("bad"))})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      "The path leak.Zips/cut"
-    |"cannot be read."
+    |"cannot be read: it is cut or damaged: the list at its end does not match its entries."
     )}}, {t -> t.sync.read(Zips).paths(L#("cut"))})
-  .checkNonDetErrWithSys({::.isMsg{:: == (
-     "The path leak.Zips/latin"
-    |"cannot be read."
-    )}}, {t -> t.sync.read(Zips).paths(L#("latin"))})
+  .checkNonDetErrWithSys({::.isMsg{m -> m.startsWith(
+     "The folder at the path leak.Zips/latin"
+    |`holds "caf`
+    ) && {m.contains `.txt", which is not a valid resource name`}}}, {t -> t.sync.read(Zips).paths(L#("latin"))})
   }
 
 Manager: Test{::

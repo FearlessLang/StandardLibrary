@@ -1,7 +1,6 @@
 package _base;
 
 import static _base.Util.*;
-import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 import static java.nio.file.StandardCopyOption.ATOMIC_MOVE;
 import static java.nio.file.StandardOpenOption.CREATE;
@@ -9,15 +8,13 @@ import static java.nio.file.StandardOpenOption.CREATE_NEW;
 import static java.nio.file.StandardOpenOption.READ;
 import static java.nio.file.StandardOpenOption.WRITE;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.Charset;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
@@ -35,15 +32,11 @@ import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
-import java.util.zip.ZipInputStream;
-import java.util.zip.ZipOutputStream;
 
 final class DataFiles{
   static final Map<String,Path> mounts= linked("fearlessData.");
@@ -60,12 +53,12 @@ final class DataFiles{
   private static final Set<String> multiDot= Set.of("tar.gz", "tar.bz2", "tar.xz", "tar.zst", "tar.lz", "tar.lz4", "d.ts", "d.ts.map", "js.map", "css.map", "min.js", "min.css");
   sealed interface Node{}
   record Dir(Path path) implements Node{}
-  record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,Item> items) implements Node{}
+  record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,ZipItems.Item> items) implements Node{}
   record Resource(Path path, List<String> steps, String entry) implements Node{}
-  record Item(long time, byte[] bytes){}
   record Root(String name, Path path, Path lock){}
   interface Op{ Object apply(Root root, List<String> path) throws IOException; }
   interface Locked<T>{ T run() throws IOException; }
+  interface Edit{ void on(LinkedHashMap<String,ZipItems.Item> items) throws IOException; }
   private static Map<String,Path> linked(String prefix){
     var res= new TreeMap<String,Path>();
     for (var k : System.getProperties().stringPropertyNames()){
@@ -100,7 +93,7 @@ final class DataFiles{
     reachable(root);
     if (!(resolve(root.path(), path).orElse(null) instanceof Resource f)){ throw new NoSuchFileException(root.name()+"/"+String.join("/", path)); }
     if (f.entry().isEmpty()){ return Files.readAllBytes(f.path()); }
-    return item(items(f.path(), f.steps()), f.entry()).bytes();
+    return inZip(Files.readAllBytes(f.path()), f.steps(), f.entry());
   }
   static void reachable(Root root){
     if (!Files.isDirectory(root.path())){ throw nonDetErr("The root folder of the data project mounted on \""+root.name()+"\" cannot be reached."); }
@@ -246,7 +239,7 @@ final class DataFiles{
   }
   private static Path tmp(Path root){ return root.resolve("."+UUID.randomUUID()+".tmp"); }
   private static Error failed(String name, List<String> path, boolean write, IOException e){
-    return lost("The "+at(name, path)+"\ncannot be "+(write ? "changed" : "read")+".", e);
+    return lost("The "+at(name, path)+"\ncannot be "+(write ? "changed" : "read")+(e instanceof ZipException ? ": "+e.getMessage() : "")+".", e);
   }
   private static String at(String name, List<String> path){ return "path "+name+"/"+String.join("/", path); }
   private static Error refused(String name, List<String> path, String why){ return detErr("The "+at(name, path)+"\n"+why); }
@@ -324,7 +317,7 @@ final class DataFiles{
         Files.write(file, bytes, CREATE_NEW);
         Files.move(tmp, d.path().resolve(rest.getFirst()), ATOMIC_MOVE);
       }
-      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), new Item(System.currentTimeMillis(), bytes)), root);
+      case ZipDir z -> editZip(z.zip(), z.steps(), m -> put(m, z.prefix()+String.join("/", rest), bytes), root);
       case Resource _ -> throw new AssertionError(at);
     }
   }
@@ -362,7 +355,7 @@ final class DataFiles{
   }
   private static Node top(Path root) throws IOException{
     var zip= AssetBytesRead.zippedProject(root);
-    return zip.isEmpty() ? new Dir(root) : new ZipDir(zip.get(), List.of(), "", items(Files.readAllBytes(zip.get())));
+    return zip.isEmpty() ? new Dir(root) : new ZipDir(zip.get(), List.of(), "", ZipItems.of(Files.readAllBytes(zip.get())));
   }
   private static Optional<Node> resolve(Path root, List<String> path) throws IOException{
     Optional<Node> at= Optional.of(top(root));
@@ -379,13 +372,13 @@ final class DataFiles{
         if (isDir(p)){ return Optional.of(new Dir(p)); }
         if (Files.isRegularFile(p, NOFOLLOW_LINKS)){ return Optional.of(new Resource(p, List.of(), "")); }
         var zip= d.path().resolve(s+".zip");
-        return Files.isRegularFile(zip, NOFOLLOW_LINKS) ? Optional.of(new ZipDir(zip, List.of(), "", items(Files.readAllBytes(zip)))) : Optional.empty();
+        return Files.isRegularFile(zip, NOFOLLOW_LINKS) ? Optional.of(new ZipDir(zip, List.of(), "", ZipItems.of(Files.readAllBytes(zip)))) : Optional.empty();
       }
       case ZipDir z -> {
         var items= z.items();
         var name= z.prefix()+s;
         if (items.containsKey(name)){ return Optional.of(new Resource(z.zip(), z.steps(), name)); }
-        if (items.containsKey(name+".zip")){ return Optional.of(new ZipDir(z.zip(), Stream.concat(z.steps().stream(), Stream.of(name+".zip")).toList(), "", items(items.get(name+".zip").bytes()))); }
+        if (items.containsKey(name+".zip")){ return Optional.of(new ZipDir(z.zip(), Stream.concat(z.steps().stream(), Stream.of(name+".zip")).toList(), "", ZipItems.of(items.get(name+".zip").bytes()))); }
         return items.keySet().stream().anyMatch(k -> k.startsWith(name+"/")) ? Optional.of(new ZipDir(z.zip(), z.steps(), name+"/", items)) : Optional.empty();
       }
       case Resource _ -> { return Optional.empty(); }
@@ -402,7 +395,7 @@ final class DataFiles{
       case ZipDir z -> {
         for (var k : z.items().keySet()){
           if (!k.startsWith(z.prefix())){ continue; }
-          var rest= k.substring(z.prefix().length());
+          var rest= ReadZip.text(k).orElse(k).substring(z.prefix().length());
           var slash= rest.indexOf('/');
           res.add(slash < 0 ? unzipped(rest, true) : rest.substring(0, slash));
         }
@@ -413,63 +406,29 @@ final class DataFiles{
     return res;
   }
   private static String unzipped(String name, boolean regular){ return regular && name.endsWith(".zip") ? name.substring(0, name.length()-4) : name; }
-  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{ return items(Files.readAllBytes(zip), steps); }
-  static LinkedHashMap<String,Item> items(byte[] zip, List<String> steps) throws IOException{
-    var res= items(zip);
-    for (var s : steps){ res = items(item(res, s).bytes()); }
-    return res;
+  static byte[] inZip(byte[] zip, List<String> steps, String name) throws IOException{ return ReadZip.file(zip, steps, name).orElseThrow(() -> new NoSuchFileException(name)); }
+  static void put(Map<String,ZipItems.Item> items, String name, byte[] content) throws IOException{
+    if (items.keySet().stream().anyMatch(k -> k.startsWith(name+"/") || name.startsWith(k+"/"))){ throw new FileAlreadyExistsException(name); }
+    items.put(name, ZipItems.item(name, content));
   }
-  private static LinkedHashMap<String,Item> items(byte[] zip) throws IOException{
-    var res= new LinkedHashMap<String,Item>();
-    var count= 0;
-    try (var in= new ZipInputStream(new ByteArrayInputStream(zip), UTF_8)){
-      for (var e= in.getNextEntry(); e != null; e = in.getNextEntry()){
-        count += 1;
-        if (!e.isDirectory() && res.put(e.getName(), new Item(e.getTime(), in.readAllBytes())) != null){ throw new ZipException("two files have the name "+e.getName()); }
-      }
-    }
-    if (Math.min(count, 0xFFFF) != listed(zip)){ throw new ZipException("not a zip, or a zip that is cut or damaged"); }
-    return res;
-  }
-  private static int listed(byte[] zip){
-    var b= ByteBuffer.wrap(zip).order(ByteOrder.LITTLE_ENDIAN);
-    for (var end= zip.length-22; end >= 0; end -= 1){
-      if (b.getInt(end) == 0x06054b50 && (b.getShort(end+20) & 0xFFFF) == zip.length-end-22){ return b.getShort(end+10) & 0xFFFF; }
-    }
-    return -1;
-  }
-  static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
-    var res= items.get(name);
-    if (res == null){ throw new NoSuchFileException(name); }
-    return res;
-  }
-  private static void editZip(Path zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op, Path root) throws IOException{
+  private static void editZip(Path zip, List<String> steps, Edit op, Path root) throws IOException{
     var bytes= edit(Files.readAllBytes(zip), steps, op);
     if (bytes == null){ remove(zip, root); return; }
     var tmp= tmp(root);
     Files.write(tmp, bytes, CREATE_NEW);
     Files.move(tmp, zip, ATOMIC_MOVE);
   }
-  static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
-    var items= items(zip);
-    if (steps.isEmpty()){ op.accept(items); }
+  static byte[] edit(byte[] zip, List<String> steps, Edit op) throws IOException{
+    var items= ZipItems.of(zip);
+    if (steps.isEmpty()){ op.on(items); }
     else{
-      var inner= edit(item(items, steps.getFirst()).bytes(), steps.subList(1, steps.size()), op);
-      if (inner == null){ items.remove(steps.getFirst()); }
-      else{ items.put(steps.getFirst(), new Item(System.currentTimeMillis(), inner)); }
+      var step= steps.getFirst();
+      if (!items.containsKey(step)){ throw new NoSuchFileException(step); }
+      var inner= edit(items.get(step).bytes(), steps.subList(1, steps.size()), op);
+      if (inner == null){ items.remove(step); }
+      else{ items.put(step, ZipItems.item(step, inner)); }
     }
-    if (items.isEmpty()){ return null; }
-    var out= new ByteArrayOutputStream();
-    try (var z= new ZipOutputStream(out, UTF_8)){
-      for (var e : items.entrySet()){
-        var entry= new ZipEntry(e.getKey());
-        entry.setTime(e.getValue().time());
-        z.putNextEntry(entry);
-        z.write(e.getValue().bytes());
-        z.closeEntry();
-      }
-    }
-    return out.toByteArray();
+    return items.isEmpty() ? null : ZipItems.zip(items.values());
   }
   private static void remove(Path p, Path root) throws IOException{
     while (!p.getParent().equals(root) && only(p.getParent())){ p = p.getParent(); }

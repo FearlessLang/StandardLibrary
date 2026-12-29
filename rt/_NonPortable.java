@@ -11,7 +11,6 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NotDirectoryException;
@@ -32,6 +31,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import java.util.zip.ZipException;
 
 final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, CapDesk$5k$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
   private interface Op<T>{ Object apply(T path) throws IOException; }
@@ -77,21 +77,16 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
     var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
     if (entry.isEmpty()){ return mut$readBytes$1(path); }
-    return act(path, inZip(entry), "read", p -> inZip(WindowsFile.read(p), steps, entry), p -> inZip(Files.readAllBytes(p), steps, entry));
+    return act(path, inZip(entry), "read", p -> bytes(DataFiles.inZip(WindowsFile.read(p), steps, entry)), p -> bytes(DataFiles.inZip(Files.readAllBytes(p), steps, entry)));
   }
   private static String inZip(String entry){ return "file "+Str$c$0Instance.strExpr(entry)+" inside the zip file"; }
-  private static Object inZip(byte[] zip, List<String> steps, String entry) throws IOException{ return bytes(DataFiles.item(DataFiles.items(zip, steps), entry).bytes()); }
   @Override public Object mut$writeBytes$4(Object path, Object zipSteps, Object zipEntry, Object content){
     var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
     var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
     if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
-    var item= new DataFiles.Item(System.currentTimeMillis(), Byte$o$0Instance.unwrapAll(content));
-    act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item))), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item))));
+    var bs= Byte$o$0Instance.unwrapAll(content);
+    act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> DataFiles.put(m, entry, bs))), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> DataFiles.put(m, entry, bs))));
     return Void$o$0.instance;
-  }
-  private static void put(Map<String,DataFiles.Item> items, String entry, DataFiles.Item item){
-    if (items.keySet().stream().anyMatch(k -> k.startsWith(entry+"/") || entry.startsWith(k+"/"))){ throw new UncheckedIOException(new FileAlreadyExistsException(entry)); }
-    items.put(entry, item);
   }
   private static Path replace(Path file, byte[] content) throws IOException{
     var tmp= file.resolveSibling("."+UUID.randomUUID()+".tmp");
@@ -145,7 +140,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     catch (UncheckedIOException e){ throw failed(path, kind, done, e.getCause()); }
     catch (IOException e){ throw failed(path, kind, done, e); }
   }
-  private static Error failed(Object path, String kind, String done, IOException e){ return nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+".");
+  private static Error failed(Object path, String kind, String done, IOException e){ return nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+(e instanceof ZipException ? e.getMessage() : e.getClass().getSimpleName())+".");
   }
   private static Error notOfThisSystem(Object path){ return detErr("The path "+toS(path)+"\nis not a path of the system running this program."); }
   static Object bytes(byte[] bs){

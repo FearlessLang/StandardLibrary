@@ -198,7 +198,7 @@ NonPortableZip: Test{::
     .let bytes= {Files#s.dataRead.readBytes(Child#(s, "files.zip"))}
     .return{Files#s.dataEdit.writeBytes(cut, bytes.subList(0, bytes.size - 30))}
     }
-  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: ZipException."}}, {t -> base.Block#
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: it is cut or damaged: the list at its end does not match its entries."}}, {t -> base.Block#
     .openIso s = t
     .return{Files#s.dataEdit.writeBytes(Child#(s, "cut.zip"), "", "d.txt", {})}
     })
@@ -210,7 +210,7 @@ NonPortableZip: Test{::
     .openIso s = t
     .return{Files#s.dataEdit.writeBytes(Child#(s, "files.zip"), "", "a/b.txt/c.txt", {})}
     })
-  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: ZipException."}}, {t -> base.Block#
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: it is not a zip."}}, {t -> base.Block#
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "in."), "", "a"), base.Void)}
     })

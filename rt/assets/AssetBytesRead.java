@@ -4,7 +4,6 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
@@ -15,7 +14,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import java.util.zip.ZipInputStream;
 
 import static _base.Util.*;
 
@@ -54,19 +52,8 @@ final class AssetBytesRead{
     var entry= canonicalZipEntry(zipEntry);
     try{
       var full= localAssetPath(path, diskPath);
-      if (entry.isEmpty()){ return Files.readAllBytes(full); }
-      var res= new ReadZip(
-        n -> { throw nonDetErr("Files under project root has been altered.\nBad zip entry name: "+n); },
-        n -> { throw nonDetErr("Files under project root has been altered.\nDuplicate zip entry name: "+n); },
-        n -> { throw nonDetErr("Files under project root has been altered.\nZip entry too large: "+n); }
-        ).readEntry(
-          () -> new ZipInputStream(Files.newInputStream(full), StandardCharsets.UTF_8),
-          steps,
-          entry,
-          StandardCharsets.UTF_8
-          );
-      if (res == null){ throw unreadable(path); }
-      return res;
+      var bs= Files.readAllBytes(full);
+      return entry.isEmpty() ? bs : ReadZip.file(bs, steps, entry).orElseThrow(() -> unreadable(path));
     }
     catch (IOException|UncheckedIOException _){ throw unreadable(path); }
   }
