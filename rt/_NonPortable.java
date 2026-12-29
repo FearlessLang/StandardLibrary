@@ -20,7 +20,6 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -32,7 +31,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -84,9 +82,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return Void$o$0.instance;
   }
   private static Object write(Path p, List<String> names, byte[] content) throws IOException{
-    var zip= !names.isEmpty() && Files.exists(p);
-    if (zip){ return replace(p.toRealPath(), DataFiles.written(Optional.of(Files.readAllBytes(p)), names, content)); }
-    var bs= names.isEmpty() ? content : DataFiles.written(Optional.empty(), names, content);
+    var bs= names.isEmpty() ? content : DataFiles.written(Files.exists(p) ? Optional.of(Files.readAllBytes(p)) : Optional.empty(), names, content);
     try{ return Files.write(p, bs); }
     catch (NoSuchFileException _){
       Files.createDirectories(p.getParent());
@@ -94,16 +90,16 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     }
   }
   private static Object write(String p, List<String> names, byte[] content) throws IOException{
-    var bs= content;
-    if (!names.isEmpty()){
-      try{ return WindowsFile.replace(p, DataFiles.written(Optional.of(WindowsFile.read(p)), names, content)); }
-      catch (NoSuchFileException _){ bs = DataFiles.written(Optional.empty(), names, content); }
-    }
+    var bs= names.isEmpty() ? content : DataFiles.written(existing(p), names, content);
     try{ return WindowsFile.write(p, bs); }
     catch (NoSuchFileException _){
       WindowsFile.makeFolders(p);
       return WindowsFile.write(p, bs);
     }
+  }
+  private static Optional<byte[]> existing(String p) throws IOException{
+    try{ return Optional.of(WindowsFile.read(p)); }
+    catch (NoSuchFileException _){ return Optional.empty(); }
   }
   @Override public Object mut$readBytes$3(Object path, Object zipSteps, Object zipEntry){
     var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
@@ -118,21 +114,12 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
     if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
     var item= DataFiles.newItem(entry, Byte$o$0Instance.unwrapAll(content), ISO_8859_1);
-    act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item), ISO_8859_1)), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item), ISO_8859_1)));
+    act(path, inZip(entry), "written", p -> WindowsFile.write(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item), ISO_8859_1)), p -> Files.write(p, DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item), ISO_8859_1)));
     return Void$o$0.instance;
   }
   private static void put(Map<String,DataFiles.Item> items, String entry, DataFiles.Item item){
     if (items.keySet().stream().anyMatch(k -> k.startsWith(entry+"/") || entry.startsWith(k+"/"))){ throw new UncheckedIOException(new FileAlreadyExistsException(entry)); }
     items.put(entry, item);
-  }
-  private static Path replace(Path file, byte[] content) throws IOException{
-    var tmp= file.resolveSibling("."+UUID.randomUUID()+".tmp");
-    try{
-      Files.copy(file, tmp, StandardCopyOption.COPY_ATTRIBUTES);
-      Files.write(tmp, content);
-      return Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE);
-    }
-    finally{ Files.deleteIfExists(tmp); }
   }
   @Override public Object mut$makeFolder$1(Object path){
     act(path, "folder", "made", WindowsFile::makeFolder, Files::createDirectory);

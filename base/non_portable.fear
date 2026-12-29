@@ -147,12 +147,10 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .info(path: FsPath): Info;
   ///Makes a file with the content ``content``, or replaces the whole content of the file at ``path``.
   ///Makes every missing folder and every missing zip file of ``path``.
-  ///When this program ends while writing, the file can hold only the start of ``content``.
-  ///A zip file that exists is replaced in one step: it is never half written, but a file with a name as ".3f2a.tmp" can stay next to it.
+  ///When this program ends while writing, the file can hold only the start of the new content. For a path into a zip file, that file is the zip file.
   ///Every other file in that zip file is kept as it is, with its name, time and permissions; the empty folders and the comment of the zip file are not kept.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
   ///Makes or replaces the file that `CapWholeFsRead.readBytes` reads with the same ``path``, ``zipSteps`` and ``zipEntry``. Every zip file on the way must exist.
-  ///The zip file at ``path`` is replaced in one step: it is never half written. When this program ends while writing, a file with a name as ".3f2a.tmp" can stay next to it.
   ///Every other file in the zip file is kept as it is, with its name, time and permissions; the empty folders and the comment of the zip file are not kept.
   mut .writeBytes(path: FsPath, zipSteps: Str, zipEntry: Str, content: List[Byte]): Void;
   ///Makes an empty folder at ``path``.

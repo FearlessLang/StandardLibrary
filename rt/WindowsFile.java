@@ -23,7 +23,6 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /// At the path "a." Java opens the file "a", and Java refuses the path "a ".
@@ -40,9 +39,6 @@ final class WindowsFile{
   private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
   private static final MethodHandle makeFolder= call("CreateDirectoryW", JAVA_INT, ADDRESS, ADDRESS);
-  private static final MethodHandle copy= call("CopyFileW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
-  private static final MethodHandle move= call("MoveFileExW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
-  private static final MethodHandle delete= call("DeleteFileW", JAVA_INT, ADDRESS);
   private static final MethodHandle finalPath= call("GetFinalPathNameByHandleW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT);
   private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
   private static final MethodHandle findFirst= call("FindFirstFileW", ADDRESS, ADDRESS, ADDRESS);
@@ -77,22 +73,6 @@ final class WindowsFile{
     for (var i= path.indexOf('\\', root(path).length()+1); i >= 0; i = path.indexOf('\\', i+1)){
       try{ makeFolder(path.substring(0, i)); }
       catch (FileAlreadyExistsException _){}
-    }
-  }
-  static String replace(String path, byte[] content) throws IOException{
-    var file= real(path);
-    use(file, 0x40000000, 3, 0, (_, _, _) -> file);
-    var tmp= file.substring(0, file.lastIndexOf('\\')+1)+"."+UUID.randomUUID()+".tmp";
-    try{
-      change(file, (arena, state) -> (int)copy.invokeExact(state, wide(arena, exact(file)), wide(arena, exact(tmp)), 1));
-      write(tmp, content);
-      return change(file, (arena, state) -> (int)move.invokeExact(state, wide(arena, exact(tmp)), wide(arena, exact(file)), 1));
-    }
-    finally{
-      change(tmp, (arena, state) -> {
-        var _= (int)delete.invokeExact(state, wide(arena, exact(tmp)));
-        return 1;
-      });
     }
   }
   static String real(String path) throws IOException{
