@@ -39,6 +39,7 @@ final class WindowsFile{
   private static final MethodHandle write= call("WriteFile", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
   private static final MethodHandle setEnd= call("SetEndOfFile", JAVA_INT, ADDRESS);
   private static final MethodHandle makeFolder= call("CreateDirectoryW", JAVA_INT, ADDRESS, ADDRESS);
+  private static final MethodHandle move= call("MoveFileExW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
   private static final MethodHandle finalPath= call("GetFinalPathNameByHandleW", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT);
   private static final MethodHandle close= call("CloseHandle", JAVA_INT, ADDRESS);
   private static final MethodHandle findFirst= call("FindFirstFileW", ADDRESS, ADDRESS, ADDRESS);
@@ -75,6 +76,15 @@ final class WindowsFile{
       catch (FileAlreadyExistsException _){}
     }
   }
+  static String move(String from, String to) throws IOException{
+    use(from, 0, 3, 0x02200000, (_, _, _) -> from);
+    try{ return moved(from, to); }
+    catch (NoSuchFileException _){
+      makeFolders(to);
+      return moved(from, to);
+    }
+  }
+  private static String moved(String from, String to) throws IOException{ return change(to, (arena, state) -> (int)move.invokeExact(state, wide(arena, exact(from)), wide(arena, exact(to)), 0)); }
   static String real(String path) throws IOException{
     return use(path, 0, 3, 0x02000000, (arena, state, file) -> {
       var to= arena.allocate(JAVA_CHAR, 32768);

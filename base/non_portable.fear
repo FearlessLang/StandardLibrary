@@ -131,7 +131,7 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .info(path: FsPath): Info;
   }
 //@Group `WholeFsAccess`
-///The errors are those of `CapWholeFsRead`; a file that can not be written is a non deterministic error too.
+///The errors are those of `CapWholeFsRead`; a file that can not be written or moved is a non deterministic error too.
 CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .readBytes(path: FsPath): List[Byte];
   ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`. ``folder`` can also be a zip file.
@@ -143,4 +143,9 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   ///When this program ends while writing, the file can hold only the start of the new content. For a path into a zip file, that file is the zip file.
   ///Every other file in that zip file is kept as it is, with its name, time and permissions; the empty folders and the comment of the zip file are not kept.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
+  ///Moves the file or the folder at ``from`` to ``to``; when both are in the same folder, this is a rename. A link is not followed: the link itself moves.
+  ///Makes every missing folder of ``to``.
+  ///Nothing is replaced: when something is at ``to``, that is a non deterministic error.
+  ///When ``from`` and ``to`` are on different disks, that is a non deterministic error too.
+  mut .move(from: FsPath, to: FsPath): Void;
   }
