@@ -143,6 +143,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     return reStyle(() -> {
       program(ch.start(), ch.stop(), ch.text(), ch.text().length(), ch.text().length());
       reveal = true;
+      follow = true;
     });
   }
   @Override public Object mut$uText$0(){ return UStr$s$0Instance.instance(buf.toString()); }
@@ -218,8 +219,8 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     contentH = y;
     scrollX = Math.clamp(scrollX, 0, maxScrollX());
     scrollY = Math.clamp(scrollY, 0, maxScrollY());
-    if (follow){ follow = false; scrollY = maxScrollY(); }
     if (reveal){ reveal = false; showCaret(); }
+    if (follow){ follow = false; scrollY = maxScrollY(); }
   }
   private ArrayList<Seg> segsOf(String text, HashMap<String,ArrayList<Seg>> old, int ww){
     var res= shaped.get(text);
