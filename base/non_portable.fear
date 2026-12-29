@@ -22,7 +22,7 @@ CapDesk: ToIso[CapDesk], WidenTo[CapDesk]{
   mut .open(path: FsPath): Void;
   ///Opens ``page`` in the browser.
   mut .openPage(page: Url): Void;
-  ///Shows a dialog where the person picks a folder, or a file with one of ``extensions``; an extension is as "zip", without its dot.
+  ///Shows a dialog where the person picks a folder, or a file with one of ``extensions``; an extension is as "zip", without its dot. ``photo.jpg`` and ``PHOTO.JPG`` have the same extension.
   ///The result is empty when the person closes the dialog without picking.
   ///While the dialog is open, the window of this program does not react to the person.
   ///A person can also write a name: when that is not the name of such a folder or file, that is a non deterministic error.
