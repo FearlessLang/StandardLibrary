@@ -16,8 +16,6 @@ Same: base.OrderHashBy[Nat]{ .cmp(a, b) -> 0 <=> 0; .hash t -> t.imm; .str t -> 
 Forged: base.TxtFile{
   .path: base.Str -> "fear:/_nosuch/x.dat";
   .diskPath: base.Str -> "_nosuch/x.dat";
-  .zipSteps: base.Str -> "";
-  .zipEntry: base.Str -> "";
   .originalFileName: base.Str -> "x.dat";
   }
 

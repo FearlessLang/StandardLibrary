@@ -178,9 +178,9 @@ RevokableInputCursorNode: { #(r: mut Revocation, u: mut CapInputCursorNode): mut
 //@Group `CapAssetRead`
 //@Group `Revocation`
 RevokableAssetRead: { #(r: mut Revocation, u: mut CapAssetRead): mut CapAssetRead -> {'s
-  .readStr(p, d, z, e, c) -> Block#(r#, u.readStr(p, d, z, e, c));
-  .readUStr(p, d, z, e, c) -> Block#(r#, u.readUStr(p, d, z, e, c));
-  .readImage(p, d, z, e, n) -> Block#(r#, u.readImage(p, d, z, e, n));
+  .readStr(p, d, c) -> Block#(r#, u.readStr(p, d, c));
+  .readUStr(p, d, c) -> Block#(r#, u.readUStr(p, d, c));
+  .readImage(p, d, n) -> Block#(r#, u.readImage(p, d, n));
   .iso -> RevokableAssetRead#(r.iso.close, u.iso.close);
   .close -> s;
   }}

@@ -151,10 +151,10 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   static Drawn drawn(Object i){
     if (i instanceof SvgFile$5k$0 f){
       var path= AssetBytesRead.str(f.imm$path$0());
-      return SvgRead.read("Resource with path "+path.substring("fear:".length())+"\n", new String(AssetBytesRead.bytes(path, AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0())), StandardCharsets.UTF_8));
+      return SvgRead.read("Resource with path "+path.substring("fear:".length())+"\n", new String(AssetBytesRead.bytes(path, AssetBytesRead.str(f.imm$diskPath$0())), StandardCharsets.UTF_8));
     }
     var f= (ImageFile$lk$0) i;
-    return (Drawn) AssetImageRead.readImage(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0()), Scopes.maxImagePixels);
+    return (Drawn) AssetImageRead.readImage(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), Scopes.maxImagePixels);
   }
   static BufferedImage awtIcon(Image image){
     try (var bm= new Bitmap()){
