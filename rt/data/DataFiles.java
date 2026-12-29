@@ -468,13 +468,63 @@ final class DataFiles{
   }
   /// zip with content at names, where each name is in the zip file before: every missing zip file is made.
   static byte[] written(Optional<byte[]> zip, List<String> names, byte[] content) throws IOException{
-    var items= zip.isEmpty() ? new LinkedHashMap<String,Item>() : items(zip.get(), ISO_8859_1);
-    var name= names.getFirst();
+    var name= names.getLast();
+    return edited(zip, names, items -> { reqNoFolder(items, name); items.put(name, newItem(name, content, ISO_8859_1)); });
+  }
+  /// The files at names, where each name is in the zip file before; each key is what follows names: empty for a file, "/a" for the file "a" of a folder.
+  static Map<String,Item> filesAt(byte[] zip, List<String> names) throws IOException{
+    var name= names.getLast();
+    var res= new LinkedHashMap<String,Item>();
+    items(zip, names.subList(0, names.size()-1), ISO_8859_1).forEach((k, i) -> { if (isAt(k, name)){ res.put(k.substring(name.length()), i); } });
+    if (res.isEmpty()){ throw new NoSuchFileException(name); }
+    return res;
+  }
+  static byte[] added(Optional<byte[]> zip, List<String> names, Map<String,Item> files) throws IOException{ return edited(zip, names, items -> add(items, names.getLast(), files)); }
+  static byte[] removed(byte[] zip, List<String> names) throws IOException{ return edited(Optional.of(zip), names, items -> items.keySet().removeIf(k -> isAt(k, names.getLast()))); }
+  private static boolean isAt(String file, String name){ return file.equals(name) || file.startsWith(name+"/"); }
+  private static void add(Map<String,Item> items, String name, Map<String,Item> files) throws IOException{
+    reqNoFolder(items, name);
+    if (items.containsKey(name)){ throw new FileAlreadyExistsException(name); }
+    for (var f : files.entrySet()){ items.put(name+f.getKey(), renamed(f.getValue(), name+f.getKey())); }
+  }
+  private static void reqNoFolder(Map<String,Item> items, String name) throws IOException{
     if (items.keySet().stream().anyMatch(k -> k.startsWith(name+"/") || name.startsWith(k+"/"))){ throw new FileAlreadyExistsException(name); }
-    var rest= names.subList(1, names.size());
-    var bytes= rest.isEmpty() ? content : written(Optional.ofNullable(items.get(name)).map(Item::bytes), rest, content);
-    items.put(name, newItem(name, bytes, ISO_8859_1));
+  }
+  private interface ZipOp{ void on(LinkedHashMap<String,Item> items) throws IOException; }
+  /// zip after op on the files of the zip file that holds the last of names: each name is in the zip file before, and every missing zip file is made.
+  private static byte[] edited(Optional<byte[]> zip, List<String> names, ZipOp op) throws IOException{
+    var items= zip.isEmpty() ? new LinkedHashMap<String,Item>() : items(zip.get(), ISO_8859_1);
+    if (names.size() == 1){ op.on(items); return zip(items.values()); }
+    var name= names.getFirst();
+    reqNoFolder(items, name);
+    items.put(name, newItem(name, edited(Optional.ofNullable(items.get(name)).map(Item::bytes), names.subList(1, names.size()), op), ISO_8859_1));
     return zip(items.values());
+  }
+  /// The same content, time and permissions with another name.
+  private static Item renamed(Item i, String name) throws ZipException{
+    if (name.isEmpty() || name.startsWith("/") || name.length() > 0xFFFF){ throw new ZipException("a zip can not hold the name \""+name+"\""); }
+    var h= i.head;
+    var entry= renamed(Arrays.copyOfRange(i.zip, h.at(), h.end(littleEndian(i.zip))), 26, 30, name);
+    var line= renamed(Arrays.copyOfRange(i.zip, h.line(), lineEnd(i)), 28, 46, name);
+    var all= Arrays.copyOf(entry, entry.length+line.length);
+    System.arraycopy(line, 0, all, entry.length, line.length);
+    return new Item(all, new ZipList.Head(name, h.link(), h.method(), h.time(), h.date(), h.crc(), h.csize(), h.usize(), 0, entry.length), i.bytes);
+  }
+  private static byte[] renamed(byte[] header, int lengthAt, int nameAt, String name){
+    var b= littleEndian(header);
+    var rest= nameAt+(b.getShort(lengthAt) & 0xFFFF);
+    var flagsAt= lengthAt-20;
+    b.putShort(flagsAt, (short)(b.getShort(flagsAt) & ~0x800 | (isUtf8(name) ? 0x800 : 0))).putShort(lengthAt, (short)name.length());
+    var out= new ByteArrayOutputStream();
+    out.write(header, 0, nameAt);
+    out.writeBytes(name.getBytes(ISO_8859_1));
+    out.write(header, rest, header.length-rest);
+    return out.toByteArray();
+  }
+  private static int lineEnd(Item i){
+    var b= littleEndian(i.zip);
+    var line= i.head.line();
+    return line+46+(b.getShort(line+28) & 0xFFFF)+(b.getShort(line+30) & 0xFFFF)+(b.getShort(line+32) & 0xFFFF);
   }
   private static Item newItem(String name, byte[] bytes, Charset names){
     var out= new ByteArrayOutputStream();
@@ -492,9 +542,7 @@ final class DataFiles{
     var list= new ByteArrayOutputStream();
     for (var i : items){
       var b= littleEndian(i.zip);
-      var line= i.head.line();
-      var length= 46+(b.getShort(line+28) & 0xFFFF)+(b.getShort(line+30) & 0xFFFF)+(b.getShort(line+32) & 0xFFFF);
-      list.writeBytes(littleEndian(Arrays.copyOfRange(i.zip, line, line+length)).putInt(42, out.size()).array());
+      list.writeBytes(littleEndian(Arrays.copyOfRange(i.zip, i.head.line(), lineEnd(i))).putInt(42, out.size()).array());
       out.write(i.zip, i.head.at(), i.head.end(b)-i.head.at());
     }
     var at= out.size();

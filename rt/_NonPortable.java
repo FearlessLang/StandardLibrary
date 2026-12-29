@@ -16,6 +16,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.CharBuffer;
 import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
@@ -80,33 +81,38 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   @Override public Object mut$writeBytes$2(Object path, Object content){
     var bs= Byte$o$0Instance.unwrapAll(content);
-    act(path, "file", "written", (p, names) -> write(p, names, bs), (p, names) -> write(p, names, bs));
+    act(path, "file", "written", (disk, names) -> write(disk, names.isEmpty() ? bs : DataFiles.written(existing(disk), names, bs)));
     return Void$o$0.instance;
   }
-  private static Object write(Path p, List<String> names, byte[] content) throws IOException{
-    var bs= names.isEmpty() ? content : DataFiles.written(Files.exists(p) ? Optional.of(Files.readAllBytes(p)) : Optional.empty(), names, content);
-    try{ return Files.write(p, bs); }
-    catch (NoSuchFileException _){
-      Files.createDirectories(p.getParent());
-      return Files.write(p, bs);
-    }
-  }
-  private static Object write(String p, List<String> names, byte[] content) throws IOException{
-    var bs= names.isEmpty() ? content : DataFiles.written(existing(p), names, content);
-    try{ return WindowsFile.write(p, bs); }
-    catch (NoSuchFileException _){
-      WindowsFile.makeFolders(p);
-      return WindowsFile.write(p, bs);
-    }
-  }
-  private static Optional<byte[]> existing(String p) throws IOException{
-    try{ return Optional.of(WindowsFile.read(p)); }
+  private static byte[] read(String disk) throws IOException{ return isWindows() ? WindowsFile.read(disk) : Files.readAllBytes(diskPath(disk)); }
+  private static Optional<byte[]> existing(String disk) throws IOException{
+    try{ return Optional.of(read(disk)); }
     catch (NoSuchFileException _){ return Optional.empty(); }
   }
+  private static Object write(String disk, byte[] content) throws IOException{
+    try{ return writeHere(disk, content); }
+    catch (NoSuchFileException _){
+      if (isWindows()){ WindowsFile.makeFolders(disk); }
+      else{ Files.createDirectories(diskPath(disk).getParent()); }
+      return writeHere(disk, content);
+    }
+  }
+  private static Object writeHere(String disk, byte[] content) throws IOException{ return isWindows() ? WindowsFile.write(disk, content) : Files.write(diskPath(disk), content); }
   @Override public Object mut$move$2(Object from, Object to){
-    if (parts(to).size() > 1){ throw nonDetErr("The file or folder with path "+toS(from)+"\ncannot be moved to "+toS(to)+": that path is inside a zip file."); }
-    act(from, "file or folder", "moved to "+toS(to), p -> WindowsFile.move(p, onDisk(to)), p -> move(p, diskPath(onDisk(to))));
+    var zips= Stream.of(from, to).filter(p -> parts(p).size() > 1).count();
+    if (zips == 1){ throw nonDetErr("The file or folder with path "+toS(from)+"\ncannot be moved to "+toS(to)+": only one of the two paths is inside a zip file."); }
+    var toDisk= onDisk(to);
+    act(from, "file or folder", "moved to "+toS(to), (disk, names) -> zips == 2 ? moveInZips(disk, names, toDisk, inZips(to)) : isWindows() ? WindowsFile.move(disk, toDisk) : move(diskPath(disk), diskPath(toDisk)));
     return Void$o$0.instance;
+  }
+  private static Object moveInZips(String from, List<String> names, String to, List<String> toNames) throws IOException{
+    var same= from.equals(to);
+    var inItself= same && String.join("//", toNames).startsWith(String.join("//", names)+"/");
+    if (inItself){ throw new FileSystemException(to, from, "a folder can not be moved inside itself"); }
+    var added= DataFiles.added(existing(to), toNames, DataFiles.filesAt(read(from), names));
+    if (same){ return write(from, DataFiles.removed(added, names)); }
+    write(to, added);
+    return write(from, DataFiles.removed(read(from), names));//from and to can be two paths of one zip file
   }
   /// On a disk where "a" and "A" are one name, to can be from itself, and this is a rename. Two names of one file are both in the list of their folder.
   private static Object move(Path from, Path to) throws IOException{
@@ -171,12 +177,15 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return act(path, kind, done, (p, _) -> onWindows.apply(p), (p, _) -> elsewhere.apply(p));
   }
   private static Object act(Object path, String kind, String done, InZipOp<String> onWindows, InZipOp<Path> elsewhere){
+    return act(path, kind, done, (disk, names) -> isWindows() ? onWindows.apply(disk, names) : elsewhere.apply(diskPath(disk), names));
+  }
+  private static Object act(Object path, String kind, String done, InZipOp<String> op){
     var disk= onDisk(path);
-    var names= parts(path).stream().skip(1);
-    try{ return isWindows() ? onWindows.apply(disk, names.map(n -> zipName(n).orElse("")).toList()) : elsewhere.apply(diskPath(disk), names.toList()); }
+    try{ return op.apply(disk, inZips(path)); }
     catch (UncheckedIOException e){ throw failed(path, kind, done, e.getCause()); }
     catch (IOException e){ throw failed(path, kind, done, e); }
   }
+  private static List<String> inZips(Object path){ return parts(path).stream().skip(1).map(n -> isWindows() ? zipName(n).orElse("") : n).toList(); }
   private static String onDisk(Object path){
     var disk= parts(path).getFirst();
     if (isWindows() == disk.startsWith("/") || isWindows() && !WindowsFile.isPath(disk)){ throw notOfThisSystem(path); }

@@ -47,7 +47,7 @@ WholeFsAccessInsteadOf: {
 //@Group `WholeFsAccess`
 ///An `FsPath` that is not a path of the system running this program is a deterministic error.
 ///A file or a folder that can not be read is a non deterministic error.
-///Only ``.readBytes``, ``.list`` and ``.writeBytes`` accept a path into a zip file.
+///Only ``.readBytes``, ``.list``, ``.writeBytes`` and ``.move`` accept a path into a zip file.
 CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .readBytes(path: FsPath): List[Byte];
   ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`. ``folder`` can also be a zip file.
@@ -144,8 +144,10 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   ///Every other file in that zip file is kept as it is, with its name, time and permissions; the empty folders and the comment of the zip file are not kept.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
   ///Moves the file or the folder at ``from`` to ``to``; when both are in the same folder, this is a rename. A link is not followed: the link itself moves.
-  ///Makes every missing folder of ``to``.
+  ///Makes every missing folder and every missing zip file of ``to``.
   ///Nothing is replaced: when something is at ``to``, that is a non deterministic error.
+  ///``from`` and ``to`` can both be inside zip files. When only one of them is, that is a non deterministic error.
+  ///When this program ends while moving inside zip files, a zip file can hold only the start of its new content.
   ///When ``from`` and ``to`` are on different disks, that is a non deterministic error too.
   mut .move(from: FsPath, to: FsPath): Void;
   }
