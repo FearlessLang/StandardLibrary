@@ -305,7 +305,7 @@ NonPortableInfo: Test{::
     .do{Key#(link, "volume").size.assertEq 36}
     .let device= {InfoOf#(s, `Str:"/dev/null"`)}
     .do{Key#(device, "kind").assertEq "characterDevice"}
-    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "owner").assertEq `Str:"root"`}
     .do{Key#(device, "ownerId").assertEq "0"}
     .do{Key#(device, "creationTime").assertEq "absent"}
     .do{Key#(device, "flags").assertEq "absent"}
@@ -325,7 +325,7 @@ NonPortableInfo: Test{::
     .let device= {InfoOf#(s, `Str:"/dev/null"`)}
     .do{Key#(device, "kind").assertEq "characterDevice"}
     .do{Key#(device, "permissions").assertEq "0666"}
-    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "owner").assertEq `Str:"root"`}
     .do{Key#(device, "ownerId").assertEq "0"}
     .do{Key#(device, "size").assertEq "absent"}
     .return{(Files#s.dataRead.readBytes(base.FsPaths.fromStr `Str:"/proc/self/status"`).size > 0).assertTrue}

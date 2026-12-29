@@ -38,8 +38,8 @@ final class LinuxInfo{
   static Map<String,Object> of(Path path) throws IOException{
     var res= new TreeMap<String,Object>();
     var names= Files.readAttributes(path, PosixFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
-    res.put("owner", names.owner().getName());
-    res.put("group", names.group().getName());
+    res.put("owner", _FsPathText$1ag$0.tagged(names.owner().getName()));
+    res.put("group", _FsPathText$1ag$0.tagged(names.group().getName()));
     var b= stat(path);
     var has= b.getInt(0);
     var mode= b.getShort(28) & 0xFFFF;

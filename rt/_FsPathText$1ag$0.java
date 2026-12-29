@@ -39,10 +39,11 @@ public interface _FsPathText$1ag$0{
     if (!absolute.matcher(units).matches()){ return Optional.empty(); }
     try{
       var t= (windows ? UTF_16LE : UTF_8).newDecoder().decode(ByteBuffer.wrap(bs)).toString();
-      return Optional.of(t.matches("[ -~\n]*") ? "Str:"+Str$c$0Instance.strExpr(t) : "UStr:"+toS(UStr$s$0Instance.instance(t).imm$escape$0()));
+      return Optional.of(tagged(t));
     }
     catch (CharacterCodingException _){ return Optional.of("Base16:"+hex.formatHex(bs)); }
   }
+  static String tagged(String t){ return t.matches("[ -~\n]*") ? "Str:"+Str$c$0Instance.strExpr(t) : "UStr:"+toS(UStr$s$0Instance.instance(t).imm$escape$0()); }
   private static Optional<byte[]> bytes(String s){
     try{
       if (s.startsWith("Base16:")){ return Optional.of(hex.parseHex(s.substring("Base16:".length()))); }
