@@ -451,19 +451,19 @@ final class DataFiles{
     return res;
   }
   private static void editZip(Path zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op, Path root) throws IOException{
-    var bytes= edit(Files.readAllBytes(zip), steps, op, UTF_8);
+    var bytes= edit(Files.readAllBytes(zip), steps, op);
     if (bytes == null){ remove(zip, root); return; }
     var tmp= tmp(root);
     Files.write(tmp, bytes, CREATE_NEW);
     Files.move(tmp, zip, ATOMIC_MOVE);
   }
-  static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op, Charset names) throws IOException{
-    var items= items(zip, names);
+  private static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
+    var items= items(zip, UTF_8);
     if (steps.isEmpty()){ op.accept(items); }
     else{
-      var inner= edit(item(items, steps.getFirst()).bytes(), steps.subList(1, steps.size()), op, names);
+      var inner= edit(item(items, steps.getFirst()).bytes(), steps.subList(1, steps.size()), op);
       if (inner == null){ items.remove(steps.getFirst()); }
-      else{ items.put(steps.getFirst(), newItem(steps.getFirst(), inner, names)); }
+      else{ items.put(steps.getFirst(), newItem(steps.getFirst(), inner, UTF_8)); }
     }
     return items.isEmpty() ? null : zip(items.values());
   }
@@ -477,7 +477,7 @@ final class DataFiles{
     items.put(name, newItem(name, bytes, ISO_8859_1));
     return zip(items.values());
   }
-  static Item newItem(String name, byte[] bytes, Charset names){
+  private static Item newItem(String name, byte[] bytes, Charset names){
     var out= new ByteArrayOutputStream();
     return Fs.of(() -> {
       try (var z= new ZipOutputStream(out, names)){
