@@ -11,7 +11,7 @@ GuiKeyTests: Test {::
   .checkDetErr({::.isMsg{:: == `KeyChord#"CONTROL+" is not a key chord. A key chord is zero or more of "CONTROL", "ALT" and "SHIFT", each at most once, then one key name that is not a modifier, joined by "+", for example "ESCAPE", "F1", "CONTROL+SHIFT+F". Key names are the names of the VK_ constants of java.awt.event.KeyEvent without VK_.`}}, {KeyChord#"CONTROL+"})
   .checkDetErr({::.isMsg{:: == `KeyChord#"f" is not a key chord. A key chord is zero or more of "CONTROL", "ALT" and "SHIFT", each at most once, then one key name that is not a modifier, joined by "+", for example "ESCAPE", "F1", "CONTROL+SHIFT+F". Key names are the names of the VK_ constants of java.awt.event.KeyEvent without VK_.`}}, {KeyChord#"f"})
   .check{KeyChord#"SHIFT+CONTROL+F" .assertEq(KeyChord#"SHIFT+CONTROL+F")}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> s.gui.run{f -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
     .let[mut Slot[mut base.KeyAction]] a = {Slots#[mut base.KeyAction]}
     .do{Block#(f.modelFps(100, {:: .action{f.close}}).onKey{:: .pressed{:: .save a}}.onKey{::}, Void)}
     .do{Block#(a!.matchAlso(Key#"A"), Void)}
@@ -20,7 +20,7 @@ GuiKeyTests: Test {::
       .ok _ -> Error.msg "Changing a KeyAction of a replaced Keys always fails";
       .info i -> i.validate{:: > "info" .isMsg{:: == "This KeyAction belongs to a Keys replaced by a later .onKey, so a key or an action added now would never run"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> ClosedKeyAction#(s.gui)}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> ClosedKeyAction#(s.gui)}).run{
       .ok _ -> Error.msg "Changing a KeyAction of a closed window always fails";
       .info i -> i.validate{:: > "info" .isMsg{:: == "This KeyAction belongs to a closed window: the CapGui.run that showed the window has returned, so a key or an action added now would never run"}}.assertTrue{i};
       }}

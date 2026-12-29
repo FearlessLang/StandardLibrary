@@ -4,45 +4,45 @@ NoDownload: SystemAttenuator { u -> {'s
   .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
   .manager -> u.manager; .sync -> u.sync.with NoDownload;
   .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
-  .iso -> NoDownload#(u.iso.close); .close -> s;
+  .iso -> NoDownload#(u.iso.self); .self -> s;
   }}
 ///Only the try and output capabilities reach the received System.
-OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.close); .close -> s } }
+OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.self); .self -> s } }
 ///Calls the received System while running: not an attenuator the runtime can apply.
 Probe: SystemAttenuator { u -> Block#(u.out, u) }
 
 _CapLog: base.InMemoryLog[Str]{}
 TestAttenuation: Test {::
   .checkWithSys{sys -> sys.readLog(_CapLog).logName.assertEq "test._CapLog"}
-  .checkWithSys{sys -> sys.try#(NoDownload#(sys).iso.close, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "NoDownload"}}}
-  .checkWithSys{sys -> sys.try#(NoDownload#(sys).iso.close, {s -> s.manager}).assertOk}
-  .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "NoDownload"}}}
-  .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager"}}}
-  .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.close, {s -> s.out}).assertOk}
-  .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.close, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager: System.manager is revoked."}}}
-  .checkWithSys{sys -> sys.try#(NoNonPortable#(sys).iso.close, {s -> s.nonPortable}).assertInfo{:: > "info" .isMsg{::.contains "NoNonPortable: System.nonPortable is revoked."}}}
-  .checkWithSys{sys -> sys.try#(NoNonPortable#(sys).iso.close, {s -> s.manager}).assertOk}
-  .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.close, {s -> s.nonPortable}).assertOk}
+  .checkWithSys{sys -> sys.try#(NoDownload#(sys).iso.self, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "NoDownload"}}}
+  .checkWithSys{sys -> sys.try#(NoDownload#(sys).iso.self, {s -> s.manager}).assertOk}
+  .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.self, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "NoDownload"}}}
+  .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.self, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager"}}}
+  .checkWithSys{sys -> sys.try#(NoManager#(NoDownload#(sys)).iso.self, {s -> s.out}).assertOk}
+  .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.self, {s -> s.manager}).assertInfo{:: > "info" .isMsg{::.contains "NoManager: System.manager is revoked."}}}
+  .checkWithSys{sys -> sys.try#(NoNonPortable#(sys).iso.self, {s -> s.nonPortable}).assertInfo{:: > "info" .isMsg{::.contains "NoNonPortable: System.nonPortable is revoked."}}}
+  .checkWithSys{sys -> sys.try#(NoNonPortable#(sys).iso.self, {s -> s.manager}).assertOk}
+  .checkWithSys{sys -> sys.try#(NoManager#(sys).iso.self, {s -> s.nonPortable}).assertOk}
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.nonPortable}).assertInfo{:: > "info" .isMsg{::.contains "System.nonPortable is revoked."}}}
-  .checkWithSys{sys -> sys.try#(FullAccessAttenuator#(sys).iso.close, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
-  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.quit}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.quit is revoked."}}}
-  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.close, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
-  .checkWithSys{sys -> sys.try#(OnlyOutput#(sys).iso.close, {s -> s.out}).assertOk}
-  .checkWithSys{sys -> sys.try#(OnlyOutput#(sys).iso.close, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "System.download is revoked."}}}
+  .checkWithSys{sys -> sys.try#(FullAccessAttenuator#(sys).iso.self, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
+  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.self, {s -> s.manager.quit}).assertInfo{:: > "info" .isMsg{::.contains "NoManagerQuit: CapManager.quit is revoked."}}}
+  .checkWithSys{sys -> sys.try#(NoManagerQuit#(sys).iso.self, {s -> s.manager.names}).assertInfo{:: > "info" .isMsg{::.contains "not started by the Fearless manager."}}}
+  .checkWithSys{sys -> sys.try#(OnlyOutput#(sys).iso.self, {s -> s.out}).assertOk}
+  .checkWithSys{sys -> sys.try#(OnlyOutput#(sys).iso.self, {s -> s.download}).assertInfo{:: > "info" .isMsg{::.contains "System.download is revoked."}}}
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.out}).assertInfo{:: > "info" .isMsg{::.contains "System.out is revoked."}}}
-  .checkWithSys{sys -> sys.try#(ErrorSystem.iso.close, {s -> s.out}).assertInfo{:: > "info" .isMsg{::.contains "System.out is revoked."}}}
+  .checkWithSys{sys -> sys.try#(ErrorSystem.iso.self, {s -> s.out}).assertInfo{:: > "info" .isMsg{::.contains "System.out is revoked."}}}
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.revocation}).assertInfo{:: > "info" .isMsg{::.contains "System.revocation is revoked."}}}
   .checkWithSys{sys -> sys.try#(ErrorSystem, {s -> s.floatMath}).assertInfo{:: > "info" .isMsg{::.contains "System.floatMath is revoked."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
     .do{ root.start }
-    .do{ s.floatMath.iso.close.pow(2.0, 3.0).assertEq 8.0 }
+    .do{ s.floatMath.iso.self.pow(2.0, 3.0).assertEq 8.0 }
     .do{ root.revoke }
     .return{ s.floatMath }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .do{ root.start }
@@ -50,67 +50,67 @@ TestAttenuation: Test {::
     .do{ root.revoke }
     .return{ n.linux }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .return{ real.revocation# }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.start was not called yet."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
-    .let[mut Revocation] copy= {root.iso.close}
+    .let[mut Revocation] copy= {root.iso.self}
     .do{ root.start }
     .do{ root# }
     .return{ copy# }
     }).assertOk}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
-    .let[mut Revocation] copy= {root.iso.close}
+    .let[mut Revocation] copy= {root.iso.self}
     .do{ root.start }
     .do{ root.revoke }
     .return{ copy# }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
-    .let[mut CapRevocationRoot] copy= {root.iso.close}
+    .let[mut CapRevocationRoot] copy= {root.iso.self}
     .do{ copy.start }
     .do{ root# }
     .return{ copy.revoke }
     }).assertOk}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .do{ root.start }
     .return{ root.start }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.start was called twice."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .return{ real.revocation.revoke }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called before .start."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .do{ root.start }
     .do{ root.revoke }
     .return{ root.revoke }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called twice."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .return{ RevokableSystem#(real.revocation, real).out }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.start was not called yet."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
-    .return{ RevokableSystem#(real.revocation, real).iso.close.out }
+    .return{ RevokableSystem#(real.revocation, real).iso.self.out }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.start was not called yet."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
     .do{ root.start }
     .return{ s.out }
     }).assertOk}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
@@ -118,26 +118,26 @@ TestAttenuation: Test {::
     .do{ root.revoke }
     .return{ s.out }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
     .do{ root.start }
-    .let[mut System] image= {s.iso.close}
+    .let[mut System] image= {s.iso.self}
     .let o= {image.out}
     .do{ root.revoke }
     .return{ image.out }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
     .do{ root.start }
-    .let[mut System] image= {s.iso.close.iso.close}
+    .let[mut System] image= {s.iso.self.iso.self}
     .do{ root.revoke }
-    .return{ image.try#(image.iso.close, {c -> c.out}) }
+    .return{ image.try#(image.iso.self, {c -> c.out}) }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
@@ -147,7 +147,7 @@ TestAttenuation: Test {::
     .do{ root.revoke }
     .return{ t#{Void}.run{.ok v -> v; .info i -> Error!(i)} }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
@@ -156,7 +156,7 @@ TestAttenuation: Test {::
     .do{ root.revoke }
     .return{ o.println "the revoked output still prints" }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let[mut System] s= {RevokableSystem#(root, real)}
@@ -165,30 +165,30 @@ TestAttenuation: Test {::
     .do{ root.revoke }
     .return{ c# }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let attenuated= {NoDownload#(RevokableSystem#(root, real))}
     .do{ root.start }
     .return{ attenuated.manager }
     }).assertOk}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let attenuated= {NoDownload#(RevokableSystem#(root, real))}
     .do{ root.start }
     .return{ attenuated.download }
     }).assertInfo{:: > "info" .isMsg{::.contains "NoDownload"}}}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .let attenuated= {NoDownload#(RevokableSystem#(root, real))}
     .do{ root.start }
-    .let[mut System] image= {attenuated.iso.close}
+    .let[mut System] image= {attenuated.iso.self}
     .do{ root.revoke }
     .return{ image.manager }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.revoke was called."}}}
-  .checkWithSys{sys -> sys.try#[System, mut System](sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#[System, mut System](sys.iso.self, {r -> Block#
     .openIso real = r
     .return{ Probe#(RevokableSystem#(real.revocation, real)) }
     }).assertInfo{:: > "info" .isMsg{::.contains "Revocation.start was not called yet."}}}

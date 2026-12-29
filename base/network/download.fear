@@ -137,8 +137,8 @@ StrUrls: Attenuator[CapDownload]{ u -> {'s
   .downloadStr(url, n, c, f) -> u.downloadStr(_StrUrls#url, n, c, _StrUrls.follower f);
   .downloadUStr(url, n, c, f) -> u.downloadUStr(_StrUrls#url, n, c, _StrUrls.follower f);
   .downloadImage(url, n, px, f) -> u.downloadImage(_StrUrls#url, n, px, _StrUrls.follower f);
-  .iso -> StrUrls#(u.iso.close);
-  .close -> s;
+  .iso -> StrUrls#(u.iso.self);
+  .self -> s;
   }}
 _StrUrls: {
   #(url: Url): Url -> Block#

@@ -17,7 +17,7 @@ public final class _CapInputCursor$js0$0 implements CapInputCursor$js0$0{
   private int at;
   _CapInputCursor$js0$0(int at){ this.at= at; }
   @Override public Object mut$iso$0(){ return new _CapInputCursor$js0$0(at); }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$$hash$0(){ synchronized (files){ return at < files.size() ? optSome(new InputFile(files.get(at))) : optEmpty(); } }
   @Override public Object mut$next$0(){ at += 1; return Void$o$0.instance; }
   @Override public Object mut$await$0(){ return arrived(-1); }

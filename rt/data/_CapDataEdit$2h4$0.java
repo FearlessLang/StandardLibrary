@@ -16,7 +16,7 @@ public final class _CapDataEdit$2h4$0 implements CapDataEdit$2h4$0{
   _CapDataEdit$2h4$0(Object data){ root= DataFiles.root("dataEdit project", data); }
   private Object str(Object path, Object content, Charset cs){ return DataFiles.writeBytes(root, path, AssetBytesRead.str(content).getBytes(cs)); }
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$paths$1(Object path){ return DataFiles.paths(root, path); }
   @Override public Object mut$read$1(Object path){ return DataFiles.read(root, path); }
   @Override public Object mut$writeStrAsciiUtf8Latin1$2(Object path, Object content){ return str(path, content, US_ASCII); }

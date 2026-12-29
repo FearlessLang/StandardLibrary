@@ -45,7 +45,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   private static final Infos$1c$0 infos= Infos$1c$0.instance;
   private static final DateTimeFormatter utc= DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSSSSSSSS'Z'", Locale.ROOT).withZone(ZoneOffset.UTC);
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$windows$0(){ return on("Windows", "windows"); }
   @Override public Object mut$linux$0(){ return on("Linux", "linux"); }
   @Override public Object mut$macOs$0(){ return on("Mac", "macOs"); }

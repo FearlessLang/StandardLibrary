@@ -342,7 +342,7 @@ Int: Sealed,DataType[Int,Int],SumNumber[Int] {
 
   .hash -> this.imm.aluNat;
   .info: Info;
-  .close -> this;
+  .self -> this;
   .sumNumber xs ->                          /// summing all numbers starting from `this`
     xs.fold( {this}, {acc,e -> acc + e} );
   .norm: Norm[Int];

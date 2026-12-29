@@ -120,5 +120,5 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     return !arg.startsWith("-D"+namesKey+"=") && !arg.startsWith("-D"+markerKey+"=") && !arg.startsWith("-Dfearless.endMarker=") && !arg.startsWith("-D"+Waits.key+"=") && !arg.startsWith("-D"+lifelineKey+"=") && !arg.startsWith("-D"+AppLog.childKey+"=");
   }
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
 }

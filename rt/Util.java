@@ -164,7 +164,7 @@ public final class Util{
   public static int cmp(OrderBy$5e$2 by, Object a, Object b){//so this is the more general method
     var ohA= (Order$1c$1)by.imm$$hash$1(a);
     var ohB= (Order$1c$1)by.imm$$hash$1(b);
-    return (Integer)((Order$1c$0)ohA.read$cmp$2(ohA.read$close$0(), ohB.read$close$0())).read$$hash$1(cmpM);
+    return (Integer)((Order$1c$0)ohA.read$cmp$2(ohA.read$self$0(), ohB.read$self$0())).read$$hash$1(cmpM);
   }
   public static Comparator<Object> toComparator(OrderBy$5e$2 ordering){
     return (a, b) -> cmp(ordering, a, b);

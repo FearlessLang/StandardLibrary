@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 final class KeyTable{
   private record Slot(long hash, int n){ Slot next(){ return new Slot(hash, n+1); } }
-  record Elem(Object key, Object close, Object val){}
+  record Elem(Object key, Object self, Object val){}
   private LinkedHashMap<Slot,Elem> elems= new LinkedHashMap<>();
   boolean sharedHash;
   static KeyTable of(OrderHashBy$2ea$2 by, Stream<Object> keys){
@@ -31,7 +31,7 @@ final class KeyTable{
   Stream<Object> keys(){ return elems.values().stream().map(Elem::key); }
   private Slot slot(OrderHash$lk$1 k){
     var s= new Slot(natToLong(k.read$hash$0()), 0);
-    for (var e= elems.get(s); e != null && !isTrue(k.read$$eq_eq$1(e.close())); e = elems.get(s)){ s = s.next(); }
+    for (var e= elems.get(s); e != null && !isTrue(k.read$$eq_eq$1(e.self())); e = elems.get(s)){ s = s.next(); }
     return s;
   }
   Elem get(OrderHashBy$2ea$2 by, Object k){ return elems.get(slot((OrderHash$lk$1)by.imm$$hash$1(k))); }
@@ -40,7 +40,7 @@ final class KeyTable{
     var s= slot(ord);
     var old= elems.get(s);
     sharedHash |= s.n() > 0;
-    elems.put(s, old == null ? new Elem(k, ord.read$close$0(), val) : new Elem(old.key(), old.close(), val));
+    elems.put(s, old == null ? new Elem(k, ord.read$self$0(), val) : new Elem(old.key(), old.self(), val));
     return old;
   }
   Elem remove(OrderHashBy$2ea$2 by, Object k){ return remove(slot((OrderHash$lk$1)by.imm$$hash$1(k))); }
@@ -60,5 +60,5 @@ final class KeyTable{
       remove(s);
     }
   }
-  void replaceVals(UnaryOperator<Object> f){ elems.replaceAll((_, e) -> new Elem(e.key(), e.close(), f.apply(e.val()))); }
+  void replaceVals(UnaryOperator<Object> f){ elems.replaceAll((_, e) -> new Elem(e.key(), e.self(), f.apply(e.val()))); }
 }

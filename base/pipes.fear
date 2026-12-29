@@ -4,19 +4,19 @@
 //>   .check{Math.ln(Math.asin(Math.clamp({::}, -1.0, +1.0, 12.0))#)
 //>     .assertEq(12.0 |> {Math.clamp({::}, -1.0, +1.0, ::)} |> {Math.asin :: #} |> {Math.ln ::})}
 Operation[S:**, R:**]: Pipe[Operation[S, R]] {
-  .close -> this;
+  .self -> this;
   mut #(source: S): R
   }
 
 //@Group "functions"
 /// An interface to allow for piping of operations on a source S.
 Pipe[S:*]: {
-  mut  .close: mut  S;
-  read .close: read S;
+  mut  .self: mut  S;
+  read .self: read S;
 
-  mut  |>[R:*](fn: mut Operation[mut  S, R]): R -> fn#(this.close);
-  read |>[R:*](fn: mut Operation[read S, R]): R -> fn#(this.close);
-  imm  |>[R:*](fn: mut Operation[imm  S, R]): R -> fn#(this.close);
+  mut  |>[R:*](fn: mut Operation[mut  S, R]): R -> fn#(this.self);
+  read |>[R:*](fn: mut Operation[read S, R]): R -> fn#(this.self);
+  imm  |>[R:*](fn: mut Operation[imm  S, R]): R -> fn#(this.self);
 
   /// `this.void` returns `Void`.
   read .void: Void -> Void;

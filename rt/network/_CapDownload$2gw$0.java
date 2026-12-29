@@ -2,7 +2,7 @@ package _base;
 
 public final class _CapDownload$2gw$0 implements CapDownload$2gw$0{
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
 
   @Override public Object mut$downloadBytes$3(Object url, Object maxBytes, Object follower){
     var bs= DownloadFetch.bytes(url, AssetBytesRead.nat(maxBytes), follower);

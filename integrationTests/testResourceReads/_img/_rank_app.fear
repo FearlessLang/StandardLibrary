@@ -42,14 +42,14 @@ ImagesThatCanNotBeDecoded: Test{::
     )}}, {t -> Junk.readImage(t.assetRead, 1000000)})
   .checkWithSys{s -> Block#
     .let path= {s.sync.read(Pub).read(L#("in_path.txt")).readStr(base.StrCleaners.utf8OrElse{Recover})}
-    .return{Try#(s.iso.close, {t -> t.inputCursor#.match{.some n -> n.readImage(1000000); .empty -> base.Error.msg "no opened file"}}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.inputCursor#.match{.some n -> n.readImage(1000000); .empty -> base.Error.msg "no opened file"}}).assertInfo{::.isMsg{:: == (
        "File with absolute path "+path
       |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
       )}}}
     }
   .checkWithSys{s -> Block#
     .let url= {s.sync.read(Pub).read(L#("url.txt")).readStr(base.StrCleaners.utf8)}
-    .return{Try#(s.iso.close, {t -> t.download.downloadImage(base.Urls#url, 1000, 1000000)}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.download.downloadImage(base.Urls#url, 1000, 1000000)}).assertInfo{::.isMsg{:: == (
        "Resource with url "+url
       |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
       )}}}

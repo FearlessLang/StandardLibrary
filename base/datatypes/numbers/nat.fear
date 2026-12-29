@@ -326,7 +326,7 @@ Nat: Sealed,DataType[Nat,Nat],SumNumber[Nat],InfoKey {
     .default -> {};
     };
 
-  .close->this;
+  .self->this;
   .sumNumber xs ->                        /// summing all numbers starting from `this`
     xs.fold( {this}, {acc,e -> acc + e} );
   .hashWith(other: Nat): Nat -> this.aluMulWrap(1000003).aluAddWrap(other);
