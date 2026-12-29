@@ -67,27 +67,22 @@ CapOutput: ToIso[CapOutput],WidenTo[CapOutput] {
 
 //@Group "input and output"
 //@Group `System`
-///A cursor on the list of the inputs of the program, in the order they arrived. An input is a file or a folder.
+///A cursor on the list of the input files and folders of the program, in the order they arrived.
 ///The file opened to start the program is the first one; every file and every folder dropped on a window of the program, and every file that a `CapManager.run` gives to this program while it runs, arrives after it.
 ///``sys.inputCursor`` is a new cursor at the first position.
 CapInputCursor: ToIso[CapInputCursor],WidenTo[CapInputCursor] {
-  mut #: mut Opt[mut CapInput]; ///the input at the position of this cursor: empty until an input arrives there, then that input
+  mut #: mut Opt[mut CapInputCursorNode]; ///the file or folder at the position of this cursor: empty until one arrives there
   mut .next: Void; ///moves this cursor to the next position
-  ///Waits until an input arrives at the position of this cursor, and returns that input.
-  mut .await: mut CapInput;
-  ///Waits until an input arrives at the position of this cursor, or until ``time`` has passed: empty when no input arrived.
-  mut .awaitUpTo(time: Duration): mut Opt[mut CapInput];
+  ///Waits until a file or a folder arrives at the position of this cursor, and returns it.
+  mut .await: mut CapInputCursorNode;
+  ///Waits until a file or a folder arrives at the position of this cursor, or until ``time`` has passed: empty when none arrived.
+  mut .awaitUpTo(time: Duration): mut Opt[mut CapInputCursorNode];
   }
 
 //@Group `CapInputCursor`
-CapInput: ToIso[CapInput],WidenTo[CapInput] {
-  mut .path: FsPath;
-  mut .content: mut Opt[mut CapInputCursorNode]; ///empty for a folder
-  }
-
-//@Group `CapInputCursor`
+///A file, or a folder. Each method that reads a folder is a non deterministic error.
 CapInputCursorNode: ToIso[CapInputCursorNode],WidenTo[CapInputCursorNode] {
-  mut .label: Str; ///best effort portable name
+  mut .path: FsPath; ///for a file inside a zip file, the path of that zip file
   mut .readStr(cleaner: F[Str, mut StrCleaner]): Str;
   mut .readUStr(cleaner: F[UStr, mut UStrCleaner]): UStr;
   mut .readBytes: List[Byte];

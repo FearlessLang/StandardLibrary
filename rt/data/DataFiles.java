@@ -293,9 +293,8 @@ final class DataFiles{
     var name= r.name();
     resource(name, path);
     var at= resolve(r.path(), path);
-    if (!(at.orElse(null) instanceof Resource)){ throw refused(name, path, at.isEmpty() ? "names no resource." : "names a folder, not a file."); }
-    var label= name+"/"+String.join("/", path);
-    return new InputFile("Resource with path "+label, label, () -> held(r, false, () -> bytes(r, path)));
+    if (!(at.orElse(null) instanceof Resource f)){ throw refused(name, path, at.isEmpty() ? "names no resource." : "names a folder, not a file."); }
+    return new InputFile("Resource with path "+name+"/"+String.join("/", path), f.path(), () -> held(r, false, () -> bytes(r, path)));
   }
   private static Object write(String name, Path root, List<String> path, byte[] bytes) throws IOException{
     writable(name, path);

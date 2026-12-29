@@ -9,5 +9,5 @@ MissingOpenedFile: Test{::
   .checkNonDetErrWithSys({::.isMsg{m -> (m.startsWith "File with absolute path ") && {m.endsWith(
      "gone.txt"
     |"cannot be read as bytes"
-    )}}}, {s -> s.inputCursor# !.content!.readStr(base.StrCleaners.utf8)})
+    )}}}, {s -> s.inputCursor#.match{.some n -> n.readStr(base.StrCleaners.utf8); .empty -> "none"}})
   }

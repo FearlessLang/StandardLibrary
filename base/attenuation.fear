@@ -157,25 +157,17 @@ RevokableOutput: { #(r: mut Revocation, u: mut CapOutput): mut CapOutput -> {'s
 //@Group `CapInputCursor`
 //@Group `Revocation`
 RevokableInputCursor: { #(r: mut Revocation, u: mut CapInputCursor): mut CapInputCursor -> {'s
-  # -> Block#(r#, u#.match{.some i -> Opts#(RevokableInput#(r, i)); .empty -> {}});
+  # -> Block#(r#, u#.match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
   .next -> Block#(r#, u.next);
-  .await -> Block#(r#, RevokableInput#(r, u.await));
-  .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some i -> Opts#(RevokableInput#(r, i)); .empty -> {}});
+  .await -> Block#(r#, RevokableInputCursorNode#(r, u.await));
+  .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
   .iso -> RevokableInputCursor#(r.iso.close, u.iso.close);
-  .close -> s;
-  }}
-//@Group `CapInput`
-//@Group `Revocation`
-RevokableInput: { #(r: mut Revocation, u: mut CapInput): mut CapInput -> {'s
-  .path -> Block#(r#, u.path);
-  .content -> Block#(r#, u.content.match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
-  .iso -> RevokableInput#(r.iso.close, u.iso.close);
   .close -> s;
   }}
 //@Group `CapInputCursorNode`
 //@Group `Revocation`
 RevokableInputCursorNode: { #(r: mut Revocation, u: mut CapInputCursorNode): mut CapInputCursorNode -> {'s
-  .label -> Block#(r#, u.label);
+  .path -> Block#(r#, u.path);
   .readStr c -> Block#(r#, u.readStr c);
   .readUStr c -> Block#(r#, u.readUStr c);
   .readBytes -> Block#(r#, u.readBytes);

@@ -28,7 +28,11 @@ DataProjectReads: Test{::
   .checkWithSys{s -> s.sync.read(Pub).paths({}).assertEq({::}, L#("notes", "pics", "readme.txt", "todo"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics")).assertEq({::}, L#("deep", "inner", "one.txt"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics", "inner")).assertEq({::}, L#("three.txt"))}
-  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).label.assertEq "data.Pub/readme.txt"}
+  .checkWithSys{s -> Block#
+    .let path= {s.sync.read(Pub).read(L#("readme.txt")).path.str}
+    .return{(path.endsWith `readme.txt"` || {path.endsWith `.zip"`}).assertTrue}
+    }
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("pics", "inner", "three.txt")).path.str.endsWith `.zip"`.assertTrue}
   .checkWithSys{s -> (s.sync.read(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
   .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).readBytes.size.assertEq 2}
   .checkWithSys{s -> (s.sync.read(Pub).read(L#("notes", "a.txt")).readStr(base.StrCleaners.utf8)).assertEq "first"}
