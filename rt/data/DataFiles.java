@@ -147,7 +147,7 @@ final class DataFiles{
         if (l != null){ taken.add(l); }
         if (l == null || !Waits.free(e.getKey(), e.getValue(), w.id)){ return false; }
       }
-      for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getValue()); } }
+      for (var m : mounts.entrySet()){ if (want.containsKey(locks.get(m.getKey())) && want.get(locks.get(m.getKey()))){ dropTmps(m.getKey(), m.getValue()); } }
       w.hide();
       ok = true;
       return true;
@@ -236,9 +236,12 @@ final class DataFiles{
     try{ return FileChannel.open(lock, CREATE, READ, WRITE); }
     catch (IOException e){ throw new UncheckedIOException(e); }
   }
-  private static void dropTmps(Path root) throws IOException{
+  private static void dropTmps(String name, Path root) throws IOException{
     try (var s= Files.list(root)){
-      for (var p : s.filter(p -> tmpName.matcher(p.getFileName().toString()).matches()).toList()){ deleteTree(p); }
+      for (var p : s.filter(p -> tmpName.matcher(p.getFileName().toString()).matches()).toList()){
+        try{ deleteTree(p); }
+        catch (IOException _){ throw nonDetErr("The data project mounted on \""+name+"\" is not valid.\nIts root folder holds \""+p.getFileName()+"\", which is left by a write or a delete that did not finish, and which cannot be deleted."); }
+      }
     }
   }
   private static Path tmp(Path root){ return root.resolve("."+UUID.randomUUID()+".tmp"); }
