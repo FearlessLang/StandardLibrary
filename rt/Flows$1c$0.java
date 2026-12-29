@@ -102,6 +102,10 @@ final class Flow$o$1Instance implements Flow$o$1{
   @Override public Object mut$distinct$1(Object by){
     return stage(d -> new FlowDistinctSink(d, (OrderHashBy$2ea$2)by));
   }
+  @Override public Object mut$distinctMut$1(Object by){
+    return stage(d -> new FlowAllToAllSink(new FlowDistinctSink(new FlowAllToAllSink(d, all), (OrderHashBy$2ea$2)by), all));
+  }
+  private static final F$3$2 all= new F$3$2(){ @Override public Object read$$hash$1(Object xs){ return xs; } };
   private Object same(){ return new Flow$o$1Instance(take()); }
   @Override public Object mut$suppressMisuseExceptions$0(){ return same(); }
   @Override public Object mut$hintSequential$0(){ return same(); }
@@ -188,9 +192,9 @@ final class FlowDistinctSink implements FlowSink{
   FlowDistinctSink(FlowSink down, OrderHashBy$2ea$2 by){ this.down= down; this.by= by; }
   private final FlowSink down;
   private final OrderHashBy$2ea$2 by;
-  private final Object keys= Vars$o$0.instance.imm$$hash$1(List$o$1.instance);
+  private final KeyTable keys= new KeyTable();
   @Override public void accept(Object e){
-    if (isTrue(_KeepNew$5g$0.instance.imm$$hash$2(keys, by.imm$$hash$1(e)))){ down.accept(e); }
+    if (keys.put(by, e, e) == null){ down.accept(e); }
   }
   @Override public boolean done(){ return down.done(); }
   @Override public void finish(){ down.finish(); }
