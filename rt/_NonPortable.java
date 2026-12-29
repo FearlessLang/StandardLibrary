@@ -14,7 +14,6 @@ import java.net.URLDecoder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.CharBuffer;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
@@ -100,30 +99,6 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   private static Optional<byte[]> existing(String p) throws IOException{
     try{ return Optional.of(WindowsFile.read(p)); }
     catch (NoSuchFileException _){ return Optional.empty(); }
-  }
-  @Override public Object mut$readBytes$3(Object path, Object zipSteps, Object zipEntry){
-    var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
-    var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
-    if (entry.isEmpty()){ return mut$readBytes$1(path); }
-    return act(path, inZip(entry), "read", p -> inZip(WindowsFile.read(p), steps, entry), p -> inZip(Files.readAllBytes(p), steps, entry));
-  }
-  private static String inZip(String entry){ return "file "+Str$c$0Instance.strExpr(entry)+" inside the zip file"; }
-  private static Object inZip(byte[] zip, List<String> steps, String entry) throws IOException{ return bytes(DataFiles.item(DataFiles.items(zip, steps, ISO_8859_1), entry).bytes()); }
-  @Override public Object mut$writeBytes$4(Object path, Object zipSteps, Object zipEntry, Object content){
-    var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
-    var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
-    if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
-    var item= DataFiles.newItem(entry, Byte$o$0Instance.unwrapAll(content), ISO_8859_1);
-    act(path, inZip(entry), "written", p -> WindowsFile.write(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item), ISO_8859_1)), p -> Files.write(p, DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item), ISO_8859_1)));
-    return Void$o$0.instance;
-  }
-  private static void put(Map<String,DataFiles.Item> items, String entry, DataFiles.Item item){
-    if (items.keySet().stream().anyMatch(k -> k.startsWith(entry+"/") || entry.startsWith(k+"/"))){ throw new UncheckedIOException(new FileAlreadyExistsException(entry)); }
-    items.put(entry, item);
-  }
-  @Override public Object mut$makeFolder$1(Object path){
-    act(path, "folder", "made", WindowsFile::makeFolder, Files::createDirectory);
-    return Void$o$0.instance;
   }
   @Override public Object mut$list$1(Object folder){
     return act(folder, "folder", "listed", (p, names) -> {
