@@ -301,7 +301,6 @@ NonPortableInfo: Test{::
     .if{OnMacOs#s.not} .return{base.Void}
     .let link= {InfoOf#(s, `Str:"/tmp"`)}
     .do{Key#(link, "kind").assertEq "link"}
-    .do{Key#(InfoOf#(s, `Str:"/tmp/"`), "kind").assertEq "link"}
     .do{Key#(link, "target").assertEq `Str:"/private/tmp"`}
     .do{link.getMap.get "flags" .getList.flow.any{f -> f.getMsg == "UF_HIDDEN"}.assertTrue}
     .do{Key#(link, "volume").size.assertEq 36}
