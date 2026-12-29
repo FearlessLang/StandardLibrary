@@ -35,7 +35,7 @@ final class SvgRead{
   private static final Pattern number= Pattern.compile("\\s*,?\\s*([-+]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?)");
   private static final Pattern flag= Pattern.compile("\\s*,?\\s*([01])");
   private static final Pattern command= Pattern.compile("\\s*([mlhvcsqtazMLHVCSQTAZ])([^mlhvcsqtazMLHVCSQTAZ]*)");
-  private static final Pattern function= Pattern.compile("\\s*,?\\s*([a-zA-Z]+)\\s*\\(([^()]*)\\)");
+  private static final Pattern function= Pattern.compile(",?\\s*([a-zA-Z]+)\\s*\\(([^()]*)\\)");
   private static final Map<String,Set<Integer>> arguments= Map.ofEntries(
     Map.entry("M", Set.of(2)), Map.entry("L", Set.of(2)), Map.entry("H", Set.of(1)), Map.entry("V", Set.of(1)), Map.entry("C", Set.of(6)),
     Map.entry("S", Set.of(4)), Map.entry("Q", Set.of(4)), Map.entry("T", Set.of(2)), Map.entry("A", Set.of(7)), Map.entry("Z", Set.of(0)),
@@ -48,19 +48,20 @@ final class SvgRead{
   private static final Kind fraction= number(0, 1);
   private static final Kind rule= words("nonzero", "evenodd");
   private static final Kind paint= new Kind("\"none\", \"#RGB\", \"#RRGGBB\" and \"url(#id)\"", v -> v.matches("none|"+colour+"|url\\(#"+id+"\\)"));
-  private static final Kind transform= new Kind("lists of translate(..), scale(..), rotate(..), skewX(..), skewY(..) and matrix(..)", SvgRead::isTransform);
-  private static final Kind points= new Kind("lists of points", v -> count(v, false, -max) % 2 == 0);
+  private static final String apart= ". Between two numbers there is a space or a comma, and no space is before a comma";
+  private static final Kind transform= new Kind("lists of translate(..), scale(..), rotate(..), skewX(..), skewY(..) and matrix(..)"+apart, SvgRead::isTransform);
+  private static final Kind points= new Kind("the x and the y of one or more points"+apart, v -> apart(v, -max) % 2 == 0);
   private static final Map<String,Kind> kinds= Map.ofEntries(
     Map.entry("id", new Kind("a letter or \"_\", then letters, digits, \"_\", \".\" and \"-\"", v -> v.matches(id))),
     Map.entry("fill", paint), Map.entry("stroke", paint), Map.entry("stop-color", new Kind("\"#RGB\" and \"#RRGGBB\"", v -> v.matches(colour))),
     Map.entry("clip-path", new Kind("\"url(#id)\"", v -> v.matches("url\\(#"+id+"\\)"))), Map.entry("xlink:href", new Kind("\"#id\"", v -> v.matches("#"+id))),
     Map.entry("fill-rule", rule), Map.entry("clip-rule", rule), Map.entry("transform", transform), Map.entry("gradientTransform", transform),
     Map.entry("fill-opacity", fraction), Map.entry("stroke-opacity", fraction), Map.entry("stop-opacity", fraction), Map.entry("opacity", fraction), Map.entry("offset", fraction),
-    Map.entry("stroke-width", size), Map.entry("width", size), Map.entry("height", size), Map.entry("r", size), Map.entry("rx", size), Map.entry("ry", size),
+    Map.entry("stroke-width", new Kind("numbers more than 0, up to "+max, v -> count(v, false, 0) == 1 && side(v, 0) > 0)), Map.entry("width", size), Map.entry("height", size), Map.entry("r", size), Map.entry("rx", size), Map.entry("ry", size),
     Map.entry("stroke-linecap", words("butt", "round", "square")), Map.entry("stroke-linejoin", words("miter", "round", "bevel")), Map.entry("stroke-miterlimit", number(1, max)),
-    Map.entry("stroke-dasharray", new Kind("lists of numbers from 0 to "+max, v -> count(v, false, 0) > 0)),
+    Map.entry("stroke-dasharray", new Kind("lists of numbers from 0 to "+max+apart, v -> apart(v, 0) > 0)),
     Map.entry("gradientUnits", words("userSpaceOnUse", "objectBoundingBox")),
-    Map.entry("viewBox", new Kind("four numbers, where the last two are more than 0", v -> count(v, false, -max) == 4 && side(v, 2) > 0 && side(v, 3) > 0)),
+    Map.entry("viewBox", new Kind("four numbers, where the last two are more than 0"+apart, v -> apart(v, -max) == 4 && side(v, 2) > 0 && side(v, 3) > 0)),
     Map.entry("points", points), Map.entry("d", new Kind("the path data of SVG 1.1", SvgRead::isPath)));
   private static final List<String> shapes= List.of("path", "rect", "circle", "polygon", "polyline");
   private static final List<String> inGroup= Stream.concat(shapes.stream(), Stream.of("g", "defs", "use", "clipPath", "linearGradient", "radialGradient")).toList();
@@ -93,6 +94,10 @@ final class SvgRead{
       if (value < min || value > max || n == 0 && m.group().contains(",")){ return -1; }
     }
   }
+  private static int apart(String list, int min){
+    var n= count(list, false, min);
+    return list.strip().split(",\\s*|\\s+").length == n ? n : -1;
+  }
   private static boolean isPath(String v){
     var m= command.matcher(v);
     var at= 0;
@@ -110,7 +115,7 @@ final class SvgRead{
     var m= function.matcher(v);
     var at= 0;
     while (m.find()){
-      if (m.start() != at || !arguments.getOrDefault(m.group(1), Set.of()).contains(count(m.group(2), false, -max))){ return false; }
+      if (m.start() != at || !arguments.getOrDefault(m.group(1), Set.of()).contains(apart(m.group(2), -max))){ return false; }
       at = m.end();
     }
     return at > 0 && v.substring(at).matches("\\s*");
