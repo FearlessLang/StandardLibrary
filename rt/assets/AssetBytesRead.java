@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.zip.ZipInputStream;
 
@@ -88,16 +89,13 @@ final class AssetBytesRead{
       );
   }
 
+  private static final Pattern packageFolder= Pattern.compile("/(_[a-z][a-z0-9_]*)/");
   static String autoloadJavaPackage(String path){
     var prefix= "fear:/";
     if (!path.startsWith(prefix)){ throw invalidAssetDescriptor("path does not start with "+prefix+"\npath: "+path); }
-    var rest= path.substring(prefix.length());
-    var slash= rest.indexOf('/');
-    var folder= slash < 0 ? rest : rest.substring(0, slash);
-    if (folder.length() < 2 || folder.charAt(0) != '_'){
-      throw invalidAssetDescriptor("path has no valid package folder: "+path);
-    }
-    return folder;
+    var m= packageFolder.matcher(path);
+    if (!m.find()){ throw invalidAssetDescriptor("path has no valid package folder: "+path); }
+    return m.group(1);
   }
 
   static List<List<String>> loadAutoloaded(String javaPkg){
