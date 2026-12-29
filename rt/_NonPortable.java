@@ -81,13 +81,13 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return act(path, inZip(entry), "read", p -> inZip(WindowsFile.read(p), steps, entry), p -> inZip(Files.readAllBytes(p), steps, entry));
   }
   private static String inZip(String entry){ return "file "+Str$c$0Instance.strExpr(entry)+" inside the zip file"; }
-  private static Object inZip(byte[] zip, List<String> steps, String entry) throws IOException{ return bytes(DataFiles.item(DataFiles.items(zip, steps), entry).bytes()); }
+  private static Object inZip(byte[] zip, List<String> steps, String entry) throws IOException{ return bytes(DataFiles.item(DataFiles.items(zip, steps, ISO_8859_1), entry).bytes()); }
   @Override public Object mut$writeBytes$4(Object path, Object zipSteps, Object zipEntry, Object content){
     var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
     var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
     if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
     var item= new DataFiles.Item(LocalDateTime.now(), Byte$o$0Instance.unwrapAll(content));
-    act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item))), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item))));
+    act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item), ISO_8859_1)), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item), ISO_8859_1)));
     return Void$o$0.instance;
   }
   private static void put(Map<String,DataFiles.Item> items, String entry, DataFiles.Item item){
