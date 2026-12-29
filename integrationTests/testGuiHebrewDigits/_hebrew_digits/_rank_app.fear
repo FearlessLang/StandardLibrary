@@ -1,0 +1,9 @@
+use base.Main as Main;
+use base.WidthNat as WidthNat;
+use base.HeightNat as HeightNat;
+
+HebrewDigits: Main{ sys -> sys.gui.run{f -> f
+  .title "GuiHebrewDigits: a word from left to right, a word from right to left, and digits"
+  .virtualPixelSpace(WidthNat#400, HeightNat#200)
+  .content.pane{:: .uTextField{:: .width 380 .height 60 .textHeight 24 .uText("room ".u "05D0 05D1 05D2 0020 0031 0032 0033")} }
+  }}

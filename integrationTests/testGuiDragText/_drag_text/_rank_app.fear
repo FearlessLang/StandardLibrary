@@ -1,0 +1,10 @@
+use base.Main as Main;
+use base.False as False;
+use base.WidthNat as WidthNat;
+use base.HeightNat as HeightNat;
+
+DragText: Main{ sys -> sys.gui.run{f -> f
+  .title "GuiDragText: two lines in a text area that does not wrap"
+  .virtualPixelSpace(WidthNat#400, HeightNat#200)
+  .content.pane{:: .textArea{:: .width 200 .height 100 .wrap False .text("first line" | "second line")} }
+  }}

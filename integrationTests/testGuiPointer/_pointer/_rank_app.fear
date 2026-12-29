@@ -1,0 +1,14 @@
+use base.Main as Main;
+use base.Debug as Debug;
+use base.WidthNat as WidthNat;
+use base.HeightNat as HeightNat;
+
+Pointer: Main{ sys -> sys.gui.startUndecorated(+0.25).run{f -> f
+  .title "GuiPointer: the pane prints where the pointer is"
+  .virtualPixelSpace(WidthNat#400, HeightNat#200)
+  .content.pane{:: .mouse{::
+    .dragged{x, y, _, _, _ -> Debug#("dragged to "+(x.get)+" "+(y.get))}
+    .released{x, y, _, _, _ -> Debug#("released at "+(x.get)+" "+(y.get))}
+    .exited{x, y, _, _, _ -> Debug#("exited at "+(x.get)+" "+(y.get))}
+    }}
+  }}
