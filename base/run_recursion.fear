@@ -1,5 +1,5 @@
 //@Group "control flow"
-/// ``RunRecursion#{..}`` runs the lambda on a fresh thread whose stack holds `.stackSize` bytes,
+/// ``RunRecursion#{..}`` runs the lambda on a thread whose stack holds `.stackSize` bytes,
 /// so deeply recursive code can go much deeper than the
 /// stack of its caller allows. The caller waits for the result; errors propagate to the caller.
 /// Each type implementing `RunRecursion` is a family, tuning its own constants:

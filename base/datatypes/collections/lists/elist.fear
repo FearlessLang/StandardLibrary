@@ -346,7 +346,7 @@ EList[E:*]: Sealed, _EditableList[E, EList[E]] {
   imm .flow: mut Flow[imm E];
 
   /// ``this.list`` drains ``this`` and returns a `List` of all the elements of this.
-  /// Time Complexity: O(1)
+  /// Time Complexity: O(1); O(n) on a view made by `EList.eView`.
   //> .check{Block#
   //>   .let elist ={ELists#(1,2,3,4)}
   //>   .do{elist.list .assertEq({::}, Lists#(1,2,3,4))}
