@@ -22,11 +22,7 @@ _CollapseStep: {
         .gt -> Block#(last.set(Opts#o), kept.get.add(e), Void) }
       }
   }
-_MappingStep: { #[K,E:*](m: mut Map[K,E], k: K, e: E): mut Map[K,E] ->
-  m.containsKey(k) ?{
-    .then -> Error.msg"Flow.mapping: two elements have the same key";
-    .else -> m.with(k, e)
-  }}
+_MappingStep: { #[K,E:*](m: mut Map[K,E], k: K, e: E, repeated: Str): mut Map[K,E] -> _Magic! }
 _Keyed[E:*,K]: { mut .elem: E; read .key: read Order[K]; }
 _Keyeds: { #[E:*,K](key: read Order[K], elem: E): mut _Keyed[E,K] ->
   { .elem -> elem; .key -> key; } }

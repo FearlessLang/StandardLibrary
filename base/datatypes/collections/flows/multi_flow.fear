@@ -5,11 +5,6 @@ _BiFlows: {
   }
 //@Group `BiFlow`
 BiKeyElemMapper[A:*,B:*,K,E:*]: { .key(a: A, b: B): K; .elem(a: A, b: B): E; }
-_BiMappingStep: { #[K,E:*](m: mut Map[K,E], k: K, e: E): mut Map[K,E] ->
-  m.containsKey(k) ?{
-    .then -> Error.msg"BiFlow.mapping: two pairs have the same key";
-    .else -> m.with(k, e)
-    } }
 
 //@Group "flows"
 /// A pair of channels, made by `Flow.with`: the element at index ``i`` of one channel goes with the element at index ``i`` of the other.
@@ -39,7 +34,7 @@ BiFlow[A:*,B:*]: Sealed {
   //>   .check{Flows#("a", "b").with(Flows#(1, 2)).mapping({::}, {.key k, _ -> k; .elem _, e -> e}).get "b" .assertEq 2}
   //>   .checkDetErr({::.isMsg{:: == "BiFlow.mapping: two pairs have the same key"}}, {Flows#("a", "a").with(Flows#(1, 2)).mapping({::}, {.key k, _ -> k; .elem _, e -> e})})
   mut .mapping[K,K0,E0:*](by: OrderHashBy[K,K0], kem: BiKeyElemMapper[A,B,K,E0]): mut Map[K,E0] ->
-    this.getFold({Maps#(by)}, {m, a, b -> _BiMappingStep#(m, kem.key(a, b), kem.elem(a, b))});
+    this.getFold({Maps#(by)}, {m, a, b -> _MappingStep#(m, kem.key(a, b), kem.elem(a, b), "BiFlow.mapping: two pairs have the same key")});
 
   /// ``this.getMerge f`` returns the flow of ``f#(a, b)`` for each pair of elements, in order.
   /// Throws if the channels differ in size, before any call of ``f``.
