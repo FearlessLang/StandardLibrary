@@ -19,6 +19,7 @@ Pub: base.DataRead{}
 
 OpenedFileTests: UnitTests{::
   .test TheOpenedFile
+  .test EachImageOfAnInputCursorHasItsOwnPosition
   .test TextCutByTheEndOfTheBytes
   .test TheCleaners
   }
@@ -27,6 +28,23 @@ TheOpenedFile: Test{::
   .checkWithSys{s -> s.inputCursor#.isSome.assertTrue}
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readStr(base.StrCleaners.utf8OrElse{Recover}); .empty -> "none"}.assertEq "caf? time"}
   .checkWithSys{s -> base.Block#.let c= {s.inputCursor} .do{c.next} .return{c#.isSome.assertFalse}}
+  }
+
+EachImageOfAnInputCursorHasItsOwnPosition: Test{::
+  .checkWithSys{s -> base.Block#
+    .let[mut base.CapInputCursor] c= {s.inputCursor}
+    .let[mut base.CapInputCursor] image= {c.iso.close}
+    .do{image.next}
+    .return{c#.isSome.assertTrue}}
+  .checkWithSys{s -> base.Block#
+    .let[mut base.CapInputCursor] c= {s.inputCursor}
+    .do{s.try#(c.iso.close, {k -> base.Block#[base.Void,base.Void](k.next, base.Error.msg "x")}).assertInfo}
+    .return{c#.isSome.assertTrue}}
+  .checkWithSys{s -> base.Flows#(1, 2, 3).map(s.inputCursor.iso, {k, _ -> base.Block#
+    .openIso c= k
+    .let res= {c#.isSome}
+    .do{c.next}
+    .return{res}}).list.assertEq({::}, L#(base.True, base.True, base.True))}
   }
 
 TextCutByTheEndOfTheBytes: Test{::

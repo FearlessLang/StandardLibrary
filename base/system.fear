@@ -82,7 +82,7 @@ CapInputCursor: ToIso[CapInputCursor],WidenTo[CapInputCursor] {
 //@Group `CapInputCursor`
 ///A file, or a folder. Each method that reads a folder is a non deterministic error.
 CapInputCursorNode: ToIso[CapInputCursorNode],WidenTo[CapInputCursorNode] {
-  mut .path: FsPath; ///for a file inside a zip file, the path of that zip file
+  mut .path: FsPath;
   mut .readStr(cleaner: F[Str, mut StrCleaner]): Str;
   mut .readUStr(cleaner: F[UStr, mut UStrCleaner]): UStr;
   mut .readBytes: List[Byte];

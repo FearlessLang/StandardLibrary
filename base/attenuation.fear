@@ -273,7 +273,6 @@ _RevokableWholeFsAccess: { #(r: mut Revocation, u: mut WholeFsAccess): mut Whole
 //@Group `Revocation`
 RevokableWholeFsRead: { #(r: mut Revocation, u: mut CapWholeFsRead): mut CapWholeFsRead -> {'s
   .readBytes(p) -> Block#(r#, u.readBytes(p));
-  .readBytes(p, zs, e) -> Block#(r#, u.readBytes(p, zs, e));
   .list(p) -> Block#(r#, u.list(p));
   .info(p) -> Block#(r#, u.info(p));
   .iso -> RevokableWholeFsRead#(r.iso.close, u.iso.close);
@@ -283,12 +282,9 @@ RevokableWholeFsRead: { #(r: mut Revocation, u: mut CapWholeFsRead): mut CapWhol
 //@Group `Revocation`
 RevokableWholeFsEdit: { #(r: mut Revocation, u: mut CapWholeFsEdit): mut CapWholeFsEdit -> {'s
   .readBytes(p) -> Block#(r#, u.readBytes(p));
-  .readBytes(p, zs, e) -> Block#(r#, u.readBytes(p, zs, e));
   .list(p) -> Block#(r#, u.list(p));
   .info(p) -> Block#(r#, u.info(p));
   .writeBytes(p, c) -> Block#(r#, u.writeBytes(p, c));
-  .writeBytes(p, zs, e, c) -> Block#(r#, u.writeBytes(p, zs, e, c));
-  .makeFolder p -> Block#(r#, u.makeFolder p);
   .iso -> RevokableWholeFsEdit#(r.iso.close, u.iso.close);
   .close -> s;
   }}
@@ -326,25 +322,23 @@ RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {
   }}
 //@Group `CapFollowCursor`
 //@Group `Revocation`
-RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFollowCursor -> {'s
+RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFollowCursor -> {
   # -> Block#(r#, u#);
+  .tryGet -> Block#(r#, u.tryGet);
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .stop -> Block#(r#, u.stop);
-  .iso -> RevokableFollowCursor#(r.iso.close, u.iso.close);
-  .close -> s;
   }}
 //@Group `CapChangesCursor`
 //@Group `Revocation`
-RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut CapChangesCursor -> {'s
+RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut CapChangesCursor -> {
   # -> Block#(r#, u#);
+  .tryGet -> Block#(r#, u.tryGet);
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .stop -> Block#(r#, u.stop);
-  .iso -> RevokableChangesCursor#(r.iso.close, u.iso.close);
-  .close -> s;
   }}
 //@Group `CapSync`
 //@Group `Revocation`

@@ -1,6 +1,7 @@
 package _base;
 
 import static _base.Util.*;
+import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 import static java.nio.file.StandardCopyOption.ATOMIC_MOVE;
@@ -18,11 +19,14 @@ import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.Charset;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -62,7 +66,8 @@ final class DataFiles{
   record Dir(Path path) implements Node{}
   record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,Item> items) implements Node{}
   record Resource(Path path, List<String> steps, String entry) implements Node{}
-  record Item(long time, byte[] bytes){}
+  /// A file of zip, at head, with its content bytes.
+  record Item(byte[] zip, ZipList.Head head, byte[] bytes){}
   record Root(String name, Path path, Path lock){}
   interface Op{ Object apply(Root root, List<String> path) throws IOException; }
   interface Locked<T>{ T run() throws IOException; }
@@ -100,7 +105,7 @@ final class DataFiles{
     reachable(root);
     if (!(resolve(root.path(), path).orElse(null) instanceof Resource f)){ throw new NoSuchFileException(root.name()+"/"+String.join("/", path)); }
     if (f.entry().isEmpty()){ return Files.readAllBytes(f.path()); }
-    return item(items(f.path(), f.steps()), f.entry()).bytes();
+    return item(items(Files.readAllBytes(f.path()), f.steps(), UTF_8), f.entry()).bytes();
   }
   static void reachable(Root root){
     if (!Files.isDirectory(root.path())){ throw nonDetErr("The root folder of the data project mounted on \""+root.name()+"\" cannot be reached."); }
@@ -294,7 +299,7 @@ final class DataFiles{
     resource(name, path);
     var at= resolve(r.path(), path);
     if (!(at.orElse(null) instanceof Resource f)){ throw refused(name, path, at.isEmpty() ? "names no resource." : "names a folder, not a file."); }
-    return new InputFile("Resource with path "+name+"/"+String.join("/", path), f.path(), () -> held(r, false, () -> bytes(r, path)));
+    return new InputFile("Resource with path "+name+"/"+String.join("/", path), f.path(), f.entry().isEmpty() ? List.of() : Stream.concat(f.steps().stream(), Stream.of(f.entry())).toList(), () -> held(r, false, () -> bytes(r, path)));
   }
   private static Object write(String name, Path root, List<String> path, byte[] bytes) throws IOException{
     writable(name, path);
@@ -323,7 +328,7 @@ final class DataFiles{
         Files.write(file, bytes, CREATE_NEW);
         Files.move(tmp, d.path().resolve(rest.getFirst()), ATOMIC_MOVE);
       }
-      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), new Item(System.currentTimeMillis(), bytes)), root);
+      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), newItem(z.prefix()+String.join("/", rest), bytes, UTF_8)), root);
       case Resource _ -> throw new AssertionError(at);
     }
   }
@@ -361,7 +366,7 @@ final class DataFiles{
   }
   private static Node top(Path root) throws IOException{
     var zip= AssetBytesRead.zippedProject(root);
-    return zip.isEmpty() ? new Dir(root) : new ZipDir(zip.get(), List.of(), "", items(Files.readAllBytes(zip.get())));
+    return zip.isEmpty() ? new Dir(root) : new ZipDir(zip.get(), List.of(), "", items(Files.readAllBytes(zip.get()), UTF_8));
   }
   private static Optional<Node> resolve(Path root, List<String> path) throws IOException{
     Optional<Node> at= Optional.of(top(root));
@@ -378,13 +383,13 @@ final class DataFiles{
         if (isDir(p)){ return Optional.of(new Dir(p)); }
         if (Files.isRegularFile(p, NOFOLLOW_LINKS)){ return Optional.of(new Resource(p, List.of(), "")); }
         var zip= d.path().resolve(s+".zip");
-        return Files.isRegularFile(zip, NOFOLLOW_LINKS) ? Optional.of(new ZipDir(zip, List.of(), "", items(Files.readAllBytes(zip)))) : Optional.empty();
+        return Files.isRegularFile(zip, NOFOLLOW_LINKS) ? Optional.of(new ZipDir(zip, List.of(), "", items(Files.readAllBytes(zip), UTF_8))) : Optional.empty();
       }
       case ZipDir z -> {
         var items= z.items();
         var name= z.prefix()+s;
         if (items.containsKey(name)){ return Optional.of(new Resource(z.zip(), z.steps(), name)); }
-        if (items.containsKey(name+".zip")){ return Optional.of(new ZipDir(z.zip(), Stream.concat(z.steps().stream(), Stream.of(name+".zip")).toList(), "", items(items.get(name+".zip").bytes()))); }
+        if (items.containsKey(name+".zip")){ return Optional.of(new ZipDir(z.zip(), Stream.concat(z.steps().stream(), Stream.of(name+".zip")).toList(), "", items(items.get(name+".zip").bytes(), UTF_8))); }
         return items.keySet().stream().anyMatch(k -> k.startsWith(name+"/")) ? Optional.of(new ZipDir(z.zip(), z.steps(), name+"/", items)) : Optional.empty();
       }
       case Resource _ -> { return Optional.empty(); }
@@ -412,31 +417,33 @@ final class DataFiles{
     return res;
   }
   private static String unzipped(String name, boolean regular){ return regular && name.endsWith(".zip") ? name.substring(0, name.length()-4) : name; }
-  private static LinkedHashMap<String,Item> items(Path zip, List<String> steps) throws IOException{ return items(Files.readAllBytes(zip), steps); }
-  static LinkedHashMap<String,Item> items(byte[] zip, List<String> steps) throws IOException{
-    var res= items(zip);
-    for (var s : steps){ res = items(item(res, s).bytes()); }
+  /// With names ISO_8859_1, a name is the bytes of that name: each char is one byte.
+  static LinkedHashMap<String,Item> items(byte[] zip, List<String> steps, Charset names) throws IOException{
+    var res= items(zip, names);
+    for (var s : steps){ res = items(item(res, s).bytes(), names); }
     return res;
   }
-  private static LinkedHashMap<String,Item> items(byte[] zip) throws IOException{
+  private static LinkedHashMap<String,Item> items(byte[] all, Charset names) throws IOException{
+    var zip= names == UTF_8 ? all : ZipList.marked(all, _ -> false);
+    var files= new ReadZip(
+      n -> bad("it holds the name \""+n+"\""),
+      n -> bad("it holds the name \""+n+"\" more than once"),
+      n -> bad("\""+n+"\" is too big")
+      ).readAll(() -> new ZipInputStream(new ByteArrayInputStream(zip), names));
+    var heads= ZipList.heads(zip, names).orElseThrow(() -> new ZipException("not a zip, or a zip that is cut or damaged"));
     var res= new LinkedHashMap<String,Item>();
-    var count= 0;
-    try (var in= new ZipInputStream(new ByteArrayInputStream(zip), UTF_8)){
-      for (var e= in.getNextEntry(); e != null; e = in.getNextEntry()){
-        count += 1;
-        if (!e.isDirectory() && res.put(e.getName(), new Item(e.getTime(), in.readAllBytes())) != null){ throw new ZipException("two files have the name "+e.getName()); }
+    for (var e : files.entrySet()){
+      var n= e.getKey();
+      var head= heads.get(n);
+      if (head.link()){ throw new ZipException("\""+n+"\" is a symbolic link"); }
+      for (var i= n.indexOf('/'); i >= 0; i = n.indexOf('/', i+1)){
+        if (files.containsKey(n.substring(0, i))){ throw new ZipException("\""+n.substring(0, i)+"\" is both a file and a folder"); }
       }
+      res.put(n, new Item(all, head, e.getValue()));
     }
-    if (Math.min(count, 0xFFFF) != listed(zip)){ throw new ZipException("not a zip, or a zip that is cut or damaged"); }
     return res;
   }
-  private static int listed(byte[] zip){
-    var b= ByteBuffer.wrap(zip).order(ByteOrder.LITTLE_ENDIAN);
-    for (var end= zip.length-22; end >= 0; end -= 1){
-      if (b.getInt(end) == 0x06054b50 && (b.getShort(end+20) & 0xFFFF) == zip.length-end-22){ return b.getShort(end+10) & 0xFFFF; }
-    }
-    return -1;
-  }
+  private static UncheckedIOException bad(String msg){ return new UncheckedIOException(new ZipException(msg)); }
   static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
     var res= items.get(name);
     if (res == null){ throw new NoSuchFileException(name); }
@@ -449,27 +456,60 @@ final class DataFiles{
     Files.write(tmp, bytes, CREATE_NEW);
     Files.move(tmp, zip, ATOMIC_MOVE);
   }
-  static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
-    var items= items(zip);
+  private static byte[] edit(byte[] zip, List<String> steps, Consumer<LinkedHashMap<String,Item>> op) throws IOException{
+    var items= items(zip, UTF_8);
     if (steps.isEmpty()){ op.accept(items); }
     else{
       var inner= edit(item(items, steps.getFirst()).bytes(), steps.subList(1, steps.size()), op);
       if (inner == null){ items.remove(steps.getFirst()); }
-      else{ items.put(steps.getFirst(), new Item(System.currentTimeMillis(), inner)); }
+      else{ items.put(steps.getFirst(), newItem(steps.getFirst(), inner, UTF_8)); }
     }
-    if (items.isEmpty()){ return null; }
+    return items.isEmpty() ? null : zip(items.values());
+  }
+  /// zip with content at names, where each name is in the zip file before: every missing zip file is made.
+  static byte[] written(Optional<byte[]> zip, List<String> names, byte[] content) throws IOException{
+    var items= zip.isEmpty() ? new LinkedHashMap<String,Item>() : items(zip.get(), ISO_8859_1);
+    var name= names.getFirst();
+    if (items.keySet().stream().anyMatch(k -> k.startsWith(name+"/") || name.startsWith(k+"/"))){ throw new FileAlreadyExistsException(name); }
+    var rest= names.subList(1, names.size());
+    var bytes= rest.isEmpty() ? content : written(Optional.ofNullable(items.get(name)).map(Item::bytes), rest, content);
+    items.put(name, newItem(name, bytes, ISO_8859_1));
+    return zip(items.values());
+  }
+  private static Item newItem(String name, byte[] bytes, Charset names){
     var out= new ByteArrayOutputStream();
-    try (var z= new ZipOutputStream(out, UTF_8)){
-      for (var e : items.entrySet()){
-        var entry= new ZipEntry(e.getKey());
-        entry.setTime(e.getValue().time());
-        z.putNextEntry(entry);
-        z.write(e.getValue().bytes());
-        z.closeEntry();
+    return Fs.of(() -> {
+      try (var z= new ZipOutputStream(out, names)){
+        z.putNextEntry(new ZipEntry(name));
+        z.write(bytes);
       }
+      return items(names == UTF_8 ? out.toByteArray() : ZipList.marked(out.toByteArray(), DataFiles::isUtf8), names).get(name);
+    });
+  }
+  /// Each file is copied with all its bytes, so with its name, its time and its permissions.
+  private static byte[] zip(Collection<Item> items){
+    var out= new ByteArrayOutputStream();
+    var list= new ByteArrayOutputStream();
+    for (var i : items){
+      var b= littleEndian(i.zip);
+      var line= i.head.line();
+      var length= 46+(b.getShort(line+28) & 0xFFFF)+(b.getShort(line+30) & 0xFFFF)+(b.getShort(line+32) & 0xFFFF);
+      list.writeBytes(littleEndian(Arrays.copyOfRange(i.zip, line, line+length)).putInt(42, out.size()).array());
+      out.write(i.zip, i.head.at(), i.head.end(b)-i.head.at());
     }
+    var at= out.size();
+    var n= items.size();
+    out.writeBytes(list.toByteArray());
+    if (n >= 0xFFFF){
+      out.writeBytes(littleEndian(new byte[76]).putInt(0x06064b50).putLong(44).putInt(45<<16 | 45).putLong(0).putLong(n).putLong(n).putLong(list.size()).putLong(at)
+        .putInt(0x07064b50).putInt(0).putLong(at+list.size()).putInt(1).array());
+    }
+    var small= (short)Math.min(n, 0xFFFF);
+    out.writeBytes(littleEndian(new byte[22]).putInt(0x06054b50).putInt(0).putShort(small).putShort(small).putInt(list.size()).putInt(at).array());
     return out.toByteArray();
   }
+  private static ByteBuffer littleEndian(byte[] bytes){ return ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN); }
+  private static boolean isUtf8(String name){ return new String(new String(name.getBytes(ISO_8859_1), UTF_8).getBytes(UTF_8), ISO_8859_1).equals(name); }
   private static void remove(Path p, Path root) throws IOException{
     while (!p.getParent().equals(root) && only(p.getParent())){ p = p.getParent(); }
     var tmp= tmp(root);
