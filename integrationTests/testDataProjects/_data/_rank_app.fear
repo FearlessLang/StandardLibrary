@@ -44,7 +44,7 @@ DataProjectReadErrors: Test{::
     )}}, {t -> t.sync.read(Pub).paths(L#("none"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/.hidden"
-    |`is not valid: ".hidden" is not a valid folder name. A folder name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
+    |`is not valid: ".hidden" is not a valid folder name. A folder name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
     )}}, {t -> t.sync.read(Pub).paths(L#(".hidden"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Pub/notes/b.txt"
@@ -58,8 +58,8 @@ DataProjectReadErrors: Test{::
      "The path data.Pub/data.fearless"
     |`is not valid: "data.fearless" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
-    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
-    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
+    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
+    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and, in the root folder, "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
     )}}, {t -> t.sync.read(Pub).read(L#("data.fearless"))})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `No data project is mounted on "data.Nope".`
@@ -117,22 +117,22 @@ DataProjectWriteErrors: Test{::
      "The path data.Notes/Bad.txt"
     |`is not valid: "Bad.txt" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
-    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
-    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
+    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
+    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and, in the root folder, "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
     )}}, {t -> t.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("Bad.txt"), "no")})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/wz/x.zip"
     |`is not valid: "x.zip" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
-    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
-    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
+    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
+    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and, in the root folder, "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
     )}}, {t -> t.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("wz", "x.zip"), "no")})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/other.fearless"
     |`is not valid: "other.fearless" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
-    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
-    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
+    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
+    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and, in the root folder, "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
     )}}, {t -> t.sync.edit(Notes).writeStrAsciiUtf8Latin1(L#("other.fearless"), "no")})
   .checkNonDetErrWithSys({::.isMsg{:: == (
      `No dataEdit project is mounted on "data.Nope".`
@@ -211,8 +211,8 @@ DataProjectDeleteErrors: Test{::
      "The path data.Notes/data.fearless"
     |`is not valid: "data.fearless" is not a valid file name.`
     |"A file name is a name, a dot and an extension."
-    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
-    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
+    |`The name uses only lowercase letters, digits and underscores, starts with a letter or an underscore, has at most 191 characters, and is not "con", "prn", "aux", "nul", "com1" to "com9" or "lpt1" to "lpt9".`
+    |`The extension is 1 to 16 lowercase letters or digits, other than "zip" and, in the root folder, "fearless", or one of "css.map", "d.ts", "d.ts.map", "js.map", "min.css", "min.js", "tar.bz2", "tar.gz", "tar.lz", "tar.lz4", "tar.xz", "tar.zst".`
     )}}, {t -> t.sync.edit(Notes).delete(L#("data.fearless"))})
   .checkDetErrWithSys({::.isMsg{:: == (
      "The path data.Notes/"
