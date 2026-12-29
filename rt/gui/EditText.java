@@ -273,7 +273,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     for (int p= 0, q; p < e.length / 2; p = q){
       q = p + 1;
       while (2 * q < e.length && Float.isNaN(e[2 * q])){ q += 1; }
-      if (Math.abs(e[2 * p] - x) < d){ d = Math.abs(e[2 * p] - x); res = p; }
+      if (Math.abs(e[2 * p] - x) <= d){ d = Math.abs(e[2 * p] - x); res = p; }
       if (Math.abs(e[2 * p + 1] - x) < d){ d = Math.abs(e[2 * p + 1] - x); res = q; }
     }
     return v.start() + res;
