@@ -14,6 +14,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.Charset;
@@ -21,9 +23,9 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -63,7 +65,8 @@ final class DataFiles{
   record Dir(Path path) implements Node{}
   record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,Item> items) implements Node{}
   record Resource(Path path, List<String> steps, String entry) implements Node{}
-  record Item(LocalDateTime time, byte[] bytes){}
+  /// A file of zip, at head, with its content bytes.
+  record Item(byte[] zip, ZipList.Head head, byte[] bytes){}
   record Root(String name, Path path, Path lock){}
   interface Op{ Object apply(Root root, List<String> path) throws IOException; }
   interface Locked<T>{ T run() throws IOException; }
@@ -325,7 +328,7 @@ final class DataFiles{
         Files.write(file, bytes, CREATE_NEW);
         Files.move(tmp, d.path().resolve(rest.getFirst()), ATOMIC_MOVE);
       }
-      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), new Item(LocalDateTime.now(), bytes)), root);
+      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), newItem(z.prefix()+String.join("/", rest), bytes, UTF_8)), root);
       case Resource _ -> throw new AssertionError(at);
     }
   }
@@ -436,7 +439,7 @@ final class DataFiles{
       for (var i= n.indexOf('/'); i >= 0; i = n.indexOf('/', i+1)){
         if (files.containsKey(n.substring(0, i))){ throw new ZipException("\""+n.substring(0, i)+"\" is both a file and a folder"); }
       }
-      res.put(n, new Item(LocalDateTime.ofEpochSecond(head.utc()/1000, 0, ZoneOffset.UTC), e.getValue()));
+      res.put(n, new Item(all, head, e.getValue()));
     }
     return res;
   }
@@ -459,21 +462,43 @@ final class DataFiles{
     else{
       var inner= edit(item(items, steps.getFirst()).bytes(), steps.subList(1, steps.size()), op, names);
       if (inner == null){ items.remove(steps.getFirst()); }
-      else{ items.put(steps.getFirst(), new Item(LocalDateTime.now(), inner)); }
+      else{ items.put(steps.getFirst(), newItem(steps.getFirst(), inner, names)); }
     }
-    if (items.isEmpty()){ return null; }
-    var out= new ByteArrayOutputStream();
-    try (var z= new ZipOutputStream(out, names)){
-      for (var e : items.entrySet()){
-        var entry= new ZipEntry(e.getKey());
-        entry.setTimeLocal(e.getValue().time());
-        z.putNextEntry(entry);
-        z.write(e.getValue().bytes());
-        z.closeEntry();
-      }
-    }
-    return names == UTF_8 ? out.toByteArray() : ZipList.marked(out.toByteArray(), DataFiles::isUtf8);
+    return items.isEmpty() ? null : zip(items.values());
   }
+  static Item newItem(String name, byte[] bytes, Charset names){
+    var out= new ByteArrayOutputStream();
+    return Fs.of(() -> {
+      try (var z= new ZipOutputStream(out, names)){
+        z.putNextEntry(new ZipEntry(name));
+        z.write(bytes);
+      }
+      return items(names == UTF_8 ? out.toByteArray() : ZipList.marked(out.toByteArray(), DataFiles::isUtf8), names).get(name);
+    });
+  }
+  /// Each file is copied with all its bytes, so with its name, its time and its permissions.
+  private static byte[] zip(Collection<Item> items){
+    var out= new ByteArrayOutputStream();
+    var list= new ByteArrayOutputStream();
+    for (var i : items){
+      var b= littleEndian(i.zip);
+      var line= i.head.line();
+      var length= 46+(b.getShort(line+28) & 0xFFFF)+(b.getShort(line+30) & 0xFFFF)+(b.getShort(line+32) & 0xFFFF);
+      list.writeBytes(littleEndian(Arrays.copyOfRange(i.zip, line, line+length)).putInt(42, out.size()).array());
+      out.write(i.zip, i.head.at(), i.head.end(b)-i.head.at());
+    }
+    var at= out.size();
+    var n= items.size();
+    out.writeBytes(list.toByteArray());
+    if (n >= 0xFFFF){
+      out.writeBytes(littleEndian(new byte[76]).putInt(0x06064b50).putLong(44).putInt(45<<16 | 45).putLong(0).putLong(n).putLong(n).putLong(list.size()).putLong(at)
+        .putInt(0x07064b50).putInt(0).putLong(at+list.size()).putInt(1).array());
+    }
+    var small= (short)Math.min(n, 0xFFFF);
+    out.writeBytes(littleEndian(new byte[22]).putInt(0x06054b50).putInt(0).putShort(small).putShort(small).putInt(list.size()).putInt(at).array());
+    return out.toByteArray();
+  }
+  private static ByteBuffer littleEndian(byte[] bytes){ return ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN); }
   private static boolean isUtf8(String name){ return new String(new String(name.getBytes(ISO_8859_1), UTF_8).getBytes(UTF_8), ISO_8859_1).equals(name); }
   private static void remove(Path p, Path root) throws IOException{
     while (!p.getParent().equals(root) && only(p.getParent())){ p = p.getParent(); }
