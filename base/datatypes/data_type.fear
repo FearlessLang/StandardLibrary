@@ -30,7 +30,7 @@ DataType[T,T0,E:*,E0]: ToInfo[E],ToImm[E,E0,T0],WidenTo[T],OrderHash[T,E],Pipe[T
   /// Freeze the env by capturing element conversions in "by".
   /// For example by may be {::} or a projection {::.key}.
   read .dataType[K](by: DataTypeBy[imm E,K,E0]): read DataType[T,T0] -> {
-    .close   -> this.close;
+    .self   -> this.self;
     .str     -> this.str(by);
     .info    -> this.info(by);
     .imm     -> this.imm(by);
@@ -76,7 +76,7 @@ DataTypeBy[T,T0]: DataTypeBy[T,T,T0] {
   .imm (t: read T): T0;
 
   # t -> {
-    .close -> t;
+    .self -> t;
     .cmp t0,t1 -> this.cmp(t0,t1);
     .hash -> this.hash t;
     .str  -> this.str t;

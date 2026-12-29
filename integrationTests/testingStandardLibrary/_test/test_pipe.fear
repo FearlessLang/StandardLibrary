@@ -51,7 +51,7 @@ StrBy:DataTypeBy[Str,Str] {
   .imm (t)     -> t.imm;
 }
 
-Weird:Pipe[Int] { .close -> +7; }
+Weird:Pipe[Int] { .self -> +7; }
 
 NewAdd: Operation[Int,F[Int,Int]] {x->{y->x+y}}
 NewSum3: Operation[Int,F[Int,Int,Int,Int]] {x->{a,b,c->x+a+b+c}}

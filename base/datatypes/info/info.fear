@@ -45,7 +45,7 @@ Infos: Sealed {
 //@Group "errors"
 //@Group "data types"
 Info: Sealed,DataType[Info,Info],_AssertImmEmpty {
-  .close->this;
+  .self->this;
   .info->this.imm;
   .imm->{};
   .hash->this.str.hash;

@@ -6,7 +6,7 @@ MapBasicsTests: Test {::
   .check{Maps#[Str,Str,Int] {::} .isEmpty .assertEq True}
   .check{Maps#[Str,Str,Int] {::} .hash{::} .assertEq 0}
   .check{Maps#[Str,Str,Int] {::}.orderHash{::} == (Maps#[Str,Str,Int] {::}).assertTrue}
-  .check{Maps#[Str,Str,Int] {::} .close .size .assertEq 0}
+  .check{Maps#[Str,Str,Int] {::} .self .size .assertEq 0}
   .check{Maps#[Str,Str,Int] {::} .str{::.str} .assertEq( Maps#({::}, "a", "x") .without "a" .str{::.str})}
   .check{Maps#[Str,Str,Str] {::} .str{::.str} .assertEq( Maps#({::}, "a", "x") .without "a" .str{::.str})}
   .check{Maps#({::}, "a", "x") .size .assertEq 1}
@@ -113,5 +113,5 @@ TestMap: Test {::
   }
 
 _BySize: OrderHashBy[Str,Nat] {# s->s.imm.size}
-_BS: DataType[_BS,_BS] {read .s: Str; .str->"Nope"; .info->Todo!; .close->this; .imm->Todo!; .hash ->this.s.hash; .cmp a, b -> a.s <=> (b.s);}
+_BS: DataType[_BS,_BS] {read .s: Str; .str->"Nope"; .info->Todo!; .self->this; .imm->Todo!; .hash ->this.s.hash; .cmp a, b -> a.s <=> (b.s);}
 _BSs:{#(s: Str): _BS->{s}}

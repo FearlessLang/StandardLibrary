@@ -58,7 +58,7 @@ _MergeFrom: { #[E:*,K](a: mut List[mut _Keyed[E,K]], i: Nat, b: mut List[mut _Ke
   i == (a.size) ?{
     .then -> j == (b.size) ?{ .then -> res.list; .else -> _MergeFrom#(a, i, b, j + 1, k, res.add(b.get j)) };
     .else -> j == (b.size) ?{ .then -> _MergeFrom#(a, i + 1, b, j, k, res.add(a.get i)); .else ->
-      a.get(i).key <= (b.get(j).key.close) ?{
+      a.get(i).key <= (b.get(j).key.self) ?{
         .then -> _MergeFrom#(a, i + 1, b, j, k, res.add(a.get i));
         .else -> _MergeFrom#(a, i, b, j + 1, k, res.add(b.get j)) } } } } }
 _MaxMerges: { #[E:*,K]: _TreeMerge[E,K] -> {a, b -> _MaxPick#((a.getFirst.key <=> (b.getFirst.key))#{ .lt -> 0; .eq -> 1; .gt -> 2 }, a, b)} }

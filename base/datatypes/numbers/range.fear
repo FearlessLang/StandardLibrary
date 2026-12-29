@@ -2,7 +2,7 @@
 //@Group "collections"
 /// A datatype to represent a discrete range of comparable values.
 Range[N]: ToFlow[N], Pipe[Range[N]], ToStr {
-  .close -> this;
+  .self -> this;
   .contains(N): Bool;
   /// `this.start` returns the first value of this range
   .start: N;
@@ -39,7 +39,7 @@ Range[N]: ToFlow[N], Pipe[Range[N]], ToStr {
 //@Group "numbers"
 /// A range type for the Num Ranges
 NumRange: Pipe[NumRange], Sealed {
-  .close -> this;
+  .self -> this;
   .contains(Num): Bool;
   .start: Num;
   .end: Num;

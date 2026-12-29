@@ -169,7 +169,7 @@ GuiFrameTests: Test {::
       .ok _ -> Error.msg "A new modelFps of a closed window always fails";
       .info i -> i.validate{:: > "info" .isMsg{:: == "This Frame is closed: the CapGui.run that showed it has returned, so changing it would have no effect"}}.assertTrue{i};
       }}
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> ClosedFrame#(s.gui).close}).run{
+  .checkWithSys{sys -> sys.try#(sys.iso.close, {s -> ClosedFrame#(s.gui).self}).run{
       .ok _ -> Error.msg "Closing a closed window always fails";
       .info i -> i.validate{:: > "info" .isMsg{:: == "This Frame is closed: the CapGui.run that showed it has returned, so changing it would have no effect"}}.assertTrue{i};
       }}

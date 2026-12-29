@@ -1,7 +1,7 @@
 //@Group "errors"
 StackFrame: DataType[StackFrame,StackFrame] {
   .fileName: Str; .typeName: Str; .methodName: Str; .lineNumber: Nat;
-  .close -> this;
+  .self -> this;
   .cmp a, b -> a.str <=> (b.str);
   .hash -> this.str.hash;
   .str -> 

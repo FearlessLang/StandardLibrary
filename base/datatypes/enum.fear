@@ -2,9 +2,9 @@
 /// Support for closed sets of named singleton values (enumerations).
 /// A family with a few named values is declared by implementing `Enum` and
 /// `Enums`: the family type binds every value to its list via `.enums` and
-/// gives ``read .close`` and ``.id`` once (`.cmp`/`.hash`/`.index`/`.norm` come for free from that;
-/// ``mut .close`` stays abstract);
-/// each value then gets `.imm` from `.close`, and `.str` from its simple name.
+/// gives ``read .self`` and ``.id`` once (`.cmp`/`.hash`/`.index`/`.norm` come for free from that;
+/// ``mut .self`` stays abstract);
+/// each value then gets `.imm` from `.self`, and `.str` from its simple name.
 ///
 /// Minimal usage, without a dedicated Match type:
 /// ```
@@ -13,7 +13,7 @@
 ///   }
 /// Direction: Enum[Direction]{
 ///   .enums->Directions;
-///   read .close->this; .id->{::};
+///   read .self->this; .id->{::};
 ///   }
 /// North: Direction{}
 /// East:  Direction{}
@@ -32,7 +32,7 @@
 /// Direction: Enum[Direction]{
 ///   .enums->Directions;
 ///   read .match[R:**](m: mut DirectionMatch[R]): R;
-///   read .close->this; .id->{::};
+///   read .self->this; .id->{::};
 ///   }
 /// North: Direction{::.north}
 /// East:  Direction{::.east}
@@ -45,7 +45,7 @@
 ///
 /// Or, declaring the family and the values inside the family type:
 /// ```
-/// Direction: Enum[Direction]{ read .close->this; .id->{::};
+/// Direction: Enum[Direction]{ read .self->this; .id->{::};
 ///   Directions: Enums[Direction]{Lists#(
 ///     North: Direction{},
 ///     East: Direction{},
@@ -88,7 +88,7 @@ Enum[E]: DataType[E,E], Named, CaptureFree{
   .str -> this.name.split "." .get 1;
   /// the value itself.
   /// ``North.imm`` is ``North``.
-  .imm -> this.close;
+  .imm -> this.self;
   /// derived from `.str`, and round-trips through `Enums.fromInfo`.
   /// ``North.info`` is `` Infos.msg`North` ``.
   .info -> Infos.msg(this.str);
@@ -98,7 +98,7 @@ Enum[E]: DataType[E,E], Named, CaptureFree{
   /// the proof that every ``E`` is an ``Enum[E]``, given by the family as ``.id->{::}``.
   read .id: BaseId[read E,read Enum[E]];
   /// this value as a ``Norm[E]``.
-  .norm: Norm[E] -> Cache.normCaptureFree(this.close, this.id, {::});
+  .norm: Norm[E] -> Cache.normCaptureFree(this.self, this.id, {::});
   .cmp t0,t1 -> this.id#(t0).index <=> (this.id#(t1).index);
   .hash -> this.index;
   }

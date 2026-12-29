@@ -23,7 +23,7 @@ NoDownload: SystemAttenuator { u -> {'s
   .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
   .manager -> u.manager; .sync -> u.sync.with NoDownload;
   .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
-  .iso -> NoDownload#(u.iso.close); .close -> s;
+  .iso -> NoDownload#(u.iso.close); .self -> s;
   }}
 ///Prints which of the download and manager capabilities it can reach.
 Child: Main { sys -> Block#
