@@ -107,6 +107,10 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   boolean reveal;
   boolean dirty= true;
   int laidWidth= -1;
+  int laidHeight;
+  int keptAt= -1;
+  int keptCut;
+  int keptY;
   Sk.TextSettings laidSettings;
   HashMap<String,ArrayList<Seg>> shaped= new HashMap<>();
   ArrayList<VLine> lines= new ArrayList<>();
@@ -189,14 +193,33 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
 
   void layout(){
     int ww= wrap ? Math.max(1, viewW()) : Integer.MAX_VALUE;
-    if (ww != laidWidth || !textSettings.equals(laidSettings)){
-      shaped = new HashMap<>();
-      laidWidth = ww;
-      laidSettings = textSettings;
-      dirty = true;
+    int hh= viewH();
+    boolean wraps= ww != laidWidth || !textSettings.equals(laidSettings);
+    boolean resized= wraps || hh != laidHeight;
+    if (!dirty && !resized){ return; }
+    if (dirty || scrollY != keptY){ keptAt = -1; }
+    if (resized && keptAt < 0 && laidHeight > 0){
+      var v= lines.get(lineAt(scrollY + laidHeight - 1));
+      keptAt = Math.max(v.start(), v.end() - 1);
+      keptCut = v.y() + v.h() - scrollY - laidHeight;
     }
-    if (!dirty){ return; }
+    if (wraps){ shaped = new HashMap<>(); }
+    laidWidth = ww;
+    laidHeight = hh;
+    laidSettings = textSettings;
+    if (dirty || wraps){ lines(ww); }
     dirty = false;
+    if (keptAt >= 0){
+      var v= lines.get(lineOf(keptAt));
+      scrollY = v.y() + v.h() - Math.min(keptCut, v.h() - 1) - hh;
+    }
+    scrollX = Math.clamp(scrollX, 0, maxScrollX());
+    scrollY = Math.clamp(scrollY, 0, maxScrollY());
+    keptY = scrollY;
+    if (reveal){ reveal = false; showCaret(); }
+    if (follow){ follow = false; scrollY = maxScrollY(); }
+  }
+  private void lines(int ww){
     var old= shaped;
     shaped = new HashMap<>();
     lines = new ArrayList<>();
@@ -221,10 +244,6 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     }
     contentW = w + 2 + (int) Math.ceil(composingWidth());
     contentH = y;
-    scrollX = Math.clamp(scrollX, 0, maxScrollX());
-    scrollY = Math.clamp(scrollY, 0, maxScrollY());
-    if (reveal){ reveal = false; showCaret(); }
-    if (follow){ follow = false; scrollY = maxScrollY(); }
   }
   private ArrayList<Seg> segsOf(String text, HashMap<String,ArrayList<Seg>> old, int ww){
     var res= shaped.get(text);
