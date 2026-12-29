@@ -3,6 +3,7 @@ package _base;
 import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -14,11 +15,13 @@ import java.net.URLDecoder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.CharBuffer;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -100,6 +103,21 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     try{ return Optional.of(WindowsFile.read(p)); }
     catch (NoSuchFileException _){ return Optional.empty(); }
   }
+  @Override public Object mut$move$2(Object from, Object to){
+    if (parts(to).size() > 1){ throw nonDetErr("The file or folder with path "+toS(from)+"\ncannot be moved to "+toS(to)+": that path is inside a zip file."); }
+    act(from, "file or folder", "moved to "+toS(to), p -> WindowsFile.move(p, onDisk(to)), p -> move(p, diskPath(onDisk(to))));
+    return Void$o$0.instance;
+  }
+  /// On a disk where "a" and "A" are one name, to can be from itself, and this is a rename. Two names of one file are both in the list of their folder.
+  private static Object move(Path from, Path to) throws IOException{
+    var key= fileKey(from);
+    var taken= from.equals(to) || Files.exists(to, NOFOLLOW_LINKS) && (!key.equals(fileKey(to)) || listed(to));
+    if (taken){ throw new FileAlreadyExistsException(to.toString()); }
+    Files.createDirectories(to.getParent());
+    return Files.move(from, to, StandardCopyOption.ATOMIC_MOVE);
+  }
+  private static Object fileKey(Path p) throws IOException{ return Files.readAttributes(p, BasicFileAttributes.class, NOFOLLOW_LINKS).fileKey(); }
+  private static boolean listed(Path p) throws IOException{ try (var ps= Files.list(p.getParent())){ return ps.anyMatch(p::equals); } }
   @Override public Object mut$list$1(Object folder){
     return act(folder, "folder", "listed", (p, names) -> {
       try{ if (names.isEmpty()){ return paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)); } }
@@ -153,13 +171,16 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return act(path, kind, done, (p, _) -> onWindows.apply(p), (p, _) -> elsewhere.apply(p));
   }
   private static Object act(Object path, String kind, String done, InZipOp<String> onWindows, InZipOp<Path> elsewhere){
-    var parts= parts(path);
-    var disk= parts.getFirst();
-    var names= parts.stream().skip(1);
-    if (isWindows() == disk.startsWith("/") || isWindows() && !WindowsFile.isPath(disk)){ throw notOfThisSystem(path); }
+    var disk= onDisk(path);
+    var names= parts(path).stream().skip(1);
     try{ return isWindows() ? onWindows.apply(disk, names.map(n -> zipName(n).orElse("")).toList()) : elsewhere.apply(diskPath(disk), names.toList()); }
     catch (UncheckedIOException e){ throw failed(path, kind, done, e.getCause()); }
     catch (IOException e){ throw failed(path, kind, done, e); }
+  }
+  private static String onDisk(Object path){
+    var disk= parts(path).getFirst();
+    if (isWindows() == disk.startsWith("/") || isWindows() && !WindowsFile.isPath(disk)){ throw notOfThisSystem(path); }
+    return disk;
   }
   private static Error failed(Object path, String kind, String done, IOException e){ return nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": "+e.getClass().getSimpleName()+".");
   }

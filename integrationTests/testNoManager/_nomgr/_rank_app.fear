@@ -11,6 +11,7 @@ NoManagerTests: UnitTests{::
   .test NonPortableNames
   .test NonPortableList
   .test NonPortableFolders
+  .test NonPortableMove
   .test NonPortableInfo
   .test NonPortableZip
   .test PathsIntoZips
@@ -165,6 +166,52 @@ NonPortableFolders: Test{::
     .do{Files#s.dataRead.list path .size.assertEq 1}
     .return{Files#s.dataRead.readBytes(Inside#(path.bytes, "a")).assertEq({::}, L#(4.getByte))}
     }
+  }
+
+NonPortableMove: Test{::
+  .checkWithSys{s -> base.Block#
+    .let edit= {Files#s.dataEdit}
+    .let old= {Child#(s, "Move 1.TXT")}
+    .let new= {Child#(s, "move_1.txt")}
+    .do{edit.writeBytes(old, L#(1.getByte))}
+    .do{edit.move(old, new)}
+    .do{edit.readBytes new .assertEq({::}, L#(1.getByte))}
+    .let deep= {Inside#(Inside#(Child#(s, "moved").bytes, "deep.").bytes, "a")}
+    .do{edit.move(new, deep)}
+    .do{edit.readBytes deep .assertEq({::}, L#(1.getByte))}
+    .do{edit.move(Child#(s, "moved"), Child#(s, "Moved"))}
+    .do{Texts#(edit.list(Child#(s, "Moved"))).assertEq({::}, L#(Inside#(Child#(s, "Moved").bytes, "deep.").str))}
+    .do{Texts#(edit.list(At#(s, "path.bin"))).flow.filter{p -> p.contains "oved"}.list.assertEq({::}, L#(Child#(s, "Moved").str))}
+    .return{edit.writeBytes(Child#(s, "taken"), {})}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.move(Child#(s, "taken"), Child#(s, "Moved"))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.move(Child#(s, "Moved"), Child#(s, "taken"))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.move(Child#(s, "taken"), Child#(s, "taken"))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.move(Child#(s, "none"), Inside#(Child#(s, "none2").bytes, "a"))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith ": NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.info(Child#(s, "none2")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "that path is inside a zip file."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.move(Child#(s, "taken"), InZip#(Child#(s, "a.zip"), "a"))}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "it is inside a zip file."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.move(InZip#(Child#(s, "a.zip"), "a"), Child#(s, "b"))}
+    })
   }
 
 PathsIntoZips: Test{::

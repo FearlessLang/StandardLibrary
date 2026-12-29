@@ -285,6 +285,7 @@ RevokableWholeFsEdit: { #(r: mut Revocation, u: mut CapWholeFsEdit): mut CapWhol
   .list(p) -> Block#(r#, u.list(p));
   .info(p) -> Block#(r#, u.info(p));
   .writeBytes(p, c) -> Block#(r#, u.writeBytes(p, c));
+  .move(p, t) -> Block#(r#, u.move(p, t));
   .iso -> RevokableWholeFsEdit#(r.iso.close, u.iso.close);
   .close -> s;
   }}
