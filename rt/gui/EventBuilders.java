@@ -404,7 +404,7 @@ final class SkMouse extends MouseAdapter{
     return w;
   }
 
-  private boolean inside(AWidget t, Point p){ return t.component.contains(local(t, p)); }
+  private boolean inside(AWidget t, Point p){ return chainOf(deepestAt(p)).contains(t); }
 
   private Point local(AWidget t, Point p){ return SwingUtilities.convertPoint(top(), p, t.component); }
 
