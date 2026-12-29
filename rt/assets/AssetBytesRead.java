@@ -13,6 +13,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import java.util.zip.ZipInputStream;
 
 import static _base.Util.*;
@@ -48,9 +50,8 @@ final class AssetBytesRead{
 
   static byte[] bytes(String path, String diskPath, String zipSteps, String zipEntry){
     checkAutoloaded(path, diskPath, zipSteps, zipEntry);
-    var steps= zipStepList(zipSteps);
+    var steps= zipSteps(zipSteps, zipEntry);
     var entry= canonicalZipEntry(zipEntry);
-    if (entry.isEmpty() && !steps.isEmpty()){ throw invalidAssetDescriptor("zipSteps without zipEntry: "+zipSteps); }
     try{
       var full= localAssetPath(path, diskPath);
       if (entry.isEmpty()){ return Files.readAllBytes(full); }
@@ -88,26 +89,20 @@ final class AssetBytesRead{
       );
   }
 
+  private static final Pattern packageFolder= Pattern.compile("/(_[a-z][a-z0-9_]*)/");
   static String autoloadJavaPackage(String path){
     var prefix= "fear:/";
     if (!path.startsWith(prefix)){ throw invalidAssetDescriptor("path does not start with "+prefix+"\npath: "+path); }
-    var rest= path.substring(prefix.length());
-    var slash= rest.indexOf('/');
-    var folder= slash < 0 ? rest : rest.substring(0, slash);
-    if (folder.length() < 2 || folder.charAt(0) != '_'){
-      throw invalidAssetDescriptor("path has no valid package folder: "+path);
-    }
-    return folder;
+    var m= packageFolder.matcher(path);
+    if (!m.find()){ throw invalidAssetDescriptor("path has no valid package folder: "+path); }
+    return m.group(1);
   }
 
   static List<List<String>> loadAutoloaded(String javaPkg){
     try{
       var cls= Class.forName(javaPkg+".Main", true, AssetBytesRead.class.getClassLoader());
       var field= cls.getField("autoloadedAssets");
-      var rows= (String[][])field.get(null);
-      var res= new ArrayList<List<String>>();
-      for (var row : rows){ res.add(List.of(row)); }
-      return List.copyOf(res);
+      return Stream.of(((String)field.get(null)).split(" ")).map(row -> List.of(row.split(",", -1))).toList();
     }
     catch (ClassNotFoundException e){ return List.of(); }
     catch (ReflectiveOperationException|ClassCastException e){
@@ -155,7 +150,12 @@ final class AssetBytesRead{
     try{ return !p.toRealPath().equals(p.toAbsolutePath().getParent().toRealPath().resolve(p.getFileName())); }
     catch (IOException _){ return true; }
   }
-  static List<String> zipStepList(String zipSteps){
+  static List<String> zipSteps(String zipSteps, String zipEntry){
+    var res= zipStepList(zipSteps);
+    if (zipEntry.isEmpty() && !res.isEmpty()){ throw invalidAssetDescriptor("zipSteps without zipEntry: "+zipSteps); }
+    return res;
+  }
+  private static List<String> zipStepList(String zipSteps){
     if (zipSteps.isEmpty()){ return List.of(); }
     var res= new ArrayList<String>();
     for (var step : zipSteps.split(";", -1)){ res.add(canonicalSlashPath("zipSteps", step)); }

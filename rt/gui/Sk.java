@@ -389,7 +389,7 @@ interface Sk{
     Canvas._nDrawRRect(cv._ptr, x, y, x + w, y + h, a, p._ptr);
   }
 
-  static ArrayList<Integer> wrap(String s, TextSettings settings, int ww){
+  static ArrayList<Integer> wrap(String s, TextSettings settings, int ww, boolean skipSpaces){
     var res= new ArrayList<Integer>();
     var words= BreakIterator.getLineInstance(Locale.ROOT);
     words.setText(s);
@@ -402,7 +402,7 @@ interface Sk{
       int to= fit(s, settings, advances, words, from, ww);
       if (to == from){ to = fit(s, settings, advances, clusters, from, ww); }
       if (to == from){ to = clusters.following(from); }
-      while (to < s.length() && space(s.charAt(to))){ to += 1; }
+      while (skipSpaces && to < s.length() && space(s.charAt(to))){ to += 1; }
       res.add(to);
       from = to;
     }
@@ -412,12 +412,13 @@ interface Sk{
 
   private static int fit(String s, TextSettings settings, double[] advances, BreakIterator b, int from, int ww){
     var fits= new ArrayList<Integer>();
-    for (int at= b.following(from); at != BreakIterator.DONE; at = b.next()){
-      if (advances[trimmed(s, from, at)] - advances[from] > ww){ break; }
-      fits.add(at);
+    for (int at= b.following(from), to= from; at != BreakIterator.DONE; at = b.next()){
+      for (to = Math.max(to + 1, trimmed(s, to, at)); to <= at && advances[to] - advances[from] <= ww; to += 1){ fits.add(to); }
+      if (to <= at){ break; }
+      to = at;
     }
     for (int i= fits.size() - 1; i >= 0; i -= 1){
-      if (need(shape(s.substring(from, trimmed(s, from, fits.get(i))), settings)).width <= ww){ return fits.get(i); }
+      if (need(shape(s.substring(from, fits.get(i)), settings)).width <= ww){ return fits.get(i); }
     }
     return from;
   }

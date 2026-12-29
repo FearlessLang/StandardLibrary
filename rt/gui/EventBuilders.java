@@ -221,7 +221,11 @@ final class SkMouse extends MouseAdapter{
   }
 
   @Override public void mouseEntered(MouseEvent e){ if (!frame.menus.isOpen()){ updateHover(point(e)); } }
-  @Override public void mouseExited(MouseEvent e){ if (!frame.menus.isOpen()){ hoverTo(List.of()); } }
+  @Override public void mouseExited(MouseEvent e){
+    if (frame.menus.isOpen()){ return; }
+    point(e);
+    hoverTo(List.of());
+  }
 
   int cursor(Point p){
     if (frame.menus.isOpen()){ return Cursor.DEFAULT_CURSOR; }
@@ -241,7 +245,8 @@ final class SkMouse extends MouseAdapter{
     edgeOf = a;
     edgeX = a.barBottom() ? past(p.x, a.scrollX, a.viewW()) : 0;
     edgeY = a.barRight() ? past(p.y, a.scrollY, a.viewH()) : 0;
-    if (edgeX == 0 && edgeY == 0){ edge.stop(); a.drag(p); return; }
+    a.drag(new Point(Math.max(a.scrollX, Math.min(p.x, a.scrollX + a.viewW() - 1)), Math.max(a.scrollY, Math.min(p.y, a.scrollY + a.viewH() - 1))));
+    if (edgeX == 0 && edgeY == 0){ edge.stop(); return; }
     if (!edge.isRunning()){ edge.start(); }
   }
   private void edgeStep(){
@@ -385,7 +390,7 @@ final class SkMouse extends MouseAdapter{
 
   private SkComponent top(){ return frame.top.component; }
 
-  private AWidget deepestAt(Point p){ return deepest(frame.top, p.x, p.y); }
+  private AWidget deepestAt(Point p){ return frame.stage.cornerAt(p) ? null : deepest(frame.top, p.x, p.y); }
 
   private static AWidget deepest(AWidget w, int x, int y){
     if (!w.component.contains(x, y)){ return null; }
@@ -399,7 +404,7 @@ final class SkMouse extends MouseAdapter{
     return w;
   }
 
-  private boolean inside(AWidget t, Point p){ return t.component.contains(local(t, p)); }
+  private boolean inside(AWidget t, Point p){ return chainOf(deepestAt(p)).contains(t); }
 
   private Point local(AWidget t, Point p){ return SwingUtilities.convertPoint(top(), p, t.component); }
 

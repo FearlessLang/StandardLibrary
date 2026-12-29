@@ -4,6 +4,7 @@ import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -26,12 +27,13 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     System.out.flush();
     System.err.flush();
     try{
+      AppLog.start();
       p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, number, arg.isPresent())).start();
       running.add(this);
       p.onExit().thenRun(() -> running.remove(this));
       if (arg.isPresent()){ p.getOutputStream().write((arg.get()+"\n").getBytes(UTF_8)); p.getOutputStream().flush(); }
     }
-    catch (IOException _){ throw nonDetErr("The process running "+name+" could not be started."); }
+    catch (IOException|UncheckedIOException _){ throw nonDetErr("The process running "+name+" could not be started."); }
     out= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getInputStream()));
     err= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getErrorStream(), marker, tail));
   }

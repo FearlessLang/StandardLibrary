@@ -80,6 +80,10 @@ final class _ManagerEvents{
     return events.peekFirst();
   }
   Object now(){ return awaitUpTo(0); }
+  Object tryGet(){
+    try{ return ok(now()); }
+    catch (NonDeterministic d){ return info(d.i); }
+  }
   Object awaitUpTo(long micros){
     var e= await(micros);
     return e == null ? optEmpty() : optSome(e);

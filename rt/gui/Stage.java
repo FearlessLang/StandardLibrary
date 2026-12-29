@@ -409,10 +409,14 @@ final class Stage extends MouseAdapter{
   double scale(){ return fitWidth(owner.surface.getWidth(), owner.surface.getHeight())/owner.canvasW; }
   Point offset(double s){ return new Point((int)((owner.surface.getWidth()-owner.canvasW*s)/2), (int)((owner.surface.getHeight()-owner.canvasH*s)/2)); }
   Point canvasPoint(Point p){
-    if (inCorner(p)){ return new Point(-1, -1); }
     double s= scale();
     var o= offset(s);
     return new Point((int)Math.floor((p.x-o.x)/s), (int)Math.floor((p.y-o.y)/s));
+  }
+  boolean cornerAt(Point canvas){
+    double s= scale();
+    var o= offset(s);
+    return inCorner(new Point(o.x+(int)((canvas.x+0.5)*s), o.y+(int)((canvas.y+0.5)*s)));
   }
   private int legs(){ return Math.min(screen.height/16, owner.surface.getHeight()/4); }
   private int tip(){ return legs()/5; }

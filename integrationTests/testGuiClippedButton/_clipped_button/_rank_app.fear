@@ -1,0 +1,17 @@
+use base.Main as Main;
+use base.Debug as Debug;
+use base.True as True;
+use base.False as False;
+use base.WidthNat as WidthNat;
+use base.HeightNat as HeightNat;
+
+ClippedButton: Main{ sys -> sys.gui.run{f -> f
+  .title "GuiClippedButton: a pane that scrolls shows the top of a tall button"
+  .virtualPixelSpace(WidthNat#400, HeightNat#200)
+  .content.pane{:: .centered False
+    .pane{:: .width 200 .height 60 .centered False .stackScroll True
+      .button{:: .width 100 .height 100 .text "tall" .action{Debug#"chosen"}}
+      .height 60
+      }
+    }
+  }}

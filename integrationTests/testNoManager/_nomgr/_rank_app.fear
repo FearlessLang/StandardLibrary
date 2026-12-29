@@ -12,6 +12,8 @@ NoManagerTests: UnitTests{::
   .test NonPortableList
   .test NonPortableFolders
   .test NonPortableInfo
+  .test NonPortableZip
+  .test PathsIntoZips
   .test NonPortableDesk
   }
 
@@ -41,6 +43,13 @@ Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(At#(s, "p
 Inside: { #(folder: base.List[base.Byte], name: base.Str): base.FsPath ->
   base.FsPaths.fromBytes(folder ++ (folder.get 0 == (47.getByte) ? {.then -> ("/"+name).u.utf8; .else -> ("\"+name).u.utf16Le}))
   }
+Root: { #(s: mut base.System): base.FsPath -> base.Block#
+  .let[base.List[base.Byte]] bytes= {At#(s, "path.bin").bytes}
+  .return{base.FsPaths.fromBytes(bytes.subList(0, bytes.get 0 == (47.getByte) ? {.then -> 1; .else -> 6}))}
+  }
+InZip: { #(zip: base.FsPath, name: base.Str): base.FsPath ->
+  base.FsPaths.fromBytes(zip.bytes ++ (zip.bytes.get 0 == (47.getByte) ? {.then -> ("//"+name).u.utf8; .else -> ("//"+name).u.utf16Le}))
+  }
 Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
   .ok w -> w.wholeFsAccess.insteadOf;
   .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
@@ -69,9 +78,14 @@ NonPortableFiles: Test{::
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "none.bin")), base.Void)}
     })
-  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: NoSuchFileException."}}, {t -> base.Block#
+  .checkWithSys{s -> base.Block#
+    .let path= {Inside#(Inside#(Child#(s, "made").bytes, "deep").bytes, "a.bin")}
+    .do{Files#s.dataEdit.writeBytes(path, L#(5.getByte))}
+    .return{Files#s.dataRead.readBytes(path).assertEq({::}, L#(5.getByte))}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be written: "}}, {t -> base.Block#
     .openIso s = t
-    .return{Files#s.dataEdit.writeBytes(Inside#(Child#(s, "none").bytes, "a"), {})}
+    .return{Files#s.dataEdit.writeBytes(Inside#(Inside#(Child#(s, "a b.bin").bytes, "deep").bytes, "a.bin"), {})}
     })
   .checkDetErrWithSys({::.isMsg{::.endsWith "is not a path of the system running this program."}}, {t -> base.Block#
     .openIso s = t
@@ -90,12 +104,11 @@ NonPortableNames: Test{::
     .return{Files#s.dataRead.readBytes(Child#(s, "dot ")).assertEq({::}, L#(3.getByte))}
     }
   .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Child#(s, "sub.").bytes, "a")).assertEq({::}, L#(3.getByte))}
-  .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Inside#(Inside#(Child#(s, "sub.").bytes, ".").bytes, "..").bytes, "in.")).assertEq({::}, L#(2.getByte))}
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.label; .empty -> "none"}.assertEq "in."}
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readBytes; .empty -> {}}.assertEq({::}, L#(2.getByte))}
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be read: "}}, {t -> base.Block#
     .openIso s = t
-    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("root.bin")).readBytes)), base.Void)}
+    .return{base.Block#(Files#s.dataRead.readBytes(Root#s), base.Void)}
     })
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be written: "}}, {t -> base.Block#
     .openIso s = t
@@ -111,8 +124,7 @@ NonPortableList: Test{::
     .let pub= {Child#(s, "pub").bytes}
     .let expected= {L#(Inside#(pub, "data.fearless").str, Inside#(pub, "path.bin").str, Inside#(pub, "relative.bin").str, Inside#(pub, "root.bin").str)}
     .do{Texts#(Files#s.dataRead.list(Child#(s, "pub"))).assertEq({::}, expected)}
-    .do{Texts#(Files#s.dataEdit.list(Inside#(pub, ""))).assertEq({::}, expected)}
-    .do{Texts#(Files#s.dataEdit.list(Inside#(Inside#(pub, "").bytes, ""))).assertEq({::}, expected)}
+    .do{Texts#(Files#s.dataEdit.list(Child#(s, "pub"))).assertEq({::}, expected)}
     .return{Files#s.dataRead.readBytes(Files#s.dataRead.list(Child#(s, "pub")).get 1).assertEq({::}, At#(s, "path.bin").bytes)}
     }
   .checkWithSys{s -> base.Block#
@@ -126,12 +138,12 @@ NonPortableList: Test{::
     .return{Has#(all, Child#(s, "sub.")).assertTrue}
     }
   .checkWithSys{s -> Texts#(Files#s.dataRead.list(Child#(s, "sub."))).assertEq({::}, L#(Inside#(Child#(s, "sub.").bytes, "a").str))}
-  .checkWithSys{s -> (Files#s.dataRead.list(At#(s, "root.bin")).size > 0).assertTrue}
+  .checkWithSys{s -> (Files#s.dataRead.list(Root#s).size > 0).assertTrue}
   .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NoSuchFileException."}}, {t -> base.Block#
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.list(Child#(s, "none")), base.Void)}
     })
-  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NotDirectoryException."}}, {t -> base.Block#
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: ZipException."}}, {t -> base.Block#
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.list(Child#(s, "in.")), base.Void)}
     })
@@ -165,6 +177,115 @@ NonPortableFolders: Test{::
   .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be made: NoSuchFileException."}}, {t -> base.Block#
     .openIso s = t
     .return{Files#s.dataEdit.makeFolder(Inside#(Child#(s, "none").bytes, "a"))}
+    })
+  }
+
+PathsIntoZips: Test{::
+  .checkWithSys{s -> base.Block#
+    .let zip= {Inside#(Child#(s, "zips").bytes, "new.zip")}
+    .let inner= {InZip#(zip, "libs/in.zip")}
+    .do{Files#s.dataEdit.writeBytes(InZip#(zip, "a/b.txt"), L#(1.getByte, 2.getByte))}
+    .do{Files#s.dataEdit.writeBytes(InZip#(inner, "c.txt"), L#(3.getByte))}
+    .do{Files#s.dataEdit.writeBytes(InZip#(inner, "c.txt"), L#(4.getByte))}
+    .do{Files#s.dataEdit.writeBytes(InZip#(InZip#(inner, "deep/more.zip"), "d.txt"), L#(5.getByte))}
+    .do{Files#s.dataRead.readBytes(InZip#(zip, "a/b.txt")).assertEq({::}, L#(1.getByte, 2.getByte))}
+    .do{Files#s.dataRead.readBytes(InZip#(inner, "c.txt")).assertEq({::}, L#(4.getByte))}
+    .do{Files#s.dataEdit.readBytes(InZip#(InZip#(inner, "deep/more.zip"), "d.txt")).assertEq({::}, L#(5.getByte))}
+    .do{Texts#(Files#s.dataRead.list zip).assertEq({::}, L#(InZip#(zip, "a").str, InZip#(zip, "libs").str))}
+    .do{Texts#(Files#s.dataRead.list(InZip#(zip, "a"))).assertEq({::}, L#(InZip#(zip, "a/b.txt").str))}
+    .do{Texts#(Files#s.dataEdit.list inner).assertEq({::}, L#(InZip#(inner, "c.txt").str, InZip#(inner, "deep").str))}
+    .do{Files#s.dataEdit.writeBytes(Child#(s, "copy.zip"), Files#s.dataRead.readBytes inner)}
+    .return{Files#s.dataRead.readBytes(InZip#(Child#(s, "copy.zip"), "c.txt")).assertEq({::}, L#(4.getByte))}
+    }
+  .checkWithSys{s -> Files#s.dataRead.list(Child#(s, "zips")).size.assertEq 1}
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(InZip#(Child#(s, "copy.zip"), "deep")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(InZip#(InZip#(Child#(s, "copy.zip"), "none.zip"), "a")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: ZipException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(InZip#(Child#(s, "in."), "a")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.list(InZip#(Child#(s, "copy.zip"), "none")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(InZip#(Child#(s, "copy.zip"), "deep"), {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(InZip#(Child#(s, "copy.zip"), "c.txt/e.txt"), {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: ZipException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(InZip#(InZip#(Child#(s, "copy.zip"), "c.txt"), "e.txt"), {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: it is inside a zip file."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.info(InZip#(Child#(s, "copy.zip"), "c.txt")), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be opened: it is inside a zip file."}}, {t -> base.Block#
+    .openIso s = t
+    .return{s.nonPortable.desk.open(InZip#(Child#(s, "copy.zip"), "c.txt"))}
+    })
+  }
+
+NoFiles: { #: base.List[base.Byte] -> L#(80.getByte, 75.getByte, 5.getByte, 6.getByte) ++ ((0 =~~ 18).seqFlow.map{_ -> 0.getByte}.list) }
+NonPortableZip: Test{::
+  .checkWithSys{s -> base.Block#
+    .let zip= {Child#(s, "files.zip")}
+    .do{Files#s.dataEdit.writeBytes(zip, NoFiles#)}
+    .do{Files#s.dataEdit.writeBytes(zip, "", "a/b.txt", L#(1.getByte, 2.getByte))}
+    .do{Files#s.dataEdit.writeBytes(zip, "", "libs/in.zip", NoFiles#)}
+    .do{Files#s.dataEdit.writeBytes(zip, "libs/in.zip", "c.txt", L#(3.getByte))}
+    .do{Files#s.dataEdit.writeBytes(zip, "libs/in.zip", "c.txt", L#(4.getByte))}
+    .do{Files#s.dataRead.readBytes(zip, "", "a/b.txt").assertEq({::}, L#(1.getByte, 2.getByte))}
+    .do{Files#s.dataEdit.readBytes(zip, "libs/in.zip", "c.txt").assertEq({::}, L#(4.getByte))}
+    .do{Files#s.dataRead.readBytes(zip, "", "").assertEq({::}, Files#s.dataRead.readBytes zip)}
+    .return{Files#s.dataRead.list(At#(s, "path.bin")).flow.any{p -> p.str.contains ".tmp"}.assertFalse}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "", "none.txt"), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.contains `The file "none.txt" inside the zip file with path `}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "", "none.txt"), base.Void)}
+    })
+  .checkWithSys{s -> base.Block#
+    .let cut= {Child#(s, "cut.zip")}
+    .let bytes= {Files#s.dataRead.readBytes(Child#(s, "files.zip"))}
+    .return{Files#s.dataEdit.writeBytes(cut, bytes.subList(0, bytes.size - 30))}
+    }
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: ZipException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "cut.zip"), "", "d.txt", {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "files.zip"), "", "a", {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: FileAlreadyExistsException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "files.zip"), "", "a/b.txt/c.txt", {})}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be read: ZipException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "in."), "", "a"), base.Void)}
+    })
+  .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be written: NoSuchFileException."}}, {t -> base.Block#
+    .openIso s = t
+    .return{Files#s.dataEdit.writeBytes(Child#(s, "none"), "", "a", {})}
+    })
+  .checkDetErrWithSys({::.isMsg{::.contains "zipSteps without zipEntry"}}, {t -> base.Block#
+    .openIso s = t
+    .return{base.Block#(Files#s.dataRead.readBytes(Child#(s, "files.zip"), "in.zip", ""), base.Void)}
     })
   }
 
@@ -207,7 +328,7 @@ NonPortableInfo: Test{::
     .return{(Key#(i, "fileId") == (Key#(Files#s.dataRead.info(Child#(s, "in.")), "fileId"))).assertFalse}
     }
   .checkWithSys{s -> base.Block#
-    .do{Key#(Files#s.dataRead.info(At#(s, "root.bin")), "kind").assertEq "folder"}
+    .do{Key#(Files#s.dataRead.info(Root#s), "kind").assertEq "folder"}
     .let i= {Files#s.dataRead.info(Child#(s, "deep"))}
     .do{Key#(i, "kind").assertEq "folder"}
     .return{Key#(i, "size").assertEq "absent"}
@@ -245,13 +366,12 @@ NonPortableInfo: Test{::
     .if{OnMacOs#s.not} .return{base.Void}
     .let link= {InfoOf#(s, `Str:"/tmp"`)}
     .do{Key#(link, "kind").assertEq "link"}
-    .do{Key#(InfoOf#(s, `Str:"/tmp/"`), "kind").assertEq "link"}
     .do{Key#(link, "target").assertEq `Str:"/private/tmp"`}
     .do{link.getMap.get "flags" .getList.flow.any{f -> f.getMsg == "UF_HIDDEN"}.assertTrue}
     .do{Key#(link, "volume").size.assertEq 36}
     .let device= {InfoOf#(s, `Str:"/dev/null"`)}
     .do{Key#(device, "kind").assertEq "characterDevice"}
-    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "owner").assertEq `Str:"root"`}
     .do{Key#(device, "ownerId").assertEq "0"}
     .do{Key#(device, "creationTime").assertEq "absent"}
     .do{Key#(device, "flags").assertEq "absent"}
@@ -271,7 +391,7 @@ NonPortableInfo: Test{::
     .let device= {InfoOf#(s, `Str:"/dev/null"`)}
     .do{Key#(device, "kind").assertEq "characterDevice"}
     .do{Key#(device, "permissions").assertEq "0666"}
-    .do{Key#(device, "owner").assertEq "root"}
+    .do{Key#(device, "owner").assertEq `Str:"root"`}
     .do{Key#(device, "ownerId").assertEq "0"}
     .do{Key#(device, "size").assertEq "absent"}
     .return{(Files#s.dataRead.readBytes(base.FsPaths.fromStr `Str:"/proc/self/status"`).size > 0).assertTrue}

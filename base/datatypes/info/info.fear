@@ -104,7 +104,7 @@ InfoKey: Sealed, ToStr {
   }
 
 _InfoPlus: {
-  #(a: Info, b: Info): Info -> b.isEmpty ? {.then -> a; .else -> _InfoMapPlus#(this.lift a, this.lift b) .info {::}};
+  #(a: Info, b: Info): Info -> b.isEmpty ? {.then -> a; .else -> _InfoOfKeyElems#(_InfoMapPlus#(this.lift a, this.lift b))};
   .lift(i: Info): Map[Str,Info] -> i.match{
     .empty -> Unreachable!;
     .msg s -> Maps#({::}, "msg", s.info);
@@ -113,24 +113,32 @@ _InfoPlus: {
     };
   }
 
-_InfoMapPlus: { #(m1: Map[Str,Info], m2: Map[Str,Info]): Map[Str,Info] ->
-  m2.fold({m1}, {acc, k, e ->
-    acc.opt(k).match {
-      .empty -> acc.with(k, e);
-      .some v -> acc.with(k, v + e);
+_InfoMapPlus: { #(m1: Map[Str,Info], m2: Map[Str,Info]): mut ESet[KeyElem[Str,Info]] ->
+  m2.fold({m1.fold({ESets#[KeyElem[Str,Info],Str]{::.key}}, {acc, k, e -> acc.add(KeyElems#(k, e))})}, {acc, k, e ->
+    acc.take(KeyElems#(k, e)).match {
+      .empty -> acc.add(KeyElems#(k, e));
+      .some v -> acc.add(KeyElems#(k, v.elem + e));
     };
   });}
+
+_InfoOfKeyElems: { #(kes: mut ESet[KeyElem[Str,Info]]): Info -> Block#
+  .let map= {kes.seqFlow.sort{::.key}.mapping({::}, {.key ke -> ke.key; .elem ke -> ke.elem}).as{::}}
+  .return{{'i //correct to make the Info object (as for List), calling .info here would go in stack overflow
+    .match->::.map map;
+    .map -> Opts# map;
+    .imm->i;
+    }};}
 
 _InfoNotA: { #(i: Info, method: Str, variant: Str): Str ->
   "Info"+method+": the Info "+(i.str)+" is the "+(i.match InfoMatch[Str]{.empty -> ".empty"; .msg _ -> ".msg"; .list _ -> ".list"; .map _ -> ".map"})+" variant, not the "+variant+" variant."
   }
 
 _InfoFreshKey: {
-  #(m: Map[Str,Info], base: Str, i: Nat): Str -> Block#
-    .let k= {i == 0 ? {.then->base; .else->base + "#" + i.str; }}
-    .return { m.containsKey(k)?{
-      .then -> this#(m, base, i + 1);
-      .else -> k;
+  #(kes: read ESet[KeyElem[Str,Info]], base: Str, e: Info, i: Nat): KeyElem[Str,Info] -> Block#
+    .let[KeyElem[Str,Info]] ke= {KeyElems#(i == 0 ? {.then->base; .else->base + "#" + i.str; }, e)}
+    .return { kes.contains(ke)?{
+      .then -> this#(kes, base, e, i + 1);
+      .else -> ke;
   }};}
 
 //@Group `Info`

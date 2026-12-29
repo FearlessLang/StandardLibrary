@@ -143,6 +143,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     return reStyle(() -> {
       program(ch.start(), ch.stop(), ch.text(), ch.text().length(), ch.text().length());
       reveal = true;
+      follow = true;
     });
   }
   @Override public Object mut$uText$0(){ return UStr$s$0Instance.instance(buf.toString()); }
@@ -218,8 +219,8 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     contentH = y;
     scrollX = Math.clamp(scrollX, 0, maxScrollX());
     scrollY = Math.clamp(scrollY, 0, maxScrollY());
-    if (follow){ follow = false; scrollY = maxScrollY(); }
     if (reveal){ reveal = false; showCaret(); }
+    if (follow){ follow = false; scrollY = maxScrollY(); }
   }
   private ArrayList<Seg> segsOf(String text, HashMap<String,ArrayList<Seg>> old, int ww){
     var res= shaped.get(text);
@@ -234,7 +235,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     if (s.isEmpty()){ res.add(new Seg(0, 0, null, null)); return res; }
     var bidi= new Bidi(s, Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT);
     int from= 0;
-    for (int to : ww == Integer.MAX_VALUE ? List.of(s.length()) : Sk.wrap(s, textSettings, ww)){
+    for (int to : ww == Integer.MAX_VALUE ? List.of(s.length()) : Sk.wrap(s, textSettings, ww, false)){
       var line= Sk.shape(s.substring(from, to), textSettings, bidi.createLineBidi(from, to));
       res.add(new Seg(from, to, line, line.edges()));
       from = to;
@@ -258,7 +259,6 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     int i= lineOf(caret);
     return up && i > 0 && lines.get(i - 1).end() == caret ? i - 1 : i;
   }
-  int endOf(VLine v){ return v.wrapped() ? Sk.trimmed(buf, v.start(), v.end()) : v.end(); }
   static float xOf(VLine v, int off){
     if (v.line() == null){ return 0; }
     int i= 2 * (off - v.start());
@@ -273,14 +273,14 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     for (int p= 0, q; p < e.length / 2; p = q){
       q = p + 1;
       while (2 * q < e.length && Float.isNaN(e[2 * q])){ q += 1; }
-      if (Math.abs(e[2 * p] - x) < d){ d = Math.abs(e[2 * p] - x); res = p; }
+      if (Math.abs(e[2 * p] - x) <= d){ d = Math.abs(e[2 * p] - x); res = p; }
       if (Math.abs(e[2 * p + 1] - x) < d){ d = Math.abs(e[2 * p + 1] - x); res = q; }
     }
     return v.start() + res;
   }
   void pointTo(int x, int y, boolean extend){
     var v= lines.get(lineAt(y));
-    int off= v.line() == null ? v.start() : Math.min(offsetAt(v, x - v.dx()), endOf(v));
+    int off= v.line() == null ? v.start() : offsetAt(v, x - v.dx());
     moveTo(off, extend, off == v.end());
   }
   int lineStart(int i){ return buf.lastIndexOf("\n", i - 1) + 1; }
@@ -336,6 +336,10 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     if (!extend && caret != anchor){ moveTo(c, false, up && c == caret); return; }
     moveTo(right ? next(caret) : prev(caret), extend);
   }
+  private void alongLine(boolean right){
+    var v= lines.get(caretLine());
+    moveTo(right ? Math.min(next(caret), v.end()) : Math.max(prev(caret), v.start()), true);
+  }
   void vertical(int dy, boolean extend){
     var v= lines.get(caretLine());
     float g= goalX < 0 ? xOf(v, caret) : goalX;
@@ -347,7 +351,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   }
   int page(){ return Math.max(1, viewH()); }
   void home(boolean ctrl, boolean extend){ moveTo(ctrl ? 0 : lines.get(caretLine()).start(), extend); }
-  void end(boolean ctrl, boolean extend){ moveTo(ctrl ? buf.length() : endOf(lines.get(caretLine())), extend, !ctrl); }
+  void end(boolean ctrl, boolean extend){ moveTo(ctrl ? buf.length() : lines.get(caretLine()).end(), extend, !ctrl); }
   void selectAll(){
     anchor = 0;
     moveTo(buf.length(), true);
@@ -455,7 +459,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   void input(String s){ change(() -> new Req(selA(), selB(), s)); }
   void press(Point p, boolean extend){ move(() -> pointTo(p.x, p.y, extend)); }
   void drag(Point p){ move(() -> pointTo(p.x, p.y, true)); }
-  void step(int dx, int dy){ move(dy != 0 ? () -> vertical(dy, true) : () -> horizontal(dx > 0, true)); }
+  void step(int dx, int dy){ move(dy != 0 ? () -> vertical(dy, true) : () -> alongLine(dx > 0)); }
   void commit(){
     submit(() -> {
       if (committed == null || committed.contentEquals(buf)){ return null; }
@@ -511,10 +515,11 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     catch (IllegalStateException | UnsupportedFlavorException | IOException _){ return null; }
   }
 
+  private float caretX(VLine v){ return wrap ? Math.min(xOf(v, caret), viewW() - 2) : xOf(v, caret); }
   Rectangle caretRect(){
     layout();
     var v= lines.get(caretLine());
-    return new Rectangle((int) (left - scrollX + xOf(v, caret)), top - scrollY + v.y(), 2 + (int) Math.ceil(composingWidth()), v.h());
+    return new Rectangle((int) (left - scrollX + caretX(v)), top - scrollY + v.y(), 2 + (int) Math.ceil(composingWidth()), v.h());
   }
   Rectangle caretOnScreen(){
     var c= caretRect();
@@ -548,7 +553,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     }
     if (focused && frame.keyboard){
       var v= lines.get(at);
-      Sk.at(cv, xOf(v, caret), v.y(), 1);
+      Sk.at(cv, caretX(v), v.y(), 1);
       caret(cv, v.h());
     }
     cv.restoreToCount(save);

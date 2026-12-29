@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 import io.github.humbleui.skija.PathBuilder;
 
@@ -68,7 +69,7 @@ final class Hb{
       var bytes= in.readAllBytes();
       if (same(res, bytes)){ return res; }
       Files.createDirectories(res.getParent());
-      var tmp= Files.createTempFile(res.getParent(), lib, ".tmp");
+      var tmp= res.resolveSibling(UUID.randomUUID()+".tmp");
       Files.write(tmp, bytes);
       try{ Files.move(tmp, res, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); }
       catch (IOException e){ Files.delete(tmp); if (!same(res, bytes)){ throw e; } }

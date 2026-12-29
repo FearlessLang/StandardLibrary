@@ -1,0 +1,13 @@
+use base.Main as Main;
+use base.Str as Str;
+use base.WidthNat as WidthNat;
+use base.HeightNat as HeightNat;
+
+Double: {#(s: Str): Str -> s + s}
+Append: Main{ sys -> sys.gui.run{f -> f
+  .title "GuiAppend: a text, then more lines than the area shows"
+  .virtualPixelSpace(WidthNat#400, HeightNat#200)
+  .content.pane{::
+    .textArea{:: .width 360 .height 150 .text("[run]" | "") .append(Double#(Double#(Double#(Double#(Double#("line" | "")))))) }
+    }
+  }}
