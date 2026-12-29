@@ -19,6 +19,7 @@ ResourceReadTests: UnitTests{::
   .test ImagesTooLarge
   .test ImagesWithMorePixelsThanMaxPixels
   .test ResourcesThatCanNotBeRead
+  .test ImagesFromBytes
   .test ImagesWritten
   }
 
@@ -27,6 +28,10 @@ ImagesThatCanNotBeDecoded: Test{::
      "Resource with path img.Pub/text.png"
     |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
     )}}, {t -> t.sync.read(Pub).read(L#("text.png")).readImage(1000000)})
+  .checkDetErrWithSys({::.isMsg{:: == (
+     "A list of 12 bytes"
+    |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
+    )}}, {t -> base.Images.fromBytes(t.sync.read(Pub).read(L#("text.png")).readBytes, 1000000)})
   .checkDetErrWithSys({::.isMsg{:: == (
      "Resource with path img.Pub/cut.png"
     |"cannot be decoded as an image according to standards PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)"
@@ -81,6 +86,10 @@ ImagesWithMorePixelsThanMaxPixels: Test{::
      "Resource with path img.Pub/pic.png"
     |"is an image of 2 x 3 = 6 pixels, more than maxPixels 5"
     )}}, {t -> t.sync.read(Pub).read(L#("pic.png")).readImage(5)})
+  .checkWithSys{s -> Block#
+    .let[base.List[base.Byte]] bytes= {s.sync.read(Pub).read(L#("pic.png")).readBytes}
+    .return{Try#{base.Images.fromBytes(bytes, 5)}.assertInfo{::.isMsg{::.endsWith "is an image of 2 x 3 = 6 pixels, more than maxPixels 5"}}}
+    }
   }
 
 ResourcesThatCanNotBeRead: Test{::
@@ -126,6 +135,10 @@ ResourcesThatCanNotBeRead: Test{::
       .do{s.sync.edit(Self).delete(L#("_img", "box", "three.txt"))}
       .return{BoxThree.readStr(s.assetRead, base.StrCleaners.utf8)}
       })
+  }
+
+ImagesFromBytes: Test{::
+  .checkWithSys{s -> base.Images.fromBytes(s.sync.read(Pub).read(L#("pic.png")).readBytes, 6).color(base.XInt#(+1), base.YInt#(+2)).assertEq(base.Color.rgb(51, 102, 153))}
   }
 
 ImagesWritten: Test{::
