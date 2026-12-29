@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -85,7 +86,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
     var entry= AssetBytesRead.canonicalZipEntry(toS(zipEntry));
     if (entry.isEmpty()){ return mut$writeBytes$2(path, content); }
-    var item= new DataFiles.Item(System.currentTimeMillis(), Byte$o$0Instance.unwrapAll(content));
+    var item= new DataFiles.Item(LocalDateTime.now(), Byte$o$0Instance.unwrapAll(content));
     act(path, inZip(entry), "written", p -> WindowsFile.replace(p, DataFiles.edit(WindowsFile.read(p), steps, m -> put(m, entry, item))), p -> replace(p.toRealPath(), DataFiles.edit(Files.readAllBytes(p), steps, m -> put(m, entry, item))));
     return Void$o$0.instance;
   }

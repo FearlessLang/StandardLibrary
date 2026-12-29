@@ -13,8 +13,6 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.Charset;
@@ -22,6 +20,8 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -62,7 +62,7 @@ final class DataFiles{
   record Dir(Path path) implements Node{}
   record ZipDir(Path zip, List<String> steps, String prefix, LinkedHashMap<String,Item> items) implements Node{}
   record Resource(Path path, List<String> steps, String entry) implements Node{}
-  record Item(long time, byte[] bytes){}
+  record Item(LocalDateTime time, byte[] bytes){}
   record Root(String name, Path path, Path lock){}
   interface Op{ Object apply(Root root, List<String> path) throws IOException; }
   interface Locked<T>{ T run() throws IOException; }
@@ -324,7 +324,7 @@ final class DataFiles{
         Files.write(file, bytes, CREATE_NEW);
         Files.move(tmp, d.path().resolve(rest.getFirst()), ATOMIC_MOVE);
       }
-      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), new Item(System.currentTimeMillis(), bytes)), root);
+      case ZipDir z -> editZip(z.zip(), z.steps(), m -> m.put(z.prefix()+String.join("/", rest), new Item(LocalDateTime.now(), bytes)), root);
       case Resource _ -> throw new AssertionError(at);
     }
   }
@@ -420,24 +420,25 @@ final class DataFiles{
     return res;
   }
   private static LinkedHashMap<String,Item> items(byte[] zip) throws IOException{
+    var files= new ReadZip(
+      n -> bad("it holds the name \""+n+"\""),
+      n -> bad("it holds the name \""+n+"\" more than once"),
+      n -> bad("\""+n+"\" is too big")
+      ).readAll(() -> new ZipInputStream(new ByteArrayInputStream(zip), UTF_8));
+    var heads= ZipList.heads(zip).orElseThrow(() -> new ZipException("not a zip, or a zip that is cut or damaged"));
     var res= new LinkedHashMap<String,Item>();
-    var count= 0;
-    try (var in= new ZipInputStream(new ByteArrayInputStream(zip), UTF_8)){
-      for (var e= in.getNextEntry(); e != null; e = in.getNextEntry()){
-        count += 1;
-        if (!e.isDirectory() && res.put(e.getName(), new Item(e.getTime(), in.readAllBytes())) != null){ throw new ZipException("two files have the name "+e.getName()); }
+    for (var e : files.entrySet()){
+      var n= e.getKey();
+      var head= heads.get(n);
+      if (head.link()){ throw new ZipException("\""+n+"\" is a symbolic link"); }
+      for (var i= n.indexOf('/'); i >= 0; i = n.indexOf('/', i+1)){
+        if (files.containsKey(n.substring(0, i))){ throw new ZipException("\""+n.substring(0, i)+"\" is both a file and a folder"); }
       }
+      res.put(n, new Item(LocalDateTime.ofEpochSecond(head.utc()/1000, 0, ZoneOffset.UTC), e.getValue()));
     }
-    if (Math.min(count, 0xFFFF) != listed(zip)){ throw new ZipException("not a zip, or a zip that is cut or damaged"); }
     return res;
   }
-  private static int listed(byte[] zip){
-    var b= ByteBuffer.wrap(zip).order(ByteOrder.LITTLE_ENDIAN);
-    for (var end= zip.length-22; end >= 0; end -= 1){
-      if (b.getInt(end) == 0x06054b50 && (b.getShort(end+20) & 0xFFFF) == zip.length-end-22){ return b.getShort(end+10) & 0xFFFF; }
-    }
-    return -1;
-  }
+  private static UncheckedIOException bad(String msg){ return new UncheckedIOException(new ZipException(msg)); }
   static Item item(Map<String,Item> items, String name) throws NoSuchFileException{
     var res= items.get(name);
     if (res == null){ throw new NoSuchFileException(name); }
@@ -456,14 +457,14 @@ final class DataFiles{
     else{
       var inner= edit(item(items, steps.getFirst()).bytes(), steps.subList(1, steps.size()), op);
       if (inner == null){ items.remove(steps.getFirst()); }
-      else{ items.put(steps.getFirst(), new Item(System.currentTimeMillis(), inner)); }
+      else{ items.put(steps.getFirst(), new Item(LocalDateTime.now(), inner)); }
     }
     if (items.isEmpty()){ return null; }
     var out= new ByteArrayOutputStream();
     try (var z= new ZipOutputStream(out, UTF_8)){
       for (var e : items.entrySet()){
         var entry= new ZipEntry(e.getKey());
-        entry.setTime(e.getValue().time());
+        entry.setTimeLocal(e.getValue().time());
         z.putNextEntry(entry);
         z.write(e.getValue().bytes());
         z.closeEntry();
