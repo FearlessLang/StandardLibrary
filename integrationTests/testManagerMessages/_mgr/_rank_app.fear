@@ -7,7 +7,10 @@ use base.Str as Str;
 
 Pub: base.DataRead{}
 Path: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("path.bin")).readBytes) }
-Root: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("root.bin")).readBytes) }
+Root: { #(s: mut base.System): base.FsPath -> Block#
+  .let[base.List[base.Byte]] bytes= {Path#s.bytes}
+  .return{base.FsPaths.fromBytes(bytes.subList(0, bytes.get 0 == (47.getByte) ? {.then -> 1; .else -> 6}))}
+  }
 OtherSystem: { #(s: mut base.System): base.FsPath -> base.FsPaths.fromStr(Path#s.bytes.get 0 == (47.getByte) ? {.then -> `Str:"C:\a"`; .else -> `Str:"/a"`}) }
 
 ManagerMessageTests: UnitTests{::

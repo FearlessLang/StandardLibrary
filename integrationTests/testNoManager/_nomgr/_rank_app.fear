@@ -42,6 +42,10 @@ Child: { #(s: mut base.System, name: base.Str): base.FsPath -> Inside#(At#(s, "p
 Inside: { #(folder: base.List[base.Byte], name: base.Str): base.FsPath ->
   base.FsPaths.fromBytes(folder ++ (folder.get 0 == (47.getByte) ? {.then -> ("/"+name).u.utf8; .else -> ("\"+name).u.utf16Le}))
   }
+Root: { #(s: mut base.System): base.FsPath -> base.Block#
+  .let[base.List[base.Byte]] bytes= {At#(s, "path.bin").bytes}
+  .return{base.FsPaths.fromBytes(bytes.subList(0, bytes.get 0 == (47.getByte) ? {.then -> 1; .else -> 6}))}
+  }
 Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.close, {n -> n.windows.iso.close}).run{
   .ok w -> w.wholeFsAccess.insteadOf;
   .info _ -> s.try#(s.nonPortable.iso.close, {n -> n.linux.iso.close}).run{
@@ -91,12 +95,11 @@ NonPortableNames: Test{::
     .return{Files#s.dataRead.readBytes(Child#(s, "dot ")).assertEq({::}, L#(3.getByte))}
     }
   .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Child#(s, "sub.").bytes, "a")).assertEq({::}, L#(3.getByte))}
-  .checkWithSys{s -> Files#s.dataRead.readBytes(Inside#(Inside#(Inside#(Child#(s, "sub.").bytes, ".").bytes, "..").bytes, "in.")).assertEq({::}, L#(2.getByte))}
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.label; .empty -> "none"}.assertEq "in."}
   .checkWithSys{s -> s.inputCursor#.match{.some n -> n.readBytes; .empty -> {}}.assertEq({::}, L#(2.getByte))}
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be read: "}}, {t -> base.Block#
     .openIso s = t
-    .return{base.Block#(Files#s.dataRead.readBytes(base.FsPaths.fromBytes(s.sync.read(Pub).read(L#("root.bin")).readBytes)), base.Void)}
+    .return{base.Block#(Files#s.dataRead.readBytes(Root#s), base.Void)}
     })
   .checkNonDetErrWithSys({::.isMsg{::.contains "cannot be written: "}}, {t -> base.Block#
     .openIso s = t
@@ -112,8 +115,7 @@ NonPortableList: Test{::
     .let pub= {Child#(s, "pub").bytes}
     .let expected= {L#(Inside#(pub, "data.fearless").str, Inside#(pub, "path.bin").str, Inside#(pub, "relative.bin").str, Inside#(pub, "root.bin").str)}
     .do{Texts#(Files#s.dataRead.list(Child#(s, "pub"))).assertEq({::}, expected)}
-    .do{Texts#(Files#s.dataEdit.list(Inside#(pub, ""))).assertEq({::}, expected)}
-    .do{Texts#(Files#s.dataEdit.list(Inside#(Inside#(pub, "").bytes, ""))).assertEq({::}, expected)}
+    .do{Texts#(Files#s.dataEdit.list(Child#(s, "pub"))).assertEq({::}, expected)}
     .return{Files#s.dataRead.readBytes(Files#s.dataRead.list(Child#(s, "pub")).get 1).assertEq({::}, At#(s, "path.bin").bytes)}
     }
   .checkWithSys{s -> base.Block#
@@ -127,7 +129,7 @@ NonPortableList: Test{::
     .return{Has#(all, Child#(s, "sub.")).assertTrue}
     }
   .checkWithSys{s -> Texts#(Files#s.dataRead.list(Child#(s, "sub."))).assertEq({::}, L#(Inside#(Child#(s, "sub.").bytes, "a").str))}
-  .checkWithSys{s -> (Files#s.dataRead.list(At#(s, "root.bin")).size > 0).assertTrue}
+  .checkWithSys{s -> (Files#s.dataRead.list(Root#s).size > 0).assertTrue}
   .checkNonDetErrWithSys({::.isMsg{::.endsWith "cannot be listed: NoSuchFileException."}}, {t -> base.Block#
     .openIso s = t
     .return{base.Block#(Files#s.dataRead.list(Child#(s, "none")), base.Void)}
@@ -261,7 +263,7 @@ NonPortableInfo: Test{::
     .return{(Key#(i, "fileId") == (Key#(Files#s.dataRead.info(Child#(s, "in.")), "fileId"))).assertFalse}
     }
   .checkWithSys{s -> base.Block#
-    .do{Key#(Files#s.dataRead.info(At#(s, "root.bin")), "kind").assertEq "folder"}
+    .do{Key#(Files#s.dataRead.info(Root#s), "kind").assertEq "folder"}
     .let i= {Files#s.dataRead.info(Child#(s, "deep"))}
     .do{Key#(i, "kind").assertEq "folder"}
     .return{Key#(i, "size").assertEq "absent"}

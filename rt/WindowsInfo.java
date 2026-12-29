@@ -89,7 +89,7 @@ final class WindowsInfo{
     WindowsFile.check(path, state, (int)control.invokeExact(state, file, 0x000900A8, NULL, 0, data, 16384, arena.allocate(JAVA_INT), NULL));
     var symbolic= data.get(JAVA_INT, 0) == symbolicLink;
     var text= text(data.asSlice((symbolic ? 20 : 16)+data.get(JAVA_CHAR, 8), data.get(JAVA_CHAR, 10)));
-    if (!symbolic || data.get(JAVA_INT, 16) == 0){ return WindowsFile.shown(text); }
+    if (!symbolic || data.get(JAVA_INT, 16) == 0){ return WindowsFile.clean(WindowsFile.shown(text)); }
     var folder= WindowsFile.real(path+"\\..");
     return WindowsFile.clean(text.startsWith("\\") ? WindowsFile.root(folder)+text : folder+"\\"+text);
   }
