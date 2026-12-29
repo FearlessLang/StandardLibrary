@@ -93,13 +93,13 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   ///  "device": "16777234",                                 // the disk; can be another number after that disk is connected again
   ///  "fileId": "70704561",                                 // same device and same fileId: the same file
   ///  "flags": ["UF_HIDDEN","SF_RESTRICTED"],               // only when there is a flag: the constants UF_ and SF_ of macOS
-  ///  "group": "wheel",                                     // the name of the group, or groupId when there is no name
+  ///  "group": "Str:\"wheel\"",                             // the name of the group, or groupId when there is no name, as FsPath.str writes a path
   ///  "groupId": "0",
   ///  "hardLinks": "1",                                     // only of what is not a folder: how many names it has
   ///  "kind": "file",                                       // "file", "folder", "link", "socket", "pipe", "characterDevice" or "blockDevice"
   ///  "lastAccessTime": "2026-12-28T02:09:44.935480000Z",
   ///  "lastModifiedTime": "2026-12-28T02:09:44.935480000Z", // the last change of the content
-  ///  "owner": "root",                                      // the name of the owner, or ownerId when there is no name
+  ///  "owner": "Str:\"root\"",                              // the name of the owner, or ownerId when there is no name, as FsPath.str writes a path
   ///  "ownerId": "0",
   ///  "permissions": "0644",                                // 4 octal digits
   ///  "size": "5",                                          // only of a file: how many bytes the content has
@@ -118,13 +118,13 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   ///  "creationTime": "2026-12-28T02:09:44.935480000Z",     // each time is in UTC, always with 9 decimals
   ///  "device": "259:2",                                    // the disk; can be another number after that disk is connected again
   ///  "fileId": "8522898",                                  // same device and same fileId: the same file
-  ///  "group": "users",                                     // the name of the group, or groupId when there is no name
+  ///  "group": "Str:\"users\"",                             // the name of the group, or groupId when there is no name, as FsPath.str writes a path
   ///  "groupId": "100",
   ///  "hardLinks": "1",                                     // only of what is not a folder: how many names it has
   ///  "kind": "file",                                       // "file", "folder", "link", "socket", "pipe", "characterDevice" or "blockDevice"
   ///  "lastAccessTime": "2026-12-28T02:09:44.935480000Z",
   ///  "lastModifiedTime": "2026-12-28T02:09:44.935480000Z", // the last change of the content
-  ///  "owner": "root",                                      // the name of the owner, or ownerId when there is no name
+  ///  "owner": "Str:\"root\"",                              // the name of the owner, or ownerId when there is no name, as FsPath.str writes a path
   ///  "ownerId": "0",
   ///  "permissions": "0644",                                // 4 octal digits
   ///  "size": "5",                                          // only of a file: how many bytes the content has

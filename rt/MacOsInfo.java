@@ -46,8 +46,8 @@ final class MacOsInfo{
   static Map<String,Object> of(Path path) throws IOException{
     var info= new MacOsInfo();
     var names= Files.readAttributes(path, PosixFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
-    info.res.put("owner", names.owner().getName());
-    info.res.put("group", names.group().getName());
+    info.res.put("owner", _FsPathText$1ag$0.tagged(names.owner().getName()));
+    info.res.put("group", _FsPathText$1ag$0.tagged(names.group().getName()));
     info.itself(attributes(path, common, 0, file));
     info.volume(attributes(path, returned, volume, 0));
     if (info.is("link")){ info.res.put("target", _NonPortable.str(_NonPortable.target(path))); }
