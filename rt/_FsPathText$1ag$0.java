@@ -26,11 +26,11 @@ public interface _FsPathText$1ag$0{
       FsPaths.fromBytes: the bytes %s are not an absolute path.
       The bytes of an absolute path of Windows are UTF-16 little endian; that path starts with a letter and ":\\", or with "\\\\", a server, "\\", a share and "\\".
       The bytes of an absolute path of the other systems start with 2F, the byte of "/".
-      No name in a path is empty, "." or "..". A path of Windows has no "/". No path has the character .u"0000".""".formatted(hex.formatHex(bs)))));
+      No name in a path is empty, "." or "..". A path of Windows has no "/" before the first "//". No path has the character .u"0000".""".formatted(hex.formatHex(bs)))));
   }
   default Object imm$bytes$1(Object str){
     var s= toS(str);
-    var bs= bytes(s).filter(b -> text(b).equals(Optional.of(s))).orElseThrow(() -> detErr("FsPaths.fromStr: "+Str$c$0Instance.strExpr(s)+" is not the .str of an FsPath.\nNo name in an FsPath is empty, \".\" or \"..\". A path of Windows has no \"/\"."));
+    var bs= bytes(s).filter(b -> text(b).equals(Optional.of(s))).orElseThrow(() -> detErr("FsPaths.fromStr: "+Str$c$0Instance.strExpr(s)+" is not the .str of an FsPath.\nNo name in an FsPath is empty, \".\" or \"..\". A path of Windows has no \"/\" before the first \"//\"."));
     return _NonPortable.bytes(bs);
   }
   private static Optional<String> text(byte[] bs){
@@ -45,12 +45,14 @@ public interface _FsPathText$1ag$0{
     catch (CharacterCodingException _){ return Optional.of("Base16:"+hex.formatHex(bs)); }
   }
   private static boolean isPath(String units, String separator){
-    var m= start.matcher(units);
+    var parts= units.split("//", -1);
+    var m= start.matcher(parts[0]);
     if (!m.lookingAt() || units.indexOf('\0') >= 0){ return false; }
-    var names= units.substring(m.end());
+    var names= parts[0].substring(m.end());
     if (separator.equals("\\") && names.contains("/")){ return false; }
-    return names.isEmpty() || Stream.of(names.split(Pattern.quote(separator), -1)).noneMatch(List.of("", ".", "..")::contains);
+    return (names.isEmpty() ? parts.length == 1 : areNames(names, separator)) && Stream.of(parts).skip(1).allMatch(p -> areNames(p, "/"));
   }
+  private static boolean areNames(String names, String separator){ return Stream.of(names.split(Pattern.quote(separator), -1)).noneMatch(List.of("", ".", "..")::contains); }
   static String tagged(String t){ return t.matches("[ -~\n]*") ? "Str:"+Str$c$0Instance.strExpr(t) : "UStr:"+toS(UStr$s$0Instance.instance(t).imm$escape$0()); }
   private static Optional<byte[]> bytes(String s){
     try{
