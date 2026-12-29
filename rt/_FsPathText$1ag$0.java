@@ -9,6 +9,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.CharacterCodingException;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Optional;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
@@ -16,32 +17,39 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public interface _FsPathText$1ag$0{
-  Pattern absolute= Pattern.compile("(?:/|[A-Za-z]:[\\\\/]|\\\\\\\\)[^\0]*");
+  Pattern start= Pattern.compile("/|(?:[A-Za-z]:|\\\\\\\\[^\\\\/\0]+\\\\[^\\\\/\0]+)\\\\");
   Pattern token= Pattern.compile("\\.u\"([^\"]*)\"|\"([^\"]*)\"|`([^`]*)`|\\|");
   HexFormat hex= HexFormat.of().withUpperCase();
   default Object imm$str$1(Object bytes){
     var bs= Byte$o$0Instance.unwrapAll(bytes);
     return Str$c$0Instance.instance(text(bs).orElseThrow(() -> detErr("""
       FsPaths.fromBytes: the bytes %s are not an absolute path.
-      The bytes of an absolute path of Windows are UTF-16 little endian; that path starts with a letter and ":\\" or ":/", or with "\\\\".
+      The bytes of an absolute path of Windows are UTF-16 little endian; that path starts with a letter and ":\\", or with "\\\\", a server, "\\", a share and "\\".
       The bytes of an absolute path of the other systems start with 2F, the byte of "/".
-      No path holds the character .u"0000".""".formatted(hex.formatHex(bs)))));
+      No name in a path is empty, "." or "..". A path of Windows has no "/". No path has the character .u"0000".""".formatted(hex.formatHex(bs)))));
   }
   default Object imm$bytes$1(Object str){
     var s= toS(str);
-    var bs= bytes(s).filter(b -> text(b).equals(Optional.of(s))).orElseThrow(() -> detErr("FsPaths.fromStr: "+Str$c$0Instance.strExpr(s)+" is not the .str of an FsPath."));
+    var bs= bytes(s).filter(b -> text(b).equals(Optional.of(s))).orElseThrow(() -> detErr("FsPaths.fromStr: "+Str$c$0Instance.strExpr(s)+" is not the .str of an FsPath.\nNo name in an FsPath is empty, \".\" or \"..\". A path of Windows has no \"/\"."));
     return _NonPortable.bytes(bs);
   }
   private static Optional<String> text(byte[] bs){
     var windows= bs.length == 0 || bs[0] != '/';
     if (windows && bs.length % 2 != 0){ return Optional.empty(); }
     var units= windows ? ByteBuffer.wrap(bs).order(ByteOrder.LITTLE_ENDIAN).asCharBuffer() : ISO_8859_1.decode(ByteBuffer.wrap(bs));
-    if (!absolute.matcher(units).matches()){ return Optional.empty(); }
+    if (!isPath(units.toString(), windows ? "\\" : "/")){ return Optional.empty(); }
     try{
       var t= (windows ? UTF_16LE : UTF_8).newDecoder().decode(ByteBuffer.wrap(bs)).toString();
       return Optional.of(tagged(t));
     }
     catch (CharacterCodingException _){ return Optional.of("Base16:"+hex.formatHex(bs)); }
+  }
+  private static boolean isPath(String units, String separator){
+    var m= start.matcher(units);
+    if (!m.lookingAt() || units.indexOf('\0') >= 0){ return false; }
+    var names= units.substring(m.end());
+    if (separator.equals("\\") && names.contains("/")){ return false; }
+    return names.isEmpty() || Stream.of(names.split(Pattern.quote(separator), -1)).noneMatch(List.of("", ".", "..")::contains);
   }
   static String tagged(String t){ return t.matches("[ -~\n]*") ? "Str:"+Str$c$0Instance.strExpr(t) : "UStr:"+toS(UStr$s$0Instance.instance(t).imm$escape$0()); }
   private static Optional<byte[]> bytes(String s){

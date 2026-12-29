@@ -6,11 +6,19 @@ _FsPathBoth: { #(bytes: List[Byte], str: Str): Void -> Block#
   }
 _FsPathNotBytes: { #(hex: Str): Str ->
    "FsPaths.fromBytes: the bytes "+hex+" are not an absolute path."
-  |`The bytes of an absolute path of Windows are UTF-16 little endian; that path starts with a letter and ":\" or ":/", or with "\\".`
+  |`The bytes of an absolute path of Windows are UTF-16 little endian; that path starts with a letter and ":\", or with "\\", a server, "\", a share and "\".`
   |`The bytes of an absolute path of the other systems start with 2F, the byte of "/".`
-  |`No path holds the character .u"0000".`
+  |`No name in a path is empty, "." or "..". A path of Windows has no "/". No path has the character .u"0000".`
   }
-_FsPathNotStr: { #(str: Str): Str -> "FsPaths.fromStr: "+(str.escape)+" is not the .str of an FsPath." }
+_FsPathNotStr: { #(str: Str): Str ->
+   "FsPaths.fromStr: "+(str.escape)+" is not the .str of an FsPath."
+  |`No name in an FsPath is empty, "." or "..". A path of Windows has no "/".`
+  }
+_FsPathOtherForm: { #(path: Str): Void -> Block#
+  .do{Try#{FsPaths.fromBytes(path.u.utf8).str}.assertInfo{::.isMsg{::.startsWith "FsPaths.fromBytes: the bytes "}}}
+  .do{Try#{FsPaths.fromBytes(path.u.utf16Le).str}.assertInfo{::.isMsg{::.startsWith "FsPaths.fromBytes: the bytes "}}}
+  .return{Try#{FsPaths.fromStr(`Str:"`+path+`"`).str}.assertInfo{::.isMsg{::.startsWith "FsPaths.fromStr: "}}}
+  }
 
 TestFsPaths:Test{::
   .check{_FsPathBoth#("/".u.utf8, `Str:"/"`)}
@@ -26,7 +34,9 @@ TestFsPaths:Test{::
 
   .check{_FsPathBoth#("C:\".u.utf16Le, `Str:"C:\"`)}
   .check{_FsPathBoth#("C:\data\hello".u.utf16Le, `Str:"C:\data\hello"`)}
-  .check{_FsPathBoth#("C:/data/hello".u.utf16Le, `Str:"C:/data/hello"`)}
+  .check{_FsPathBoth#("/x/...".u.utf8, `Str:"/x/..."`)}
+  .check{_FsPathBoth#("/x/.a/b.".u.utf8, `Str:"/x/.a/b."`)}
+  .check{_FsPathBoth#("\\server\share\".u.utf16Le, `Str:"\\server\share\"`)}
   .check{_FsPathBoth#("\\server\share\a".u.utf16Le, `Str:"\\server\share\a"`)}
   .check{_FsPathBoth#("d:\caf".u "00E9".utf16Le, `UStr:"d:\caf".u"00E9"`)}
   .check{_FsPathBoth#(Lists#(67.getByte, 0.getByte, 58.getByte, 0.getByte, 92.getByte, 0.getByte, 0.getByte, 216.getByte), "Base16:43003A005C0000D8")}
@@ -39,6 +49,9 @@ TestFsPaths:Test{::
   .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"433A5C61")}}, {FsPaths.fromBytes("C:\a".u.utf8)})
   .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"43003A006100")}}, {FsPaths.fromBytes("C:a".u.utf16Le)})
   .checkDetErr({::.isMsg{:: == (_FsPathNotBytes#"2F6100")}}, {FsPaths.fromBytes("/a".u "0000".utf8)})
+
+  .check{Lists#("//", "/x//a", "//x", "/x/", "/.", "/./x", "/x/.", "/x/./a", "/..", "/../x", "/x/..", "/x/../a").flow.for{p -> _FsPathOtherForm#p}}
+  .check{Lists#("C:", "C:/", "C:/x", "C:\x/a", "C:\\x", "C:\x\", "C:\x\\a", "C:\.", "C:\x\.\a", "C:\..", "C:\x\..\a", "\\server", "\\server\", "\\server\share", "\\server\share\a\", "\\server\share\..\a").flow.for{p -> _FsPathOtherForm#p}}
 
   .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"")}}, {FsPaths.fromStr ""})
   .checkDetErr({::.isMsg{:: == (_FsPathNotStr#"/a")}}, {FsPaths.fromStr "/a"})

@@ -169,7 +169,7 @@ final class WindowsFile{
       if (!n.equals("..")){ names.add(n); continue; }
       if (names.size() > (unc ? 3 : 1)){ names.removeLast(); }
     }
-    return (unc ? "\\" : "")+String.join("\\", names)+(names.size() == 1 ? "\\" : "");
+    return (unc ? "\\" : "")+String.join("\\", names)+(names.size() == (unc ? 3 : 1) ? "\\" : "");
   }
   static String root(String path){ return path.replaceFirst("(?s)^(\\\\\\\\[^\\\\]+\\\\[^\\\\]+|..).*$", "$1"); }
 }

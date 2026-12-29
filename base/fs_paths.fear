@@ -2,7 +2,8 @@
 ///The absolute path of a file or of a folder.
 ///An FsPath is only data: it gives no access to that file or folder.
 ///An FsPath is a path of Windows or a path of the other systems, whatever the system running this program.
-///Two different FsPaths can lead to the same file, so an FsPath has no equality.
+///No name in an FsPath is empty, ``.`` or ``..``.
+///Two different FsPaths lead to the same file only because of the file system, for example with a link, or with names that differ only in the case of the letters. So an FsPath has no equality.
 FsPath: Sealed,ToStr {
   ///For a path of Windows, the UTF-16 code units of the path, little endian.
   ///For a path of the other systems, the bytes of the path, most often its UTF-8 encoding.
@@ -15,10 +16,11 @@ FsPath: Sealed,ToStr {
   }
 //@Group `FsPath`
 ///The start of an absolute path tells its system:
-///a path of Windows starts with a letter and ``:\`` or ``:/``, or with ``\\``; a path of the other systems starts with ``/``.
+///a path of Windows starts with a letter and ``:\``, or with ``\\``, a server, ``\``, a share and ``\``; a path of the other systems starts with ``/``.
+///The names after that start are separated by ``\`` in a path of Windows, and by ``/`` in a path of the other systems.
 FsPaths: {
   ///The FsPath whose `FsPath.bytes` is ``bytes``.
-  ///Bytes that are not an absolute path are a deterministic error.
+  ///Any other bytes are a deterministic error.
   //>   .check{FsPaths.fromBytes("/home/a".u.utf8).str.assertEq `Str:"/home/a"`}
   //>   .check{FsPaths.fromBytes("C:\data".u.utf16Le).str.assertEq `Str:"C:\data"`}
   .fromBytes(bytes: List[Byte]): FsPath -> _FsPath#(bytes, _FsPathText.str bytes);

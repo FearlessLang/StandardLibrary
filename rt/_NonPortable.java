@@ -57,7 +57,7 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var file= PickDialog.show(es);
     if (file == null){ return optEmpty(); }
     try{
-      var path= file.toPath();
+      var path= file.toPath().normalize();
       if (PickDialog.accepts(file, es) && Files.exists(path)){ return optSome(fsPath(isWindows() ? textUnits(path.toString()) : units(path))); }
     }
     catch (InvalidPathException _){}
@@ -174,18 +174,15 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   static byte[] units(Path path){
     return URLDecoder.decode(path.toUri().getRawPath().replaceFirst("(?<=.)/$", "").replace("+", "%2B"), ISO_8859_1).getBytes(ISO_8859_1);
   }
-  /// The target of a link can start from the folder of that link: the real folder, when the path of the link goes through other links.
-  /// After a name, ".." is not removed: that name can be a link to another folder.
+  /// A name before ".." can be a link to another folder.
   static Path target(Path link) throws IOException{
     var target= Files.readSymbolicLink(link);
-    if (target.isAbsolute()){ return target; }
-    var folder= link.getParent().toRealPath();
-    var res= folder;
+    var res= target.isAbsolute() ? target.getRoot() : link.getParent().toRealPath();
     for (var name : target){
       if (name.toString().equals(".")){ continue; }
-      if (!name.toString().equals("..") || !res.equals(folder)){ res= res.resolve(name); continue; }
-      folder= folder.resolve("..").normalize();
-      res= folder;
+      if (!name.toString().equals("..")){ res= res.resolve(name); continue; }
+      if (Files.exists(res)){ res= res.toRealPath(); }
+      if (res.getParent() != null){ res= res.getParent(); }
     }
     return res;
   }
@@ -198,6 +195,6 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     try{ if (isWindows()){ return windowsText(path).map(Path::of); } }
     catch (InvalidPathException _){ return Optional.empty(); }
     var bs= raw(path);
-    return bs[0] != '/' ? Optional.empty() : Optional.of(Path.of(URI.create("file:///"+HexFormat.of().withPrefix("%").formatHex(bs, 1, bs.length).replaceFirst("(%2f)+$", ""))));
+    return bs[0] != '/' ? Optional.empty() : Optional.of(Path.of(URI.create("file:///"+HexFormat.of().withPrefix("%").formatHex(bs, 1, bs.length))));
   }
 }
