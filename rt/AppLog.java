@@ -16,6 +16,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -29,7 +30,9 @@ public final class AppLog{
   private static final AtomicBoolean closing= new AtomicBoolean();
   public static final Path errPath= Util.pathProperty("fearlessUser.dir").resolve(".out", "logs", "err.log");
   public static final String childKey= "fearlessChild";
-  static final boolean child= Boolean.getBoolean(childKey);
+  private static final boolean child= Boolean.getBoolean(childKey);
+  private static final Path logs= errPath.getParent();
+  private static volatile boolean started= child;
   static{
     Runtime.getRuntime().addShutdownHook(new Thread(AppLog::shutdown, "AppLog-shutdown"));
   }
@@ -41,10 +44,11 @@ public final class AppLog{
   private static void shutdown(){
     closing.set(true);
     for (var log : all){
-      try{ log.closeAndRotateQuiet(); }
-      catch (Throwable t){ err("closing and log rotation crashed: "+log.path, t); }
+      try{ log.closeQuiet(); }
+      catch (Throwable t){ err("closing crashed: "+log.path, t); }
     }
     if (child){ return; }
+    if (started){ live().forEach(p -> rotateOnCloseQuiet(p, keepLogs, false)); }
     try{ rotateOnCloseQuiet(errPath, keepErrLogs, true); }
     catch (Throwable t){
       System.err.print(stampNow()+" rotate err.log crashed: "+errPath+"\n");
@@ -66,31 +70,33 @@ public final class AppLog{
     synchronized (lock){
       if (closing.get()){ err("append during shutdown for "+path+"\n"+msg, null); return; }
       try{
-        if (out == null){ out = start(); }
+        if (out == null){ start(); out = openWriterAppend(path); }
         out.write(line);
         out.flush();
       }
       catch (IOException|UncheckedIOException e){ throw Util.nonDetErr("The log file "+name.toString().replace('\\', '/')+"\ncannot be written"); }
     }
   }
-  private BufferedWriter start(){
-    if (!child){ startupFor(path, keepLogs); }
-    return openWriterAppend(path);
+  static synchronized void start(){
+    if (started){ return; }
+    live().forEach(p -> startupFor(p, keepLogs));
+    started = true;
   }
-  private void closeAndRotateQuiet(){
+  private static List<Path> live(){
+    if (!Files.exists(logs)){ return List.of(); }
+    try (var ps= Files.find(logs, 2, (p, a) -> a.isRegularFile() && !p.equals(errPath) && p.toString().endsWith(".log") && !p.getFileName().toString().contains("$"))){ return ps.toList(); }
+    catch (IOException e){ throw new UncheckedIOException(e); }
+  }
+  private void closeQuiet(){
     synchronized (lock){
       if (out == null){ return; }
       try{ out.close(); }
-      catch (IOException e){ err("close failed: "+path, e); return; }
+      catch (IOException e){ err("close failed: "+path, e); }
     }
-    if (!child){ rotateOnCloseQuiet(path, keepLogs, false); }
   }
   private static void startupFor(Path p, int keep){
-    createDirsOrThrow(p);
-    if (Files.exists(p)){
-      if (sizeOrThrow(p) == 0){ deleteOrThrow(p); }
-      else{ moveToStampedOrThrow(p); }
-    }
+    if (sizeOrThrow(p) == 0){ deleteOrThrow(p); }
+    else{ moveToStampedOrThrow(p); }
     enforceRetentionOrThrow(p, keep);
   }
   private static void rotateOnCloseQuiet(Path p, int keep, boolean isErrLog){
