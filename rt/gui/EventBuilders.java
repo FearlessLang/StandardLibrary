@@ -245,7 +245,8 @@ final class SkMouse extends MouseAdapter{
     edgeOf = a;
     edgeX = a.barBottom() ? past(p.x, a.scrollX, a.viewW()) : 0;
     edgeY = a.barRight() ? past(p.y, a.scrollY, a.viewH()) : 0;
-    if (edgeX == 0 && edgeY == 0){ edge.stop(); a.drag(p); return; }
+    a.drag(new Point(Math.max(a.scrollX, Math.min(p.x, a.scrollX + a.viewW() - 1)), Math.max(a.scrollY, Math.min(p.y, a.scrollY + a.viewH() - 1))));
+    if (edgeX == 0 && edgeY == 0){ edge.stop(); return; }
     if (!edge.isRunning()){ edge.start(); }
   }
   private void edgeStep(){

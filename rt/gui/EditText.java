@@ -336,6 +336,10 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     if (!extend && caret != anchor){ moveTo(c, false, up && c == caret); return; }
     moveTo(right ? next(caret) : prev(caret), extend);
   }
+  private void alongLine(boolean right){
+    var v= lines.get(caretLine());
+    moveTo(right ? Math.min(next(caret), endOf(v)) : Math.max(prev(caret), v.start()), true);
+  }
   void vertical(int dy, boolean extend){
     var v= lines.get(caretLine());
     float g= goalX < 0 ? xOf(v, caret) : goalX;
@@ -455,7 +459,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   void input(String s){ change(() -> new Req(selA(), selB(), s)); }
   void press(Point p, boolean extend){ move(() -> pointTo(p.x, p.y, extend)); }
   void drag(Point p){ move(() -> pointTo(p.x, p.y, true)); }
-  void step(int dx, int dy){ move(dy != 0 ? () -> vertical(dy, true) : () -> horizontal(dx > 0, true)); }
+  void step(int dx, int dy){ move(dy != 0 ? () -> vertical(dy, true) : () -> alongLine(dx > 0)); }
   void commit(){
     submit(() -> {
       if (committed == null || committed.contentEquals(buf)){ return null; }
