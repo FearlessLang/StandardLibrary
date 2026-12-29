@@ -72,6 +72,13 @@ final class WindowsFile{
     });
   }
   static String makeFolder(String path) throws IOException{ return change(path, (arena, state) -> (int)makeFolder.invokeExact(state, wide(arena, exact(path)), NULL)); }
+  /// Makes every missing folder that holds path.
+  static void makeFolders(String path) throws IOException{
+    for (var i= path.indexOf('\\', root(path).length()+1); i >= 0; i = path.indexOf('\\', i+1)){
+      try{ makeFolder(path.substring(0, i)); }
+      catch (FileAlreadyExistsException _){}
+    }
+  }
   static String replace(String path, byte[] content) throws IOException{
     var file= real(path);
     use(file, 0x40000000, 3, 0, (_, _, _) -> file);

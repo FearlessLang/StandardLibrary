@@ -62,7 +62,7 @@ public final class _CapManager$18g$0 implements CapManager$18g$0{
   private static String target(String verb, Object name){ return "Name("+word(verb, name, projectName, "a project name")+")"; }
   private static String type(String verb, Object type){ return word(verb, type, typeName, "a qualified type name, like \"hello.Main\""); }
   private static String base16(String verb, Object path){
-    if (_NonPortable.path(path).map(p -> p.getFileName()).isEmpty()){ throw detErr("The message \""+verb+"\" is not sent: the path "+toS(path)+"\nis not an absolute path of this system other than the root of a drive."); }
+    if (_NonPortable.path(path).map(p -> p.getFileName()).isEmpty()){ throw detErr("The message \""+verb+"\" is not sent: the path "+toS(path)+"\nis not a path on a disk of this system other than the root of a drive."); }
     return "Base16:"+HexFormat.of().withUpperCase().formatHex(Byte$o$0Instance.unwrapAll(((FsPath$2w$0)path).imm$bytes$0()));
   }
   private static String on(String verb, Object name, String... rest){ return Stream.concat(Stream.of(verb, target(verb, name)), Stream.of(rest)).collect(Collectors.joining(" ")); }

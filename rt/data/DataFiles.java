@@ -19,6 +19,7 @@ import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.Charset;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
@@ -465,6 +466,16 @@ final class DataFiles{
       else{ items.put(steps.getFirst(), newItem(steps.getFirst(), inner, names)); }
     }
     return items.isEmpty() ? null : zip(items.values());
+  }
+  /// zip with content at names, where each name is in the zip file before: every missing zip file is made.
+  static byte[] written(Optional<byte[]> zip, List<String> names, byte[] content) throws IOException{
+    var items= zip.isEmpty() ? new LinkedHashMap<String,Item>() : items(zip.get(), ISO_8859_1);
+    var name= names.getFirst();
+    if (items.keySet().stream().anyMatch(k -> k.startsWith(name+"/") || name.startsWith(k+"/"))){ throw new FileAlreadyExistsException(name); }
+    var rest= names.subList(1, names.size());
+    var bytes= rest.isEmpty() ? content : written(Optional.ofNullable(items.get(name)).map(Item::bytes), rest, content);
+    items.put(name, newItem(name, bytes, ISO_8859_1));
+    return zip(items.values());
   }
   static Item newItem(String name, byte[] bytes, Charset names){
     var out= new ByteArrayOutputStream();

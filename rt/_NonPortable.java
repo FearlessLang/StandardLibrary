@@ -2,7 +2,9 @@ package _base;
 
 import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
+import static java.nio.charset.StandardCharsets.UTF_8;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -11,9 +13,11 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.CharBuffer;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -35,6 +39,8 @@ import java.util.stream.Stream;
 
 final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapLinux$b4$0, CapMacOs$b6$0, CapDesk$5k$0, WholeFsAccess$9ls$0, WholeFsAccessInsteadOf$3slxe$0, CapWholeFsRead$js8$0, CapWholeFsEdit$js8$0{
   private interface Op<T>{ Object apply(T path) throws IOException; }
+  /// Each of names is in the zip file before, the first one in the file at path; each char of a name is one byte.
+  private interface InZipOp<T>{ Object apply(T path, List<String> names) throws IOException; }
   private static final Infos$1c$0 infos= Infos$1c$0.instance;
   private static final DateTimeFormatter utc= DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSSSSSSSS'Z'", Locale.ROOT).withZone(ZoneOffset.UTC);
   @Override public Object mut$iso$0(){ return this; }
@@ -67,11 +73,37 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   @Override public Object mut$insteadOf$0(){ return this; }
   @Override public Object mut$dataRead$0(){ return this; }
   @Override public Object mut$dataEdit$0(){ return this; }
-  @Override public Object mut$readBytes$1(Object path){ return act(path, "file", "read", p -> bytes(WindowsFile.read(p)), p -> bytes(Files.readAllBytes(p))); }
+  @Override public Object mut$readBytes$1(Object path){ return act(path, "file", "read", (p, names) -> bytes(inZip(WindowsFile.read(p), names)), (p, names) -> bytes(inZip(Files.readAllBytes(p), names))); }
+  private static byte[] inZip(byte[] file, List<String> names) throws IOException{
+    if (names.isEmpty()){ return file; }
+    return DataFiles.item(DataFiles.items(file, names.subList(0, names.size()-1), ISO_8859_1), names.getLast()).bytes();
+  }
   @Override public Object mut$writeBytes$2(Object path, Object content){
     var bs= Byte$o$0Instance.unwrapAll(content);
-    act(path, "file", "written", p -> WindowsFile.write(p, bs), p -> Files.write(p, bs));
+    act(path, "file", "written", (p, names) -> write(p, names, bs), (p, names) -> write(p, names, bs));
     return Void$o$0.instance;
+  }
+  private static Object write(Path p, List<String> names, byte[] content) throws IOException{
+    var zip= !names.isEmpty() && Files.exists(p);
+    if (zip){ return replace(p.toRealPath(), DataFiles.written(Optional.of(Files.readAllBytes(p)), names, content)); }
+    var bs= names.isEmpty() ? content : DataFiles.written(Optional.empty(), names, content);
+    try{ return Files.write(p, bs); }
+    catch (NoSuchFileException _){
+      Files.createDirectories(p.getParent());
+      return Files.write(p, bs);
+    }
+  }
+  private static Object write(String p, List<String> names, byte[] content) throws IOException{
+    var bs= content;
+    if (!names.isEmpty()){
+      try{ return WindowsFile.replace(p, DataFiles.written(Optional.of(WindowsFile.read(p)), names, content)); }
+      catch (NoSuchFileException _){ bs = DataFiles.written(Optional.empty(), names, content); }
+    }
+    try{ return WindowsFile.write(p, bs); }
+    catch (NoSuchFileException _){
+      WindowsFile.makeFolders(p);
+      return WindowsFile.write(p, bs);
+    }
   }
   @Override public Object mut$readBytes$3(Object path, Object zipSteps, Object zipEntry){
     var steps= AssetBytesRead.zipSteps(toS(zipSteps), toS(zipEntry));
@@ -107,10 +139,27 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return Void$o$0.instance;
   }
   @Override public Object mut$list$1(Object folder){
-    return act(folder, "folder", "listed", p -> paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)), p -> {
-      if (!Files.readAttributes(p, BasicFileAttributes.class).isDirectory()){ throw new NotDirectoryException(p.toString()); }
-      try (var ps= Files.list(p)){ return paths(ps.map(_NonPortable::units)); }
+    return act(folder, "folder", "listed", (p, names) -> {
+      try{ if (names.isEmpty()){ return paths(WindowsFile.list(p).stream().map(_NonPortable::textUnits)); } }
+      catch (NotDirectoryException _){}
+      return paths(listed(WindowsFile.read(p), names).map(n -> textUnits(windowsText(raw(folder))+windowsName(n))));
+    }, (p, names) -> {
+      var a= Files.readAttributes(p, BasicFileAttributes.class);
+      if (names.isEmpty() && a.isDirectory()){ try (var ps= Files.list(p)){ return paths(ps.map(_NonPortable::units)); } }
+      if (!a.isRegularFile()){ throw new NotDirectoryException(p.toString()); }
+      return paths(listed(Files.readAllBytes(p), names).map(n -> (new String(raw(folder), ISO_8859_1)+n).getBytes(ISO_8859_1)));
     });
+  }
+  /// What to add to the path that names give, for each file and folder directly inside.
+  private static Stream<String> listed(byte[] file, List<String> names) throws IOException{
+    var last= names.isEmpty() ? "" : names.getLast();
+    var items= DataFiles.items(file, names.isEmpty() ? names : names.subList(0, names.size()-1), ISO_8859_1);
+    var isZip= names.isEmpty() || items.containsKey(last);
+    var all= names.isEmpty() || !isZip ? items : DataFiles.items(items.get(last).bytes(), List.of(), ISO_8859_1);
+    var start= isZip ? "" : last+"/";
+    var res= all.keySet().stream().filter(k -> k.startsWith(start)).map(k -> k.substring(start.length()).split("/")[0]).distinct().map(n -> (isZip ? "//" : "/")+n).toList();
+    if (res.isEmpty() && !isZip){ throw new NoSuchFileException(last); }
+    return res.stream();
   }
   @Override public Object mut$info$1(Object path){
     return act(path, "file", "read", p -> info(WindowsInfo.of(p)), p -> info(runsOn("Mac") ? MacOsInfo.of(p) : LinuxInfo.of(p)));
@@ -138,10 +187,15 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
   }
   private static boolean runsOn(String os){ return System.getProperty("os.name").startsWith(os); }
   private static Object act(Object path, String kind, String done, Op<String> onWindows, Op<Path> elsewhere){
-    try{
-      if (isWindows()){ return onWindows.apply(windowsText(path).filter(WindowsFile::isPath).orElseThrow(() -> notOfThisSystem(path))); }
-      return elsewhere.apply(path(path).orElseThrow(() -> notOfThisSystem(path)));
-    }
+    if (parts(path).size() > 1){ throw nonDetErr("The "+kind+" with path "+toS(path)+"\ncannot be "+done+": it is inside a zip file."); }
+    return act(path, kind, done, (p, _) -> onWindows.apply(p), (p, _) -> elsewhere.apply(p));
+  }
+  private static Object act(Object path, String kind, String done, InZipOp<String> onWindows, InZipOp<Path> elsewhere){
+    var parts= parts(path);
+    var disk= parts.getFirst();
+    var names= parts.stream().skip(1);
+    if (isWindows() == disk.startsWith("/") || isWindows() && !WindowsFile.isPath(disk)){ throw notOfThisSystem(path); }
+    try{ return isWindows() ? onWindows.apply(disk, names.map(n -> zipName(n).orElse("")).toList()) : elsewhere.apply(diskPath(disk), names.toList()); }
     catch (UncheckedIOException e){ throw failed(path, kind, done, e.getCause()); }
     catch (IOException e){ throw failed(path, kind, done, e); }
   }
@@ -187,14 +241,33 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     return res;
   }
   private static byte[] raw(Object path){ return Byte$o$0Instance.unwrapAll(((FsPath$2w$0)path).imm$bytes$0()); }
-  private static Optional<String> windowsText(Object path){
+  /// The path on the disk, and then each name to follow in the zip file before.
+  /// In a path of Windows a char is one code unit, and in any other path a char is one byte.
+  private static List<String> parts(Object path){
     var bs= raw(path);
-    return bs[0] == '/' ? Optional.empty() : Optional.of(ByteBuffer.wrap(bs).order(ByteOrder.LITTLE_ENDIAN).asCharBuffer().toString());
+    return List.of((bs[0] == '/' ? new String(bs, ISO_8859_1) : windowsText(bs)).split("//"));
   }
+  private static String windowsText(byte[] units){ return ByteBuffer.wrap(units).order(ByteOrder.LITTLE_ENDIAN).asCharBuffer().toString(); }
+  /// The name in a zip file that the code units of a path of Windows give: each char is one byte. Empty for code units that windowsName never gives.
+  static Optional<String> zipName(String units){
+    var res= new ByteArrayOutputStream();
+    units.codePoints().forEach(c -> res.writeBytes(c >= 0xDC80 && c <= 0xDCFF ? new byte[]{(byte)c} : Character.toString(c).getBytes(UTF_8)));
+    return Optional.of(res.toString(ISO_8859_1)).filter(n -> windowsName(n).equals(units));
+  }
+  static String windowsName(String name){
+    var in= ByteBuffer.wrap(name.getBytes(ISO_8859_1));
+    var res= CharBuffer.allocate(in.capacity());
+    var decoder= UTF_8.newDecoder();
+    for (var r= decoder.decode(in, res, true); r.isMalformed(); r = decoder.reset().decode(in, res, true)){
+      for (var i= 0; i < r.length(); i += 1){ res.put((char)(0xDC00 | in.get() & 0xFF)); }
+    }
+    return res.flip().toString();
+  }
+  private static Path diskPath(String bytes){ return Path.of(URI.create("file:///"+HexFormat.of().withPrefix("%").formatHex(bytes.substring(1).getBytes(ISO_8859_1)))); }
   static Optional<Path> path(Object path){
-    try{ if (isWindows()){ return windowsText(path).map(Path::of); } }
+    var parts= parts(path);
+    if (parts.size() > 1 || isWindows() == parts.getFirst().startsWith("/")){ return Optional.empty(); }
+    try{ return Optional.of(isWindows() ? Path.of(parts.getFirst()) : diskPath(parts.getFirst())); }
     catch (InvalidPathException _){ return Optional.empty(); }
-    var bs= raw(path);
-    return bs[0] != '/' ? Optional.empty() : Optional.of(Path.of(URI.create("file:///"+HexFormat.of().withPrefix("%").formatHex(bs, 1, bs.length))));
   }
 }

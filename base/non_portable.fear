@@ -47,6 +47,7 @@ WholeFsAccessInsteadOf: {
 //@Group `WholeFsAccess`
 ///An `FsPath` that is not a path of the system running this program is a deterministic error.
 ///A file or a folder that can not be read is a non deterministic error.
+///Only ``.readBytes``, ``.list`` and ``.writeBytes`` accept a path into a zip file.
 CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   mut .readBytes(path: FsPath): List[Byte];
   ///The content of the file ``zipEntry``, as "hello/a.txt", inside the zip file at ``path``.
@@ -54,7 +55,7 @@ CapWholeFsRead: ToIso[CapWholeFsRead], WidenTo[CapWholeFsRead]{
   ///An empty ``zipSteps`` stands for no such zip file. With ``zipEntry`` empty too, the content is that of the file at ``path``.
   ///A name in ``zipSteps`` or in ``zipEntry`` that starts with ".", or that has a ``\`` or a ``;``, is a deterministic error.
   mut .readBytes(path: FsPath, zipSteps: Str, zipEntry: Str): List[Byte];
-  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
+  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`. ``folder`` can also be a zip file.
   mut .list(folder: FsPath): List[FsPath];
   ///The metadata of ``path``. A link is not followed: the metadata is that of the link.
   ///Below are all the keys of each system, with example values. No path has all of them:
@@ -140,13 +141,15 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   mut .readBytes(path: FsPath): List[Byte];
   ///The content of a file inside a zip file, as `CapWholeFsRead.readBytes` gives it.
   mut .readBytes(path: FsPath, zipSteps: Str, zipEntry: Str): List[Byte];
-  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`.
+  ///The paths of everything directly inside ``folder``, in the order of their `FsPath.str`. ``folder`` can also be a zip file.
   mut .list(folder: FsPath): List[FsPath];
   ///The metadata of ``path``, as `CapWholeFsRead.info` gives it.
   mut .info(path: FsPath): Info;
   ///Makes a file with the content ``content``, or replaces the whole content of the file at ``path``.
-  ///The folder of that file must exist.
+  ///Makes every missing folder and every missing zip file of ``path``.
   ///When this program ends while writing, the file can hold only the start of ``content``.
+  ///A zip file that exists is replaced in one step: it is never half written, but a file with a name as ".3f2a.tmp" can stay next to it.
+  ///Every other file in that zip file is kept as it is, with its name, time and permissions; the empty folders and the comment of the zip file are not kept.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
   ///Makes or replaces the file that `CapWholeFsRead.readBytes` reads with the same ``path``, ``zipSteps`` and ``zipEntry``. Every zip file on the way must exist.
   ///The zip file at ``path`` is replaced in one step: it is never half written. When this program ends while writing, a file with a name as ".3f2a.tmp" can stay next to it.
