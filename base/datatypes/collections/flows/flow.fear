@@ -108,7 +108,7 @@ Flow[E:*]: {
   /// Throws a deterministic error when two elements produce the same key.
   //>   .check{Flows#(1, 2).mapping({::},{.key e->e; .elem e->e}).size .assertEq 2}
   //>   .checkDetErr({::}, {Flows#(1, 1).mapping({::},{.key e->e; .elem e->e})})
-  mut .mapping[K,K0,E0:*](by: OrderHashBy[K,K0], kem: KeyElemMapper[E,K,E0]): mut Map[K,E0] -> this.fold({Maps#(by)}, {m, e -> _MappingStep#(m, kem.key(e), kem.elem(e))});
+  mut .mapping[K,K0,E0:*](by: OrderHashBy[K,K0], kem: KeyElemMapper[E,K,E0]): mut Map[K,E0] -> this.fold({Maps#(by)}, {m, e -> _MappingStep#(m, kem.key(e), kem.elem(e), "Flow.mapping: two elements have the same key")});
   /// ``this.with(flow)`` consumes `this` and ``flow`` into a `BiFlow` with two channels: the elements of `this` and the elements of ``flow``.
   /// It is a consuming terminal of both: every stage of `this` finishes with every element, then every stage of ``flow`` does,
   /// so the exception of `this`, if any, is the one that propagates.
