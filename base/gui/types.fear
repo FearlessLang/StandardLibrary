@@ -550,7 +550,7 @@ MouseHandler:{ mut #(x: XInt, y: YInt, elapsed: Instant, panelWidth: WidthNat, p
 ///  the window losing the focus closes them all;
 ///  text from an input method reaches nothing;
 ///  the second click of a double click reaches nothing when a menu took its first click or opened after it;
-///  Up and Down highlight the previous and the next enabled item of the last open menu, Enter chooses the highlighted one;
+///  Up and Down highlight the previous and the next enabled item of the last open menu, Home and End the first and the last one, Enter chooses the highlighted one;
 ///  the close key of the CapGui closes the last open menu; the full screen key keeps its meaning; every other key reaches nothing.
 ///Choosing an item with a submenu opens the submenu, or closes it when it is open; choosing an item without a submenu closes every menu and queues its action.
 ///Nothing opens a menu on its own: no hover, no delay, no key binding.

@@ -252,7 +252,7 @@ Set[E]: Sealed,ToFlow[E],DataType[Set[E],Set[E],E,E] {
   .hash: Nat -> this.hash(this.orderHash);
 
   /// ``this.cmp(by, a, b)`` compares sets `a` and `b` using `by`.
-  /// The outcome is eq if `a` and `b` contain the same elements under `by`.
+  /// The outcome is eq if `a` and `b` contain the same elements under `by`, in the same order.
   /// If unequal, it is gt if the first non-equal element of `a` is greater than
   /// the first non-equal element of `b`, or all elements are equal and `a` is larger.
   /// Note the ordering of the set elements is given by their orderHash, not the given `by`.

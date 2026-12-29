@@ -193,7 +193,7 @@ Num: Sealed,DataType[Num,Num],SumNumber[Num],_AssertApprox[Num] {
       }};
 
   /// ``this=~~=endInclusive`` returns the inclusive range ``[this, endInclusive]``. Unlike the other
-  /// range operators, this returns a `ClosedNumRange`, which supports `.clampTo`.
+  /// range operators, this returns a `ClosedNumRange`, which supports `.clamp`.
   /// Throws if the range would be empty (``this > endInclusive``).
   //>   .check{(1/1=~~=(4/3)) .contains(4/3) .assertTrue}
   //>   .check{(1/1=~~=(4/3)) .contains(1/1) .assertTrue}
