@@ -70,8 +70,9 @@ CapManager: ToIso[CapManager], WidenTo[CapManager]{
 ///The cursor keeps only the events from its position on.
 ///The list ends at `CapFollowCursor.stop`, when this program no longer holds the cursor, and when that answer ends.
 ///On a position after the last event of a list that ended, `#`, `CapFollowCursor.await` and `CapFollowCursor.awaitUpTo` are a non deterministic error.
-CapFollowCursor: ToIso[CapFollowCursor], WidenTo[CapFollowCursor]{
+CapFollowCursor: WidenTo[CapFollowCursor]{
   mut #: Opt[FollowEvent]; ///the event at the position of this cursor: empty until an event arrives there, then that event
+  mut .tryGet: mut Action[Opt[FollowEvent]]; ///`.ok` of ``this#``, or the error info of ``this#`` when the list ended before this position
   mut .next: Void; ///moves this cursor to the next position
   ///Waits until an event arrives at the position of this cursor, and returns that event.
   mut .await: FollowEvent;
@@ -85,8 +86,9 @@ CapFollowCursor: ToIso[CapFollowCursor], WidenTo[CapFollowCursor]{
 ///A cursor on the list of the events of the answer of one `CapManager.changes`, in the order they arrived.
 ///The list ends at `CapChangesCursor.stop`, when this program no longer holds the cursor, and when that answer ends.
 ///On a position after the last event of a list that ended, `#`, `CapChangesCursor.await` and `CapChangesCursor.awaitUpTo` are a non deterministic error.
-CapChangesCursor: ToIso[CapChangesCursor], WidenTo[CapChangesCursor]{
+CapChangesCursor: WidenTo[CapChangesCursor]{
   mut #: Opt[Void]; ///the event at the position of this cursor: empty until an event arrives there
+  mut .tryGet: mut Action[Opt[Void]]; ///`.ok` of ``this#``, or the error info of ``this#`` when the list ended before this position
   mut .next: Void; ///moves this cursor to the next position
   ///Waits until an event arrives at the position of this cursor.
   mut .await: Void;

@@ -100,8 +100,13 @@ ManagerMessagesEnded: Test{::
     .openIso s = t
     .let[mut base.CapFollowCursor] c= {s.manager.follow "ended"}
     .do{Next#c .assertEq "terminated"}
+    .do{EndOf#c .assertEq `The list of the events of the message "Follow" ended.`}
     .return{Block#(c.awaitUpTo(base.Duration.seconds 30), Void)}
     })
+  }
+EndOf: { #(c: mut base.CapFollowCursor): Str -> Block#
+  .loop{c.tryGet.run{ .ok _ -> base.Continue#; .info i -> base.OuterReturn#(i.getMsg) }}
+  .return{base.Unreachable!}
   }
 
 ManagerMessagesRefused: Test{::
