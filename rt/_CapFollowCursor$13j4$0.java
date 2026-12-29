@@ -17,9 +17,8 @@ public final class _CapFollowCursor$13j4$0 implements CapFollowCursor$13j4$0{
     var t= natToLong(((Duration$ao$0)time).read$get$0());
     return t < 0 || t > Long.MAX_VALUE/2000 ? -1 : t;
   }
-  @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
   @Override public Object mut$$hash$0(){ return events.now(); }
+  @Override public Object mut$tryGet$0(){ return events.tryGet(); }
   @Override public Object mut$next$0(){ events.next(); return Void$o$0.instance; }
   @Override public Object mut$await$0(){ return events.await(-1); }
   @Override public Object mut$awaitUpTo$1(Object time){ return events.awaitUpTo(micros(time)); }

@@ -326,25 +326,23 @@ RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {
   }}
 //@Group `CapFollowCursor`
 //@Group `Revocation`
-RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFollowCursor -> {'s
+RevokableFollowCursor: { #(r: mut Revocation, u: mut CapFollowCursor): mut CapFollowCursor -> {
   # -> Block#(r#, u#);
+  .tryGet -> Block#(r#, u.tryGet);
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .stop -> Block#(r#, u.stop);
-  .iso -> RevokableFollowCursor#(r.iso.close, u.iso.close);
-  .close -> s;
   }}
 //@Group `CapChangesCursor`
 //@Group `Revocation`
-RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut CapChangesCursor -> {'s
+RevokableChangesCursor: { #(r: mut Revocation, u: mut CapChangesCursor): mut CapChangesCursor -> {
   # -> Block#(r#, u#);
+  .tryGet -> Block#(r#, u.tryGet);
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, u.await);
   .awaitUpTo t -> Block#(r#, u.awaitUpTo t);
   .stop -> Block#(r#, u.stop);
-  .iso -> RevokableChangesCursor#(r.iso.close, u.iso.close);
-  .close -> s;
   }}
 //@Group `CapSync`
 //@Group `Revocation`
