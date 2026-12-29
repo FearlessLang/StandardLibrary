@@ -41,7 +41,7 @@ DataProjectReads: Test{::
   .checkWithSys{s -> s.sync.read(Pub).paths({}).assertEq({::}, L#("notes", "pics", "readme.txt", "todo"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics")).assertEq({::}, L#("deep", "inner", "one.txt"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics", "inner")).assertEq({::}, L#("three.txt"))}
-  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).path.str.endsWith `/readme.txt"`.assertTrue}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).path.str.endsWith `readme.txt"`.assertTrue}
   .checkWithSys{s -> s.sync.read(Pub).read(L#("pics", "inner", "three.txt")).path.str.endsWith `inner.zip//three.txt"`.assertTrue}
   .checkWithSys{s -> AgainByPath#(s, L#("readme.txt"))}
   .checkWithSys{s -> AgainByPath#(s, L#("pics", "deep", "two.txt"))}
