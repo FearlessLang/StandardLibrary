@@ -143,9 +143,9 @@ final class _NonPortable implements CapNonPortable$juo$0, CapWindows$18g$0, CapL
     var isZip= names.isEmpty() || items.containsKey(last);
     var all= names.isEmpty() || !isZip ? items : DataFiles.items(items.get(last).bytes(), List.of(), ISO_8859_1);
     var start= isZip ? "" : last+"/";
-    var res= all.keySet().stream().filter(k -> k.startsWith(start)).map(k -> k.substring(start.length()).split("/")[0]).distinct().map(n -> (isZip ? "//" : "/")+n).toList();
+    var res= all.keySet().stream().filter(k -> k.startsWith(start)).map(k -> k.substring(start.length()).split("/")[0]).distinct().toList();
     if (res.isEmpty() && !isZip){ throw new NoSuchFileException(last); }
-    return res.stream();
+    return res.stream().filter(n -> !n.isEmpty()).map(n -> (isZip ? "//" : "/")+n);
   }
   @Override public Object mut$info$1(Object path){
     return act(path, "file", "read", p -> info(WindowsInfo.of(p)), p -> info(runsOn("Mac") ? MacOsInfo.of(p) : LinuxInfo.of(p)));
