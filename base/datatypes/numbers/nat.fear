@@ -271,9 +271,6 @@ Nat: Sealed,DataType[Nat,Nat],SumNumber[Nat],InfoKey {
   //>   .check{(1=~~4) .start .assertEq 1}
   //>   .checkDetErr({::}, {1=~~1})
   =~~(end: Nat): Range[Nat] -> Block#
-    .if {end == (Math.minNat)} .error{
-      "Nat=~~: End of open range cannot be Math.minNat"
-      }
     .if {this >= end } .error {
       "Nat=~~: Tried to produce an empty range, start ("+this+") must be < end (" + end + ")"
       }

@@ -150,7 +150,7 @@ TestCap: Sealed {//by making it sealed we can guaranteed the output of the funct
 
 _ErrMatch: { #(i: Info, m: F[InfoValidator, InfoCheck]): Void -> i.validate m .match {
   .true -> Void;
-  .false -> Error.msg("Error did not match expected: " + (i.str));
+  .false -> Error.msg("Error did not match. The error was: " + (i.str));
   }}
 
 //@Group `TestCap`

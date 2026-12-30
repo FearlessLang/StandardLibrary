@@ -575,9 +575,6 @@ Float: Sealed,DataType[Float,Float],SumNumber[Float],_AssertApprox[Float] {
   //>   .checkDetErr({::}, {1.0=~~1.0})
   =~~(end: Float): Range[Float] -> Block#
     .if {this == (Math.nan) || {end == (Math.nan)}} .error {"Float=~~: Math.nan is not a valid start or end point"}
-    .if {end == (Math.negInf)} .error{
-      "Float=~~: End of open range cannot be Math.negInf"
-      }
     .if {this >= end } .error {
       "Float=~~: Tried to produce an empty range, start ("+this+") must be < end (" + end + ")"
       }
