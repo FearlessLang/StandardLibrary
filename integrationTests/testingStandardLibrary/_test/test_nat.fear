@@ -103,6 +103,7 @@ NatRangeTests: Test {::
   .checkDetErr({::.isMsg{:: == "Nat=~~: Tried to produce an empty range, start (0) must be < end (0)"}}, {0=~~0})
   .checkDetErr({::.isMsg{:: == "Nat~~: Start of open range cannot be Math.maxNat"}}, {Math.maxNat ~~ 1})
   .checkDetErr({::.isMsg{:: == "Nat~~: End of open range cannot be Math.minNat"}}, {1 ~~ (Math.minNat)})
+  .checkDetErr({::.isMsg{:: == "Nat~~=: Tried to produce an empty range, start (18446744073709551615) must be < endInclusive (1)"}}, {Math.maxNat ~~= 1})
   .check{0~~=1.list .assertEq({::},  Lists#(1))}
   .check{0~~2.list .assertEq({::},  Lists#(1))}
   .check{0~~=5.list .assertEq({::},  Lists#(1,2,3,4,5))}
