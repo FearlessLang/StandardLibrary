@@ -208,6 +208,8 @@ FloatRangeTests: Test {::
   .checkDetErr({::}, {(Math.nan)~~ +1.0})
   .checkDetErr({::}, {+1.0=~~(Math.negInf)})
   .checkDetErr({::.isMsg{:: == "Float=~~: Tried to produce an empty range, start (+1.0) must be < end ((-1.0 / +0.0))"}}, {+1.0=~~(Math.negInf)})
+  .checkDetErr({::.isMsg{:: == "Float~~: Start of open range cannot be Math.inf"}}, {Math.inf ~~ (+1.0)})
+  .checkDetErr({::.isMsg{:: == "Float~~: End of open range cannot be Math.negInf"}}, {+1.0 ~~ (Math.negInf)})
   .check{Math.negInf ~~ +1.0 .void}
   .checkNonDetErr({::.isMsg{::.contains "Range.flow(step)"}}, {+0.0=~~= +1.0.flow +0.0})
   .checkNonDetErr({::.isMsg{::.contains "Range.flow(step)"}}, {+0.0=~~= +1.0.flow -0.25})
