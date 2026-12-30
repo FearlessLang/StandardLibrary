@@ -40,6 +40,11 @@ final class ESet$s$1Instance implements ESet$s$1{
         drain();
         return this;
     }
+    @Override public Object read$shallowClone$0(){
+        var r= new ESet$s$1Instance(ordering);
+        r.set= set.copy();
+        return r;
+    }
     @Override public Object mut$addAll$1(Object p0){
         ((ESet$s$1Instance) p0).set.keys().toList().forEach(this::mut$add$1);
         return this;
