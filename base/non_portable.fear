@@ -141,7 +141,7 @@ CapWholeFsEdit: ToIso[CapWholeFsEdit], WidenTo[CapWholeFsEdit]{
   ///Makes a file with the content ``content``, or replaces the whole content of the file at ``path``.
   ///Makes every missing folder and every missing zip file of ``path``.
   ///When this program ends while writing, the file can hold only the start of the new content. For a path into a zip file, that file is the zip file.
-  ///Every other file in that zip file is kept as it is, with its name, time and permissions; the empty folders and the comment of the zip file are not kept.
+  ///Every other file in that zip file is kept as it is, with its name, time and permissions; the comment of the zip file is not kept.
   mut .writeBytes(path: FsPath, content: List[Byte]): Void;
   ///Moves the file or the folder at ``from`` to ``to``; when both are in the same folder, this is a rename. A link is not followed: the link itself moves.
   ///Makes every missing folder and every missing zip file of ``to``.

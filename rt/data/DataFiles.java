@@ -441,6 +441,8 @@ final class DataFiles{
       }
       res.put(n, new Item(all, head, e.getValue()));
     }
+    if (names == UTF_8){ return res; }
+    heads.keySet().stream().filter(n -> n.endsWith("/") && heads.keySet().stream().noneMatch(o -> o.startsWith(n) && !o.equals(n))).forEach(n -> res.put(n, new Item(all, heads.get(n), new byte[0])));
     return res;
   }
   private static UncheckedIOException bad(String msg){ return new UncheckedIOException(new ZipException(msg)); }

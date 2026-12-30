@@ -15,6 +15,7 @@ NoManagerTests: UnitTests{::
   .test NonPortableInfo
   .test NonPortableZip
   .test PathsIntoZips
+  .test EmptyFoldersInZips
   .test MovesInZips
   .test NonPortableDesk
   }
@@ -333,6 +334,31 @@ MovesInZips: Test{::
   .checkWithSys{s -> Files#s.dataRead.readBytes(InZip#(Child#(s, "mv.zip"), "r/s/a")).assertEq({::}, L#(2.getByte))}
   }
 
+EmptyFoldersInZips: Test{::
+  .checkWithSys{s -> base.Block#
+    .let edit= {Files#s.dataEdit}
+    .let zip= {Child#(s, "voids.zip")}
+    .let away= {Child#(s, "voids_fix.zip")}
+    .do{edit.writeBytes(zip, Voids#)}
+    .do{Texts#(edit.list zip).assertEq({::}, L#(InZip#(zip, "a").str, InZip#(zip, "f.txt").str, InZip#(zip, "void").str))}
+    .do{Texts#(edit.list(InZip#(zip, "a"))).assertEq({::}, L#(InZip#(zip, "a/in").str))}
+    .do{edit.list(InZip#(zip, "a/in")).size.assertEq 0}
+    .do{edit.move(InZip#(zip, "void"), InZip#(away, "x/void"))}
+    .do{Texts#(edit.list(InZip#(away, "x"))).assertEq({::}, L#(InZip#(away, "x/void").str))}
+    .do{edit.writeBytes(InZip#(zip, "a/in/g.txt"), L#(1.getByte))}
+    .do{Texts#(edit.list(InZip#(zip, "a/in"))).assertEq({::}, L#(InZip#(zip, "a/in/g.txt").str))}
+    .return{Texts#(edit.list zip).assertEq({::}, L#(InZip#(zip, "a").str, InZip#(zip, "f.txt").str))}
+    }
+  }
+///The file f.txt and the empty folders void and a/in.
+Voids: { #: base.List[base.Byte] -> base.Block#
+  .let[base.Str] hex= {"504b03041400000000000000210000000000000000000000000005000000766f69642f504b03041400000000000000210000000000000000000000000002000000612f504b03041400000000000000210000000000000000000000000005000000612f69"
+    + "6e2f504b030414000000000000002100e02bd376010000000100000005000000662e74787466504b0102140014000000000000002100000000000000000000000000050000000000000000000000800100000000766f69642f504b010214001400000000"
+    + "0000002100000000000000000000000000020000000000000000000000800123000000612f504b0102140014000000000000002100000000000000000000000000050000000000000000000000800143000000612f696e2f504b01021400140000000000"
+    + "00002100e02bd3760100000001000000050000000000000000000000800166000000662e747874504b05060000000004000400c90000008a0000000000"}
+  .let[base.Str] digits= {"0123456789abcdef"}
+  .return{(0 =~~ (hex.size.getTruncDiv 2)).seqFlow.map{i -> (digits.indexOf(hex.sub(2 * i, 2 * i + 1))! * 16 + (digits.indexOf(hex.sub(2 * i + 1, 2 * i + 2))!)).getByte}.list}
+  }
 NoFiles: { #: base.List[base.Byte] -> L#(80.getByte, 75.getByte, 5.getByte, 6.getByte) ++ ((0 =~~ 18).seqFlow.map{_ -> 0.getByte}.list) }
 NonPortableZip: Test{::
   .checkWithSys{s -> base.Block#
