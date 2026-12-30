@@ -3,11 +3,9 @@ package _base;
 import static _base.Util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Path;
@@ -39,7 +37,7 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
   }
   private static Object arg(String text, String main){ return Infos$1c$0.instance.imm$fromStr$1(strOf(text, "The argument of the main "+main)); }
   public static Object system(){
-    if (System.getProperty(LockTable.key) != null){ LockTable.joined(); }
+    if (System.getProperty(ProcessLocks.aboveKey) != null){ ProcessLocks.joined(); }
     var sys= new _System$2o$0();
     var names= System.getProperty(namesKey);
     if (names == null){ return sys; }
@@ -66,8 +64,8 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
   }
   @Override public Object mut$read$1(Object data){ return new _CapDataRead$2h4$0(data); }
   @Override public Object mut$edit$1(Object data){ return new _CapDataEdit$2h4$0(data); }
-  @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(LockTable.forever, List$o$1.instance, reads, edits, _ -> callMF$1(f)).orElseThrow(); }
-  @Override public Object mut$locked$4(Object processes, Object reads, Object edits, Object f){ return DataFiles.locked(LockTable.forever, processes, reads, edits, is -> callMF$2(f, is)).orElseThrow(); }
+  @Override public Object mut$locked$3(Object reads, Object edits, Object f){ return DataFiles.locked(ProcessLocks.forever, List$o$1.instance, reads, edits, _ -> callMF$1(f)).orElseThrow(); }
+  @Override public Object mut$locked$4(Object processes, Object reads, Object edits, Object f){ return DataFiles.locked(ProcessLocks.forever, processes, reads, edits, is -> callMF$2(f, is)).orElseThrow(); }
   @Override public Object mut$lockedUpTo$5(Object time, Object processes, Object reads, Object edits, Object f){
     var micros= _CapFollowCursor$13j4$0.micros(time);
     var start= System.nanoTime();
@@ -93,23 +91,13 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     catch (IOException e){ throw new UncheckedIOException(e); }
     finally{ System.out.flush(); }
   }
-  static void forward(InputStream in, String marker, StringBuilder tail){
-    try (var r= new BufferedReader(new InputStreamReader(in, UTF_8))){
-      for (var line= r.readLine(); line != null; line = r.readLine()){
-        if (line.equals(marker)){ r.lines().forEach(l -> tail.append(l).append('\n')); return; }
-        System.err.print(line+"\n");
-      }
-    }
-    catch (IOException e){ throw new UncheckedIOException(e); }
-    finally{ System.err.flush(); }
-  }
-  static List<String> command(String name, String names, String marker, long number, boolean info){
+  static List<String> command(String name, String names, String marker, boolean info){
     var cmd= new ArrayList<String>();
     cmd.add(Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString());
     ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapSync$5k$0::inherited).forEach(cmd::add);
     if (!names.isEmpty()){ cmd.add("-D"+namesKey+"="+names); }
     cmd.add("-D"+markerKey+"="+marker);
-    cmd.add("-D"+LockTable.key+"="+number);
+    cmd.add("-D"+ProcessLocks.aboveKey+"="+ProcessLocks.aboveChild());
     cmd.add("-D"+lifelineKey+"=stdin");
     cmd.add("-D"+AppLog.childKey+"=true");
     cmd.add("-cp");
@@ -120,7 +108,7 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     return cmd;
   }
   private static boolean inherited(String arg){
-    return !arg.startsWith("-D"+namesKey+"=") && !arg.startsWith("-D"+markerKey+"=") && !arg.startsWith("-Dfearless.endMarker=") && !arg.startsWith("-D"+LockTable.key+"=") && !arg.startsWith("-D"+lifelineKey+"=") && !arg.startsWith("-D"+AppLog.childKey+"=");
+    return !arg.startsWith("-D"+namesKey+"=") && !arg.startsWith("-D"+markerKey+"=") && !arg.startsWith("-Dfearless.endMarker=") && !arg.startsWith("-D"+ProcessLocks.aboveKey+"=") && !arg.startsWith("-D"+lifelineKey+"=") && !arg.startsWith("-D"+AppLog.childKey+"=");
   }
   @Override public Object mut$iso$0(){ return this; }
   @Override public Object mut$self$0(){ return this; }

@@ -23,16 +23,34 @@ public final class Util{
     t.start();
   }
   private static void watchParentLifeline(){
-    try{
-      var line= new java.io.ByteArrayOutputStream();
-      for (var b= System.in.read(); b != -1; b = System.in.read()){
-        if (b != '\n'){ line.write(b); continue; }
-        inputFile(line.toString(java.nio.charset.StandardCharsets.UTF_8));
+    eachLine(System.in, line -> {
+      if (line.startsWith(ProcessLocks.fromParent)){ ProcessLocks.hearParent(line.substring(ProcessLocks.fromParent.length())); }
+      else{ inputFile(line); }
+    });
+    parentGone();
+  }
+  ///When the memory is full it goes on later, and no line is lost.
+  static void eachLine(java.io.InputStream in, java.util.function.Consumer<String> f){
+    var bs= new byte[8192];
+    var line= new java.io.ByteArrayOutputStream(8192);
+    for (int at= 0, size= 0;;){
+      try{
+        if (at == size){
+          at = 0;
+          size = 0;
+          size = Math.max(0, in.read(bs));
+          if (size == 0 && line.size() == 0){ return; }
+          if (size == 0){ bs[0] = '\n'; size = 1; }
+        }
+        if (bs[at] != '\n'){ line.write(bs[at]); at += 1; continue; }
+        var text= line.toString(java.nio.charset.StandardCharsets.UTF_8);
+        f.accept(text.endsWith("\r") ? text.substring(0, text.length()-1) : text);
         line.reset();
+        at += 1;
       }
-      parentGone();
+      catch (java.io.IOException _){ return; }
+      catch (OutOfMemoryError _){ sleepUninterruptibly(10); }
     }
-    catch (java.io.IOException _){ parentGone(); }
   }
   ///A line FearlessInputFile: followed by a path, as PathClassLoader.argOf of Commons writes it, is one more input file of this program.
   private static void inputFile(String line){

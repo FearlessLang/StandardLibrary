@@ -14,49 +14,61 @@ import java.util.function.LongSupplier;
 public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
   private static final Set<_RunningMain$2dk$0> running= ConcurrentHashMap.newKeySet();
   private final String name;
-  private final long number= LockTable.child();
   private final String marker= _CapSync$5k$0.marker();
   private final Process p;
   private final Thread out;
   private final Thread err;
   private final StringBuilder tail= new StringBuilder();
   private volatile Object given;
-  private volatile boolean ended= false;
+  private final ProcessLocks.Child child;
+  private boolean results= false;
   _RunningMain$2dk$0(String name, String names, Optional<String> arg){
     this.name= name;
     System.out.flush();
     System.err.flush();
     try{
       AppLog.start();
-      p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, number, arg.isPresent())).start();
+      p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, arg.isPresent())).start();
       running.add(this);
       p.onExit().thenRun(() -> running.remove(this));
       if (arg.isPresent()){ p.getOutputStream().write((arg.get()+"\n").getBytes(UTF_8)); p.getOutputStream().flush(); }
     }
     catch (IOException|UncheckedIOException _){ throw nonDetErr("The process running "+name+" could not be started."); }
-    out= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getInputStream()));
-    err= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getErrorStream(), marker, tail));
+    child= new ProcessLocks.Child(p);
+    out= ProcessLocks.daemon("output of "+name, () -> _CapSync$5k$0.forward(p.getInputStream()));
+    err= ProcessLocks.daemon("errors of "+name, () -> {
+      eachLine(p.getErrorStream(), this::heard);
+      ProcessLocks.wasRead(child);
+    });
   }
-  static Optional<Object> infos(LongSupplier left, LockTable.Wait w, List<Object> processes){
+  ///A line of the error output: a message starts with the marker, and the result is between two lines that are the marker.
+  private void heard(String line){
+    var at= line.indexOf(marker);
+    if (at < 0 && results){ tail.append(line).append('\n'); return; }
+    if (at != 0){ System.err.print((at < 0 ? line : line.substring(0, at))+"\n"); }
+    if (at < 0){ return; }
+    var message= line.substring(at+marker.length());
+    if (!message.isEmpty()){ ProcessLocks.hearChild(child, message.substring(1)); return; }
+    if (results){ tail.append(marker).append('\n'); }
+    results = true;
+  }
+  static Optional<Object> infos(LongSupplier left, List<Object> processes){
     var ps= processes.stream().map(x -> (_RunningMain$2dk$0)x).toList();
-    if (!ps.stream().allMatch(x -> x.ended || LockTable.awaitEnd(left, w, x.number, x.p))){ return Optional.empty(); }
+    if (!ps.stream().allMatch(x -> ProcessLocks.awaitEnd(left, x.child))){ return Optional.empty(); }
     return Optional.of(List$o$1Instance.wrap(ps.stream().map(_RunningMain$2dk$0::outcome).toList()));
   }
   Object book(){
-    var held= DataFiles.inLambda(".book is called outside of the lambda of a .locked.");
+    var lambda= DataFiles.inLambda(".book is called outside of the lambda of a .locked.");
     var res= Bookings$ao$0.instance;
-    var b= ended ? Optional.<LockTable.Booked>empty() : LockTable.book(held, number, p);
-    if (b.isPresent()){ return b.get() == LockTable.Booked.booked ? res.imm$booked$0() : res.imm$notBooked$0(); }
-    ended = true;
+    var b= ProcessLocks.book(lambda, child);
+    if (b.isPresent()){ return b.get() == ProcessLocks.Booked.booked ? res.imm$booked$0() : res.imm$notBooked$0(); }
     return res.imm$ended$1(outcome());
   }
   void terminate(Object info){
-    if (ended || LockTable.hasEnded(number, p)){ return; }
+    if (ProcessLocks.isOver(child)){ return; }
     given = info;
-    LockTable.close(number);
     p.toHandle().destroyForcibly();
-    LockTable.end(number, p);
-    ended = true;
+    ProcessLocks.awaitEnd(ProcessLocks.forever, child);
   }
   private Object outcome(){
     try{ out.join(); err.join(); }

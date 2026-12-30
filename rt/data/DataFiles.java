@@ -58,9 +58,10 @@ final class DataFiles{
   interface Op{ Object apply(Root root, List<String> path) throws IOException; }
   interface Locked<T>{ T run() throws IOException; }
   static final class Lambda{
-    final LockTable.Locks locks;
+    final ProcessLocks.Wait wait= new ProcessLocks.Wait();
+    final ProcessLocks.Locks locks;
     volatile boolean open= true;
-    Lambda(LockTable.Locks locks){ this.locks= locks; }
+    Lambda(ProcessLocks.Locks locks){ this.locks= locks; }
   }
   private static Map<String,Path> linked(String prefix){
     var res= new TreeMap<String,Path>();
@@ -113,14 +114,14 @@ final class DataFiles{
   private static <T> T held(Root root, boolean edit, Locked<T> body) throws IOException{
     var l= lambda();
     if (l.isPresent()){ synchronized (l.get()){ return covered(l.get(), root, edit, body); } }
-    var wanted= new LockTable.Locks(Map.of(name(root.lock()), edit));
-    var w= new LockTable.Wait();
+    var wanted= new ProcessLocks.Locks(Map.of(name(root.lock()), edit));
+    var w= new ProcessLocks.Wait();
     try{
-      LockTable.take(LockTable.forever, w, wanted, false);
+      ProcessLocks.take(ProcessLocks.forever, w, wanted);
       dropTmps(wanted);
       return body.run();
     }
-    finally{ LockTable.release(w); }
+    finally{ ProcessLocks.end(w); }
   }
   private static String name(Path lock){ return lock.getFileName().toString(); }
   private static <T> T covered(Lambda l, Root root, boolean edit, Locked<T> body) throws IOException{
@@ -130,17 +131,16 @@ final class DataFiles{
     return body.run();
   }
   static void notInLambda(String msg){ if (lambda().isPresent()){ throw detErr(msg); } }
-  static LockTable.Locks inLambda(String msg){ return lambda().orElseThrow(() -> detErr(msg)).locks; }
+  static ProcessLocks.Wait inLambda(String msg){ return lambda().orElseThrow(() -> detErr(msg)).wait; }
   static Optional<Object> locked(LongSupplier left, Object processes, Object reads, Object edits, Function<Object,Object> f){
     notInLambda(".locked is called in the lambda of another .locked.");
     var want= new TreeMap<String,Boolean>();
     List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
     List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
-    var l= new Lambda(new LockTable.Locks(want));
-    var w= new LockTable.Wait();
+    var l= new Lambda(new ProcessLocks.Locks(want));
     try{
-      var infos= _RunningMain$2dk$0.infos(left, w, List$o$1Instance.asJava(processes));
-      if (infos.isEmpty() || !LockTable.take(left, w, l.locks, true)){ return Optional.empty(); }
+      var infos= _RunningMain$2dk$0.infos(left, List$o$1Instance.asJava(processes));
+      if (infos.isEmpty() || !ProcessLocks.take(left, l.wait, l.locks)){ return Optional.empty(); }
       dropTmps(l.locks);
       mine.set(l);
       return Optional.of(f.apply(infos.get()));
@@ -149,7 +149,7 @@ final class DataFiles{
     finally{
       mine.remove();
       l.open = false;
-      LockTable.release(w);
+      ProcessLocks.end(l.wait);
     }
   }
   private static String reached(String kind, Object data){
@@ -157,8 +157,8 @@ final class DataFiles{
     reachable(res);
     return name(res.lock());
   }
-  private static void dropTmps(LockTable.Locks ls) throws IOException{
-    for (var m : mounts.entrySet()){ if (ls.edits().getOrDefault(name(locks.get(m.getKey())), false)){ dropTmps(m.getKey(), m.getValue()); } }
+  private static void dropTmps(ProcessLocks.Locks ls) throws IOException{
+    for (var m : mounts.entrySet()){ if (ls.edit(name(locks.get(m.getKey())))){ dropTmps(m.getKey(), m.getValue()); } }
   }
   private static void dropTmps(String name, Path root) throws IOException{
     try (var s= Files.list(root)){

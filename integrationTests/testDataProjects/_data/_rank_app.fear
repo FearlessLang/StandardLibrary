@@ -275,11 +275,13 @@ _LockTries: base.InfoMain{sys, arg -> Block#
   .loop(i, {_ -> sys.sync.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> Write#(sys, "c.txt", arg.getMsg)}).match{.some _ -> base.Break#; .empty -> base.Continue#}})
   .return{arg}
   }
-_LockTriesProcess: base.InfoMain{sys, arg -> _LockTriesUntil#(sys, sys.sync.start(_LockAdd, arg, {}))}
-_LockTriesUntil: { #(s: mut base.System, v: base.RunningMain): base.Info -> s.sync.lockedUpTo(base.Duration.milliSeconds 20, L#(v), {}, {}, {is -> is.get(0)}).match{
+_LockTriesProcess: base.InfoMain{sys, arg -> _LockTriesUntil#(sys, 20, sys.sync.start(_LockAdd, arg, {}))}
+_LockTriesProcessNow: base.InfoMain{sys, arg -> base.RunRecursion#[base.Info]{_LockTriesUntil#(sys, 0, sys.sync.start(_LockAdd, arg, {}))}}
+_LockTriesUntil: { #(s: mut base.System, ms: base.Nat, v: base.RunningMain): base.Info -> s.sync.lockedUpTo(base.Duration.milliSeconds ms, L#(v), {}, {}, {is -> is.get(0)}).match{
   .some i -> i;
-  .empty -> this#(s, v);
+  .empty -> this#(s, ms, v);
   }}
+_LockGivesUp: base.InfoMain{sys, arg -> Block#(sys.sync.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> base.Void}), arg)}
 DataProjectLocks: Test{::
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "a")}
@@ -398,6 +400,25 @@ DataProjectLocks: Test{::
     .do{s.sync.locked({}, L#[base.DataEdit](Notes), {Told#(s.sync.book(w))}).assertEq "booked"}
     .do{s.sync.locked(L#[base.DataRead](Notes), {}, {Block#(Told#(s.sync.book(w)), base.Void)})}
     .return{Wait#(s, w).assertEq "b12"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "n")}
+    .let w= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockTriesProcessNow, base.Infos.msg "1", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
+      .return{x}
+      })}
+    .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_LockEdit, base.Infos.msg "f", {})}
+    .do{s.sync.locked({}, L#[base.DataEdit](Notes), {Told#(s.sync.book(w))}).assertEq "booked"}
+    .return{s.sync.locked({}, L#[base.DataEdit](Diary), {Told#(s.sync.book(w))}).assertEq "ended f"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_LockGivesUp, base.Infos.msg "g", {})}
+    .do{s.sync.locked({}, L#[base.DataEdit](Notes), {Block#(s.sync.book(w), base.Void)})}
+    .return{s.sync.locked({}, L#[base.DataEdit](Diary), {Told#(s.sync.book(w))}).assertEq "ended g"}
     }
   .checkWithSys{s -> s.sync.edit(Notes).delete(L#("lk", "c.txt"))}
   .checkDetErrWithSys({:: > "info" .isMsg{:: == "the locked child fails"}}, {t -> Block#
