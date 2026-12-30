@@ -82,6 +82,8 @@ ByteRangeTests: Test {::
   .checkDetErr({::}, {1.getByte~~(2.getByte)})
   .checkDetErr({::}, {2.getByte~~(2.getByte)})
   .checkDetErr({::.isMsg{:: == "Byte=~~: Tried to produce an empty range, start (0) must be < end (0)"}}, {0.getByte=~~(0.getByte)})
+  .checkDetErr({::.isMsg{:: == "Byte~~: Start of open range cannot be Math.maxByte"}}, {Math.maxByte ~~ (1.getByte)})
+  .checkDetErr({::.isMsg{:: == "Byte~~: End of open range cannot be Math.minByte"}}, {1.getByte ~~ (Math.minByte)})
   .check{0.getByte~~=(1.getByte).list .assertEq({::},  Lists#(1.getByte))}
   .check{0.getByte~~(2.getByte).list .assertEq({::},  Lists#(1.getByte))}
   .check{0.getByte~~=(5.getByte).list .assertEq({::},  Flows#(1,2,3,4,5).map{::.getByte}.list)}
