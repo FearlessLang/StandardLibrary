@@ -39,9 +39,11 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     child= new ProcessLocks.Child(p);
     out= ProcessLocks.daemon("output of "+name, () -> _CapSync$5k$0.forward(p.getInputStream()));
     err= ProcessLocks.daemon("errors of "+name, () -> {
-      var rest= eachLine(p.getErrorStream(), this::heard);
-      if (!rest.isEmpty()){ System.err.print(rest.split(Pattern.quote(marker), 2)[0]+"\n"); }
-      ProcessLocks.wasRead(child);
+      try{
+        var rest= eachLine(p.getErrorStream(), this::heard);
+        if (!rest.isEmpty()){ System.err.print(rest.split(Pattern.quote(marker), 2)[0]+"\n"); }
+      }
+      finally{ ProcessLocks.wasRead(child); }
     });
   }
   ///A line of the error output: a message starts with the marker, and the result is between two lines that are the marker.

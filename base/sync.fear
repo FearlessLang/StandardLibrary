@@ -68,7 +68,7 @@ _RunningMains: { #: RunningMain ->
 ///When w waits for the end of a process v, and v waits for Diary, the answer is ``.booked``, and v gets Diary.
 ///Only one process can be booked for the edit lock of Diary: a second one gives ``.notBooked``.
 ///The booking is lost when the booked process ends, or when its `CapSync.lockedUpTo` gives up.
-///A process that repeats a `CapSync.lockedUpTo` that gives up, or asks a cursor again and again, counts as one that waits. After the last time it computes.
+///A process that repeats a `CapSync.lockedUpTo` that gives up, or asks a cursor again and again, counts as one that waits. A process that gave up and then does something else computes.
 Booking: Sealed{ .match[R:**](m: mut BookingMatch[R]): R }
 //@Group `Booking`
 Bookings: Sealed{
