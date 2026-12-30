@@ -100,6 +100,7 @@ NatRangeTests: Test {::
   .checkDetErr({::}, {0~~(1)})
   .checkDetErr({::}, {1~~(2)})
   .checkDetErr({::}, {2~~(2)})
+  .checkDetErr({::.isMsg{:: == "Nat=~~: Tried to produce an empty range, start (0) must be < end (0)"}}, {0=~~0})
   .check{0~~=1.list .assertEq({::},  Lists#(1))}
   .check{0~~2.list .assertEq({::},  Lists#(1))}
   .check{0~~=5.list .assertEq({::},  Lists#(1,2,3,4,5))}
