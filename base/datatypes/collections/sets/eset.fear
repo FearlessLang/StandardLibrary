@@ -93,6 +93,16 @@ ESet[E]: Sealed, Pipe[ESet[E]] {
   //>     .done}
   mut .clear: mut ESet[E];
 
+  /// ``this.shallowClone`` returns a shallow clone of this set.
+  //>   .check{Block#
+  //>     .let eset={ESets#[Nat, Nat]{::}.add(1).add(2)}
+  //>     .let clone={eset.shallowClone}
+  //>     .do{eset.add(3).void}
+  //>     .do{clone.set.str .assertEq "{1, 2}"}
+  //>     .do{eset.set.str .assertEq "{1, 2, 3}"}
+  //>     .done}
+  read .shallowClone: mut ESet[E];
+
   /// ``this.addAll eset`` adds all of the elements of ``eset`` to `this` without draining ``eset``.
   /// Note this operation mutates `this`.
   //>   .check{Block#

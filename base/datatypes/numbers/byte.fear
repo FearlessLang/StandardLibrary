@@ -197,7 +197,6 @@ Byte: Sealed,DataType[Byte,Byte],SumNumber[Byte] {
   //>   .check{1.getByte~~=(4.getByte) .list .assertEq({::}, Lists#(2.getByte, 3.getByte, 4.getByte))}
   //>   .checkDetErr({::}, {1.getByte~~=(1.getByte)})
   ~~=(endInclusive: Byte): Range[Byte] -> Block#
-    .if {this == (Math.maxByte)} .error{"Byte~~=: Start of open range cannot be Math.maxByte"}
     .if {this >= endInclusive } .error {
       "Byte~~=: Tried to produce an empty range, start ("+this+") must be < endInclusive (" + endInclusive + ")"
       }
@@ -208,7 +207,6 @@ Byte: Sealed,DataType[Byte,Byte],SumNumber[Byte] {
   //>   .check{1.getByte=~~(4.getByte).list .assertEq({::}, Lists#(1.getByte, 2.getByte, 3.getByte))}
   //>   .checkDetErr({::}, {(1.getByte)=~~(1.getByte)})
   =~~(end: Byte): Range[Byte] -> Block#
-    .if {end == (Math.minByte)} .error{"Byte=~~: End of open range cannot be Math.minByte"}
     .if {this >= end } .error {
       "Byte=~~: Tried to produce an empty range, start ("+this+") must be < end (" + end + ")"
       }

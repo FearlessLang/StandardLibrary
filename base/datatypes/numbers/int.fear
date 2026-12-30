@@ -283,7 +283,6 @@ Int: Sealed,DataType[Int,Int],SumNumber[Int] {
   //>   .check{(+1~~= +4) .end .assertEq +4}
   //>   .checkDetErr({::}, {+1~~= +1})
   ~~=(endInclusive: Int): Range[Int] -> Block#
-    .if {this == (Math.maxInt)} .error{"Int~~=: Start of open range cannot be Math.maxInt"}
     .if {this >= endInclusive } .error {
       "Int~~=: Tried to produce an empty range, start ("+this+") must be < endInclusive (" + endInclusive + ")"
       }
@@ -294,9 +293,6 @@ Int: Sealed,DataType[Int,Int],SumNumber[Int] {
   //>   .check{(+1=~~ +4) .start .assertEq +1}
   //>   .checkDetErr({::}, {+1=~~ +1})
   =~~(end: Int): Range[Int] -> Block#
-    .if {end == (Math.minInt)} .error{
-      "Int=~~: End of open range cannot be Math.minInt"
-      }
     .if {this >= end } .error {
       "Int=~~: Tried to produce an empty range, start ("+this+") must be < end (" + end + ")"
       }

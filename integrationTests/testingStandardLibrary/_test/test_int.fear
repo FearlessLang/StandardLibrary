@@ -134,6 +134,10 @@ IntRangeTests: Test {::
   .checkDetErr({::}, {+0~~(+1)})
   .checkDetErr({::}, {+1~~(+2)})
   .checkDetErr({::}, {+2~~(+2)})
+  .checkDetErr({::.isMsg{:: == "Int=~~: Tried to produce an empty range, start (-9223372036854775808) must be < end (-9223372036854775808)"}}, {Math.minInt=~~(Math.minInt)})
+  .checkDetErr({::.isMsg{:: == "Int~~: Start of open range cannot be Math.maxInt"}}, {Math.maxInt ~~ (+1)})
+  .checkDetErr({::.isMsg{:: == "Int~~: End of open range cannot be Math.minInt"}}, {+1 ~~ (Math.minInt)})
+  .checkDetErr({::.isMsg{:: == "Int~~=: Tried to produce an empty range, start (+9223372036854775807) must be < endInclusive (+1)"}}, {Math.maxInt ~~= (+1)})
   .check{+0~~=(+1).list .assertEq({::},  Lists#(+1))}
   .check{+0~~(+2).list .assertEq({::},  Lists#(+1))}
   .check{+0~~=(+5).list .assertEq({::},  Lists#(+1,+2,+3,+4,+5))}
