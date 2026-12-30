@@ -42,7 +42,9 @@ final class RunRecursionThread extends Thread{
       catch (InterruptedException _){ interrupted = true; }
     }
     if (interrupted){ Thread.currentThread().interrupt(); }
-    if (err == null){ return res; }
+    return err == null ? res : rethrow(err);
+  }
+  static Object rethrow(Throwable err){
     err.setStackTrace(Stream.concat(Stream.of(err.getStackTrace()), Stream.of(new Throwable().getStackTrace())).limit(1024).toArray(StackTraceElement[]::new));
     return sneakyThrow(err);
   }

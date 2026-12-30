@@ -1,0 +1,69 @@
+use base.UnitTests as UnitTests;
+use base.Test as Test;
+use base.ForkJoin as ForkJoin;
+use base.Block as Block;
+use base.Lists as Lists;
+use base.Nat as Nat;
+use base.Str as Str;
+use base.Bool as Bool;
+use base.Void as Void;
+use base.Try as Try;
+use base.Error as Error;
+use base.Count as Count;
+use base.Continue as Continue;
+use base.Break as Break;
+use base.InMemoryLog as InMemoryLog;
+use base.CapLogReader as CapLogReader;
+
+Here: InMemoryLog[Str]{}
+Fib: { #(n: Nat): Nat -> n < 2 ? {.then -> n; .else -> ForkJoin#(this#(n - 1), this#(n - 2), {a, b -> a + b})} }
+Fails: { #(m: Str): Nat -> Error.msg m }
+Inc: { #(c: mut Count[Nat], n: Nat): Nat -> Block#(c += n, c.get) }
+//ends only when another one runs at the same time
+Meet: { #(r: iso CapLogReader[Str], me: Str, other: Str): Str -> Block#
+  .openIso log = r
+  .do{Here.log me}
+  .loop{log.read.flow.any{s -> s == other} ? {.then -> Break#; .else -> Continue#}}
+  .return{me}
+  }
+Both: { #(r1: iso CapLogReader[Str], r2: iso CapLogReader[Str]): Str -> ForkJoin#(Meet#(r1, "a", "b"), Meet#(r2, "b", "a"), {a, b -> a+b}) }
+ForkJoinTests: UnitTests{::
+  .test ForkJoinResults
+  .test ForkJoinErrors
+  .test ForkJoinGoesOn
+  .test ForkJoinTogether
+  }
+ForkJoinResults: Test{::
+  .check{ForkJoin#(1+1, 2+2, {a, b -> a*b}).assertEq 8}
+  .check{ForkJoin#(1+0, 2+0, 3+0, 4+0, 5+0, 6+0, 7+0, 8+0, 9+0, {a, b, c, d, e, g, h, i, j -> Lists#(a, b, c, d, e, g, h, i, j)}).assertEq({::}, Lists#(1, 2, 3, 4, 5, 6, 7, 8, 9))}
+  .check{ForkJoin#(1+0, 2, 3+0, {a, b, c -> Lists#(a, b, c)}).assertEq({::}, Lists#(1, 2, 3))}
+  .check{(Fib#20).assertEq 6765}
+  .check{Block#
+    .let[mut Count[Nat]] c= {Count.nat 0}
+    .do{ForkJoin#(Inc#(c, 1), Inc#(c, 2), Inc#(c, 3), {a, b, d -> Lists#(a, b, d)}).assertEq({::}, Lists#(1, 3, 6))}
+    .do{ForkJoin#(Inc#(c, 1), 2+3, {a, b -> Block#(c += b, a)}).assertEq 7}
+    .return{c.get.assertEq 12}
+    }
+  }
+Caught: { #(f: read base.F[Nat]): Str -> Try#{f#}.run{.ok n -> n.str; .info i -> i.getMsg} }
+ForkJoinErrors: Test{::
+  .check{(Caught#{ForkJoin#(Fails#"first", Fails#"second", {a, b -> a+b})}).assertEq "first"}
+  .check{(Caught#{ForkJoin#(1+1, Fails#"second", Fails#"third", {a, b, c -> a+b+c})}).assertEq "second"}
+  .check{(Caught#{ForkJoin#(Fib#15, Fails#"second", {a, b -> a+b})}).assertEq "second"}
+  .check{(Caught#{ForkJoin#(1+1, 2+2, {a, b -> Fails#"last"})}).assertEq "last"}
+  .check{(Caught#{ForkJoin#(ForkJoin#(1+1, Fails#"inner", {a, b -> a}), Fails#"outer", {a, b -> a+b})}).assertEq "inner"}
+  }
+//the later argument is still computing when the first one fails
+FailsLate: { #(n: Nat): Nat -> Fib#n == 0 ? {.then -> 0; .else -> Error.msg "late"} }
+Big: base.CacheF[Nat]{ ForkJoin#(Fib#24, Fib#25, {a, b -> a + b}) }
+FirstUse: { #(n: Nat): Nat -> Lists#(n, n + 1).flow.map{x -> x * 2}.filter{x -> x > 1}.list.size }
+ForkJoinGoesOn: Test{::
+  .check{(Caught#{ForkJoin#(FailsLate#12, base.Cache#Big, {a, b -> a + b})}).assertEq "late"}
+  .check{base.Cache#Big .assertEq 121393}
+  .check{(Caught#{ForkJoin#(FailsLate#12, FirstUse#(Fib#22), {a, b -> a + b})}).assertEq "late"}
+  .check{(Fib#24).assertEq 46368}
+  .check{(FirstUse#5).assertEq 2}
+  }
+ForkJoinTogether: Test{::
+  .checkWithSys{s -> (Both#(s.readLog(Here).iso.self, s.readLog(Here).iso.self)).assertEq "ab"}
+  }
