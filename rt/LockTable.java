@@ -249,8 +249,17 @@ final class LockTable{
     }
     if (interrupted){ Thread.currentThread().interrupt(); }
   }
+  /// A system can say that a wait for a lock is a deadlock when the process that has the lock waits for another lock, in any of its threads. A listener does this: so nobody waits for the mutex.
+  private static FileLock mutex() throws IOException{
+    while (true){
+      var res= channel.tryLock(mutex, 1, false);
+      if (res != null){ return res; }
+      try{ Thread.sleep(1); }
+      catch (InterruptedException _){}
+    }
+  }
   private static <T> T change(Change<T> change) throws IOException{
-    try (var _= channel.lock(mutex, 1, false)){
+    try (var _= mutex()){
       var a= Half.read(0);
       var b= Half.read(half);
       var last= a.turn() > b.turn() ? a : b;
