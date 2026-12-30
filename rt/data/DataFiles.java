@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.function.LongSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -60,8 +61,14 @@ final class DataFiles{
   static final class Lambda{
     final ProcessLocks.Wait wait= new ProcessLocks.Wait();
     final ProcessLocks.Locks locks;
+    private final ReentrantReadWriteLock uses= new ReentrantReadWriteLock();
     volatile boolean open= true;
     Lambda(ProcessLocks.Locks locks){ this.locks= locks; }
+    void close(){
+      uses.writeLock().lock();
+      open = false;
+      uses.writeLock().unlock();
+    }
   }
   private static Map<String,Path> linked(String prefix){
     var res= new TreeMap<String,Path>();
@@ -113,7 +120,12 @@ final class DataFiles{
   private static Optional<Lambda> lambda(){ return Optional.ofNullable(mine.get()).filter(l -> l.open); }
   private static <T> T held(Root root, boolean edit, Locked<T> body) throws IOException{
     var l= lambda();
-    if (l.isPresent()){ synchronized (l.get()){ return covered(l.get(), root, edit, body); } }
+    if (l.isPresent()){
+      var use= edit ? l.get().uses.writeLock() : l.get().uses.readLock();
+      use.lock();
+      try{ if (l.get().open && !Fork.isForgotten(l.get().wait.by)){ return covered(l.get(), root, edit, body); } }
+      finally{ use.unlock(); }
+    }
     var wanted= new ProcessLocks.Locks(Map.of(name(root.lock()), edit));
     var w= new ProcessLocks.Wait();
     try{
@@ -138,6 +150,7 @@ final class DataFiles{
     List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
     List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
     var l= new Lambda(new ProcessLocks.Locks(want));
+    Fork.inLambda(1);
     try{
       var infos= _RunningMain$2dk$0.infos(left, List$o$1Instance.asJava(processes));
       if (infos.isEmpty() || !ProcessLocks.take(left, l.wait, l.locks)){ return Optional.empty(); }
@@ -148,8 +161,11 @@ final class DataFiles{
     catch (IOException e){ throw nonDetErr("The data projects of a .locked cannot be prepared: "+e.getClass().getSimpleName()); }
     finally{
       mine.remove();
-      l.open = false;
-      ProcessLocks.end(l.wait);
+      try{ l.close(); }
+      finally{
+        ProcessLocks.end(l.wait);
+        Fork.inLambda(-1);
+      }
     }
   }
   private static String reached(String kind, Object data){

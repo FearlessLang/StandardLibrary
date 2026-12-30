@@ -54,17 +54,24 @@ final class ProcessLocks{
   }
   /// A wait of the program, from its request to its end, or to the release of what it took.
   static final class Wait{
+    final Fork by= Fork.current();
     private volatile long yours= 0;
     private boolean over= false;
   }
-  /// A process that this one started. `asked` is the number of the last book that it got: for the lambda of `lambda`, or for the book `relayed` of the parent of this process.
+  /// The book `n` that a child got: for a .book in the lambda of `lambda`, or, when `lambda` is null, for the book `relayed` of the parent of this process.
+  private static final class Question{
+    final long n;
+    final Wait lambda;
+    final long relayed;
+    Optional<Optional<Locks>> answer= Optional.empty();
+    Question(long n, Wait lambda, long relayed){ this.n= n; this.lambda= lambda; this.relayed= relayed; }
+  }
+  /// A process that this one started. `asked` is the number of the last book that it got.
   static final class Child{
     private final Process p;
     private long number= 0;
     private long asked= 0;
-    private Wait lambda= null;
-    private long relayed= 0;
-    private Optional<Optional<Locks>> answer= Optional.empty();
+    private final ArrayList<Question> questions= new ArrayList<>();
     private boolean read= false;
     private boolean over= false;
     Child(Process p){ this.p= p; }
@@ -76,15 +83,18 @@ final class ProcessLocks{
         return true;
       });
     }
-    private void ask(Locks offer, Wait lambda, long relayed){
-      say("book "+(asked+1)+" "+offer);
+    /// The book `n` is of no use any more: the child forgets it, with its yes. A step that is made again can come here with a yes that is in use.
+    private void drop(long n){
+      if (promised.stream().noneMatch(p -> p.child() == this && p.n() == n) && said.stream().noneMatch(s -> s.child() == this && s.childN() == n)){ say("not "+n); }
+    }
+    private Question ask(Locks offer, Wait lambda, long relayed){
       asked += 1;
-      this.lambda = lambda;
-      this.relayed = relayed;
-      answer = Optional.empty();
+      var res= new Question(asked, lambda, relayed);
+      say("book "+res.n+" "+offer);
+      questions.add(res);
+      return res;
     }
   }
-  private record Asked(long n, Locks offer){}
   private record Held(Wait by, Locks locks){}
   /// A yes of `child`. At the end of its lambda the child gets "yours", and `lambda` is null.
   private record Promise(Wait lambda, Child child, long n, Locks locks){ boolean kept(){ return lambda == null || lambda.over; } }
@@ -131,7 +141,8 @@ final class ProcessLocks{
   private static final ArrayList<Promise> promised= new ArrayList<>();
   private static final ArrayList<Said> said= new ArrayList<>();
   private static final ArrayList<Wait> events= new ArrayList<>();
-  private static Optional<Asked> asked= Optional.empty();
+  /// The books of the parent that have no answer yet, with their offers.
+  private static final TreeMap<Long,Locks> asked= new TreeMap<>();
   private static final LinkedBlockingQueue<Step<Boolean>> out= new LinkedBlockingQueue<>();
   private static final ConcurrentHashMap<String,CompletableFuture<Void>> heard= new ConcurrentHashMap<>();
   private static final ConcurrentHashMap<String,FileChannel> ears= new ConcurrentHashMap<>();
@@ -152,7 +163,7 @@ final class ProcessLocks{
       while (true){
         try{ if (job == null){ desk.wait(late || missing ? 10 : 0); } }
         catch (InterruptedException _){}
-        if (late || missing){ clean.run(); }
+        if (late || missing){ clean.run(); desk.notifyAll(); }
         if (job != null){
           job.run();
           job = null;
@@ -201,18 +212,21 @@ final class ProcessLocks{
     catch (InterruptedException _){}
   }
   private static long seen(){ synchronized (desk){ return news; } }
-  /// Waits until there are news, or `seat` was free and 10 ms have passed, or the time is over.
+  /// Waits until there are news, or `seat` was free and 10 ms have passed, or the time is over. Nobody tells an argument of a `ForkJoin` that it is forgotten: it looks.
   private static void await(long seen, CompletableFuture<?> seat, LongSupplier left){
+    var most= Fork.current() == null ? 1_000_000 : 100;
     var start= System.nanoTime();
     synchronized (desk){
       while (news == seen){
         var rest= Math.min(left.getAsLong(), seat.isDone() ? 10_000_000-(System.nanoTime()-start) : Long.MAX_VALUE);
         if (rest <= 0){ return; }
-        try{ desk.wait(Math.min(rest/1_000_000+1, 1_000_000)); }
-        catch (InterruptedException _){ throw nonDetErr("A wait of this program was interrupted."); }
+        try{ desk.wait(Math.min(rest/1_000_000+1, most)); }
+        catch (InterruptedException _){ throw interrupted(); }
       }
     }
   }
+  static void reqNotForgotten(Fork since){ if (Fork.isForgotten(since)){ throw nonDetErr("An argument of a ForkJoin does not wait for another process after an argument before it has failed."); } }
+  static Error interrupted(){ return nonDetErr("A wait of this program was interrupted."); }
 
   private static FileChannel open(String name) throws IOException{
     Files.createDirectories(dir);
@@ -243,12 +257,14 @@ final class ProcessLocks{
     }
     missing = res;
   }
+  /// The first one of `wanted` that this process keeps for a process below it, or that another thread has. This process is not stuck there: it will have it.
+  private static Optional<String> ofThisProcess(Locks wanted){
+    return wanted.edits().keySet().stream().filter(k -> promised.stream().anyMatch(p -> p.kept() && p.locks().has(k)) || held.stream().anyMatch(h -> h.locks().has(k) && (h.locks().edit(k) || wanted.edit(k)))).findFirst();
+  }
   /// Takes all of `wanted`, or none of them: then the result is the first one that can not be taken.
   private static Optional<String> takeAll(Wait w, Locks wanted) throws IOException{
-    var here= wanted.edits().keySet().stream().filter(k -> promised.stream().anyMatch(p -> p.kept() && p.locks().has(k)) || held.stream().anyMatch(h -> h.locks().has(k) && (h.locks().edit(k) || wanted.edit(k)))).findFirst();
-    if (here.isPresent()){ return here; }
     complete();
-    if (wanted.edits().isEmpty()){ held.add(new Held(w, wanted)); return here; }
+    if (wanted.edits().isEmpty()){ held.add(new Held(w, wanted)); return Optional.empty(); }
     var turn= processes().tryLock(0, 1, false);
     for (; turn == null; turn = processes().tryLock(0, 1, false)){ sleep(); }
     try{
@@ -268,7 +284,7 @@ final class ProcessLocks{
   }
   /// The end of a wait in the system for the seat of `name`. Such a wait can not be stopped: the next one for the same seat joins it.
   private static CompletableFuture<Void> seat(String name, boolean edit){
-    return heard.compute(name, (_, old) -> {
+    return heard.compute(name+edit, (_, old) -> {
       if (old != null && !old.isDone()){ return old; }
       var res= new CompletableFuture<Void>();
       daemon("listener", () -> sit(name, edit, res));
@@ -296,11 +312,10 @@ final class ProcessLocks{
       return true;
     });
   }
-  private static void answer(Optional<Locks> yes, Wait w, Child child){
-    var n= asked.orElseThrow().n();
-    if (yes.isPresent() && said.stream().noneMatch(s -> s.n() == n)){ said.add(new Said(n, yes.get(), w, child, child == null ? 0 : child.asked)); }
+  private static void answer(long n, Optional<Locks> yes, Wait w, Child child, long childN){
+    if (yes.isPresent() && said.stream().noneMatch(s -> s.n() == n)){ said.add(new Said(n, yes.get(), w, child, childN)); }
     say(yes.map(l -> "yes "+n+" "+l).orElse("no "+n));
-    asked = Optional.empty();
+    asked.remove(n);
   }
   /// An earlier yes for the same lock was for another process.
   private static boolean forOther(Locks wanted, Wait w, Child child){ return said.stream().anyMatch(s -> s.locks().clash(wanted) && (s.by() != w || s.child() != child)); }
@@ -316,34 +331,37 @@ final class ProcessLocks{
     close(s -> s.by() == w && s.n() == w.yours, "taken");
     close(s -> s.by() == w, "not");
   }
-  private static Optional<String> look(Wait w, Locks wanted, boolean giveUp) throws IOException{
+  /// One try to take `wanted`: when it is in vain, the result is what to wait for.
+  private static Optional<CompletableFuture<Void>> look(Wait w, Locks wanted, boolean giveUp) throws IOException{
     if (w.yours == 0){
-      var res= takeAll(w, wanted);
-      if (res.isPresent() && asked.isPresent()){ answer(Optional.of(wanted).filter(l -> !giveUp && asked.get().offer().covers(l) && !forOther(l, w, null)), w, null); }
+      var own= ofThisProcess(wanted);
+      var res= own.isPresent() ? own : takeAll(w, wanted);
+      if (res.isPresent() && own.isEmpty()){ List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.of(wanted).filter(l -> !giveUp && asked.get(n).covers(l) && !forOther(l, w, null)), w, null, 0)); }
       if (res.isEmpty() || giveUp){ close(w); }
-      return res;
+      return res.map(k -> own.isPresent() || giveUp ? never : seat(k, wanted.edit(k)));
     }
     if (held.stream().noneMatch(h -> h.by() == w)){
       for (var name : wanted.edits().keySet()){
         var f= file(name);
         f.own = f.take(f.own, 1, wanted.edit(name));
-        if (f.own == null){ return Optional.of(name); }
+        if (f.own == null){ return Optional.of(never); }
       }
       held.add(new Held(w, wanted));
     }
     close(w);
     complete();
-    return wanted.edits().keySet().stream().filter(k -> files.get(k).family == null).findFirst();
+    return wanted.edits().keySet().stream().filter(k -> files.get(k).family == null).findFirst().map(_ -> never);
   }
   static boolean take(LongSupplier left, Wait w, Locks wanted){
     while (true){
+      reqNotForgotten(null);
       var seen= seen();
       var giveUp= left.getAsLong() <= 0;
       var inTheWay= with(() -> look(w, wanted, giveUp));
       if (inTheWay.isEmpty()){ return true; }
       if (w.yours != 0){ sleep(); continue; }
       if (giveUp){ return false; }
-      await(seen, seat(inTheWay.get(), wanted.edit(inTheWay.get())), left);
+      await(seen, inTheWay.get(), left);
     }
   }
   /// The end of the waits that are over. When it fails it is made again.
@@ -353,6 +371,7 @@ final class ProcessLocks{
     held.removeIf(h -> h.by().over);
     complete();
     promised.replaceAll(ProcessLocks::give);
+    news += 1;
     late = false;
     return true;
   }
@@ -368,7 +387,7 @@ final class ProcessLocks{
   /// The program found no event: up to the end of `w` it waits for one.
   static void waitForEvent(Wait w){
     with(() -> {
-      if (asked.isPresent()){ answer(Optional.empty(), w, null); }
+      List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.empty(), w, null, 0));
       return events.add(w);
     });
   }
@@ -398,13 +417,24 @@ final class ProcessLocks{
   }
   static boolean awaitEnd(LongSupplier left, Child c){
     while (true){
+      reqNotForgotten(null);
       var seen= seen();
       var giveUp= left.getAsLong() <= 0;
       var res= with(() -> {
         if (over(c)){ return true; }
-        if (asked.isEmpty()){ return false; }
-        if (c.relayed != asked.get().n()){ c.ask(asked.get().offer(), null, asked.get().n()); return false; }
-        if (c.answer.isPresent()){ answer(c.answer.get().filter(l -> !forOther(l, null, c)), null, c); }
+        for (var q : List.copyOf(c.questions)){
+          if (q.lambda != null || asked.containsKey(q.relayed)){ continue; }
+          if (q.answer.isEmpty() || q.answer.get().isPresent()){ c.drop(q.n); }
+          c.questions.remove(q);
+        }
+        for (var n : List.copyOf(asked.keySet())){
+          var q= c.questions.stream().filter(qi -> qi.relayed == n).findFirst().orElseGet(() -> c.ask(asked.get(n), null, n));
+          if (q.answer.isEmpty()){ continue; }
+          var yes= q.answer.get().filter(l -> !forOther(l, null, c));
+          if (yes.isEmpty() && q.answer.get().isPresent()){ c.drop(q.n); }
+          answer(n, yes, null, c, q.n);
+          c.questions.remove(q);
+        }
         return false;
       });
       if (res || giveUp){ return res; }
@@ -413,21 +443,11 @@ final class ProcessLocks{
   }
   /// The answer of `c`, or nothing when it has ended.
   static Optional<Boolean> book(Wait lambda, Child c){
-    with(() -> {
-      var others= promised.stream().filter(p -> p.lambda() == lambda && p.child() != c).map(Promise::locks).toList();
-      var offer= new TreeMap<String,Boolean>();
-      for (var h : held){
-        if (h.by() != lambda){ continue; }
-        h.locks().edits().forEach((name, edit) -> {
-          if (others.stream().noneMatch(l -> l.edit(name))){ offer.put(name, edit && others.stream().noneMatch(l -> l.has(name))); }
-        });
-      }
-      c.ask(new Locks(offer), lambda, 0);
-      return true;
-    });
+    var q= with(() -> c.ask(held.stream().filter(h -> h.by() == lambda).findFirst().orElseThrow().locks(), lambda, 0));
     while (true){
+      reqNotForgotten(lambda.by);
       var seen= seen();
-      var res= with(() -> over(c) ? Optional.of(Optional.<Boolean>empty()) : c.answer.map(yes -> Optional.of(yes.isPresent())));
+      var res= with(() -> over(c) ? Optional.of(Optional.<Boolean>empty()) : q.answer.map(yes -> Optional.of(yes.isPresent())));
       if (res.isPresent()){ return res.get(); }
       await(seen, never, forever);
     }
@@ -439,15 +459,19 @@ final class ProcessLocks{
       switch (ws[0]){
         case "ready" -> { c.number = n; c.say("go 0"); }
         case "yes", "no" -> {
-          if (n != c.asked){ break; }
-          var yes= Optional.of(ws[0]).filter(w -> w.equals("yes")).map(_ -> Locks.of(ws[2]));
-          if (c.lambda != null && yes.isPresent() && promised.stream().noneMatch(p -> p.child() == c && p.n() == n)){ promised.add(new Promise(c.lambda, c, n, yes.get())); }
-          c.answer = Optional.of(yes);
+          var told= Optional.of(ws[0]).filter(w -> w.equals("yes")).map(_ -> Locks.of(ws[2]));
+          var q= c.questions.stream().filter(qi -> qi.n == n).findFirst().orElse(null);
+          if (q == null){ c.drop(n); break; }
+          var yes= told.filter(l -> q.lambda == null || !q.lambda.over && promised.stream().noneMatch(p -> p.child() != c && p.locks().clash(l)));
+          if (q.lambda != null && yes.isPresent() && promised.stream().noneMatch(p -> p.child() == c && p.n() == n)){ promised.add(new Promise(q.lambda, c, n, yes.get())); }
+          if (yes.isEmpty() && told.isPresent()){ c.drop(n); }
+          q.answer = Optional.of(yes);
+          if (q.lambda != null){ c.questions.remove(q); }
         }
         case "taken", "not" -> {
           close(s -> s.child() == c && s.childN() == n, ws[0]);
           promised.removeIf(p -> p.child() == c && p.n() == n);
-          if (n == c.asked){ c.relayed = 0; }
+          c.questions.removeIf(q -> q.n == n && q.lambda == null);
           complete();
         }
         default -> throw new AssertionError(text);
@@ -463,8 +487,16 @@ final class ProcessLocks{
       switch (ws[0]){
         case "go" -> started = true;
         case "book" -> {
-          asked = Optional.of(new Asked(n, Locks.of(ws[2])));
-          if (!events.isEmpty()){ answer(Optional.empty(), null, null); }
+          asked.put(n, Locks.of(ws[2]));
+          if (!events.isEmpty()){ answer(n, Optional.empty(), null, null, 0); }
+        }
+        case "not" -> {
+          asked.remove(n);
+          for (var s : List.copyOf(said)){
+            if (s.n() != n){ continue; }
+            if (s.child() != null){ s.child().say("not "+s.childN()); }
+            said.remove(s);
+          }
         }
         case "yours" -> {
           for (var s : said){

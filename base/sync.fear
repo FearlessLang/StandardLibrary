@@ -14,7 +14,10 @@ InfoMain: CaptureFree{ .main(sys: mut System, arg: Info): Info }
 ///- another `.locked` or `.lockedUpTo`;
 ///- to read a cursor of `CapManager.follow` or `CapManager.changes`.
 ///
+///The arguments of a `ForkJoin` in the lambda are part of the lambda.
+///
 ///Outside of the lambda, each read or edit of a data project takes its lock for a moment, and waits when it can not.
+///Two arguments of a `ForkJoin` outside of a lambda wait for each other as two processes do.
 ///
 ///A new process runs a main of the same code project. It starts as this program started: with the same first input file, the same data projects and the same manager.
 ///Its main receives a System with the authority of this program or less: the attenuators of this program, in their order,
@@ -61,7 +64,7 @@ _RunningMains: { #: RunningMain ->
 ///  })
 ///```
 ///`CapSync.book` returns when w has ended or waits for another process: for a lock, for an event of a cursor of `CapManager`, or for the end of a process that waits in one of these ways.
-///While w computes, or waits for the user, `CapSync.book` waits.
+///While w computes, or waits for the user, `CapSync.book` waits. When w computes the arguments of a `ForkJoin`, it is enough that one of them waits for another process.
 ///When w ended with an error, `CapSync.book` throws that error.
 ///
 ///The answer is ``.booked`` only when this lambda holds every lock that w waits for: Save that edits Diary and Notes gives ``.notBooked`` here.
