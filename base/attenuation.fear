@@ -371,6 +371,7 @@ RevokableLogReader: { #[T](r: mut Revocation, u: mut CapLogReader[T]): mut CapLo
 RevokableGui: { #(r: mut Revocation, u: mut CapGui): mut CapGui -> {'s
   .screenWidth -> Block#(r#, u.screenWidth);
   .screenHeight -> Block#(r#, u.screenHeight);
+  .drawing -> Block#(r#, u.drawing);
   .uName n -> Block#(r#, RevokableGui#(r, u.uName n));
   .startAsWindow a -> Block#(r#, RevokableGui#(r, u.startAsWindow a));
   .startMaximised -> Block#(r#, RevokableGui#(r, u.startMaximised));

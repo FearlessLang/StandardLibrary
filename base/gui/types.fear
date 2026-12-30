@@ -436,6 +436,8 @@ TextRoom:{
 CapGui: ToIso[CapGui], WidenTo[CapGui]{
   mut .screenWidth: WidthNat;
   mut .screenHeight: HeightNat;
+  ///How this machine draws the windows, as a text for a person: with Vulkan, and on which device, or with the CPU, and why.
+  mut .drawing: UStr;
   mut .name(s: Str): mut CapGui -> this.uName(s.u);
   mut .uName(UStr): mut CapGui;
   mut .startAsWindow(initialArea: Float): mut CapGui;

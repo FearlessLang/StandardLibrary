@@ -29,7 +29,7 @@ public final class Vk{
   private static final SymbolLookup lib= lib();
   private static String device;
   private static int maxSide;
-  private static String drawing= "CPU: this machine has no Vulkan loader.";
+  static String drawing= "CPU: this machine has no Vulkan loader.";
   private static final DirectContext context= lib == null ? null : context();
 
   private static SymbolLookup lib(){
@@ -126,10 +126,9 @@ public final class Vk{
     return new DirectContext(res);
   }
   private static DirectContext cpu(String why){
-    drawing = "CPU: " + why + " " + layers();
+    drawing = "CPU: " + why + "\n" + layers();
     return null;
   }
-  public static void main(String[] args){ System.out.println(drawing); }
   private static MemorySegment properties(MemorySegment pd){
     var res= global.allocate(1024, 8);
     run("vkGetPhysicalDeviceProperties", addresses(2), pd, res);
