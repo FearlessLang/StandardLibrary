@@ -24,15 +24,44 @@ public final class Util{
   }
   private static void watchParentLifeline(){
     try{
-      var line= new java.io.ByteArrayOutputStream();
-      for (var b= System.in.read(); b != -1; b = System.in.read()){
-        if (b != '\n'){ line.write(b); continue; }
-        inputFile(line.toString(java.nio.charset.StandardCharsets.UTF_8));
-        line.reset();
-      }
-      parentGone();
+      eachLine(System.in, line -> {
+        if (line == null){ return; }
+        if (line.startsWith(ProcessLocks.fromParent)){ ProcessLocks.hearParent(line.substring(ProcessLocks.fromParent.length())); }
+        else{ inputFile(line); }
+      });
     }
-    catch (java.io.IOException _){ parentGone(); }
+    finally{ parentGone(); }
+  }
+  ///When the memory is full it goes on later. A line that is longer than the buffer can be lost: then ``f`` gets null.
+  ///The result is what comes after the last end of a line.
+  static String eachLine(java.io.InputStream in, java.util.function.Consumer<String> f){
+    byte[] bs= null;
+    java.io.ByteArrayOutputStream line= null;
+    var lost= false;
+    for (int at= 0, size= 0;;){
+      try{
+        if (line == null){ line = new java.io.ByteArrayOutputStream(8192); }
+        if (bs == null){ bs = new byte[8192]; }
+        if (at == size){
+          at = 0;
+          size = 0;
+          size = Math.max(0, in.read(bs));
+          if (size == 0){ return line.size() == 0 ? "" : line.toString(java.nio.charset.StandardCharsets.UTF_8); }
+        }
+        if (bs[at] != '\n'){ if (!lost){ line.write(bs[at]); } at += 1; continue; }
+        if (lost){ f.accept(null); lost = false; at += 1; continue; }
+        var text= line.toString(java.nio.charset.StandardCharsets.UTF_8);
+        f.accept(text.endsWith("\r") ? text.substring(0, text.length()-1) : text);
+        line.reset();
+        at += 1;
+      }
+      catch (java.io.IOException _){ return ""; }
+      catch (OutOfMemoryError _){
+        if (line != null && line.size() > 8192){ line = null; lost = true; }
+        try{ Thread.sleep(10); }
+        catch (Throwable _){}
+      }
+    }
   }
   ///A line FearlessInputFile: followed by a path, as PathClassLoader.argOf of Commons writes it, is one more input file of this program.
   private static void inputFile(String line){
@@ -42,13 +71,18 @@ public final class Util{
   private static void parentGone(){
     int code= 121;
     long haltMs= 2000L;
-    var halter= new Thread(() -> {
+    try{
+      var exit= new Thread(() -> Runtime.getRuntime().exit(code), "FearlessParentLifelineExit");
+      exit.setDaemon(true);
+      exit.start();
       sleepUninterruptibly(haltMs);
-      Runtime.getRuntime().halt(code);
-    }, "FearlessParentLifelineHalt");
-    halter.setDaemon(true);
-    halter.start();
-    Runtime.getRuntime().exit(code);
+    }
+    finally{
+      while (true){
+        try{ Runtime.getRuntime().halt(code); }
+        catch (Throwable _){}
+      }
+    }
   }
   static void sleepUninterruptibly(long millis){
     boolean interrupted= false;
