@@ -10,6 +10,10 @@ GuiBuilderTests: Test {::
       .ok _ -> Error.msg "The scope always stops the Gui before its window is shown";
       .info i -> i.validate{:: > "info" .isMsg{:: == "ab"}}.assertTrue{i};
       }}
+  .checkDetErr({::.isMsg{:: == "+3"}}, {base.Images#(Width#9, Height#9, Color.ghostWhite).paint{g -> Block#
+    .do{g.position(X#(+3), Y#(+0)).void}
+    .return{Error.msg(g |> {x -> x.positionX.get.str})}
+    }})
   .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.content.pane{::
     .mouse{:: .style{m -> m.save{_ -> Error.msg "Mouse styled and saved"}}}
     }}}).run{

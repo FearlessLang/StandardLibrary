@@ -378,7 +378,8 @@ ScreenContext:{
   read .panelHeight: HeightNat;
   }
 //@Group "graphics"
-Graphics:ScreenContext{
+Graphics:ScreenContext,Pipe[Graphics]{
+  .self->this;
   mut .color(Color): mut Graphics;
   mut .position(XInt, YInt): mut Graphics;
   mut .line(XInt, YInt): mut Graphics;
