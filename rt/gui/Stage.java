@@ -67,6 +67,7 @@ final class Stage extends MouseAdapter{
   int clickButton;
   boolean opensFullScreen;
   boolean activating;
+  boolean active;
   boolean handed;
   Rectangle pending;
   Rectangle maxed= new Rectangle();
@@ -124,8 +125,15 @@ final class Stage extends MouseAdapter{
     frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     var l= new WindowAdapter(){
       @Override public void windowClosing(WindowEvent e){ owner.closeRequest(); }
-      @Override public void windowGainedFocus(WindowEvent e){ owner.surface.requestFocusInWindow(); }
-      @Override public void windowLostFocus(WindowEvent e){ owner.menus.close(0); }
+      @Override public void windowGainedFocus(WindowEvent e){
+        owner.surface.requestFocusInWindow();
+        if (!active){ owner.activated(); }
+        active = true;
+      }
+      @Override public void windowLostFocus(WindowEvent e){
+        owner.menus.close(0);
+        active &= e.getWindow() != f;
+      }
     };
     frame.addWindowListener(l);
     frame.addWindowFocusListener(l);
