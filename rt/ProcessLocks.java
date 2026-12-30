@@ -22,11 +22,9 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -54,12 +52,10 @@ final class ProcessLocks{
       return new Locks(res);
     }
   }
-  enum Booked{ booked, notBooked }
   /// A wait of the program, from its request to its end, or to the release of what it took.
   static final class Wait{
-    private final Job<Boolean> end= new Job<>(() -> release(this));
-    private Wait next;
-    private long yours= 0;
+    private volatile long yours= 0;
+    private boolean over= false;
   }
   /// A process that this one started. `asked` is the number of the last book that it got: for the lambda of `lambda`, or for the book `relayed` of the parent of this process.
   static final class Child{
@@ -68,7 +64,7 @@ final class ProcessLocks{
     private long asked= 0;
     private Wait lambda= null;
     private long relayed= 0;
-    private Optional<Answer> answer= Optional.empty();
+    private Optional<Optional<Locks>> answer= Optional.empty();
     private boolean read= false;
     private boolean over= false;
     Child(Process p){ this.p= p; }
@@ -88,14 +84,12 @@ final class ProcessLocks{
       answer = Optional.empty();
     }
   }
-  private record Answer(Optional<Locks> yes){}
   private record Asked(long n, Locks offer){}
   private record Held(Wait by, Locks locks){}
-  private record Promise(Wait lambda, Child child, long n, Locks locks){}
-  private record Kept(Child child, long n, Locks locks){}
+  /// A yes of `child`. At the end of its lambda the child gets "yours", and `lambda` is null.
+  private record Promise(Wait lambda, Child child, long n, Locks locks){ boolean kept(){ return lambda == null || lambda.over; } }
   /// A yes to the parent that is still good: for a wait of this process, or passed on from the yes `childN` of `child`.
   private record Said(long n, Locks locks, Wait by, Child child, long childN){}
-  private record Look(Optional<String> inTheWay, boolean yours){}
   private static final class LockFile{
     final FileChannel channel;
     FileLock family= null, own= null, seat= null;
@@ -126,8 +120,7 @@ final class ProcessLocks{
   private static final String marker= System.getProperty(_CapSync$5k$0.markerKey);
   private static final Object desk= new Object();
   private static Job<?> job= null;
-  private static Wait late= null;
-  private static boolean missing= false;
+  private static boolean late= false, missing= false;
   private static long news= 0;
   private static boolean started= false;
   private static String above= "";
@@ -136,20 +129,14 @@ final class ProcessLocks{
   private static final TreeMap<String,LockFile> files= new TreeMap<>();
   private static final ArrayList<Held> held= new ArrayList<>();
   private static final ArrayList<Promise> promised= new ArrayList<>();
-  private static final ArrayList<Kept> kept= new ArrayList<>();
   private static final ArrayList<Said> said= new ArrayList<>();
   private static final ArrayList<Wait> events= new ArrayList<>();
   private static Optional<Asked> asked= Optional.empty();
   private static final LinkedBlockingQueue<Step<Boolean>> out= new LinkedBlockingQueue<>();
   private static final ConcurrentHashMap<String,CompletableFuture<Void>> heard= new ConcurrentHashMap<>();
-  private static final ConcurrentHashMap<String,ConcurrentLinkedQueue<FileChannel>> ears= new ConcurrentHashMap<>();
+  private static final ConcurrentHashMap<String,FileChannel> ears= new ConcurrentHashMap<>();
   private static final CompletableFuture<Void> never= new CompletableFuture<>();
-  private static final CompletableFuture<Void> soon= CompletableFuture.completedFuture(null);
-  private static final ExecutorService listeners= Executors.newCachedThreadPool(r -> {
-    var t= new Thread(r, "listener");
-    t.setDaemon(true);
-    return t;
-  });
+  private static final Job<Boolean> clean= new Job<>(ProcessLocks::clean);
   static{
     daemon("locks", ProcessLocks::work);
     daemon("messages", ProcessLocks::speak);
@@ -163,20 +150,13 @@ final class ProcessLocks{
   private static void work(){
     synchronized (desk){
       while (true){
-        try{ if (job == null){ desk.wait(late == null && !missing ? 0 : 10); } }
+        try{ if (job == null){ desk.wait(late || missing ? 10 : 0); } }
         catch (InterruptedException _){}
+        if (late || missing){ clean.run(); }
         if (job != null){
           job.run();
           job = null;
           desk.notifyAll();
-        }
-        if (late != null){
-          late.end.run();
-          if (late.end.error == null){ late = late.next; }
-        }
-        if (missing){
-          try{ complete(); }
-          catch (Throwable _){}
         }
       }
     }
@@ -254,7 +234,7 @@ final class ProcessLocks{
       var f= e.getValue();
       var has= held.stream().anyMatch(h -> h.locks().has(name));
       if (!has){ f.own = LockFile.drop(f.own); }
-      if (!has && kept.stream().noneMatch(k -> k.locks().has(name))){ f.family = LockFile.drop(f.family); }
+      if (!has && promised.stream().noneMatch(p -> p.kept() && p.locks().has(name))){ f.family = LockFile.drop(f.family); }
       if (!has){ f.seat = LockFile.drop(f.seat); continue; }
       var edit= held.stream().anyMatch(h -> h.locks().edit(name));
       f.family = f.take(f.family, 0, edit);
@@ -265,8 +245,9 @@ final class ProcessLocks{
   }
   /// Takes all of `wanted`, or none of them: then the result is the first one that can not be taken.
   private static Optional<String> takeAll(Wait w, Locks wanted) throws IOException{
-    var here= wanted.edits().keySet().stream().filter(k -> kept.stream().anyMatch(l -> l.locks().has(k)) || held.stream().anyMatch(h -> h.locks().has(k) && (h.locks().edit(k) || wanted.edit(k)))).findFirst();
+    var here= wanted.edits().keySet().stream().filter(k -> promised.stream().anyMatch(p -> p.kept() && p.locks().has(k)) || held.stream().anyMatch(h -> h.locks().has(k) && (h.locks().edit(k) || wanted.edit(k)))).findFirst();
     if (here.isPresent()){ return here; }
+    complete();
     if (wanted.edits().isEmpty()){ held.add(new Held(w, wanted)); return here; }
     var turn= processes().tryLock(0, 1, false);
     for (; turn == null; turn = processes().tryLock(0, 1, false)){ sleep(); }
@@ -287,26 +268,23 @@ final class ProcessLocks{
   }
   /// The end of a wait in the system for the seat of `name`. Such a wait can not be stopped: the next one for the same seat joins it.
   private static CompletableFuture<Void> seat(String name, boolean edit){
-    return heard.computeIfAbsent(name, _ -> {
+    return heard.compute(name, (_, old) -> {
+      if (old != null && !old.isDone()){ return old; }
       var res= new CompletableFuture<Void>();
-      listeners.execute(() -> sit(name, edit, res));
+      daemon("listener", () -> sit(name, edit, res));
       return res;
     });
   }
   /// Closing any channel of a file can release all the locks that the process has on that file: so a channel is used again, and never closed.
   private static void sit(String name, boolean edit, CompletableFuture<Void> res){
-    var free= ears.computeIfAbsent(name, _ -> new ConcurrentLinkedQueue<>());
-    var ear= free.poll();
     try{
-      if (ear == null){ ear = open(name); }
-      ear.lock(2, 1, !edit).release();
+      if (!ears.containsKey(name)){ ears.put(name, open(name)); }
+      ears.get(name).lock(2, 1, !edit).release();
     }
-    catch (IOException|OverlappingFileLockException _){}
-    finally{
-      if (ear != null){ free.add(ear); }
-      heard.remove(name);
+    catch (IOException|OverlappingFileLockException|OutOfMemoryError _){}
+    synchronized (desk){
       res.complete(null);
-      synchronized (desk){ desk.notifyAll(); }
+      desk.notifyAll();
     }
   }
 
@@ -326,13 +304,17 @@ final class ProcessLocks{
   }
   /// An earlier yes for the same lock was for another process.
   private static boolean forOther(Locks wanted, Wait w, Child child){ return said.stream().anyMatch(s -> s.locks().clash(wanted) && (s.by() != w || s.child() != child)); }
-  /// The end of each yes for the wait `w`: "taken" for the one that brought the locks, and "not" for the others.
-  private static void close(Wait w){
+  private static void close(Predicate<Said> of, String word){
     for (var s : List.copyOf(said)){
-      if (s.by() != w){ continue; }
-      say((s.n() == w.yours ? "taken " : "not ")+s.n());
+      if (!of.test(s)){ continue; }
+      say(word+" "+s.n());
       said.remove(s);
     }
+  }
+  /// The end of each yes for the wait `w`: "taken" for the one that brought the locks, and "not" for the others.
+  private static void close(Wait w){
+    close(s -> s.by() == w && s.n() == w.yours, "taken");
+    close(s -> s.by() == w, "not");
   }
   private static Optional<String> look(Wait w, Locks wanted, boolean giveUp) throws IOException{
     if (w.yours == 0){
@@ -357,36 +339,31 @@ final class ProcessLocks{
     while (true){
       var seen= seen();
       var giveUp= left.getAsLong() <= 0;
-      var res= with(() -> new Look(look(w, wanted, giveUp), w.yours != 0));
-      if (res.inTheWay().isEmpty()){ return true; }
-      if (res.yours()){ sleep(); continue; }
+      var inTheWay= with(() -> look(w, wanted, giveUp));
+      if (inTheWay.isEmpty()){ return true; }
+      if (w.yours != 0){ sleep(); continue; }
       if (giveUp){ return false; }
-      var name= res.inTheWay().get();
-      await(seen, seat(name, wanted.edit(name)), left);
+      await(seen, seat(inTheWay.get(), wanted.edit(inTheWay.get())), left);
     }
   }
-  private static boolean release(Wait w) throws IOException{
-    events.remove(w);
-    close(w);
-    for (var p : promised){ if (p.lambda() == w && kept.stream().noneMatch(k -> k.child() == p.child() && k.n() == p.n())){ kept.add(new Kept(p.child(), p.n(), p.locks())); } }
-    held.removeIf(h -> h.by() == w);
+  /// The end of the waits that are over. When it fails it is made again.
+  private static boolean clean() throws IOException{
+    events.removeIf(w -> w.over);
+    for (var s : List.copyOf(said)){ if (s.by() != null && s.by().over){ close(s.by()); } }
+    held.removeIf(h -> h.by().over);
     complete();
-    for (var p : List.copyOf(promised)){
-      if (p.lambda() != w){ continue; }
-      p.child().say("yours "+p.n());
-      promised.remove(p);
-    }
-    news += 1;
+    promised.replaceAll(ProcessLocks::give);
+    late = false;
     return true;
   }
+  private static Promise give(Promise p){
+    if (p.lambda() == null || !p.lambda().over){ return p; }
+    p.child().say("yours "+p.n());
+    return new Promise(null, p.child(), p.n(), p.locks());
+  }
   static void end(Wait w){
-    ask(w.end);
-    if (w.end.error == null){ return; }
-    synchronized (desk){
-      w.next = late;
-      late = w;
-      desk.notifyAll();
-    }
+    synchronized (desk){ w.over = true; late = true; }
+    ask(clean);
   }
   /// The program found no event: up to the end of `w` it waits for one.
   static void waitForEvent(Wait w){
@@ -404,12 +381,7 @@ final class ProcessLocks{
       if (l == null){ return false; }
       l.release();
     }
-    for (var s : List.copyOf(said)){
-      if (s.child() != c){ continue; }
-      say("not "+s.n());
-      said.remove(s);
-    }
-    kept.removeIf(k -> k.child() == c);
+    close(s -> s.child() == c, "not");
     promised.removeIf(p -> p.child() == c);
     complete();
     news += 1;
@@ -432,7 +404,7 @@ final class ProcessLocks{
         if (over(c)){ return true; }
         if (asked.isEmpty()){ return false; }
         if (c.relayed != asked.get().n()){ c.ask(asked.get().offer(), null, asked.get().n()); return false; }
-        if (c.answer.isPresent()){ answer(c.answer.get().yes().filter(l -> !forOther(l, null, c)), null, c); }
+        if (c.answer.isPresent()){ answer(c.answer.get().filter(l -> !forOther(l, null, c)), null, c); }
         return false;
       });
       if (res || giveUp){ return res; }
@@ -440,7 +412,7 @@ final class ProcessLocks{
     }
   }
   /// The answer of `c`, or nothing when it has ended.
-  static Optional<Booked> book(Wait lambda, Child c){
+  static Optional<Boolean> book(Wait lambda, Child c){
     with(() -> {
       var others= promised.stream().filter(p -> p.lambda() == lambda && p.child() != c).map(Promise::locks).toList();
       var offer= new TreeMap<String,Boolean>();
@@ -455,9 +427,8 @@ final class ProcessLocks{
     });
     while (true){
       var seen= seen();
-      var res= with(() -> new Object[]{over(c), c.answer});
-      if ((boolean)res[0]){ return Optional.empty(); }
-      if (((Optional<?>)res[1]).orElse(null) instanceof Answer a){ return Optional.of(a.yes().isPresent() ? Booked.booked : Booked.notBooked); }
+      var res= with(() -> over(c) ? Optional.of(Optional.<Boolean>empty()) : c.answer.map(yes -> Optional.of(yes.isPresent())));
+      if (res.isPresent()){ return res.get(); }
       await(seen, never, forever);
     }
   }
@@ -471,15 +442,10 @@ final class ProcessLocks{
           if (n != c.asked){ break; }
           var yes= Optional.of(ws[0]).filter(w -> w.equals("yes")).map(_ -> Locks.of(ws[2]));
           if (c.lambda != null && yes.isPresent() && promised.stream().noneMatch(p -> p.child() == c && p.n() == n)){ promised.add(new Promise(c.lambda, c, n, yes.get())); }
-          c.answer = Optional.of(new Answer(yes));
+          c.answer = Optional.of(yes);
         }
         case "taken", "not" -> {
-          for (var s : List.copyOf(said)){
-            if (s.child() != c || s.childN() != n){ continue; }
-            say(ws[0]+" "+s.n());
-            said.remove(s);
-          }
-          kept.removeIf(k -> k.child() == c && k.n() == n);
+          close(s -> s.child() == c && s.childN() == n, ws[0]);
           promised.removeIf(p -> p.child() == c && p.n() == n);
           if (n == c.asked){ c.relayed = 0; }
           complete();
