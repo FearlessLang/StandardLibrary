@@ -31,7 +31,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
-import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Pattern;
@@ -116,7 +116,7 @@ final class DataFiles{
     var wanted= new LockTable.Locks(Map.of(name(root.lock()), edit));
     var w= new LockTable.Wait();
     try{
-      LockTable.take(() -> false, w, wanted, false);
+      LockTable.take(LockTable.forever, w, wanted, false);
       dropTmps(wanted);
       return body.run();
     }
@@ -131,7 +131,7 @@ final class DataFiles{
   }
   static void notInLambda(String msg){ if (lambda().isPresent()){ throw detErr(msg); } }
   static LockTable.Locks inLambda(String msg){ return lambda().orElseThrow(() -> detErr(msg)).locks; }
-  static Optional<Object> locked(BooleanSupplier passed, Object processes, Object reads, Object edits, Function<Object,Object> f){
+  static Optional<Object> locked(LongSupplier left, Object processes, Object reads, Object edits, Function<Object,Object> f){
     notInLambda(".locked is called in the lambda of another .locked.");
     var want= new TreeMap<String,Boolean>();
     List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
@@ -139,8 +139,8 @@ final class DataFiles{
     var l= new Lambda(new LockTable.Locks(want));
     var w= new LockTable.Wait();
     try{
-      var infos= _RunningMain$2dk$0.infos(passed, w, List$o$1Instance.asJava(processes));
-      if (infos.isEmpty() || !LockTable.take(passed, w, l.locks, true)){ return Optional.empty(); }
+      var infos= _RunningMain$2dk$0.infos(left, w, List$o$1Instance.asJava(processes));
+      if (infos.isEmpty() || !LockTable.take(left, w, l.locks, true)){ return Optional.empty(); }
       dropTmps(l.locks);
       mine.set(l);
       return Optional.of(f.apply(infos.get()));

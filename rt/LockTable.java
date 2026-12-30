@@ -12,6 +12,7 @@ import java.net.URLEncoder;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
+import java.nio.channels.OverlappingFileLockException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,21 +22,32 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.CRC32;
 
 /// What the processes hold and wait for: one table, in one file that all of them share.
 /// A process reads and changes the table only while it holds the lock of the byte `mutex` of the file, so each change is seen as a whole.
-/// A process holds the lock of the byte `mutex+<its number>` of the file while it runs.
+/// A process holds the lock of one more byte of the file while it runs: the byte `mutex+<its bell>`. A process that changes its line of the table takes a new bell and releases the old one.
+/// Who waits for a process, waits in the operating system for the lock of its bell, and then looks at the table again: so a wait ends too when that process is killed.
 /// The table is written in the half of the file that does not hold the last table: a process ended in the middle leaves the table as it was.
 /// Who holds a lock in the table holds the lock of its lock file too: fearlessManager looks at the lock files, and not at the table.
 /// One thread makes all the changes of a process: a stack overflow or an interruption of the program never comes in the middle of a change.
 /// A release allocates nothing, since the memory can be full: the release that can not be made then is made a moment later.
 final class LockTable{
   static final String key= "fearlessProcess.number";
+  static final LongSupplier forever= () -> Long.MAX_VALUE;
   sealed interface Target{}
   record Locks(Map<String,Boolean> edits) implements Target{
     boolean clash(Locks o){ return edits.entrySet().stream().anyMatch(e -> o.edits.containsKey(e.getKey()) && (e.getValue() || o.edits.get(e.getKey()))); }
@@ -48,7 +60,8 @@ final class LockTable{
   enum Booked{ booked, notBooked }
   private static final class Proc{
     final long number, parent;
-    boolean joined, closed;
+    long bell;
+    boolean closed;
     Optional<Target> gave= Optional.empty();
     final ArrayList<Entry> entries= new ArrayList<>();
     Proc(long number, long parent){ this.number= number; this.parent= parent; }
@@ -72,7 +85,16 @@ final class LockTable{
     t.start();
   }
   private static long own= 0;
-  private static FileLock alive= null;
+  private static FileLock bell= null;
+  private static FileLock nextBell= null;
+  private static final CompletableFuture<Void> soon= CompletableFuture.completedFuture(null);
+  private static final ConcurrentHashMap<Long,CompletableFuture<Void>> heard= new ConcurrentHashMap<>();
+  private static final ConcurrentLinkedQueue<FileChannel> ears= new ConcurrentLinkedQueue<>();
+  private static final ExecutorService listeners= Executors.newCachedThreadPool(r -> {
+    var t= new Thread(r, "listener");
+    t.setDaemon(true);
+    return t;
+  });
   private final TreeMap<Long,Proc> procs= new TreeMap<>();
   private long numbers;
   private LockTable(String text){
@@ -81,7 +103,7 @@ final class LockTable{
     for (var l : lines.subList(1, lines.size())){
       var ps= l.split(" ");
       var p= new Proc(Long.parseLong(ps[0]), Long.parseLong(ps[1]));
-      p.joined = ps[2].equals("joined");
+      p.bell = Long.parseLong(ps[2]);
       p.closed = ps[3].equals("closed");
       p.gave = ps[4].equals("none") ? Optional.empty() : Optional.of(target(ps[4]));
       for (var i= 5; i < ps.length; i += 3){ p.entries.add(new Entry(Long.parseLong(ps[i]), Phase.valueOf(ps[i+1]), target(ps[i+2]))); }
@@ -91,7 +113,7 @@ final class LockTable{
   @Override public String toString(){ return numbers+"\n"+procs.values().stream().map(LockTable::line).collect(Collectors.joining()); }
   private static String line(Proc p){
     var entries= p.entries.stream().map(e -> " "+e.id()+" "+e.phase()+" "+text(e.target())).collect(Collectors.joining());
-    return p.number+" "+p.parent+" "+(p.joined ? "joined" : "starts")+" "+(p.closed ? "closed" : "open")+" "+p.gave.map(LockTable::text).orElse("none")+entries+"\n";
+    return p.number+" "+p.parent+" "+p.bell+" "+(p.closed ? "closed" : "open")+" "+p.gave.map(LockTable::text).orElse("none")+entries+"\n";
   }
   private static String text(Target t){
     return switch (t){
@@ -172,7 +194,7 @@ final class LockTable{
       error = null;
       try{
         if (own == 0){
-          if (alive != null){ alive.release(); }
+          if (nextBell != null){ nextBell.release(); }
           own = change(LockTable::join);
         }
         res = change(change);
@@ -233,10 +255,13 @@ final class LockTable{
       var t= new LockTable(last.text());
       t.clean();
       if (own != 0 && (!t.procs.containsKey(own) || t.me().closed)){ stop(); }
+      if (own != 0){ t.dropBell(); }
+      var line= own == 0 ? "" : line(t.me());
       var res= change.of(t);
+      if (own != 0 && !line(t.me()).equals(line)){ t.ring(t.me()); }
       var text= t.toString();
       if (!text.equals(last.text())){ (last == a ? b : a).write(last.turn()+1, text); }
-      if (own != 0){ t.dropFiles(); }
+      if (own != 0){ t.dropFiles(); t.dropBell(); }
       return res;
     }
   }
@@ -249,10 +274,22 @@ final class LockTable{
     var given= System.getProperty(key);
     var number= given == null ? add(0) : Long.parseLong(given);
     if (!procs.containsKey(number) || procs.get(number).closed){ stop(); }
-    alive = channel.tryLock(mutex+number, 1, false);
-    if (alive == null){ throw new Error("Broken Environment"); }
-    procs.get(number).joined = true;
+    ring(procs.get(number));
     return number;
+  }
+  private void ring(Proc p) throws IOException{
+    numbers += 1;
+    p.bell = numbers;
+    nextBell = channel.tryLock(mutex+p.bell, 1, false);
+    if (nextBell == null){ throw new Error("Broken Environment"); }
+  }
+  private void dropBell() throws IOException{
+    if (nextBell == null){ return; }
+    var rang= nextBell.position() == mutex+me().bell;
+    var old= rang ? bell : nextBell;
+    if (old != null){ old.release(); }
+    if (rang){ bell = nextBell; }
+    nextBell = null;
   }
   private long add(long parent){
     numbers += 1;
@@ -275,12 +312,13 @@ final class LockTable{
   }
   private static boolean dead(Proc p) throws IOException{
     if (p.number == own){ return false; }
-    if (!p.joined){ return p.closed; }
-    try (var l= channel.tryLock(mutex+p.number, 1, false)){ return l != null; }
+    if (p.bell == 0){ return p.closed; }
+    try (var l= channel.tryLock(mutex+p.bell, 1, true)){ return l != null; }
+    catch (OverlappingFileLockException _){ return false; }
   }
   private Stream<Last> all(){ return procs.values().stream().flatMap(p -> p.entries.stream().map(e -> new Last(p, e))); }
   private boolean inTheWay(Last l, Locks wanted){ return l.e().phase() != Phase.waits && l.e().target() instanceof Locks held && held.clash(wanted); }
-  private boolean against(long id, Locks wanted){ return all().anyMatch(l -> !(l.p().number == own && l.e().id() == id) && inTheWay(l, wanted)); }
+  private Optional<Last> against(long id, Locks wanted){ return all().filter(l -> !(l.p().number == own && l.e().id() == id) && inTheWay(l, wanted)).findFirst(); }
   private boolean taken(Proc p, Locks wanted){ return all().anyMatch(l -> l.p() != p && inTheWay(l, wanted)); }
   private boolean stuck(Proc p){
     var ws= p.waits();
@@ -308,18 +346,50 @@ final class LockTable{
     var wanted= (Locks)x.e().target();
     return held.covers(wanted) && all().noneMatch(l -> !l.equals(x) && l.e().phase() == Phase.booked && inTheWay(l, wanted));
   }
-  private Optional<Booked> book(Locks held, long number){
+  private static CompletableFuture<Void> bell(Proc p){ return p.bell == 0 ? soon : heard.computeIfAbsent(p.bell, n -> CompletableFuture.runAsync(() -> hear(n), listeners)); }
+  /// Closing any channel of a file can release all the locks that the process has on that file: so a channel is used again, and never closed.
+  private static void hear(long bell){
+    var ear= ears.poll();
+    try{
+      if (ear == null){ ear = open("table"); }
+      ear.lock(mutex+bell, 1, true).release();
+    }
+    catch (IOException|OverlappingFileLockException _){}
+    finally{
+      if (ear != null){ ears.add(ear); }
+      heard.remove(bell);
+    }
+  }
+  private Stream<CompletableFuture<?>> moves(Proc p){
+    var ts= p.waits().isEmpty() ? p.gave.stream() : p.waits().stream().map(Entry::target);
+    return Stream.concat(Stream.of(bell(p)), ts.flatMap(t -> switch (t){
+      case Locks _ -> Stream.of(soon);
+      case Child c -> procs.containsKey(c.number()) ? moves(procs.get(c.number())) : Stream.of();
+      case Event _ -> Stream.of();
+    }));
+  }
+  private Look<Optional<Booked>> book(Locks held, long number){
     var p= procs.get(number);
-    if (p == null || !stuck(p)){ return Optional.empty(); }
+    if (p == null){ return after(soon); }
+    if (!stuck(p)){ return after(CompletableFuture.anyOf(moves(p).toArray(CompletableFuture<?>[]::new))); }
     var x= last(p).filter(l -> bookable(held, l));
     x.ifPresent(l -> l.p().set(new Entry(l.e().id(), Phase.booked, l.e().target())));
-    return Optional.of(x.isPresent() ? Booked.booked : Booked.notBooked);
+    return found(Optional.of(x.isPresent() ? Booked.booked : Booked.notBooked));
   }
   private boolean take(long id, Locks wanted, boolean lambda) throws IOException{
-    if (against(id, wanted) || !takeFiles(wanted)){ return false; }
+    if (against(id, wanted).isPresent() || !takeFiles(wanted)){ return false; }
     me().set(new Entry(id, Phase.holds, wanted));
     if (lambda){ me().gave = Optional.empty(); }
     return true;
+  }
+  /// What one look at the table finds, or what to wait for before the next look.
+  private record Look<T>(Optional<T> found, CompletableFuture<?> news){}
+  private interface Looks<T>{ Look<T> of(LockTable t, boolean giveUp) throws IOException; }
+  private static <T> Look<T> found(T res){ return new Look<>(Optional.of(res), soon); }
+  private static <T> Look<T> after(CompletableFuture<?> news){ return new Look<>(Optional.empty(), news); }
+  private Look<Boolean> waits(long id, Target t, boolean giveUp, Supplier<CompletableFuture<?>> news){
+    waitFor(id, t, giveUp);
+    return after(giveUp ? soon : news.get());
   }
   private void waitFor(long id, Target t, boolean giveUp){
     if (giveUp){ me().remove(id); me().gave = Optional.of(t); return; }
@@ -329,25 +399,32 @@ final class LockTable{
     me().remove(id);
     return true;
   }
-  private boolean ended(long number, BooleanSupplier over){
-    if (!over.getAsBoolean()){ return false; }
-    if (procs.containsKey(number) && !procs.get(number).joined){ procs.remove(number); }
+  private boolean ended(long number, Process over){
+    if (over.isAlive()){ return false; }
+    if (procs.containsKey(number) && procs.get(number).bell == 0){ procs.remove(number); }
     return !procs.containsKey(number);
   }
-  private static boolean until(BooleanSupplier passed, Wait w, Target t, Change<Boolean> done){
+  /// After each look a process sleeps for a moment: so it looks at most once every 10 ms, also when what it waits for moves all the time.
+  private static <T> Optional<T> until(LongSupplier left, Looks<T> looks){
     while (true){
-      var giveUp= passed.getAsBoolean();
-      var ok= with(x -> {
-        if (done.of(x)){ return true; }
-        x.waitFor(w.id, t, giveUp);
-        return false;
-      });
-      if (ok || giveUp){ return ok; }
-      pause();
+      var giveUp= left.getAsLong() <= 0;
+      var l= with(t -> looks.of(t, giveUp));
+      if (l.found().isPresent() || giveUp){ return l.found(); }
+      try{
+        Thread.sleep(10);
+        l.news().get(left.getAsLong(), TimeUnit.NANOSECONDS);
+      }
+      catch (TimeoutException _){}
+      catch (ExecutionException e){ throw new Error(e); }
+      catch (InterruptedException _){ throw nonDetErr("A wait of this program was interrupted."); }
     }
   }
-  static boolean take(BooleanSupplier passed, Wait w, Locks wanted, boolean lambda){ return until(passed, w, wanted, t -> t.take(w.id, wanted, lambda)); }
-  static boolean awaitEnd(BooleanSupplier passed, Wait w, long number, BooleanSupplier over){ return until(passed, w, new Child(number), t -> t.ended(number, over)); }
+  static boolean take(LongSupplier left, Wait w, Locks wanted, boolean lambda){
+    return until(left, (t, giveUp) -> t.take(w.id, wanted, lambda) ? found(true) : t.waits(w.id, wanted, giveUp, () -> t.against(w.id, wanted).map(l -> bell(l.p())).orElse(soon))).isPresent();
+  }
+  static boolean awaitEnd(LongSupplier left, Wait w, long number, Process p){
+    return until(left, (t, giveUp) -> t.ended(number, p) ? found(true) : t.waits(w.id, new Child(number), giveUp, p::onExit)).isPresent();
+  }
   static void release(Wait w){
     ask(w.end);
     if (w.end.error == null){ return; }
@@ -365,13 +442,10 @@ final class LockTable{
       return true;
     });
   }
-  static Optional<Booked> bookIn(Locks held, long number){ return with(t -> t.book(held, number)); }
-  static boolean hasEnded(long number, BooleanSupplier over){ return with(t -> t.ended(number, over)); }
+  static Optional<Booked> book(Locks held, long number, Process p){ return until(forever, (t, _) -> t.ended(number, p) ? found(Optional.<Booked>empty()) : t.book(held, number)).orElseThrow(); }
+  static boolean hasEnded(long number, Process p){ return with(t -> t.ended(number, p)); }
+  static void end(long number, Process p){ until(forever, (t, _) -> t.ended(number, p) ? found(true) : after(p.onExit())); }
   static void joined(){ with(_ -> true); }
   static long child(){ return with(t -> t.add(own)); }
   static void close(long number){ with(t -> { if (t.procs.containsKey(number)){ close(t.procs.get(number)); } return true; }); }
-  static void pause(){
-    try{ Thread.sleep(10); }
-    catch (InterruptedException _){ throw nonDetErr("A wait of this program was interrupted."); }
-  }
 }

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
 
 public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
   private static final Set<_RunningMain$2dk$0> running= ConcurrentHashMap.newKeySet();
@@ -37,32 +37,26 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     out= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getInputStream()));
     err= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getErrorStream(), marker, tail));
   }
-  static Optional<Object> infos(BooleanSupplier passed, LockTable.Wait w, List<Object> processes){
+  static Optional<Object> infos(LongSupplier left, LockTable.Wait w, List<Object> processes){
     var ps= processes.stream().map(x -> (_RunningMain$2dk$0)x).toList();
-    if (!ps.stream().allMatch(x -> x.ended || LockTable.awaitEnd(passed, w, x.number, x::over))){ return Optional.empty(); }
+    if (!ps.stream().allMatch(x -> x.ended || LockTable.awaitEnd(left, w, x.number, x.p))){ return Optional.empty(); }
     return Optional.of(List$o$1Instance.wrap(ps.stream().map(_RunningMain$2dk$0::outcome).toList()));
   }
-  private boolean over(){ return !p.isAlive(); }
   Object book(){
     var held= DataFiles.inLambda(".book is called outside of the lambda of a .locked.");
     var res= Bookings$ao$0.instance;
-    while (!ended()){
-      var b= LockTable.bookIn(held, number);
-      if (b.isPresent()){ return b.get() == LockTable.Booked.booked ? res.imm$booked$0() : res.imm$notBooked$0(); }
-      LockTable.pause();
-    }
+    var b= ended ? Optional.<LockTable.Booked>empty() : LockTable.book(held, number, p);
+    if (b.isPresent()){ return b.get() == LockTable.Booked.booked ? res.imm$booked$0() : res.imm$notBooked$0(); }
+    ended = true;
     return res.imm$ended$1(outcome());
   }
   void terminate(Object info){
-    if (ended()){ return; }
+    if (ended || LockTable.hasEnded(number, p)){ return; }
     given = info;
     LockTable.close(number);
     p.toHandle().destroyForcibly();
-    while (!ended()){ LockTable.pause(); }
-  }
-  private boolean ended(){
-    ended = ended || LockTable.hasEnded(number, this::over);
-    return ended;
+    LockTable.end(number, p);
+    ended = true;
   }
   private Object outcome(){
     try{ out.join(); err.join(); }
