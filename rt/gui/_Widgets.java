@@ -763,6 +763,7 @@ final class _Frame implements Frame$1c$0{
   private int bands= 0xFF000000;
   private Consumer$ao$1 onResize;
   private MF$7$1 onClose;
+  private MF$7$1 onActivate;
   private final AtomicReference<ResizeRequest$9j4$0> pendingRequest= new AtomicReference<>();
   // True once start() completed. Written on the EDT at the end of start().
   // Pre-start readers run on the launcher thread strictly before start() is
@@ -1014,6 +1015,9 @@ final class _Frame implements Frame$1c$0{
       return onClose.mut$$hash$0();
     }});
   }
+  void activated(){
+    guiRun.queue.submit(new MF$7$1(){ @Override public Object mut$$hash$0(){ return onActivate == null ? Void$o$0.instance : onActivate.mut$$hash$0(); }});
+  }
   void resizeRequest(double aspect){
     var r= new CResizeRequest(elapsed, Float$1c$0Instance.instance(aspect), w(canvasW), h(canvasH));
     if (pendingRequest.getAndSet(r) != null){ return; }
@@ -1068,6 +1072,7 @@ final class _Frame implements Frame$1c$0{
   }
   @Override public Object mut$onResize$1(Object c){ return onEdt(() -> onResize = (Consumer$ao$1) c); }
   @Override public Object mut$onClose$1(Object a){ return onEdt(() -> onClose = (MF$7$1) a); }
+  @Override public Object mut$onActivate$1(Object a){ return onEdt(() -> onActivate = (MF$7$1) a); }
   @Override public Object mut$close$0(){
     onEdt(() -> {
       if (!started){ throw Util.detErr("Frame.close closes the open window, and this window is not open yet: the consumer given to CapGui.run has not returned"); }

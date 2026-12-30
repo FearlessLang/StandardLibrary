@@ -361,6 +361,9 @@ Frame:_Styled[Frame]{ .self->this;
   mut .icon(Drawable): mut Frame;
   mut .onResize(mut Consumer[ResizeRequest]): mut Frame;
   mut .onClose(mut MF[Void]): mut Frame;
+  ///The action that runs each time the window becomes the active window of the desk: the one that the keys go to.
+  ///It also runs when the window opens, if the desk makes it the active window.
+  mut .onActivate(mut MF[Void]): mut Frame;
   mut .close: Void;
   mut .fps(fps: Nat): mut Frame;
   mut .fps: Nat;
