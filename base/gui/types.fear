@@ -492,6 +492,9 @@ UTextField:_UStrEditText[UTextField]{ .self->this; }
 TextArea:_StrEditText[TextArea]{
   .self->this;
   mut .append(Str):mut TextArea;
+  ///Removes the start of the text: only the last ``n`` unicode scalar values stay. Does nothing when the text is not longer.
+  ///The lines in view stay at the same place, and the caret and the selection stay on the same text, when that text stays.
+  mut .keepLast(n: Nat):mut TextArea;
   mut .wrap(Bool):mut TextArea;
   mut .wrap:Bool;
   }
@@ -499,6 +502,9 @@ TextArea:_StrEditText[TextArea]{
 UTextArea:_UStrEditText[UTextArea]{
   .self->this;
   mut .uAppend(UStr):mut UTextArea;
+  ///Removes the start of the text: only the last ``n`` unicode scalar values stay. Does nothing when the text is not longer.
+  ///The lines in view stay at the same place, and the caret and the selection stay on the same text, when that text stays.
+  mut .keepLast(n: Nat):mut UTextArea;
   mut .wrap(Bool):mut UTextArea;
   mut .wrap:Bool;
   }

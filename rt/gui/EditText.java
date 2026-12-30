@@ -70,6 +70,22 @@ abstract class ATextArea extends AEditText{
       follow = last;
     });
   }
+  public Object mut$keepLast$1(Object n){
+    long keep= Util.natToLong(n);
+    return reStyle(() -> {
+      long extra= buf.codePointCount(0, buf.length()) - keep;
+      if (keep < 0 || extra <= 0){ return; }
+      layout();
+      boolean last= scrollY >= maxScrollY();
+      var top= lines.get(lineAt(scrollY));
+      int cut= buf.offsetByCodePoints(0, (int) extra);
+      program(0, cut, "", Math.max(0, caret - cut), Math.max(0, anchor - cut));
+      int y= scrollY - top.y();
+      layout();
+      scrollY = top.start() < cut ? 0 : lines.get(lineOf(top.start() - cut)).y() + y;
+      follow = last;
+    });
+  }
   public Object mut$wrap$1(Object b){ return reStyle(() -> wrap = Util.isTrue(b)); }
   public Object mut$wrap$0(){ return Util.bool(wrap); }
 }
