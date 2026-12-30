@@ -260,7 +260,6 @@ Nat: Sealed,DataType[Nat,Nat],SumNumber[Nat],InfoKey {
   //>   .check{(1~~=4) .end .assertEq 4}
   //>   .checkDetErr({::}, {1~~=1})
   ~~=(endInclusive: Nat): Range[Nat] -> Block#
-    .if {this == (Math.maxNat)} .error{"Nat~~=: Start of open range cannot be Math.maxNat"}
     .if {this >= endInclusive } .error {
       "Nat~~=: Tried to produce an empty range, start ("+this+") must be < endInclusive (" + endInclusive + ")"
       }
