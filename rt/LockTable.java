@@ -96,10 +96,12 @@ final class LockTable{
     return t;
   });
   private final TreeMap<Long,Proc> procs= new TreeMap<>();
-  private long numbers;
+  private long numbers, bells;
   private LockTable(String text){
     var lines= text.lines().toList();
-    numbers = Long.parseLong(lines.getFirst());
+    var counts= lines.getFirst().split(" ");
+    numbers = Long.parseLong(counts[0]);
+    bells = Long.parseLong(counts[1]);
     for (var l : lines.subList(1, lines.size())){
       var ps= l.split(" ");
       var p= new Proc(Long.parseLong(ps[0]), Long.parseLong(ps[1]));
@@ -110,7 +112,7 @@ final class LockTable{
       procs.put(p.number, p);
     }
   }
-  @Override public String toString(){ return numbers+"\n"+procs.values().stream().map(LockTable::line).collect(Collectors.joining()); }
+  @Override public String toString(){ return numbers+" "+bells+"\n"+procs.values().stream().map(LockTable::line).collect(Collectors.joining()); }
   private static String line(Proc p){
     var entries= p.entries.stream().map(e -> " "+e.id()+" "+e.phase()+" "+text(e.target())).collect(Collectors.joining());
     return p.number+" "+p.parent+" "+p.bell+" "+(p.closed ? "closed" : "open")+" "+p.gave.map(LockTable::text).orElse("none")+entries+"\n";
@@ -162,7 +164,7 @@ final class LockTable{
   private record Half(long at, long turn, String text){
     static Half read(long at) throws IOException{
       var head= ByteBuffer.allocate(24);
-      var empty= new Half(at, 0, "0\n");
+      var empty= new Half(at, 0, "0 0\n");
       if (channel.read(head, at) < 24){ return empty; }
       var turn= head.getLong(0);
       var size= head.getLong(8);
@@ -194,7 +196,7 @@ final class LockTable{
       error = null;
       try{
         if (own == 0){
-          if (nextBell != null){ nextBell.release(); }
+          if (nextBell != null){ nextBell.release(); nextBell = null; }
           own = change(LockTable::join);
         }
         res = change(change);
@@ -278,10 +280,11 @@ final class LockTable{
     return number;
   }
   private void ring(Proc p) throws IOException{
-    numbers += 1;
-    p.bell = numbers;
-    nextBell = channel.tryLock(mutex+p.bell, 1, false);
-    if (nextBell == null){ throw new Error("Broken Environment"); }
+    while (nextBell == null){
+      bells += 1;
+      nextBell = channel.tryLock(mutex+bells, 1, false);
+    }
+    p.bell = bells;
   }
   private void dropBell() throws IOException{
     if (nextBell == null){ return; }
