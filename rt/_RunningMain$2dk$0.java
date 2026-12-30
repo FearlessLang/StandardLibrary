@@ -5,17 +5,16 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
 
 public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
   private static final Set<_RunningMain$2dk$0> running= ConcurrentHashMap.newKeySet();
   private final String name;
-  private final Path file= Waits.child();
+  private final long number= LockTable.child();
   private final String marker= _CapSync$5k$0.marker();
   private final Process p;
   private final Thread out;
@@ -29,7 +28,7 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     System.err.flush();
     try{
       AppLog.start();
-      p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, file, arg.isPresent())).start();
+      p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, number, arg.isPresent())).start();
       running.add(this);
       p.onExit().thenRun(() -> running.remove(this));
       if (arg.isPresent()){ p.getOutputStream().write((arg.get()+"\n").getBytes(UTF_8)); p.getOutputStream().flush(); }
@@ -38,39 +37,26 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     out= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getInputStream()));
     err= Thread.startVirtualThread(() -> _CapSync$5k$0.forward(p.getErrorStream(), marker, tail));
   }
-  static Optional<Object> infos(BooleanSupplier passed, List<Object> processes){
+  static Optional<Object> infos(LongSupplier left, LockTable.Wait w, List<Object> processes){
     var ps= processes.stream().map(x -> (_RunningMain$2dk$0)x).toList();
-    for (var x : ps){
-      if (!x.awaitEnd(passed)){ Waits.gaveUp("process", x.file.getFileName().toString()); return Optional.empty(); }
-    }
+    if (!ps.stream().allMatch(x -> x.ended || LockTable.awaitEnd(left, w, x.number, x.p))){ return Optional.empty(); }
     return Optional.of(List$o$1Instance.wrap(ps.stream().map(_RunningMain$2dk$0::outcome).toList()));
   }
-  private boolean awaitEnd(BooleanSupplier passed){
-    if (ended() || passed.getAsBoolean()){ return ended(); }
-    try (var _= new Waits.Wait("process", file.getFileName().toString()).show()){
-      while (!ended() && !passed.getAsBoolean()){ Waits.pause(); }
-    }
-    return ended();
-  }
   Object book(){
-    DataFiles.inLambda(".book is called outside of the lambda of a .locked.");
+    var held= DataFiles.inLambda(".book is called outside of the lambda of a .locked.");
     var res= Bookings$ao$0.instance;
-    while (!ended()){
-      var s= Waits.stuck(file);
-      if (s.isPresent()){ return DataFiles.book(s.get()) ? res.imm$booked$0() : res.imm$notBooked$0(); }
-      Waits.pause();
-    }
+    var b= ended ? Optional.<LockTable.Booked>empty() : LockTable.book(held, number, p);
+    if (b.isPresent()){ return b.get() == LockTable.Booked.booked ? res.imm$booked$0() : res.imm$notBooked$0(); }
+    ended = true;
     return res.imm$ended$1(outcome());
   }
   void terminate(Object info){
-    if (ended()){ return; }
+    if (ended || LockTable.hasEnded(number, p)){ return; }
     given = info;
+    LockTable.close(number);
     p.toHandle().destroyForcibly();
-    while (!ended()){ Waits.pause(); }
-  }
-  private boolean ended(){
-    ended = ended || !p.isAlive() && Waits.ended(file);
-    return ended;
+    LockTable.end(number, p);
+    ended = true;
   }
   private Object outcome(){
     try{ out.join(); err.join(); }
