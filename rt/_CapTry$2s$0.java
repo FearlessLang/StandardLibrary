@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 public final class _CapTry$2s$0 implements CapTry$2s$0{
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$$hash$1(Object p0){ return once(() -> outcome(() -> callF$1(p0))); }
   @Override public Object mut$$hash$2(Object p0, Object p1){ return once(() -> outcome(() -> callF$2(p1, p0))); }
   static Object outcome(Supplier<Object> s){

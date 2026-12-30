@@ -114,9 +114,9 @@ Math: Sealed, _MagicMath {
     .let[read Order[K]] lower'={ordering# lower}
     .let[read Order[K]] upper'={ordering# upper}
     .let[read Order[K]] t'={ordering# t}
-    .if {lower' > (upper'.close)} .error{"Math.clamp: lower must be <= upper"}
-    .if {t' < (lower'.close)} .return {lower}
-    .if {t' > (upper'.close)} .return {upper}
+    .if {lower' > (upper'.self)} .error{"Math.clamp: lower must be <= upper"}
+    .if {t' < (lower'.self)} .return {lower}
+    .if {t' > (upper'.self)} .return {upper}
     .return {t}
   }
 
@@ -157,7 +157,7 @@ Degree: Angle[Degree] {
   //>   .check{ 40.0.getDeg.normalize .assertEq(40.0.getDeg) }
   .normalize -> Math.euclideanMod(this#, +360.0).getDeg;
 
-  .close -> this;
+  .self -> this;
   .imm -> this#.getDeg;
   .str -> "Degree["+(this#.str)+"]";
   /// Compare two angles after normalizing them
@@ -185,7 +185,7 @@ Radian: Angle[Radian] {
   .cos -> _RadianTrig.cos this;
   .tan -> _RadianTrig.tan this;
 
-  .close -> this;
+  .self -> this;
   .imm -> this#.getRad;
   .str -> "Radian["+(this#.str)+"]";
   /// Compare two angles after normalizing them

@@ -256,8 +256,8 @@ record Map$c$2Instance(OrderHashBy$2ea$1 keyOh, KeyTable elems) implements Map$c
   @Override public Object read$keys$0(){ return Flow$o$1Instance.of(elems.keys(), FlowMode.ParImm); }
   @Override public Object read$elems$0(){ return Flow$o$1Instance.of(elems.elems().stream().map(KeyTable.Elem::val), FlowMode.Seq); }
 
-  @Override public Object read$close$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object read$self$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object read$imm$1(Object p0){
     var by= (ToImmBy$5u$2)p0;
     var m= elems.copy();

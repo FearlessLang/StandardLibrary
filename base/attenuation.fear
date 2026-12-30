@@ -17,9 +17,9 @@ Attenuator[C]: CaptureFree, F[mut C, mut C]{}
 ///  .download -> Error.nonDeterministic "NoDownload: System.download is revoked.";
 ///  .manager -> u.manager; .sync -> u.sync.with NoDownload;
 ///  .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
-///  .iso -> NoDownload#(u.iso.close); .close -> s;
+///  .iso -> NoDownload#(u.iso.self); .self -> s;
 ///  }}
-///OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.close); .close -> s } }
+///OnlyOutput: SystemAttenuator { u -> mut ErrorSystem{'s .try -> u.try; .out -> u.out; .iso -> OnlyOutput#(u.iso.self); .self -> s } }
 ///```
 SystemAttenuator: Attenuator[System]{}
 
@@ -41,7 +41,7 @@ ErrorSystem: System {
   .randomSeed -> _Revoked#".randomSeed";
   .nonPortable -> _Revoked#".nonPortable";
   .iso -> ErrorSystem;
-  .close -> this;
+  .self -> this;
   }
 _Revoked: { #[R:**](m: Str): R -> Error.nonDeterministic("System"+m+" is revoked.") }
 
@@ -55,7 +55,7 @@ NoManager: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
   .manager -> Error.nonDeterministic "NoManager: System.manager is revoked.";
   .sync -> u.sync.with NoManager; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
-  .iso -> NoManager#(u.iso.close); .close -> s;
+  .iso -> NoManager#(u.iso.self); .self -> s;
   }}
 //@Group `SystemAttenuator`
 ///Every method reaches the received System, but the `CapManager` it gives revokes `.quit`:
@@ -64,7 +64,7 @@ NoManagerQuit: SystemAttenuator { u -> {'s
   .try -> u.try; .floatMath -> u.floatMath; .out -> u.out; .inputCursor -> u.inputCursor; .assetRead -> u.assetRead; .download -> u.download;
   .manager -> NoQuitManager#(u.manager);
   .sync -> u.sync.with NoManagerQuit; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed; .nonPortable -> u.nonPortable;
-  .iso -> NoManagerQuit#(u.iso.close); .close -> s;
+  .iso -> NoManagerQuit#(u.iso.self); .self -> s;
   }}
 //@Group `SystemAttenuator`
 ///Every method reaches the received System, but `.nonPortable` is revoked.
@@ -73,7 +73,7 @@ NoNonPortable: SystemAttenuator { u -> {'s
   .manager -> u.manager;
   .nonPortable -> Error.nonDeterministic "NoNonPortable: System.nonPortable is revoked.";
   .sync -> u.sync.with NoNonPortable; .readLog l -> u.readLog l; .gui -> u.gui; .revocation -> u.revocation; .randomSeed -> u.randomSeed;
-  .iso -> NoNonPortable#(u.iso.close); .close -> s;
+  .iso -> NoNonPortable#(u.iso.self); .self -> s;
   }}
 //@Group `CapManager`
 NoQuitManager: { #(u: mut CapManager): mut CapManager -> {'s
@@ -86,7 +86,7 @@ NoQuitManager: { #(u: mut CapManager): mut CapManager -> {'s
   .terminate n -> u.terminate n; .terminatePath p -> u.terminatePath p; .deleteCache n -> u.deleteCache n;
   .packages n -> u.packages n; .packageInfo(n, p) -> u.packageInfo(n, p); .open p -> u.open p;
   .refreshCache -> u.refreshCache; .follow n -> u.follow n; .changes -> u.changes;
-  .iso -> NoQuitManager#(u.iso.close); .close -> s;
+  .iso -> NoQuitManager#(u.iso.self); .self -> s;
   }}
 
 //@Group "system"
@@ -100,7 +100,7 @@ Revocation: ToIso[Revocation]{ mut #: Void; }
 ///The Revocation `System.revocation` gives: the one that can change the flag. Its copies are roots too.
 ///``.start`` on a started or revoked root, and ``.revoke`` on one not started or already revoked, are non deterministic
 ///errors.
-CapRevocationRoot: Revocation, ToIso[CapRevocationRoot]{ mut .start: Void; mut .revoke: Void; mut .iso: iso CapRevocationRoot; mut .close: mut CapRevocationRoot; }
+CapRevocationRoot: Revocation, ToIso[CapRevocationRoot]{ mut .start: Void; mut .revoke: Void; mut .iso: iso CapRevocationRoot; mut .self: mut CapRevocationRoot; }
 
 //@Group `System`
 //@Group `Revocation`
@@ -121,8 +121,8 @@ RevokableSystem: { #(r: mut Revocation, u: mut System): mut System -> {'s
   .revocation -> Block#(r#, u.revocation);
   .randomSeed -> Block#(r#, u.randomSeed);
   .nonPortable -> Block#(r#, RevokableNonPortable#(r, u.nonPortable));
-  .iso -> RevokableSystem#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableSystem#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapTry`
 //@Group `Revocation`
@@ -130,8 +130,8 @@ RevokableTry: { #(r: mut Revocation, u: mut CapTry): mut CapTry -> {'s
   #(f) -> Block#(r#, _RevokableAction#(r, u#(f)));
   #(d, f) -> Block#(r#, _RevokableAction#(r, u#(d, f)));
   .currentStackTrace -> Block#(r#, u.currentStackTrace);
-  .iso -> RevokableTry#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableTry#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 _RevokableAction: { #[R:*](r: mut Revocation, u: mut Action[R]): mut Action[R] -> {m -> Block#(r#, u.run m)} }
 //@Group `CapFloatMath`
@@ -139,8 +139,8 @@ _RevokableAction: { #[R:*](r: mut Revocation, u: mut Action[R]): mut Action[R] -
 RevokableFloatMath: { #(r: mut Revocation, u: mut CapFloatMath): mut CapFloatMath -> {'s
   .sameBits(a, b) -> Block#(r#, u.sameBits(a, b));
   .pow(a, b) -> Block#(r#, u.pow(a, b));
-  .iso -> RevokableFloatMath#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableFloatMath#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapOutput`
 //@Group `Revocation`
@@ -151,8 +151,8 @@ RevokableOutput: { #(r: mut Revocation, u: mut CapOutput): mut CapOutput -> {'s
   .printlnU x -> Block#(r#, u.printlnU x);
   .byte b -> Block#(r#, u.byte b);
   .bytes bs -> Block#(r#, u.bytes bs);
-  .iso -> RevokableOutput#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableOutput#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapInputCursor`
 //@Group `Revocation`
@@ -161,28 +161,28 @@ RevokableInputCursor: { #(r: mut Revocation, u: mut CapInputCursor): mut CapInpu
   .next -> Block#(r#, u.next);
   .await -> Block#(r#, RevokableInputCursorNode#(r, u.await));
   .awaitUpTo t -> Block#(r#, u.awaitUpTo(t).match{.some n -> Opts#(RevokableInputCursorNode#(r, n)); .empty -> {}});
-  .iso -> RevokableInputCursor#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableInputCursor#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapInputCursorNode`
 //@Group `Revocation`
 RevokableInputCursorNode: { #(r: mut Revocation, u: mut CapInputCursorNode): mut CapInputCursorNode -> {'s
-  .label -> Block#(r#, u.label);
+  .path -> Block#(r#, u.path);
   .readStr c -> Block#(r#, u.readStr c);
   .readUStr c -> Block#(r#, u.readUStr c);
   .readBytes -> Block#(r#, u.readBytes);
   .readImage n -> Block#(r#, u.readImage n);
-  .iso -> RevokableInputCursorNode#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableInputCursorNode#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapAssetRead`
 //@Group `Revocation`
 RevokableAssetRead: { #(r: mut Revocation, u: mut CapAssetRead): mut CapAssetRead -> {'s
-  .readStr(p, d, z, e, c) -> Block#(r#, u.readStr(p, d, z, e, c));
-  .readUStr(p, d, z, e, c) -> Block#(r#, u.readUStr(p, d, z, e, c));
-  .readImage(p, d, z, e, n) -> Block#(r#, u.readImage(p, d, z, e, n));
-  .iso -> RevokableAssetRead#(r.iso.close, u.iso.close);
-  .close -> s;
+  .readStr(p, d, c) -> Block#(r#, u.readStr(p, d, c));
+  .readUStr(p, d, c) -> Block#(r#, u.readUStr(p, d, c));
+  .readImage(p, d, n) -> Block#(r#, u.readImage(p, d, n));
+  .iso -> RevokableAssetRead#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapDownload`
 //@Group `Revocation`
@@ -191,16 +191,16 @@ RevokableDownload: { #(r: mut Revocation, u: mut CapDownload): mut CapDownload -
   .downloadStr(url, n, c, f) -> Block#(r#, u.downloadStr(url, n, c, f));
   .downloadUStr(url, n, c, f) -> Block#(r#, u.downloadUStr(url, n, c, f));
   .downloadImage(url, n, px, f) -> Block#(r#, u.downloadImage(url, n, px, f));
-  .iso -> RevokableDownload#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableDownload#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapDataRead`
 //@Group `Revocation`
 RevokableDataRead: { #(r: mut Revocation, u: mut CapDataRead): mut CapDataRead -> {'s
   .paths(p) -> Block#(r#, u.paths(p));
   .read(p) -> Block#(r#, RevokableInputCursorNode#(r, u.read(p)));
-  .iso -> RevokableDataRead#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableDataRead#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapDataEdit`
 //@Group `Revocation`
@@ -222,8 +222,8 @@ RevokableDataEdit: { #(r: mut Revocation, u: mut CapDataEdit): mut CapDataEdit -
   .writeBytes(p, c) -> Block#(r#, u.writeBytes(p, c));
   .writeImagePng(p, c) -> Block#(r#, u.writeImagePng(p, c));
   .delete(p) -> Block#(r#, u.delete(p));
-  .iso -> RevokableDataEdit#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableDataEdit#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapNonPortable`
 //@Group `Revocation`
@@ -232,8 +232,8 @@ RevokableNonPortable: { #(r: mut Revocation, u: mut CapNonPortable): mut CapNonP
   .linux -> Block#(r#, RevokableLinux#(r, u.linux));
   .macOs -> Block#(r#, RevokableMacOs#(r, u.macOs));
   .desk -> Block#(r#, RevokableDesk#(r, u.desk));
-  .iso -> RevokableNonPortable#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableNonPortable#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapNonPortable`
 //@Group `Revocation`
@@ -241,29 +241,29 @@ RevokableDesk: { #(r: mut Revocation, u: mut CapDesk): mut CapDesk -> {'s
   .open p -> Block#(r#, u.open p);
   .openPage p -> Block#(r#, u.openPage p);
   .pick es -> Block#(r#, u.pick es);
-  .iso -> RevokableDesk#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableDesk#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapNonPortable`
 //@Group `Revocation`
 RevokableWindows: { #(r: mut Revocation, u: mut CapWindows): mut CapWindows -> {'s
   .wholeFsAccess -> Block#(r#, _RevokableWholeFsAccess#(r, u.wholeFsAccess));
-  .iso -> RevokableWindows#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableWindows#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapNonPortable`
 //@Group `Revocation`
 RevokableLinux: { #(r: mut Revocation, u: mut CapLinux): mut CapLinux -> {'s
   .wholeFsAccess -> Block#(r#, _RevokableWholeFsAccess#(r, u.wholeFsAccess));
-  .iso -> RevokableLinux#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableLinux#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapNonPortable`
 //@Group `Revocation`
 RevokableMacOs: { #(r: mut Revocation, u: mut CapMacOs): mut CapMacOs -> {'s
   .wholeFsAccess -> Block#(r#, _RevokableWholeFsAccess#(r, u.wholeFsAccess));
-  .iso -> RevokableMacOs#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableMacOs#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 _RevokableWholeFsAccess: { #(r: mut Revocation, u: mut WholeFsAccess): mut WholeFsAccess -> {.insteadOf -> {
   .dataRead -> Block#(r#, RevokableWholeFsRead#(r, u.insteadOf.dataRead));
@@ -273,24 +273,21 @@ _RevokableWholeFsAccess: { #(r: mut Revocation, u: mut WholeFsAccess): mut Whole
 //@Group `Revocation`
 RevokableWholeFsRead: { #(r: mut Revocation, u: mut CapWholeFsRead): mut CapWholeFsRead -> {'s
   .readBytes(p) -> Block#(r#, u.readBytes(p));
-  .readBytes(p, zs, e) -> Block#(r#, u.readBytes(p, zs, e));
   .list(p) -> Block#(r#, u.list(p));
   .info(p) -> Block#(r#, u.info(p));
-  .iso -> RevokableWholeFsRead#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableWholeFsRead#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `WholeFsAccess`
 //@Group `Revocation`
 RevokableWholeFsEdit: { #(r: mut Revocation, u: mut CapWholeFsEdit): mut CapWholeFsEdit -> {'s
   .readBytes(p) -> Block#(r#, u.readBytes(p));
-  .readBytes(p, zs, e) -> Block#(r#, u.readBytes(p, zs, e));
   .list(p) -> Block#(r#, u.list(p));
   .info(p) -> Block#(r#, u.info(p));
   .writeBytes(p, c) -> Block#(r#, u.writeBytes(p, c));
-  .writeBytes(p, zs, e, c) -> Block#(r#, u.writeBytes(p, zs, e, c));
-  .makeFolder p -> Block#(r#, u.makeFolder p);
-  .iso -> RevokableWholeFsEdit#(r.iso.close, u.iso.close);
-  .close -> s;
+  .move(p, t) -> Block#(r#, u.move(p, t));
+  .iso -> RevokableWholeFsEdit#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapManager`
 //@Group `Revocation`
@@ -321,8 +318,8 @@ RevokableManager: { #(r: mut Revocation, u: mut CapManager): mut CapManager -> {
   .quit -> Block#(r#, u.quit);
   .follow n -> Block#(r#, RevokableFollowCursor#(r, u.follow n));
   .changes -> Block#(r#, RevokableChangesCursor#(r, u.changes));
-  .iso -> RevokableManager#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableManager#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapFollowCursor`
 //@Group `Revocation`
@@ -357,8 +354,8 @@ RevokableSync: { #(r: mut Revocation, u: mut CapSync): mut CapSync -> {'s
   .lockedUpTo(t, ps, rs, es, f) -> Block#(r#, u.lockedUpTo(t, ps, rs, es, f));
   .book p -> Block#(r#, u.book p);
   .with a -> Block#(r#, RevokableSync#(r, u.with a));
-  .iso -> RevokableSync#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableSync#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapLogReader`
 //@Group `Revocation`
@@ -366,8 +363,8 @@ RevokableLogReader: { #[T](r: mut Revocation, u: mut CapLogReader[T]): mut CapLo
   .read -> Block#(r#, u.read);
   .consume -> Block#(r#, u.consume);
   .logName -> u.logName;
-  .iso -> RevokableLogReader#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableLogReader#(r.iso.self, u.iso.self);
+  .self -> s;
   }}
 //@Group `CapGui`
 //@Group `Revocation`
@@ -384,6 +381,6 @@ RevokableGui: { #(r: mut Revocation, u: mut CapGui): mut CapGui -> {'s
   .closeKey k -> Block#(r#, RevokableGui#(r, u.closeKey k));
   .fullScreenKey k -> Block#(r#, RevokableGui#(r, u.fullScreenKey k));
   .run c -> Block#(r#, u.run c);
-  .iso -> RevokableGui#(r.iso.close, u.iso.close);
-  .close -> s;
+  .iso -> RevokableGui#(r.iso.self, u.iso.self);
+  .self -> s;
   }}

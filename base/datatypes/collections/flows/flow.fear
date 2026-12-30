@@ -84,7 +84,7 @@ Flow[E:*]: {
   mut .scan[S:imm](acc: imm S, f: read F[S,E,S]): mut Flow[imm S] -> this.actor[mut Var[imm S], S](Vars#(acc), {down, key, s, e ->
     Block#(s.set(f#(s.get, e)), down#(key, s.get), Continue#)});
   mut .map[C,R:*](ctx: iso ToIso[C], f: read F[iso C,E,R]): mut Flow[R] -> this.actorMut[ToIso[C], R](ctx, {down, key, s, e ->
-    Block#(down#(key, f#(s.iso.close, e)), Continue#)});
+    Block#(down#(key, f#(s.iso.self, e)), Continue#)});
   mut .peek[C](ctx: iso ToIso[C], f: read F[iso C, E, Void]): mut Flow[E] -> //crucial to do IO side effects while flowing
     this.map(ctx, {c, e -> Block#(f#(c, e), e)});
   mut .sort[K](by: OrderBy[imm E,K]): mut Flow[E] -> this.allToAll{xs -> _Sort#(xs, by, xs.size)};

@@ -75,8 +75,8 @@ final class EList$1k$1Instance implements EList$1k$1{
     return -1;
   }
   private static Object optIndex(int i){ return i == -1 ? optEmpty() : optSome(Nat$c$0Instance.instance(i)); }
-  @Override public Object mut$close$0(){ return this; }
-  @Override public Object read$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
+  @Override public Object read$self$0(){ return this; }
   @Override public Object read$size$0(){ return Nat$c$0Instance.instance(xs.size()); }
   @Override public Object mut$get$1(Object p0){ return xs.get(idx("get", p0)); }
   @Override public Object read$get$1(Object p0){ return xs.get(idx("get", p0)); }

@@ -49,7 +49,7 @@ FlatMapViaFlatMapMut: {
 MapWithContextViaActorMut: {
   #[C,E:*,R:*](es: mut Flow[E], ctx: iso base.ToIso[C], g: read F[iso C,E,R]): mut Flow[R] ->
     es.actorMut[base.ToIso[C], R](ctx, {down, key, s, e -> Block#(
-      down#(key, g#(s.iso.close, e)),
+      down#(key, g#(s.iso.self, e)),
       Continue#)});
   }
 

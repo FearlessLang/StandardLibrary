@@ -15,7 +15,7 @@ SetRehashTests: Test {::
   }
 ESetTests: Test {::
   .check{ESets#[Int,Nat]({::.imm.abs}).add(+1).add(-1).get(-1) .assertEq +1}
-  .check{ESets#[Nat,Nat]{::}.add(1).close.size .assertEq 1}
+  .check{ESets#[Nat,Nat]{::}.add(1).self.size .assertEq 1}
   .check{ESets#[Nat,Nat]{::}.add(1) |> {::.size} .assertEq 1}
   .check{Block#
     .let s={ESets#[Int,Nat]({::.imm.abs}).add(+1).add(-1).set}

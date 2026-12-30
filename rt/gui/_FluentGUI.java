@@ -70,7 +70,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
     throw Util.detErr(what+"("+v+") is out of range: it is a fraction of the screen area, so it must be more than 0.0 and at most 1.0");
   }
   @Override public Object mut$iso$0(){ return this; }
-  @Override public Object mut$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$screenWidth$0(){ return Scopes.w(screen().width); }
   @Override public Object mut$screenHeight$0(){ return Scopes.h(screen().height); }
   static void needsScreen(){ if (GraphicsEnvironment.isHeadless()){ throw Util.nonDetErr("This system has no screen."); } }
@@ -151,10 +151,10 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   static Drawn drawn(Object i){
     if (i instanceof SvgFile$5k$0 f){
       var path= AssetBytesRead.str(f.imm$path$0());
-      return SvgRead.read("Resource with path "+path.substring("fear:".length())+"\n", new String(AssetBytesRead.bytes(path, AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0())), StandardCharsets.UTF_8));
+      return SvgRead.read("Resource with path "+path.substring("fear:".length())+"\n", new String(AssetBytesRead.bytes(path, AssetBytesRead.str(f.imm$diskPath$0())), StandardCharsets.UTF_8));
     }
     var f= (ImageFile$lk$0) i;
-    return (Drawn) AssetImageRead.readImage(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), AssetBytesRead.str(f.imm$zipSteps$0()), AssetBytesRead.str(f.imm$zipEntry$0()), Scopes.maxImagePixels);
+    return (Drawn) AssetImageRead.readImage(AssetBytesRead.str(f.imm$path$0()), AssetBytesRead.str(f.imm$diskPath$0()), Scopes.maxImagePixels);
   }
   static BufferedImage awtIcon(Image image){
     try (var bm= new Bitmap()){

@@ -23,7 +23,7 @@
 ///UStr does not implement DataType.
 ///UStr does offer .equalRepr(other) and .hashRepr.
 UStr: Sealed,ToFlow[Nat],ToUStr,ToImm[UStr],JoinStr[UStr] {
-  + (x: read UStr): UStr;           /// string concatenation; throws on result size > maxInt
+  + (x: read UStr): UStr;           /// string concatenation; throws on result size > 2147483647
   | (x: read UStr): UStr;           /// like + but inserts a newline between the two strings
   ^ (x: read UStr): UStr;           /// like + but inserts a double quote between the two strings
 

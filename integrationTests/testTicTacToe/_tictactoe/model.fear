@@ -31,7 +31,7 @@ Models: { #: mut Model -> Block#
   .let slots      = { (0=~~=8).flow.map{_ -> Slots#[mut Button]}.list }
   .let statusSlot = { Slots#[mut Label] }
   .return { mut Model: Pipe[mut Model] {'self
-    .close -> self;
+    .self -> self;
     mut .slot(i: Nat): mut Slot[mut Button] -> slots.get(i);
     mut .statusSlot: mut Slot[mut Label] -> statusSlot;
     mut .cell(i: Nat): Cell -> board.get.get(i);

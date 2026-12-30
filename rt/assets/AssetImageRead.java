@@ -15,17 +15,15 @@ import io.github.humbleui.skija.Surface;
 import static _base.Util.*;
 
 final class AssetImageRead{
-  static Object readImage(Object path, Object diskPath, Object zipSteps, Object zipEntry, Object maxPixels){
+  static Object readImage(Object path, Object diskPath, Object maxPixels){
     return readImage(
       AssetBytesRead.str(path),
       AssetBytesRead.str(diskPath),
-      AssetBytesRead.str(zipSteps),
-      AssetBytesRead.str(zipEntry),
       AssetBytesRead.nat(maxPixels)
       );
   }
-  static Object readImage(String path, String diskPath, String zipSteps, String zipEntry, long maxPixels){
-    var bs= AssetBytesRead.bytes(path, diskPath, zipSteps, zipEntry);
+  static Object readImage(String path, String diskPath, long maxPixels){
+    var bs= AssetBytesRead.bytes(path, diskPath);
     return new Image$1c$0Instance(decode("Resource with path "+path.substring("fear:".length()), bs, maxPixels));
   }
   static final String standards= "PNG (ISO/IEC 15948:2004), JPEG (ISO/IEC 10918-1:1994), WebP (RFC 9649), GIF (GIF89a), BMP (Windows bitmap up to BITMAPV5HEADER), ICO (Windows icon) and WBMP (WAP-237, type 0)";

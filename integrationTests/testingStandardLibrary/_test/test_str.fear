@@ -7,8 +7,8 @@ StrBasicsTests: Test {::
   .check{"" .imm .assertEq ""}
   .check{"a" .imm .assertEq "a"}
   .check{"a" .str .assertEq "a"}
-  .check{"a" .close .assertEq "a"}
-  .check{"ab" .close .assertEq "ab"}
+  .check{"a" .self .assertEq "a"}
+  .check{"ab" .self .assertEq "ab"}
   .check{"ab" .repeat(3) .assertEq "ababab"}
   .checkDetErr({::.isMsg{:: == "Str.sub: the range 3 to 4 is out of range for a Str of size 2."}}, {"ab".sub(3, 4)})
   .checkDetErr({::.isMsg{:: == "Str.sub: the range 0 to 1 is out of range for an empty Str."}}, {"".sub(0, 1)})

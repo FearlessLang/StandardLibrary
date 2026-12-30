@@ -207,8 +207,8 @@ final class ESparseList$2rs$1Instance implements ESparseList$2rs$1{
     }
     return next;
   }
-  @Override public Object mut$close$0(){ return this; }
-  @Override public Object read$close$0(){ return this; }
+  @Override public Object mut$self$0(){ return this; }
+  @Override public Object read$self$0(){ return this; }
   @Override public Object read$capacity$0(){ return nat(s.cap()); }
   @Override public Object read$numHoles$0(){ return nat(holes()); }
   @Override public Object mut$get$1(Object p0){ return opt(s.at(idx("get", p0))); }

@@ -10,7 +10,6 @@ import java.awt.dnd.DnDConstants;
 import java.awt.dnd.DropTargetDropEvent;
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -66,10 +65,8 @@ final class GuiRun{
     List<?> dropped;
     try{ dropped= (List<?>) e.getTransferable().getTransferData(DataFlavor.javaFileListFlavor); }
     catch (UnsupportedFlavorException|IOException ex){ throw new Error("Broken Environment", ex); }
-    var files= dropped.stream().map(f -> ((File) f).toPath()).toList();
-    var ok= files.stream().allMatch(Files::isRegularFile);
-    if (ok){ _CapInputCursor$js0$0.add(files); }
-    e.dropComplete(ok);
+    _CapInputCursor$js0$0.add(dropped.stream().map(f -> ((File) f).toPath()).toList());
+    e.dropComplete(true);
   }
 
   void startRuntime(int delayMillis, Runnable tick){

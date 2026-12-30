@@ -36,7 +36,7 @@ TestTryErrors: Test {::
     .let[Info] second= {a.info!}
     .return{second.assertEq first}
     }
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .do{root.start}
@@ -82,7 +82,7 @@ TestTryErrors: Test {::
     .let[mut base.EList[Nat]] second= {a!}
     .return{second.size.assertEq 1}
     }
-  .checkWithSys{sys -> sys.try#(sys.iso.close, {r -> Block#
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
     .openIso real = r
     .let[mut CapRevocationRoot] root= {real.revocation}
     .do{root.start}

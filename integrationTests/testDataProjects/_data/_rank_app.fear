@@ -24,11 +24,28 @@ DataProjectTests: UnitTests{::
   .test DataProjectsNotReachable
   }
 
+AgainByPath: { #(s: mut base.System, path: base.List[base.Str]): base.Void -> Block#
+  .let node= {s.sync.read(Pub).read path}
+  .let bytes= {node.readBytes}
+  .return{Files#s.dataRead.readBytes(node.path).assertEq({::}, bytes)}
+  }
+Files: { #(s: mut base.System): mut base.WholeFsAccessInsteadOf -> s.try#(s.nonPortable.iso.self, {n -> n.windows.iso.self}).run{
+  .ok w -> w.wholeFsAccess.insteadOf;
+  .info _ -> s.try#(s.nonPortable.iso.self, {n -> n.linux.iso.self}).run{
+    .ok l -> l.wholeFsAccess.insteadOf;
+    .info _ -> s.nonPortable.macOs.wholeFsAccess.insteadOf;
+    };
+  }}
+
 DataProjectReads: Test{::
   .checkWithSys{s -> s.sync.read(Pub).paths({}).assertEq({::}, L#("notes", "pics", "readme.txt", "todo"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics")).assertEq({::}, L#("deep", "inner", "one.txt"))}
   .checkWithSys{s -> s.sync.read(Pub).paths(L#("pics", "inner")).assertEq({::}, L#("three.txt"))}
-  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).label.assertEq "data.Pub/readme.txt"}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).path.str.endsWith `readme.txt"`.assertTrue}
+  .checkWithSys{s -> s.sync.read(Pub).read(L#("pics", "inner", "three.txt")).path.str.endsWith `inner.zip//three.txt"`.assertTrue}
+  .checkWithSys{s -> AgainByPath#(s, L#("readme.txt"))}
+  .checkWithSys{s -> AgainByPath#(s, L#("pics", "deep", "two.txt"))}
+  .checkWithSys{s -> AgainByPath#(s, L#("pics", "inner", "three.txt"))}
   .checkWithSys{s -> (s.sync.read(Pub).read(L#("readme.txt")).readStr(base.StrCleaners.utf8)).assertEq "hi"}
   .checkWithSys{s -> s.sync.read(Pub).read(L#("readme.txt")).readBytes.size.assertEq 2}
   .checkWithSys{s -> (s.sync.read(Pub).read(L#("notes", "a.txt")).readStr(base.StrCleaners.utf8)).assertEq "first"}
@@ -174,28 +191,28 @@ DataProjectFolderDeletes: Test{::
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("ow"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("ow"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("ow"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/ow"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("zw"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("zw"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("zw"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/zw"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("op", "sub"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("op"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("op"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/op"
       |"names no resource."
       )}}}
     }
   .checkWithSys{s -> Block#
     .do{s.sync.edit(Notes).delete(L#("zp", "sub"))}
-    .return{Try#(s.iso.close, {t -> t.sync.edit(Notes).paths(L#("zp"))}).assertInfo{::.isMsg{:: == (
+    .return{Try#(s.iso.self, {t -> t.sync.edit(Notes).paths(L#("zp"))}).assertInfo{::.isMsg{:: == (
        "The path data.Notes/zp"
       |"names no resource."
       )}}}
@@ -361,7 +378,7 @@ DataProjectLocks: Test{::
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "n")}
     .let w= {s.sync.start(_LockAdd, base.Infos.msg "1", {})}
-    .do{Block#(s.try#(s.iso.close, {t -> Block#.openIso u = t .return{u.sync.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.sync.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
+    .do{Block#(s.try#(s.iso.self, {t -> Block#.openIso u = t .return{u.sync.locked[base.Void]({}, L#[base.DataEdit](Notes), {Block#(u.sync.book(w), base.Error.msg "after the booking")})}}).run{.ok _ -> ""; .info _ -> ""}, base.Void)}
     .return{(Wait#(s, w)+(Read#(s, "c.txt"))).assertEq "1n1"}
     }
   .checkWithSys{s -> Block#

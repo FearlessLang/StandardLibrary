@@ -1,6 +1,6 @@
 //@Group "data types"
 Wrapper[S,T]: DataType[S,S] {
-  read .get: T -> this.getDataType.close;
+  read .get: T -> this.getDataType.self;
   read .name: Str;
   read .getDataType: DataType[T,T];
   .str -> this.name+"["+(this.getDataType.str)+"]";
@@ -51,16 +51,16 @@ CoordInt[S,E]: Wrapper[S,Int] {
 
 //@Group "graphics"
 XInt: CoordInt[XInt,WidthNat] {.name->"X"; .getDataType -> +0; .extent -> WidthNat;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 //@Group "graphics"
 YInt: CoordInt[YInt,HeightNat] {.name->"Y"; .getDataType -> +0; .extent -> HeightNat;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 //@Group "graphics"
 WidthNat:ExtentNat[WidthNat] {.name->"Width"; .getDataType -> 0;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 //@Group "graphics"
 HeightNat:ExtentNat[HeightNat] {.name->"Height"; .getDataType -> 0;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 
 //@Group "graphics"
 Rect: {
@@ -104,16 +104,16 @@ LevelFloat[S]: Wrapper[S,Float] {
 
 //@Group `Color`
 Red: LevelByte[Red] {.name->"Red"; .getDataType -> 0.getByte;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 //@Group `Color`
 Green: LevelByte[Green] {.name->"Green"; .getDataType -> 0.getByte;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 //@Group `Color`
 Blue: LevelByte[Blue] {.name->"Blue"; .getDataType -> 0.getByte;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 //@Group `Color`
 Alpha: LevelByte[Alpha] {.name->"Alpha"; .getDataType -> 0.getByte;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::};
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::};
   .opaque: Alpha->Alpha.max;
   .transparent: Alpha->Alpha.min;
   }
@@ -129,17 +129,17 @@ CyclicFloat[S]: Wrapper[S,Float] {
 //@Group `Color`
 Hue:CyclicFloat[Hue]{.name->"Hue"; .getDataType -> 0.0; .period -> +1.0;
   ._unchecked t -> { .getDataType->t };
-  .close->this; .id->{::}; }
+  .self->this; .id->{::}; }
 //@Group `Color`
 Saturation:LevelFloat[Saturation]{.name->"Saturation"; .getDataType -> 0.0;
   .lowest -> 0.0; .highest -> +1.0;
   ._unchecked t -> { .getDataType->t };
-  .close->this; .id->{::}; }
+  .self->this; .id->{::}; }
 //@Group `Color`
 Brightness:LevelFloat[Brightness]{.name->"Brightness"; .getDataType -> 0.0;
   .lowest -> 0.0; .highest -> +1.0;
   ._unchecked t -> { .getDataType->t };
-  .close->this; .id->{::}; }
+  .self->this; .id->{::}; }
 
 _KeyNames: Sealed{ .isName(name: Str): Bool -> _Magic!; .isChord(chord: Str): Bool -> _Magic!; }
 //@Group `Keys`
@@ -147,28 +147,28 @@ KeyStroke:Wrapper[KeyStroke,Str]{.name->"KeyStroke"; .getDataType -> "UNDEFINED"
   # t ->Block#
     .if{_KeyNames.isName(t).not}.error{`KeyStroke#"`+t+`" is not a key name. Key names are the names of the VK_ constants of java.awt.event.KeyEvent without VK_, for example "A", "7", "SPACE", "ENTER", "ESCAPE", "BACK_SPACE", "LEFT", "F1", "SHIFT".`}
     .return{{ .getDataType->t }};
-  .close->this; .id->{::}; }
+  .self->this; .id->{::}; }
 //@Group `Keys`
 KeyChord:Wrapper[KeyChord,Str]{.name->"KeyChord"; .getDataType -> "UNDEFINED";
   # t ->Block#
     .if{_KeyNames.isChord(t).not}.error{`KeyChord#"`+t+`" is not a key chord. A key chord is zero or more of "CONTROL", "ALT" and "SHIFT", each at most once, then one key name that is not a modifier, joined by "+", for example "ESCAPE", "F1", "CONTROL+SHIFT+F". Key names are the names of the VK_ constants of java.awt.event.KeyEvent without VK_.`}
     .return{{ .getDataType->t }};
-  .close->this; .id->{::}; }
+  .self->this; .id->{::}; }
 
 //@Group "time"
 Duration:ExtentNat[Duration] {.name->"Duration"; .getDataType -> 0;
   # t ->{ .getDataType-> t };
   .seconds(t: Nat):Duration -> this#(t*1000000);
   .milliSeconds(t: Nat):Duration -> this#(t*1000);
-  .close-> this; .id->{::}; }
+  .self-> this; .id->{::}; }
 
 //@Group "time"
 Instant: CoordNat[Instant,Duration] {.name->"Instant"; .getDataType -> 0; .extent -> Duration;
-  # t ->{ .getDataType-> t }; .close-> this; .id->{::}; }
+  # t ->{ .getDataType-> t }; .self-> this; .id->{::}; }
 
 //@Group "graphics"
 Color: DataType[Color,Color] {
-  .close-> this;
+  .self-> this;
   read .red: Red -> {};
   read .green: Green -> {};
   read .blue: Blue -> {};
@@ -211,8 +211,7 @@ Color: DataType[Color,Color] {
   .cardboard:Color->this.rgb(178,136,86);
   .moonCheese:Color->this.rgb(236,226,148);
   }
-_Styled[S]:{
-  mut .self:mut S;
+_Styled[S]:Pipe[S]{
   mut .save(c:mut Consumer[mut S]):mut S->Block#(c.accept(this.self),this.self);
   mut .style(s:mut Scope[S]):mut S->Block#(s.run(this.self),this.self);
   }
@@ -334,7 +333,7 @@ _Caption[S]: Widget[S]{
 TextRatio:LevelFloat[TextRatio]{.name->"TextRatio"; .getDataType -> +1.0;
   .lowest -> 0.0 .getSucc; .highest -> +1024.0 .getPred;
   ._unchecked t -> { .getDataType->t };
-  .close->this; .id->{::}; }
+  .self->this; .id->{::}; }
 //@Group `Widget`
 Button: _Caption[Button]{
   .self-> this;
@@ -550,7 +549,7 @@ MouseHandler:{ mut #(x: XInt, y: YInt, elapsed: Instant, panelWidth: WidthNat, p
 ///  the window losing the focus closes them all;
 ///  text from an input method reaches nothing;
 ///  the second click of a double click reaches nothing when a menu took its first click or opened after it;
-///  Up and Down highlight the previous and the next enabled item of the last open menu, Enter chooses the highlighted one;
+///  Up and Down highlight the previous and the next enabled item of the last open menu, Home and End the first and the last one, Enter chooses the highlighted one;
 ///  the close key of the CapGui closes the last open menu; the full screen key keeps its meaning; every other key reaches nothing.
 ///Choosing an item with a submenu opens the submenu, or closes it when it is open; choosing an item without a submenu closes every menu and queues its action.
 ///Nothing opens a menu on its own: no hover, no delay, no key binding.

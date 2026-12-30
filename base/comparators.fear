@@ -1,6 +1,6 @@
 // Ordering + hashing via "closed fixpoints".
 // Intuition:
-// - An Order[T] is a comparator that is also a *closed* value: .close: T.
+// - An Order[T] is a comparator that is also a *closed* value: .self: T.
 // - OrderBy[T,K] is a projection: given t: T, build a closed Order[K] for its key.
 // - OrderHash adds hashing and ToStr.
 
@@ -32,27 +32,27 @@ Order: {                             /// outcome of a comparison: selects exactl
   }
 
 Order[T]: {
-  read .close: read T;              /// close fixpoint: the underlying value being ordered
+  read .self: read T;              /// close fixpoint: the underlying value being ordered
   read .cmp(t0: read T, t1: read T): Order; /// compare t0 vs t1 in this ordering
 
-  // Derived relational ops: compare this.close against other (as a raw value).
-  read ==  (other: read T): Bool -> this.cmp(this.close, other)#{.lt ->False;.eq ->True; .gt -> False};
-  read <=  (other: read T): Bool -> this.cmp(this.close, other)#{.lt ->True;.eq ->True; .gt -> False};
-  read >=  (other: read T): Bool -> this.cmp(this.close, other)#{.lt ->False;.eq ->True; .gt -> True};
-  read <   (other: read T): Bool -> this.cmp(this.close, other)#{.lt ->True;.eq ->False; .gt -> False};
-  read >   (other: read T): Bool -> this.cmp(this.close, other)#{.lt ->False;.eq ->False; .gt -> True};
-  read !=  (other: read T): Bool -> this.cmp(this.close, other)#{.lt ->True;.eq ->False; .gt -> True};
+  // Derived relational ops: compare this.self against other (as a raw value).
+  read ==  (other: read T): Bool -> this.cmp(this.self, other)#{.lt ->False;.eq ->True; .gt -> False};
+  read <=  (other: read T): Bool -> this.cmp(this.self, other)#{.lt ->True;.eq ->True; .gt -> False};
+  read >=  (other: read T): Bool -> this.cmp(this.self, other)#{.lt ->False;.eq ->True; .gt -> True};
+  read <   (other: read T): Bool -> this.cmp(this.self, other)#{.lt ->True;.eq ->False; .gt -> False};
+  read >   (other: read T): Bool -> this.cmp(this.self, other)#{.lt ->False;.eq ->False; .gt -> True};
+  read !=  (other: read T): Bool -> this.cmp(this.self, other)#{.lt ->True;.eq ->False; .gt -> True};
 
   read <=>(other: read Order[T]): Order ->  /// compare two closed Orders
-    this.cmp(this.close, other.close);
-  read <=>[K](other: read T, by: OrderBy[T,K]): Order ->  /// compare the keys ``by`` gives to this.close and other
-    by#(this.close) <=> (by#other);
+    this.cmp(this.self, other.self);
+  read <=>[K](other: read T, by: OrderBy[T,K]): Order ->  /// compare the keys ``by`` gives to this.self and other
+    by#(this.self) <=> (by#other);
   }
 
 
 //@Group `Order`
 OrderBy[T,K]: {                       /// order values of T by a component/key K
-  #(read T): read Order[K];          /// build a closed Order[K] for t's key (key is .close of the result)
+  #(read T): read Order[K];          /// build a closed Order[K] for t's key (key is .self of the result)
 
   .then[K0](next: OrderBy[T,K0]): OrderBy[T] ->
     {t0,t1 -> this#t0 <=> (this#t1) && {next#t0 <=> (next#t1)}};
@@ -63,7 +63,7 @@ OrderBy[T,K]: {                       /// order values of T by a component/key K
 
 OrderBy[T]: OrderBy[T,T] {           /// produces an ordering via .cmp
   .cmp(t0: read T,t1: read T): Order;
-  # t -> { .close -> t; .cmp t0,t1 -> this.cmp(t0,t1) };
+  # t -> { .self -> t; .cmp t0,t1 -> this.cmp(t0,t1) };
   }
 
 //@Group `OrderBy`
@@ -78,13 +78,13 @@ Rev: {
   }
 
 Order[T,E:*]: {                      /// environment-dependent ordering of T (E supplies per-value orders)
-  read .close: read T;
+  read .self: read T;
 
   read .cmp[K](by: OrderBy[imm E,K], t0: read T, t1: read T): Order; /// compare using by
 
   read .order[K](by: OrderBy[imm E,K]): read Order[T] ->  /// freeze by into a plain Order[T]
     {
-    .close -> this.close;
+    .self -> this.self;
     .cmp t0,t1 -> this.cmp(by,t0,t1);
     };
   }
@@ -95,31 +95,31 @@ OrderHash[T]: Order[T],ToStr {            /// OrderHash adds hashing and ToStr.
   
   read .assertEq(expected: read OrderHash[T]): Void -> this.assertEq(expected,{""});
   read .assertEq(expected: read OrderHash[T], msg: read LazyInfo): Void ->
-    Assert.expectedActual(this == (expected.close), msg,expected, this);
+    Assert.expectedActual(this == (expected.self), msg,expected, this);
 
   read .assertNotEq(expected: read OrderHash[T]): Void -> this.assertNotEq(expected,{""});
   read .assertNotEq(expected: read OrderHash[T], msg: read LazyInfo): Void -> Assert!(
-    this != (expected.close),
+    this != (expected.self),
     { msg#.info + ("Expected two different values, but both are" | "Value: "+this .info) });
 
   read .assertLt(x: read OrderHash[T]): Void -> this.assertLt(x,{""});
   read .assertLt(x: read OrderHash[T], msg: read LazyInfo): Void -> Assert!(
-    this < (x.close),
+    this < (x.self),
     { msg#.info + ("Expected: "+this+" < "+x .info) });
     
   read .assertLe(x: read OrderHash[T]): Void -> this.assertLe(x,{""});
   read .assertLe(x: read OrderHash[T], msg: read LazyInfo): Void -> Assert!(
-    this <= (x.close),
+    this <= (x.self),
     { msg#.info + ("Expected: "+this+" <= "+x .info) });
 
   read .assertGt(x: read OrderHash[T]): Void -> this.assertGt(x,{""});
   read .assertGt(x: read OrderHash[T], msg: read LazyInfo): Void -> Assert!(
-    this > (x.close),
+    this > (x.self),
     { msg#.info + ("Expected: "+this+" > "+x .info) });
 
   read .assertGe(x: read OrderHash[T]): Void -> this.assertGe(x,{""});
   read .assertGe(x: read OrderHash[T], msg: read LazyInfo): Void -> Assert!(
-    this >= (x.close),
+    this >= (x.self),
     { msg#.info + ("Expected: "+this+" >= "+x .info) });
   }
 
@@ -128,7 +128,7 @@ OrderHash[T,E:*]: Order[T,E],ToStr[E] {         /// env-dependent ordered+hashab
   
   read .orderHash[K](by: OrderHashBy[imm E,K]): read OrderHash[T] ->  /// freeze by into plain OrderHash[T]
     {
-    .close -> this.close;
+    .self -> this.self;
     .cmp t0,t1 -> this.cmp(by,t0,t1);
     .hash -> this.hash by;
     .str  -> this.str by;
@@ -183,7 +183,7 @@ OrderHashBy[T]: OrderHashBy[T,T] {         /// direct order+hash for T
   .hideKey -> this;
   # t ->
     {
-    .close -> t;
+    .self -> t;
     .cmp t0,t1 -> this.cmp(t0,t1);
     .hash -> this.hash t;
     .str -> this.str t; 

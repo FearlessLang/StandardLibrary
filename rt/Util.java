@@ -164,7 +164,7 @@ public final class Util{
   public static int cmp(OrderBy$5e$2 by, Object a, Object b){//so this is the more general method
     var ohA= (Order$1c$1)by.imm$$hash$1(a);
     var ohB= (Order$1c$1)by.imm$$hash$1(b);
-    return (Integer)((Order$1c$0)ohA.read$cmp$2(ohA.read$close$0(), ohB.read$close$0())).read$$hash$1(cmpM);
+    return (Integer)((Order$1c$0)ohA.read$cmp$2(ohA.read$self$0(), ohB.read$self$0())).read$$hash$1(cmpM);
   }
   public static Comparator<Object> toComparator(OrderBy$5e$2 ordering){
     return (a, b) -> cmp(ordering, a, b);
@@ -175,10 +175,15 @@ public final class Util{
     try{ var res= r.get(); endMarker(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
     catch (Deterministic d){ uncaught("det", d.i, d); }
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
-    catch (EndedByManager _){ System.exit(0); }
+    catch (EndedByManager _){ return true; }
     catch (Throwable t){ uncaught("nondet", (Info$o$0)Infos$1c$0.instance.imm$msg$1(new Str$c$0Instance(javaErrMsg(t))), t); }
     finally{ System.out.flush(); }
     return false;
+  }
+  public static void end(boolean ok){
+    if (ok){ return; }
+    Thread.currentThread().setUncaughtExceptionHandler((_, _) -> {});
+    throw new Error();
   }
   private static void uncaught(String kind, Info$o$0 i, Throwable d){
     if (_CapSync$5k$0.result(kind, (Info$o$0)_CapTry$2s$0.addStackInfo(i, d))){ return; }
