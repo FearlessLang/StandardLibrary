@@ -5,9 +5,7 @@ import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Path;
-import java.util.Comparator;
 import java.util.HexFormat;
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 public final class Util{
@@ -112,9 +110,6 @@ public final class Util{
       if (o == null){return optEmpty();}
       return optSome(o);
   }
-  public static Opt$c$1 toOpt(Optional<?> opt){
-    return optNullable(opt.orElse(null));
-  }
   public static Object ok(Object x){ return Actions$5c$0.instance.imm$ok$1(x); }
   public static Object fail(String msg){ return Actions$5c$0.instance.imm$msg$1(new Str$c$0Instance(msg)); }
   public static Object info(Object i){ return Actions$5c$0.instance.imm$info$1(i); }
@@ -167,13 +162,6 @@ public final class Util{
   public static long intToLong(Object n){
     return ((Int$c$0Instance)n).val();
   }
-  public static int natToInt(Object n){
-    long nat= ((Nat$c$0Instance)n).val();
-    if (Long.compareUnsigned(nat, Integer.MAX_VALUE) > 0){
-      throw nonDetErr("Nat "+Long.toUnsignedString(nat)+" is too large to be represented as an integer");
-    }
-    return (int) nat;
-  }
 
   public static Object callMF$1(Object f){ return ((MF$7$1)f).mut$$hash$0(); }
   public static Object callMF$2(Object f, Object x){ return ((MF$7$2)f).mut$$hash$1(x); }
@@ -199,9 +187,6 @@ public final class Util{
     var ohA= (Order$1c$1)by.imm$$hash$1(a);
     var ohB= (Order$1c$1)by.imm$$hash$1(b);
     return (Integer)((Order$1c$0)ohA.read$cmp$2(ohA.read$self$0(), ohB.read$self$0())).read$$hash$1(cmpM);
-  }
-  public static Comparator<Object> toComparator(OrderBy$5e$2 ordering){
-    return (a, b) -> cmp(ordering, a, b);
   }
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
