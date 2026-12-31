@@ -78,11 +78,19 @@ final class WindowsFile{
   }
   static String move(String from, String to) throws IOException{
     use(from, 0, 3, 0x02200000, (_, _, _) -> from);
+    if (listed(to)){ throw new FileAlreadyExistsException(to); }
     try{ return moved(from, to); }
     catch (NoSuchFileException _){
       makeFolders(to);
       return moved(from, to);
     }
+  }
+  /// Windows moves a file to its own path, and to another name of that file, with no error.
+  private static boolean listed(String path) throws IOException{
+    var res= new ArrayList<String>();
+    try{ find(path, path, entry -> res.add(name(entry))); }
+    catch (NoSuchFileException _){}
+    return res.contains(path.substring(path.lastIndexOf('\\')+1));
   }
   private static String moved(String from, String to) throws IOException{ return change(to, (arena, state) -> (int)move.invokeExact(state, wide(arena, exact(from)), wide(arena, exact(to)), 0)); }
   static String real(String path) throws IOException{
@@ -111,10 +119,11 @@ final class WindowsFile{
   static List<String> list(String folder) throws IOException{
     var start= folder.replaceAll("[\\\\/]+$", "")+"\\";
     var res= new ArrayList<String>();
-    find(folder, start+"*", entry -> res.add(start+new String(entry.asSlice(44, 520).toArray(JAVA_CHAR)).split("\0", 2)[0]));
+    find(folder, start+"*", entry -> res.add(start+name(entry)));
     res.removeAll(List.of(start+".", start+".."));
     return res;
   }
+  private static String name(MemorySegment entry){ return new String(entry.asSlice(44, 520).toArray(JAVA_CHAR)).split("\0", 2)[0]; }
   static void find(String path, String pattern, Consumer<MemorySegment> each) throws IOException{
     try (var arena= Arena.ofConfined()){
       var state= arena.allocate(Linker.Option.captureStateLayout());
