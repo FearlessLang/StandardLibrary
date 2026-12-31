@@ -87,6 +87,14 @@ final class ProcessLocks{
     private void drop(long n){
       if (promised.stream().noneMatch(p -> p.child() == this && p.n() == n) && said.stream().noneMatch(s -> s.child() == this && s.childN() == n)){ say("not "+n); }
     }
+    /// A question is old when its lambda is over, or the book of the parent that it is for.
+    private void dropOld(){
+      for (var q : List.copyOf(questions)){
+        if (q.lambda != null ? !q.lambda.over : ProcessLocks.asked.containsKey(q.relayed)){ continue; }
+        if (q.answer.isEmpty() || q.answer.get().isPresent()){ drop(q.n); }
+        questions.remove(q);
+      }
+    }
     private Question ask(Locks offer, Wait lambda, long relayed){
       asked += 1;
       var res= new Question(asked, lambda, relayed);
@@ -341,6 +349,7 @@ final class ProcessLocks{
       return res.map(k -> own.isPresent() || giveUp ? never : seat(k, wanted.edit(k)));
     }
     if (held.stream().noneMatch(h -> h.by() == w)){
+      if (held.stream().anyMatch(h -> h.locks().clash(wanted))){ return Optional.of(never); }
       for (var name : wanted.edits().keySet()){
         var f= file(name);
         f.own = f.take(f.own, 1, wanted.edit(name));
@@ -407,7 +416,14 @@ final class ProcessLocks{
     c.over = true;
     return true;
   }
-  static boolean isOver(Child c){ return with(() -> over(c)); }
+  /// Runs `r`, unless `c` is over.
+  static boolean beforeEnd(Child c, Runnable r){
+    return with(() -> {
+      if (over(c)){ return false; }
+      r.run();
+      return true;
+    });
+  }
   /// All that `c` said has been read.
   static void wasRead(Child c){
     while (!retry(() -> {
@@ -422,11 +438,7 @@ final class ProcessLocks{
       var giveUp= left.getAsLong() <= 0;
       var res= with(() -> {
         if (over(c)){ return true; }
-        for (var q : List.copyOf(c.questions)){
-          if (q.lambda != null || asked.containsKey(q.relayed)){ continue; }
-          if (q.answer.isEmpty() || q.answer.get().isPresent()){ c.drop(q.n); }
-          c.questions.remove(q);
-        }
+        c.dropOld();
         for (var n : List.copyOf(asked.keySet())){
           var q= c.questions.stream().filter(qi -> qi.relayed == n).findFirst().orElseGet(() -> c.ask(asked.get(n), null, n));
           if (q.answer.isEmpty()){ continue; }
@@ -443,7 +455,12 @@ final class ProcessLocks{
   }
   /// The answer of `c`, or nothing when it has ended.
   static Optional<Boolean> book(Wait lambda, Child c){
-    var q= with(() -> c.ask(held.stream().filter(h -> h.by() == lambda).findFirst().orElseThrow().locks(), lambda, 0));
+    var q= with(() -> {
+      var offer= held.stream().filter(h -> h.by() == lambda).findFirst().orElseThrow().locks();
+      asked.values().removeIf(offer::clash);
+      c.dropOld();
+      return c.ask(offer, lambda, 0);
+    });
     while (true){
       reqNotForgotten(lambda.by);
       var seen= seen();
