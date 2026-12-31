@@ -14,7 +14,10 @@ final class _ManagerAnswer{
   record Word(String text) implements Token{}
   record Text(byte[] bytes) implements Token{}
   private final InputStream in;
-  _ManagerAnswer(InputStream in){ this.in= new BufferedInputStream(in); }
+  _ManagerAnswer(InputStream in){ this.in= new BufferedInputStream(in){
+    /// BufferedInputStream asks the system each time, also when its buffer is not empty: this is slow on Windows.
+    @Override public synchronized int available() throws IOException{ return pos < count ? count - pos : super.available(); }
+  }; }
   private int read(){
     try{ return in.read(); }
     catch (IOException _){ return -1; }
