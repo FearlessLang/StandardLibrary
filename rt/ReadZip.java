@@ -1,6 +1,5 @@
 package _base;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -62,6 +61,6 @@ public record ReadZip(
   private static IoSupplier supplier(IoSupplier szin, byte[] bytes, Charset encoding){
     return bytes == null
       ? szin
-      : () -> new ZipInputStream(new ByteArrayInputStream(bytes), encoding);
+      : () -> ZipList.stream(bytes, encoding);
   }
 }

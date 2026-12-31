@@ -7,7 +7,6 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 import static java.nio.file.StandardCopyOption.ATOMIC_MOVE;
 import static java.nio.file.StandardOpenOption.CREATE_NEW;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -39,7 +38,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
-import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 final class DataFiles{
@@ -364,7 +362,7 @@ final class DataFiles{
       n -> bad("it holds the name \""+n+"\""),
       n -> bad("it holds the name \""+n+"\" more than once"),
       n -> bad("\""+n+"\" is too big")
-      ).readAll(() -> new ZipInputStream(new ByteArrayInputStream(zip), names));
+      ).readAll(() -> ZipList.stream(zip, names));
     var heads= ZipList.heads(zip, names).orElseThrow(() -> new ZipException("not a zip, or a zip that is cut or damaged"));
     var res= new LinkedHashMap<String,Item>();
     for (var e : files.entrySet()){

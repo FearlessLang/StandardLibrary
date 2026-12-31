@@ -14,7 +14,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import java.util.zip.ZipInputStream;
 
 import static _base.Util.*;
 
@@ -56,7 +55,7 @@ final class AssetBytesRead{
         n -> { throw nonDetErr("Files under project root has been altered.\nDuplicate zip entry name: "+n); },
         n -> { throw nonDetErr("Files under project root has been altered.\nZip entry too large: "+n); }
         ).readEntry(
-          () -> new ZipInputStream(Files.newInputStream(full), StandardCharsets.UTF_8),
+          () -> ZipList.stream(Files.readAllBytes(full), StandardCharsets.UTF_8),
           names.subList(1, names.size()-1),
           names.getLast(),
           StandardCharsets.UTF_8

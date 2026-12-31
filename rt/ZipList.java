@@ -40,7 +40,7 @@ public final class ZipList{
   public static Optional<Map<String,Head>> heads(byte[] all, Charset names){
     var local= new ArrayList<java.util.zip.ZipEntry>();
     try{
-      try (var zin= new ZipInputStream(new ByteArrayInputStream(all), names)){ for (var e= zin.getNextEntry(); e != null; e = zin.getNextEntry()){ local.add(e); } }
+      try (var zin= stream(all, names)){ for (var e= zin.getNextEntry(); e != null; e = zin.getNextEntry()){ local.add(e); } }
       var b= ByteBuffer.wrap(all).order(ByteOrder.LITTLE_ENDIAN);
       var central= new LinkedHashMap<String,Head>();
       var heads= central(b, names);
@@ -54,6 +54,23 @@ public final class ZipList{
       return Optional.<Map<String,Head>>of(central).filter(_ -> ok);
     }
     catch (IOException|IllegalArgumentException|IndexOutOfBoundsException|ArithmeticException _){ return Optional.empty(); }
+  }
+  /// The Finder of macOS writes a data descriptor after each empty file, and ZipInputStream refuses a stored entry with one: in this stream, that data descriptor is part of the extra field of that entry.
+  public static ZipInputStream stream(byte[] zip, Charset names){
+    var res= zip.clone();
+    var b= ByteBuffer.wrap(res).order(ByteOrder.LITTLE_ENDIAN);
+    try{
+      for (var h : central(b, names)){
+        var extra= b.getShort(h.at+28) & 0xFFFF;
+        var data= h.at+30+(b.getShort(h.at+26) & 0xFFFF)+extra;
+        var empty= h.method==0 && h.csize==0 && (b.getShort(h.at+6) & 8)!=0 && b.getLong(data)==0x08074b50L && b.getLong(data+8)==0;
+        if (!empty){ continue; }
+        b.putShort(h.at+6, (short)(b.getShort(h.at+6) & ~8));
+        b.putShort(h.at+28, (short)(extra+16));
+      }
+    }
+    catch (IndexOutOfBoundsException|ArithmeticException _){ res = zip; }
+    return new ZipInputStream(new ByteArrayInputStream(res), names);
   }
   /// The same zip file, where only the names that utf8 accepts have the mark that says UTF-8.
   /// utf8 gets the bytes of a name: each char is one byte.
