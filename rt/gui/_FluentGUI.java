@@ -73,6 +73,7 @@ public final class _FluentGUI implements CapGui$2s$0, Cloneable{
   @Override public Object mut$self$0(){ return this; }
   @Override public Object mut$screenWidth$0(){ return Scopes.w(screen().width); }
   @Override public Object mut$screenHeight$0(){ return Scopes.h(screen().height); }
+  @Override public Object mut$drawing$0(){ return UStr$s$0Instance.instance(Vk.drawing); }
   static void needsScreen(){ if (GraphicsEnvironment.isHeadless()){ throw Util.nonDetErr("This system has no screen."); } }
   private static java.awt.Rectangle screen(){
     needsScreen();
