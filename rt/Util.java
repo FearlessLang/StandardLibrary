@@ -211,7 +211,10 @@ public final class Util{
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
     catch (EndedByManager _){ return true; }
     catch (Throwable t){ uncaught("nondet", (Info$o$0)Infos$1c$0.instance.imm$msg$1(new Str$c$0Instance(javaErrMsg(t))), t); }
-    finally{ System.out.flush(); }
+    finally{
+      Fork.awaitLambdas();
+      System.out.flush();
+    }
     return false;
   }
   public static void end(boolean ok){

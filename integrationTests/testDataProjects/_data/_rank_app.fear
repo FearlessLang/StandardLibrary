@@ -13,6 +13,7 @@ Gone: base.DataRead{}
 Nope: base.DataEdit{}
 
 DataProjectTests: UnitTests{::
+  .test DataProjectLocksInParallel
   .test DataProjectReads
   .test DataProjectReadErrors
   .test DataProjectWrites
@@ -282,6 +283,67 @@ _LockTriesUntil: { #(s: mut base.System, ms: base.Nat, v: base.RunningMain): bas
   .empty -> this#(s, ms, v);
   }}
 _LockGivesUp: base.InfoMain{sys, arg -> Block#(sys.sync.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> base.Void}), arg)}
+Booked: { #(s: iso base.System, w: base.RunningMain): base.Str -> Told#(s.sync.book(w)) }
+BookBoth: { #(s1: iso base.System, s2: iso base.System, x: base.RunningMain, y: base.RunningMain): base.Str -> base.ForkJoin#(Booked#(s1, x), Booked#(s2, y), {a, b -> a+", "+b}) }
+BookIn: { #(s: iso base.System, data: base.DataEdit, w: base.RunningMain): base.Str -> Block#
+  .openIso t = s
+  .return{t.sync.locked({}, L#[base.DataEdit](data), {Told#(t.sync.book(w))})}
+  }
+BookInBoth: { #(s1: iso base.System, s2: iso base.System, w: base.RunningMain): base.Str -> base.ForkJoin#(BookIn#(s1, Notes, w), BookIn#(s2, Diary, w), {a, b -> a+", "+b}) }
+Added: { #(s: iso base.System, text: base.Str): base.Str -> Block#
+  .openIso t = s
+  .do{Add#(t, text)}
+  .return{text}
+  }
+AddBoth: { #(s1: iso base.System, s2: iso base.System, text: base.Str): base.Str -> base.ForkJoin#(Added#(s1, text), Added#(s2, text), {a, b -> a+b}) }
+_LockAddBoth: base.InfoMain{sys, arg -> base.Infos.msg(AddBoth#(sys.iso.self, sys.iso.self, arg.getMsg))}
+Fib: { #(n: base.Nat): base.Nat -> n < 2 ? {.then -> n; .else -> this#(n - 1) + (this#(n - 2))} }
+Fails: { #(n: base.Nat): base.Str -> Fib#n == 0 ? {.then -> "never"; .else -> base.Error.msg "first"} }
+WritesLate: { #(s: iso base.System): base.Str -> Block#
+  .openIso t = s
+  .do{(Fib#27).assertEq 196418}
+  .do{Write#(t, "c.txt", "late")}
+  .return{"late"}
+  }
+FailsAndWritesLate: { #(s: iso base.System): base.Str -> base.ForkJoin#(Fails#5, WritesLate#s, {a, b -> a+b}) }
+DataProjectLocksInParallel: Test{::
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "a")}
+    .do{Try#(s.iso.self, {t -> Block#
+      .openIso u = t
+      .return{u.sync.locked[base.Str]({}, L#[base.DataEdit](Notes), {FailsAndWritesLate#(u.iso.self)})}
+      }).assertInfo{::.isMsg{:: == "first"}}}
+    .do{(Fib#29).assertEq 514229}
+    .return{Read#(s, "c.txt").assertEq "a"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "a")}
+    .let[base.List[base.RunningMain]] ws= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockAdd, base.Infos.msg "1", {})}
+      .let y= {s.sync.start(_LockAdd, base.Infos.msg "1", {})}
+      .let told= {BookBoth#(s.iso.self, s.iso.self, x, y)}
+      .do{(told == "booked, not booked" || {told == "not booked, booked"}).assertTrue}
+      .return{L#(x, y)}
+      })}
+    .do{s.sync.locked(ws, {}, {}, {_ -> base.Void})}
+    .return{Read#(s, "c.txt").assertEq "a11"}
+    }
+  .checkWithSys{s -> Block#
+    .do{Write#(s, "c.txt", "a")}
+    .let w= {s.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+      .let x= {s.sync.start(_LockAddBoth, base.Infos.msg "2", {})}
+      .do{Told#(s.sync.book(x)).assertEq "booked"}
+      .return{x}
+      })}
+    .do{Wait#(s, w).assertEq "22"}
+    .return{Read#(s, "c.txt").assertEq "a22"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_LockUpper, base.Infos.msg "x", {})}
+    .return{(BookInBoth#(s.iso.self, s.iso.self, w)).assertEq "ended X, ended X"}
+    }
+  .checkWithSys{s -> (AddBoth#(s.iso.self, s.iso.self, "z")).assertEq "zz"}
+  }
 DataProjectLocks: Test{::
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "a")}

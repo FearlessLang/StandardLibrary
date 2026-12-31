@@ -104,9 +104,10 @@ final class _ManagerEvents{
     var end= System.nanoTime()+micros*1000;
     try{
       for (var e= head(); e == null; e = head()){
-        if (micros < 0){ wait(); continue; }
-        var left= end-System.nanoTime();
+        ProcessLocks.reqNotForgotten(null);
+        var left= micros < 0 ? Long.MAX_VALUE : end-System.nanoTime();
         if (left <= 0){ return null; }
+        if (Fork.current() != null){ left = Math.min(left, 100_000_000); }
         wait(left/1_000_000, (int)(left%1_000_000));
       }
     }
