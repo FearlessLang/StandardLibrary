@@ -1,0 +1,21 @@
+use base.Main as Main;
+use base.ForkJoin as ForkJoin;
+use base.Nat as Nat;
+use base.Str as Str;
+use base.Error as Error;
+
+Fails: { #(m: Str): Nat -> Error.msg m }
+Deep: { #(n: Nat): Nat -> n == 0 ? {
+  .then -> Error.msg "deep";
+  .else -> ForkJoin#(
+    1 + 1,
+    this#(n - 1),
+    {a, b -> a + b})
+  }}
+Direct: { #(n: Nat): Nat -> ForkJoin#(
+  n + 1,
+  Deep#n,
+  {a, b -> a + b})
+  }
+DeepMain: Main{s -> s.out.println(Direct#1)}
+LastMain: Main{s -> s.out.println(ForkJoin#(1 + 1, 2 + 2, {a, b -> Fails#"last"}))}

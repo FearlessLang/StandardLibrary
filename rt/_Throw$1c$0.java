@@ -22,7 +22,10 @@ public interface _Throw$1c$0{
   static List<StackFrame$174$0> frames(StackTraceElement[] st){
     var res= new ArrayList<StackFrame$174$0>();
     var literal= false;
+    var again= false;
     for (var e : st){
+      if (again){ again = false; continue; }
+      again = e.getClassName().equals("_base.Fork") && e.getMethodName().equals("join");//who calls it is already there, with the line of the argument
       var f= frameData(e);
       if (f == null){ continue; }
       if (literal && fmtFrame(res.getLast()).equals(fmtFrame(f))){ res.removeLast(); }
@@ -42,6 +45,7 @@ public interface _Throw$1c$0{
     if (dot < 0 || cn.indexOf('.', dot + 1) != -1 || e.getFileName() == null || e.getFileName().endsWith(".java") || e.getLineNumber() < 1){ return null; }
     var c= load(cn);
     var m= e.getMethodName();
+    if (m.startsWith("lambda$")){ m = m.substring(7, m.lastIndexOf('$')); }
     while (c.isAnonymousClass()){
       var em= c.getEnclosingMethod();
       if (em == null){ return null; }

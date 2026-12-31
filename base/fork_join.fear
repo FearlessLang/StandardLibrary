@@ -1,0 +1,22 @@
+//@Group "control flow"
+/// ``ForkJoin#(a, b, {x, y -> ..})`` gives what ``{x, y -> ..}#(a, b)`` gives, but the arguments can be computed at the same time.
+/// They are when one of these holds:
+/// - at most one of them uses variables that are not ``imm`` or ``iso``;
+/// - all of them can be typed with each ``mut`` variable seen as ``read``.
+/// An argument that is a variable or an object literal does no work, and is not counted.
+/// So two arguments that both use ``sys`` are computed one after the other, and each one needs its own ``iso`` capability:
+/// ``Two: { #(s1: iso System, s2: iso System): Str -> ForkJoin#(Foo#s1, Foo#s2, {a, b -> a+b}) }``, called as ``Two#(sys.iso.self, sys.iso.self)``.
+/// Otherwise, and when the machine is already busy, they are computed one after the other.
+/// The result is the same in each case, and so is the error: it is the one of the first argument that fails.
+/// Only what the arguments do with capabilities can happen in another order, or happen also after an earlier argument has failed.
+//>   .check{ForkJoin#(2+3, 4*5, {a, b -> a+b}).assertEq 25}
+ForkJoin: Sealed {
+  #[A:**, B:**, R:**](a: A, b: B, f: mut MF[A,B,R]): R -> f#(a, b);
+  #[A:**, B:**, C:**, R:**](a: A, b: B, c: C, f: mut MF[A,B,C,R]): R -> f#(a, b, c);
+  #[A:**, B:**, C:**, D:**, R:**](a: A, b: B, c: C, d: D, f: mut MF[A,B,C,D,R]): R -> f#(a, b, c, d);
+  #[A:**, B:**, C:**, D:**, E:**, R:**](a: A, b: B, c: C, d: D, e: E, f: mut MF[A,B,C,D,E,R]): R -> f#(a, b, c, d, e);
+  #[A:**, B:**, C:**, D:**, E:**, G:**, R:**](a: A, b: B, c: C, d: D, e: E, g: G, f: mut MF[A,B,C,D,E,G,R]): R -> f#(a, b, c, d, e, g);
+  #[A:**, B:**, C:**, D:**, E:**, G:**, H:**, R:**](a: A, b: B, c: C, d: D, e: E, g: G, h: H, f: mut MF[A,B,C,D,E,G,H,R]): R -> f#(a, b, c, d, e, g, h);
+  #[A:**, B:**, C:**, D:**, E:**, G:**, H:**, I:**, R:**](a: A, b: B, c: C, d: D, e: E, g: G, h: H, i: I, f: mut MF[A,B,C,D,E,G,H,I,R]): R -> f#(a, b, c, d, e, g, h, i);
+  #[A:**, B:**, C:**, D:**, E:**, G:**, H:**, I:**, J:**, R:**](a: A, b: B, c: C, d: D, e: E, g: G, h: H, i: I, j: J, f: mut MF[A,B,C,D,E,G,H,I,J,R]): R -> f#(a, b, c, d, e, g, h, i, j);
+  }
