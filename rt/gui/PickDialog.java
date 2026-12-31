@@ -1,5 +1,6 @@
 package _base;
 
+import java.awt.Component;
 import java.awt.Window;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
@@ -9,6 +10,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import javax.swing.JDialog;
 import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
@@ -23,12 +25,18 @@ final class PickDialog{
     catch (InvocationTargetException|ExecutionException e){ throw Util.asFearlessError(e.getCause()); }
   }
   private static File shown(List<String> extensions){
-    var chooser= new JFileChooser();
+    var window= Stream.of(Window.getWindows()).filter(w -> w instanceof Stage.Win && w.isShowing()).map(w -> (Stage.Win)w).findFirst();
+    var chooser= new JFileChooser(){
+      @Override protected JDialog createDialog(Component parent){
+        var res= super.createDialog(parent);
+        if (Desk.x11){ Desk.windowClass(res, window.map(w -> w.stage().windowClass()).orElse(_FluentGUI.mainName)); }
+        return res;
+      }
+    };
     chooser.setFileSelectionMode(extensions.isEmpty() ? JFileChooser.DIRECTORIES_ONLY : JFileChooser.FILES_AND_DIRECTORIES);
     chooser.setAcceptAllFileFilterUsed(false);
     chooser.setFileFilter(filter(extensions));
-    var window= Stream.of(Window.getWindows()).filter(w -> w instanceof Stage.Win && w.isShowing()).findFirst().orElse(null);
-    if (chooser.showOpenDialog(window) != JFileChooser.APPROVE_OPTION){ return null; }
+    if (chooser.showOpenDialog(window.orElse(null)) != JFileChooser.APPROVE_OPTION){ return null; }
     if (chooser.getSelectedFile() == null){ throw Util.nonDetErr("What was picked is not a folder."); }
     return chooser.getSelectedFile();
   }
