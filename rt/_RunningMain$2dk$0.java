@@ -79,8 +79,7 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     return res.imm$ended$1(outcome());
   }
   void terminate(Object info){
-    if (ProcessLocks.isOver(child)){ return; }
-    given = info;
+    if (!ProcessLocks.beforeEnd(child, () -> given = info)){ return; }
     p.toHandle().destroyForcibly();
     ProcessLocks.awaitEnd(ProcessLocks.forever, child);
   }
