@@ -4,6 +4,7 @@ import java.awt.Component;
 import java.awt.Frame;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
+import java.awt.Window;
 import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.Linker;
@@ -99,8 +100,8 @@ final class Desk{
     var ico= Util.pathProperty("fearlessDesk.icons").resolve(iconPath.substring(0, iconPath.lastIndexOf('.'))+".ico")+",0";
     Win.identify(hwnd(f), List.of(deskId, System.getProperty("fearlessDesk.relaunch"), ico, name));
   }
-  static void windowClass(Frame f, String c){
-    reflect(() -> X11.setClass.invoke(peer.get(f), (Object) new String[]{ c, c }));
+  static void windowClass(Window w, String c){
+    reflect(() -> X11.setClass.invoke(peer.get(w), (Object) new String[]{ c, c }));
     Toolkit.getDefaultToolkit().sync();
   }
   private static boolean keyboards;

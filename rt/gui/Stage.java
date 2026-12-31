@@ -143,9 +143,10 @@ final class Stage extends MouseAdapter{
     });
     Desk.identify(frame, gui.name);
     if (Desk.mac){ Taskbar.getTaskbar().setIconImage(owner.icon); }
-    if (slot != null){ frame.addNotify(); Desk.windowClass(frame, slot.windowClass()); }
+    if (Desk.x11){ frame.addNotify(); Desk.windowClass(frame, windowClass()); }
     return frame;
   }
+  String windowClass(){ return slot == null ? _FluentGUI.mainName : slot.windowClass(); }
   void icon(){
     if (Desk.mac){ Taskbar.getTaskbar().setIconImage(owner.icon); }
     if (slot != null){
