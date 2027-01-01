@@ -611,6 +611,12 @@ abstract class AWidget implements Widget$2o$1{
   }
   @Override public Object mut$uTooltip$0(){ return UStr$s$0Instance.instance(tooltip); }
   @Override public Object mut$contextMenu$1(Object s){ return onEdt(() -> contextMenu = s); }
+  @Override public Object mut$lift$2(Object x, Object y){
+    int dx= Math.toIntExact(Util.intToLong(x));
+    int dy= Math.toIntExact(Util.intToLong(y));
+    return onEdt(() -> { frame.lifted = this; frame.liftX = dx; frame.liftY = dy; });
+  }
+  @Override public Object mut$putDown$0(){ return onEdt(() -> { if (frame.lifted == this){ frame.lifted = null; } }); }
   @Override public Object mut$openMenu$1(Object s){
     var m= CMenu.build(s);
     frame.changeOnEdt(() -> {
@@ -743,6 +749,9 @@ final class _Frame implements Frame$1c$0{
     @Override public java.awt.im.InputMethodRequests getInputMethodRequests(){ return textKeys; }
   };
   AEditText focus;// EDT confined
+  AWidget lifted;
+  int liftX;
+  int liftY;
   boolean keyboard;// EDT confined
   // Written by the repaint tick on the EDT, read by painters on the EDT and
   // by the model (read .elapsed) on the queue thread with no ordering between
@@ -966,6 +975,7 @@ final class _Frame implements Frame$1c$0{
     Sk.clip(canvas, 0, 0, c.getWidth(), c.getHeight());
     canvas.clear(top.bg >>> 24 == 0 ? 0xFFA0A0A0 : top.bg | 0xFF000000);
     Sk.paintNode(top, canvas);
+    if (lifted != null){ Sk.lifted(lifted, liftX, liftY, canvas); }
     menus.paint(canvas);
     mouse.paintTip(canvas);
     canvas.restoreToCount(picture);

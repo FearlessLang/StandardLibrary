@@ -232,11 +232,24 @@ interface Sk{
       var b= k.component;
       at(cv, b.getX(), b.getY(), 1);
       clip(cv, 0, 0, b.getWidth(), b.getHeight());
+      if (k == k.frame.lifted){ cv.saveLayerAlpha(null, 70); }
       paintNode(k, cv);
       cv.restoreToCount(save);
     }
     w.skOver(cv);
     bars(cv, w);
+  }
+
+  static void lifted(AWidget w, int x, int y, Canvas cv){
+    for (AWidget k= w; k.parent() instanceof AWidget p; k = p){ x += k.component.getX(); y += k.component.getY(); }
+    int save= cv.save();
+    at(cv, x, y, 1);
+    float width= w.component.getWidth();
+    float height= w.component.getHeight();
+    paint.setColor(0x38000000);
+    rrect(cv, 2, 3, width, height, Math.min(w.radius, Math.min(width, height) / 2), paint);
+    paintNode(w, cv);
+    cv.restoreToCount(save);
   }
 
   static void bars(Canvas cv, AWidget s){

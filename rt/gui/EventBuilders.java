@@ -93,6 +93,7 @@ final class SkMouse extends MouseAdapter{
     var w= gesture == null ? null : gesture.widget();
     if (w != null && within(w, root)){ stop(); }
     if (frame.focus != null && within(frame.focus, root)){ frame.focus(null); }
+    if (frame.lifted != null && within(frame.lifted, root)){ frame.lifted = null; }
   }
 
   void hidden(AWidget root){
@@ -107,6 +108,7 @@ final class SkMouse extends MouseAdapter{
   void reset(){
     assert SwingUtilities.isEventDispatchThread();
     hover = List.of();
+    if (frame.lifted != null && !within(frame.lifted, frame.top)){ frame.lifted = null; }
     stop();
     frame.focus(null);
   }
