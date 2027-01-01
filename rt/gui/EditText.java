@@ -175,6 +175,19 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   @Override public Object mut$editable$0(){ return Util.bool(editable); }
   @Override public Object mut$textClearsUndo$1(Object b){ return onEdt(() -> clearsUndo = Util.isTrue(b)); }
   @Override public Object mut$textClearsUndo$0(){ return Util.bool(clearsUndo); }
+  @Override public Object mut$select$2(Object a, Object c){ return onEdt(() -> select(offset(a), offset(c))); }
+  private void select(int a, int c){
+    if (viewH() == 0){ anchor = a; caret = c; scrollY = 0; reveal = true; follow = false; moved(); return; }
+    layout();
+    moveTo(a, false);
+    moveTo(c, true);
+  }
+  private int offset(Object n){
+    long at= Util.natToLong(n);
+    int size= buf.codePointCount(0, buf.length());
+    if (Long.compareUnsigned(at, size) > 0){ throw Util.detErr("There is no position " + Long.toUnsignedString(at) + " in this " + kind() + ": the text has " + size + " unicode scalar values"); }
+    return buf.offsetByCodePoints(0, (int) at);
+  }
   @Override public Object mut$cleaner$1(Object f){ return onEdt(() -> cleaner = f); }
   @Override public Object mut$onEdit$1(Object c){ return onEdt(() -> onEdit = (Consumer$ao$1) c); }
   @Override public Object mut$onCommit$1(Object c){ return onEdt(() -> onCommit = (Consumer$ao$1) c); }
