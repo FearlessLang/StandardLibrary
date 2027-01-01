@@ -74,9 +74,9 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
   @Override public Object mut$book$1(Object process){ return ((_RunningMain$2dk$0)process).book(); }
   @Override public Object mut$start$2(Object main, Object attenuators){ return new _RunningMain$2dk$0(name(main), names(attenuators), Optional.empty()); }
   @Override public Object mut$start$3(Object main, Object arg, Object attenuators){ return new _RunningMain$2dk$0(name(main), names(attenuators), Optional.of(toS(arg))); }
-  @Override public Object mut$terminate$2(Object process, Object info){
-    ((_RunningMain$2dk$0)process).terminate(info);
-    return Void$o$0.instance;
+  @Override public Object mut$terminate$3(Object process, Object info, Object time){
+    var micros= _CapFollowCursor$13j4$0.micros(time);
+    return bool(((_RunningMain$2dk$0)process).terminate(info, micros < 0 ? Long.MAX_VALUE/2_000_000 : (micros+999)/1000));
   }
   @Override public Object mut$with$1(Object attenuator){ return new _CapSync$5k$0(Stream.concat(applied.stream(), Stream.of(name(attenuator))).toList()); }
   private String names(Object attenuators){
@@ -91,9 +91,10 @@ public final class _CapSync$5k$0 implements CapSync$5k$0{
     catch (IOException e){ throw new UncheckedIOException(e); }
     finally{ System.out.flush(); }
   }
+  static String java(){ return Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString(); }
   static List<String> command(String name, String names, String marker, boolean info){
     var cmd= new ArrayList<String>();
-    cmd.add(Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString());
+    cmd.add(java());
     ManagementFactory.getRuntimeMXBean().getInputArguments().stream().filter(_CapSync$5k$0::inherited).forEach(cmd::add);
     if (!names.isEmpty()){ cmd.add("-D"+namesKey+"="+names); }
     cmd.add("-D"+markerKey+"="+marker);

@@ -7,18 +7,13 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.LongSupplier;
 import java.util.regex.Pattern;
 
 public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
-  private static final Set<_RunningMain$2dk$0> running= ConcurrentHashMap.newKeySet();
   private final String name;
   private final String marker= _CapSync$5k$0.marker();
   private final Process p;
-  private final Thread out;
-  private final Thread err;
   private final StringBuilder tail= new StringBuilder();
   private volatile Object given;
   private final ProcessLocks.Child child;
@@ -26,25 +21,31 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
   private boolean lost= false;
   _RunningMain$2dk$0(String name, String names, Optional<String> arg){
     this.name= name;
+    DataFiles.reqNotForgotten();
+    ProcessLocks.reqNotEnding();
     System.out.flush();
     System.err.flush();
     try{
       AppLog.start();
       p= new ProcessBuilder(_CapSync$5k$0.command(name, names, marker, arg.isPresent())).start();
-      running.add(this);
-      p.onExit().thenRun(() -> running.remove(this));
       if (arg.isPresent()){ p.getOutputStream().write((arg.get()+"\n").getBytes(UTF_8)); p.getOutputStream().flush(); }
     }
     catch (IOException|UncheckedIOException _){ throw nonDetErr("The process running "+name+" could not be started."); }
-    child= new ProcessLocks.Child(p);
-    out= ProcessLocks.daemon("output of "+name, () -> _CapSync$5k$0.forward(p.getInputStream()));
-    err= ProcessLocks.daemon("errors of "+name, () -> {
-      try{
-        var rest= eachLine(p.getErrorStream(), this::heard);
-        if (!rest.isEmpty()){ System.err.print(rest.split(Pattern.quote(marker), 2)[0]+"\n"); }
-      }
-      finally{ ProcessLocks.wasRead(child); }
-    });
+    try{
+      child= new ProcessLocks.Child(p);
+      var out= ProcessLocks.daemon("output of "+name, () -> _CapSync$5k$0.forward(p.getInputStream()));
+      ProcessLocks.daemon("errors of "+name, () -> {
+        try{
+          var rest= eachLine(p.getErrorStream(), l -> child.hears(() -> heard(l)));
+          if (!rest.isEmpty()){ System.err.print(rest.split(Pattern.quote(marker), 2)[0]+"\n"); }
+          out.join();
+        }
+        catch (InterruptedException e){ throw new Error(e); }
+        finally{ ProcessLocks.wasRead(child); }
+      });
+      child.add();
+    }
+    catch (Throwable t){ p.destroyForcibly(); throw t; }
   }
   ///A line of the error output: a message starts with the marker, and the result is between two lines that are the marker.
   private void heard(String line){
@@ -78,14 +79,8 @@ public final class _RunningMain$2dk$0 implements RunningMain$2dk$0{
     if (b.isPresent()){ return b.get() ? res.imm$booked$0() : res.imm$notBooked$0(); }
     return res.imm$ended$1(outcome());
   }
-  void terminate(Object info){
-    if (!ProcessLocks.beforeEnd(child, () -> given = info)){ return; }
-    p.toHandle().destroyForcibly();
-    ProcessLocks.awaitEnd(ProcessLocks.forever, child);
-  }
+  boolean terminate(Object info, long millis){ return ProcessLocks.terminate(child, millis, () -> given = info); }
   private Object outcome(){
-    try{ out.join(); err.join(); }
-    catch (InterruptedException _){ throw nonDetErr("The wait for the process running "+name+" was interrupted."); }
     if (lost){ throw nonDetErr("The result of the process running "+name+" does not fit in the memory of this program."); }
     var text= tail.toString();
     if (!text.endsWith(marker+"\n")){

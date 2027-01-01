@@ -13,6 +13,7 @@ Gone: base.DataRead{}
 Nope: base.DataEdit{}
 
 DataProjectTests: UnitTests{::
+  .test DataProjectStops
   .test DataProjectLocksInParallel
   .test DataProjectReads
   .test DataProjectReadErrors
@@ -306,6 +307,71 @@ WritesLate: { #(s: iso base.System): base.Str -> Block#
   .return{"late"}
   }
 FailsAndWritesLate: { #(s: iso base.System): base.Str -> base.ForkJoin#(Fails#5, WritesLate#s, {a, b -> a+b}) }
+Stop: { #(s: mut base.System, w: base.RunningMain, ms: base.Nat): base.Bool -> s.sync.terminate(w, base.Infos.msg "stopped", base.Duration.milliSeconds ms) }
+Forever: { #: base.Void -> Block#
+  .var[base.Nat] i= {0}
+  .loop(i, {_ -> base.Continue#})
+  .done}
+///Waits until another process has Notes.
+UntilTaken: { #(s: mut base.System): base.Void -> Block#
+  .var[base.Nat] i= {0}
+  .loop(i, {_ -> s.sync.lockedUpTo(base.Duration.milliSeconds 0, {}, {}, L#[base.DataEdit](Notes), {_ -> base.Void}).match{.some _ -> base.Continue#; .empty -> base.Break#}})
+  .done}
+_StopWhole: base.InfoMain{sys, arg -> sys.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+  .do{Write#(sys, "c.txt", "half")}
+  .do{(Fib#27).assertEq 196418}
+  .do{Write#(sys, "c.txt", "whole")}
+  .return{arg}
+  })}
+_StopForever: base.InfoMain{sys, arg -> sys.sync.locked({}, L#[base.DataEdit](Notes), {Block#(Write#(sys, "c.txt", "half"), Forever#, arg)})}
+_StopReads: base.InfoMain{sys, arg -> sys.sync.locked(L#[base.DataRead](Notes), {}, {Block#(Forever#, arg)})}
+_StopSlow: base.InfoMain{_, arg -> Block#((Fib#27).assertEq 196418, arg)}
+_StopHelped: base.InfoMain{sys, arg -> sys.sync.locked({}, L#[base.DataEdit](Notes), {Block#
+  .do{Write#(sys, "c.txt", "half")}
+  .let x= {sys.sync.start(_StopSlow, base.Infos.msg "well", {})}
+  .do{Write#(sys, "c.txt", Told#(sys.sync.book(x)))}
+  .return{arg}
+  })}
+_StopLeaves: base.InfoMain{sys, arg -> Block#(sys.sync.start(_StopWhole, arg, {}), arg)}
+_StopDeep: base.InfoMain{sys, arg -> Block#(sys.sync.start(_StopForever, arg, {}), Forever#, arg)}
+DataProjectStops: Test{::
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopWhole, base.Infos.msg "", {})}
+    .do{UntilTaken#s}
+    .do{Stop#(s, w, 60_000).assertEq(base.True)}
+    .return{((Wait#(s, w))+(Read#(s, "c.txt"))).assertEq "stoppedwhole"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopHelped, base.Infos.msg "", {})}
+    .do{UntilTaken#s}
+    .do{Stop#(s, w, 60_000).assertEq(base.True)}
+    .return{((Wait#(s, w))+(Read#(s, "c.txt"))).assertEq "stoppedended well"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopForever, base.Infos.msg "", {})}
+    .do{UntilTaken#s}
+    .do{Stop#(s, w, 200).assertEq(base.False)}
+    .do{Stop#(s, w, 0).assertEq(base.False)}
+    .return{(Wait#(s, w)).assertEq "stopped"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopReads, base.Infos.msg "", {})}
+    .do{UntilTaken#s}
+    .return{Stop#(s, w, 60_000).assertEq(base.True)}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopDeep, base.Infos.msg "", {})}
+    .do{UntilTaken#s}
+    .do{Stop#(s, w, 200).assertEq(base.False)}
+    .return{(Wait#(s, w)).assertEq "stopped"}
+    }
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopLeaves, base.Infos.msg "left", {})}
+    .return{((Wait#(s, w))+(Read#(s, "c.txt"))).assertEq "leftwhole"}
+    }
+  .checkWithSys{s -> Stop#(s, s.sync.start(_StopDeep, base.Infos.msg "", {}), 0).assertEq(base.True)}
+  .checkWithSys{s -> s.sync.edit(Notes).delete(L#("lk", "c.txt"))}
+  }
 DataProjectLocksInParallel: Test{::
   .checkWithSys{s -> Block#
     .do{Write#(s, "c.txt", "a")}
@@ -378,7 +444,7 @@ DataProjectLocks: Test{::
       .let y= {s.sync.start(_LockEdit, base.Infos.msg "2", {})}
       .do{Told#(s.sync.book(x)).assertEq "booked"}
       .do{Told#(s.sync.book(y)).assertEq "not booked"}
-      .do{s.sync.terminate(x, base.Infos.msg "stopped")}
+      .do{Stop#(s, x, 0).assertEq(base.True)}
       .do{Told#(s.sync.book(x)).assertEq "ended stopped"}
       .do{Told#(s.sync.book(y)).assertEq "booked"}
       .return{y}

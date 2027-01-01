@@ -348,7 +348,7 @@ RevokableSync: { #(r: mut Revocation, u: mut CapSync): mut CapSync -> {'s
   .edit d -> Block#(r#, RevokableDataEdit#(r, u.edit d));
   .start(m, as) -> Block#(r#, u.start(m, as));
   .start(m, a, as) -> Block#(r#, u.start(m, a, as));
-  .terminate(p, i) -> Block#(r#, u.terminate(p, i));
+  .terminate(p, i, t) -> Block#(r#, u.terminate(p, i, t));
   .locked(rs, es, f) -> Block#(r#, u.locked(rs, es, f));
   .locked(ps, rs, es, f) -> Block#(r#, u.locked(ps, rs, es, f));
   .lockedUpTo(t, ps, rs, es, f) -> Block#(r#, u.lockedUpTo(t, ps, rs, es, f));

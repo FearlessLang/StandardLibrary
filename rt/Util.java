@@ -11,6 +11,8 @@ import java.util.function.Supplier;
 public final class Util{
   static final String lifelineKey= "fearless.parentLifeline";
   private static final AtomicBoolean parentLifelineStarted= new AtomicBoolean();
+  /// This program has used `ProcessLocks`.
+  static volatile boolean usesLocks= false;
   public static void installParentLifeline(){
     //This allows to 'disable' this check if there is no master process
     if (!"stdin".equals(System.getProperty(lifelineKey))){ return; }
@@ -67,7 +69,10 @@ public final class Util{
     if (line.startsWith(prefix)){ _CapInputCursor$js0$0.add(java.util.List.of(pathOfArg(line.substring(prefix.length())))); }
   }
   private static void parentGone(){
-    int code= 121;
+    try{ ProcessLocks.parentGone(); }
+    catch (Throwable _){ leave(121); }
+  }
+  static void leave(int code){
     long haltMs= 2000L;
     try{
       var exit= new Thread(() -> Runtime.getRuntime().exit(code), "FearlessParentLifelineExit");
@@ -190,16 +195,24 @@ public final class Util{
   }
   public static Deterministic deterministic(Info$o$0 i){ return new Deterministic(i); }
   public static NonDeterministic nonDeterministic(Info$o$0 i){ return new NonDeterministic(i); }
+  /// A process ends after all the ones that it started, also when its main has thrown.
   public static boolean topLevel(Supplier<Object> r){
-    try{ var res= r.get(); endMarker(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
+    var ok= false;
+    try{ ok = ran(r); }
+    finally{
+      if (usesLocks){ ProcessLocks.awaitChildren(); }
+      if (ok){ endMarker(); }
+      System.out.flush();
+      if (usesLocks){ ProcessLocks.finish(); }
+    }
+    return ok;
+  }
+  private static boolean ran(Supplier<Object> r){
+    try{ var res= r.get(); _CapSync$5k$0.result("ok", res instanceof Info$o$0 i ? i : null); return true; }
     catch (Deterministic d){ uncaught("det", d.i, d); }
     catch (NonDeterministic d){ uncaught("nondet", d.i, d); }
     catch (EndedByManager _){ return true; }
     catch (Throwable t){ uncaught("nondet", (Info$o$0)Infos$1c$0.instance.imm$msg$1(new Str$c$0Instance(javaErrMsg(t))), t); }
-    finally{
-      Fork.awaitLambdas();
-      System.out.flush();
-    }
     return false;
   }
   public static void end(boolean ok){
