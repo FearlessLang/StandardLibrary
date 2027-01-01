@@ -14,6 +14,7 @@ import javax.swing.JDialog;
 import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
+import javax.swing.plaf.basic.BasicFileChooserUI;
 
 final class PickDialog{
   static File show(List<String> extensions){
@@ -36,9 +37,16 @@ final class PickDialog{
     chooser.setFileSelectionMode(extensions.isEmpty() ? JFileChooser.DIRECTORIES_ONLY : JFileChooser.FILES_AND_DIRECTORIES);
     chooser.setAcceptAllFileFilterUsed(false);
     chooser.setFileFilter(filter(extensions));
+    picksTheOpenFolder(chooser);
     if (chooser.showOpenDialog(window.orElse(null)) != JFileChooser.APPROVE_OPTION){ return null; }
-    if (chooser.getSelectedFile() == null){ throw Util.nonDetErr("What was picked is not a folder."); }
-    return chooser.getSelectedFile();
+    return chooser.getSelectedFile() == null ? chooser.getCurrentDirectory() : chooser.getSelectedFile();
+  }
+  private static void picksTheOpenFolder(JFileChooser chooser){
+    var button= chooser.getUI().getDefaultButton(chooser);
+    button.addChangeListener(_ -> button.setEnabled(true));
+    button.setEnabled(true);
+    if (!(chooser.getUI() instanceof BasicFileChooserUI ui)){ return; }
+    button.addActionListener(_ -> { if (ui.getFileName() == null || ui.getFileName().isEmpty()){ chooser.approveSelection(); } });
   }
   static boolean accepts(File f, List<String> extensions){ return f.isDirectory() || extensions.stream().anyMatch(e -> f.getName().toLowerCase(Locale.ROOT).endsWith("."+e.toLowerCase(Locale.ROOT))); }
   private static FileFilter filter(List<String> extensions){
