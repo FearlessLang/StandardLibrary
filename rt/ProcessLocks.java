@@ -83,7 +83,12 @@ final class ProcessLocks{
     Child(Process p){
       this.p= p;
     }
-    void add(){ with(() -> over(this) || children.add(this)); }
+    void add(){ with(() -> over(this) || children.add(this) && go()); }
+    /// Its main starts only when this process knows it: so this process does not end before it.
+    private boolean go(){
+      if (number != 0 && children.contains(this) && !told && !ending){ say("go 0"); }
+      return true;
+    }
     void hears(Runnable line){
       busy = true;
       try{ line.run(); }
@@ -91,7 +96,7 @@ final class ProcessLocks{
     }
     private void stop(long at){
       if (at >= until){ return; }
-      say("stop "+Math.max(0, (at-now())/1_000_000));
+      say("stop "+Math.max(0, (at-now()+999_999)/1_000_000));
       until = at;
     }
     private void end(){
@@ -417,17 +422,16 @@ final class ProcessLocks{
   }
   /// One try to take `wanted`: when it is in vain, the result is what to wait for.
   private static Optional<CompletableFuture<Void>> look(Wait w, Locks wanted, boolean giveUp) throws IOException{
-    var own= ofThisProcess(wanted);
-    var stops= until != Long.MAX_VALUE && !wanted.edits().isEmpty();
-    if (w.yours == 0){
+    var stops= until != Long.MAX_VALUE && !wanted.edits().isEmpty() && held.stream().noneMatch(h -> h.by() == w);
+    var own= stops ? Optional.<String>empty() : ofThisProcess(wanted);
+    if (w.yours == 0 || stops){
       var res= own.isPresent() ? own : stops ? wanted.edits().keySet().stream().findFirst() : takeAll(w, wanted);
       if (res == busy){ return Optional.of(soon); }
       if (res.isPresent() && own.isEmpty()){ List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.of(wanted).filter(l -> !giveUp && asked.get(n).covers(l) && !forOther(l, w, null)), w, null, 0)); }
-      if (res.isEmpty() || giveUp){ close(w); }
+      if (res.isEmpty() || giveUp || stops && w.yours != 0){ close(w); }
       return res.map(k -> own.isPresent() || giveUp || stops ? never : seat(k, wanted.edit(k)));
     }
     if (held.stream().noneMatch(h -> h.by() == w)){
-      if (stops){ return Optional.of(never); }
       if (own.isPresent()){ return Optional.of(soon); }
       for (var name : wanted.edits().keySet()){
         var f= file(name);
@@ -590,7 +594,7 @@ final class ProcessLocks{
       switch (ws[0]){
         case "ready" -> {
           c.number = n;
-          if (!c.told && !ending){ c.say("go 0"); }
+          c.go();
         }
         case "alive" -> {}
         case "yes", "no" -> {

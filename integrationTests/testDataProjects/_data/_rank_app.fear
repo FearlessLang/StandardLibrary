@@ -334,7 +334,20 @@ _StopHelped: base.InfoMain{sys, arg -> sys.sync.locked({}, L#[base.DataEdit](Not
   })}
 _StopLeaves: base.InfoMain{sys, arg -> Block#(sys.sync.start(_StopWhole, arg, {}), arg)}
 _StopDeep: base.InfoMain{sys, arg -> Block#(sys.sync.start(_StopForever, arg, {}), Forever#, arg)}
+///A process that waits for Diary, and two lambdas that book it.
+_StopDiary: base.InfoMain{sys, arg -> Block#((Fib#27).assertEq 196418, sys.sync.locked({}, L#[base.DataEdit](Diary), {arg}))}
+BooksAfter: { #(s: iso base.System, data: base.DataEdit, n: base.Nat, w: base.RunningMain): base.Str -> Block#
+  .openIso t = s
+  .return{t.sync.locked({}, L#[base.DataEdit](data), {Block#(Fib#n, Told#(t.sync.book(w)))})}
+  }
+BooksTwice: { #(s1: iso base.System, s2: iso base.System, w: base.RunningMain): base.Str -> base.ForkJoin#(BooksAfter#(s1, Diary, 27, w), BooksAfter#(s2, Notes, 40, w), {a, b -> a+", "+b}) }
+_StopTwo: base.InfoMain{sys, arg -> base.Infos.msg(BooksTwice#(sys.iso.self, sys.iso.self, sys.sync.start(_StopDiary, arg, {})))}
 DataProjectStops: Test{::
+  .checkWithSys{s -> Block#
+    .let w= {s.sync.start(_StopTwo, base.Infos.msg "", {})}
+    .do{UntilTaken#s}
+    .return{Stop#(s, w, 60_000).assertEq(base.True)}
+    }
   .checkWithSys{s -> Block#
     .let w= {s.sync.start(_StopWhole, base.Infos.msg "", {})}
     .do{UntilTaken#s}
