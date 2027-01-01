@@ -808,6 +808,11 @@ final class _Frame implements Frame$1c$0{
     textKeys.focusMoved();
   }
 
+  void moveFocus(AEditText t){
+    if (focus != null && focus != t){ endComposition(); focus.commit(); }
+    focus(t);
+  }
+
   void tab(boolean back){
     var all= new ArrayList<AEditText>();
     edits(top, all);
@@ -815,9 +820,7 @@ final class _Frame implements Frame$1c$0{
     assert i >= 0;
     var next= all.get(Math.floorMod(i + (back ? -1 : 1), all.size()));
     if (next == focus){ return; }
-    endComposition();
-    focus.commit();
-    focus(next);
+    moveFocus(next);
     scrollToShow(next, new Rectangle(next.component.getSize()));
   }
   void scrollToShow(AWidget w, Rectangle r){

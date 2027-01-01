@@ -173,6 +173,7 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
   @Override public Object mut$uText$0(){ return UStr$s$0Instance.instance(buf.toString()); }
   @Override public Object mut$editable$1(Object b){ return reStyle(() -> editable = Util.isTrue(b)); }
   @Override public Object mut$editable$0(){ return Util.bool(editable); }
+  @Override public Object mut$focus$0(){ return onEdt(() -> frame.moveFocus(this)); }
   @Override public Object mut$textClearsUndo$1(Object b){ return onEdt(() -> clearsUndo = Util.isTrue(b)); }
   @Override public Object mut$textClearsUndo$0(){ return Util.bool(clearsUndo); }
   @Override public Object mut$cleaner$1(Object f){ return onEdt(() -> cleaner = f); }
