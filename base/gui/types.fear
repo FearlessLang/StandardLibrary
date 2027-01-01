@@ -568,6 +568,9 @@ MouseHandler:{ mut #(x: XInt, y: YInt, elapsed: Instant, panelWidth: WidthNat, p
 Menu:_Styled[Menu]{ .self->this;
   mut .item(mut Scope[MenuItem]):mut Menu;
   mut .separator:mut Menu;
+  mut .background(Color):mut Menu;
+  mut .foreground(Color):mut Menu;
+  mut .highlight(Color):mut Menu;
   }
 //@Group `Menu`
 ///An item of a ``Menu``: one line of text, enabled by default, with no mark, no action and no submenu.
