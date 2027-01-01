@@ -468,6 +468,8 @@ _EditText[S]: Widget[S]{
   mut .belowBaseline:TextRatio;
   mut .editable(Bool):mut S;
   mut .editable:Bool;
+  ///The keys go to this text from now on, as after a click in this text.
+  mut .focus:mut S;
   mut .textClearsUndo(Bool):mut S;
   mut .textClearsUndo:Bool;
   mut .caret(CaretPainter):mut S;

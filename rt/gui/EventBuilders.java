@@ -108,7 +108,7 @@ final class SkMouse extends MouseAdapter{
     assert SwingUtilities.isEventDispatchThread();
     hover = List.of();
     stop();
-    frame.focus(null);
+    if (frame.focus != null && !within(frame.focus, frame.top)){ frame.focus(null); }
   }
 
   void stopDividing(_Split s){ if (gesture instanceof Divide d && d.widget() == s){ stop(); } }
