@@ -341,15 +341,15 @@ final class ProcessLocks{
   }
   /// One try to take `wanted`: when it is in vain, the result is what to wait for.
   private static Optional<CompletableFuture<Void>> look(Wait w, Locks wanted, boolean giveUp) throws IOException{
+    var own= ofThisProcess(wanted);
     if (w.yours == 0){
-      var own= ofThisProcess(wanted);
       var res= own.isPresent() ? own : takeAll(w, wanted);
       if (res.isPresent() && own.isEmpty()){ List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.of(wanted).filter(l -> !giveUp && asked.get(n).covers(l) && !forOther(l, w, null)), w, null, 0)); }
       if (res.isEmpty() || giveUp){ close(w); }
       return res.map(k -> own.isPresent() || giveUp ? never : seat(k, wanted.edit(k)));
     }
     if (held.stream().noneMatch(h -> h.by() == w)){
-      if (held.stream().anyMatch(h -> h.locks().clash(wanted))){ return Optional.of(never); }
+      if (own.isPresent()){ return Optional.of(never); }
       for (var name : wanted.edits().keySet()){
         var f= file(name);
         f.own = f.take(f.own, 1, wanted.edit(name));
