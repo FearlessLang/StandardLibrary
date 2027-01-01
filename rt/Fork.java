@@ -12,7 +12,6 @@ import java.util.stream.Stream;
 public final class Fork{
   private static final int most= Runtime.getRuntime().availableProcessors();
   private static final AtomicInteger running= new AtomicInteger();
-  private static final AtomicInteger lambdas= new AtomicInteger();
   private static final InheritableThreadLocal<Fork> mine= new InheritableThreadLocal<>();
   private final Fork parent= mine.get();
   private volatile boolean isForgotten= false;
@@ -46,9 +45,6 @@ public final class Fork{
     for (var f= mine.get(); f != since; f = f.parent){ if (f.isForgotten){ return true; } }
     return false;
   }
-  static void inLambda(int more){ lambdas.addAndGet(more); }
-  /// A lambda of a .locked that a forgotten argument is in goes on to its end, also when the main has ended.
-  static void awaitLambdas(){ while (lambdas.get() > 0){ sleepUninterruptibly(1); } }
   /// The result is as if `es` were computed one after the other: the error is the one of the first that fails. The ones after it are forgotten: they go on, and nobody sees their results.
   /// They are not interrupted: an interrupt closes the file that the thread is reading, as the jar of a class.
   @SafeVarargs public static Object join(Function<Object[],Object> then, Supplier<Object>... es){

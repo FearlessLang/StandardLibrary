@@ -34,7 +34,7 @@ import java.util.stream.Stream;
 /// - `own`: this process has the lock.
 /// - `seat`: who has the lock has this one too. Who waits for the lock waits in the system for this one: no other lock is ever waited for in the system.
 /// The file `processes` has the `turn`, that a process has only while it tries to take locks, and one byte for each process that another one started: that process and all below it hold it, shared, while they run.
-/// The thread `locks` makes all the steps: a stack overflow or an interruption of the program never comes in the middle of one, and it never waits in the system.
+/// The thread `locks` makes all the steps: a stack overflow or an interruption of the program never comes in the middle of one, and it never waits in the system. It also stops this process, whatever the program does.
 /// A step can fail, since the memory can be full, and then it can be made again: a release and a message are made again until they are done.
 final class ProcessLocks{
   static final String aboveKey= "fearlessProcess.above";
@@ -66,15 +66,49 @@ final class ProcessLocks{
     Optional<Optional<Locks>> answer= Optional.empty();
     Question(long n, Wait lambda, long relayed){ this.n= n; this.lambda= lambda; this.relayed= relayed; }
   }
-  /// A process that this one started. `asked` is the number of the last book that it got.
+  /// A process that this one started. `asked` is the number of the last book that it got. `until` and `told` are the "stop" and the "end" that it got.
   static final class Child{
     private final Process p;
+    private final LinkedBlockingQueue<Step<Boolean>> out= sender();
     private long number= 0;
     private long asked= 0;
     private final ArrayList<Question> questions= new ArrayList<>();
+    private long until= Long.MAX_VALUE;
+    private boolean told= false;
+    private volatile boolean busy= false;
+    private volatile int silent= 0;
     private boolean read= false;
+    private boolean cut= false;
     private boolean over= false;
-    Child(Process p){ this.p= p; }
+    Child(Process p){
+      this.p= p;
+    }
+    void add(){ with(() -> over(this) || children.add(this)); }
+    void hears(Runnable line){
+      busy = true;
+      try{ line.run(); }
+      finally{ silent = 0; busy = false; }
+    }
+    private void stop(long at){
+      if (at >= until){ return; }
+      say("stop "+Math.max(0, (at-now())/1_000_000));
+      until = at;
+    }
+    private void end(){
+      if (told){ return; }
+      say("end 0");
+      told = true;
+    }
+    /// Once every second after the stop: a process that is well says "alive". One that did not in 10 looks is ended by the system, with all that it started.
+    private void look() throws IOException{
+      if (until == Long.MAX_VALUE){ return; }
+      silent = busy ? 0 : silent+1;
+      if (silent < 10){ return; }
+      var java= Path.of(_CapSync$5k$0.java()).toRealPath();
+      var below= p.descendants().filter(h -> h.info().command().filter(c -> Path.of(c).equals(java)).isPresent()).toList();
+      p.destroyForcibly();
+      below.forEach(ProcessHandle::destroyForcibly);
+    }
     private void say(String text){
       var bs= (fromParent+text+"\n").getBytes(StandardCharsets.UTF_8);
       out.add(() -> {
@@ -141,24 +175,32 @@ final class ProcessLocks{
   private static boolean late= false, missing= false;
   private static long news= 0;
   private static boolean started= false;
+  /// The end of the time of a stop, and the "end" that this process got. When it is `ending` it waits only for the end of `children`, and `cut` says that a lambda that edits was stopped in the middle in one that has ended.
+  private static long until= Long.MAX_VALUE, nextLook= 0;
+  private static boolean told= false, ending= false, cut= false, returned= false;
+  private static final long zero= System.nanoTime();
   private static String above= "";
   private static FileChannel processes= null;
   private static final ArrayList<FileLock> running= new ArrayList<>();
   private static final TreeMap<String,LockFile> files= new TreeMap<>();
+  private static final ArrayList<Child> children= new ArrayList<>();
   private static final ArrayList<Held> held= new ArrayList<>();
   private static final ArrayList<Promise> promised= new ArrayList<>();
   private static final ArrayList<Said> said= new ArrayList<>();
   private static final ArrayList<Wait> events= new ArrayList<>();
   /// The books of the parent that have no answer yet, with their offers.
   private static final TreeMap<Long,Locks> asked= new TreeMap<>();
-  private static final LinkedBlockingQueue<Step<Boolean>> out= new LinkedBlockingQueue<>();
+  private static final LinkedBlockingQueue<Step<Boolean>> out= sender();
   private static final ConcurrentHashMap<String,CompletableFuture<Void>> heard= new ConcurrentHashMap<>();
   private static final ConcurrentHashMap<String,FileChannel> ears= new ConcurrentHashMap<>();
-  private static final CompletableFuture<Void> never= new CompletableFuture<>();
-  private static final Job<Boolean> clean= new Job<>(ProcessLocks::clean);
+  /// What to wait for after a try in vain: for news, or for a millisecond.
+  private static final CompletableFuture<Void> never= new CompletableFuture<>(), soon= new CompletableFuture<>();
+  /// Another process has the turn.
+  private static final Optional<String> busy= Optional.of("");
+  private static final Job<Boolean> clean= new Job<>(ProcessLocks::clean), stop= new Job<>(ProcessLocks::stop);
   static{
+    Util.usesLocks = true;
     daemon("locks", ProcessLocks::work);
-    daemon("messages", ProcessLocks::speak);
   }
   static Thread daemon(String name, Runnable r){
     var t= new Thread(null, r, name, 1<<22);
@@ -169,7 +211,10 @@ final class ProcessLocks{
   private static void work(){
     synchronized (desk){
       while (true){
-        try{ if (job == null){ desk.wait(late || missing ? 10 : 0); } }
+        var ms= 10L;
+        try{ ms = pause(); }
+        catch (Throwable _){}
+        try{ if (job == null){ desk.wait(ms); } }
         catch (InterruptedException _){}
         if (late || missing){ clean.run(); desk.notifyAll(); }
         if (job != null){
@@ -177,15 +222,46 @@ final class ProcessLocks{
           job = null;
           desk.notifyAll();
         }
+        stop.run();
       }
     }
   }
-  /// Writes the messages: a full pipe stops only this thread.
-  private static void speak(){
-    while (true){
-      try{ out.take().run(); }
-      catch (Throwable _){}
+  private static long pause(){
+    if (late || missing){ return 10; }
+    if (until == Long.MAX_VALUE && !told && children.stream().allMatch(c -> c.until == Long.MAX_VALUE)){ return 0; }
+    var left= (until-now())/1_000_000;
+    return left <= 0 ? 1000 : Math.min(left+1, 1000);
+  }
+  private static long now(){ return System.nanoTime()-zero; }
+  /// What is next in a stop: see `stop`, `end` and `alive` in the design.
+  private static boolean stop() throws IOException{
+    var edits= held.stream().anyMatch(h -> !h.by().over && h.locks().edits().containsValue(true));
+    ending |= told && !edits || until <= now();
+    var look= now() >= nextLook;
+    if (look){ nextLook = now()+1_000_000_000; }
+    if (look && until != Long.MAX_VALUE && marker != null){ say("alive 0"); }
+    for (var c : List.copyOf(children)){
+      c.stop(until);
+      if (ending){ c.end(); }
+      if (look){ c.look(); }
+      if (ending){ over(c); }
     }
+    if (!ending || !children.isEmpty()){ return false; }
+    var code= marker == null ? 121 : edits || cut ? 1 : 0;
+    if (marker != null && !returned){ Runtime.getRuntime().halt(code); }
+    Util.leave(code);
+    return true;
+  }
+  /// Writes the messages to one process, until one says false: a full pipe stops only this thread.
+  private static LinkedBlockingQueue<Step<Boolean>> sender(){
+    var res= new LinkedBlockingQueue<Step<Boolean>>();
+    daemon("messages", () -> {
+      for (var goesOn= true; goesOn;){
+        try{ goesOn = res.take().run(); }
+        catch (Throwable _){}
+      }
+    });
+    return res;
   }
   private static int stackLeft(int calls){ return calls == 0 ? 0 : 1+stackLeft(calls-1); }
   private static <T> T with(Step<T> step){
@@ -269,12 +345,12 @@ final class ProcessLocks{
   private static Optional<String> ofThisProcess(Locks wanted){
     return wanted.edits().keySet().stream().filter(k -> promised.stream().anyMatch(p -> p.kept() && p.locks().has(k)) || held.stream().anyMatch(h -> h.locks().has(k) && (h.locks().edit(k) || wanted.edit(k)))).findFirst();
   }
-  /// Takes all of `wanted`, or none of them: then the result is the first one that can not be taken.
+  /// Takes all of `wanted`, or none of them: then the result is the first one that can not be taken, or `busy`.
   private static Optional<String> takeAll(Wait w, Locks wanted) throws IOException{
     complete();
     if (wanted.edits().isEmpty()){ held.add(new Held(w, wanted)); return Optional.empty(); }
     var turn= processes().tryLock(0, 1, false);
-    for (; turn == null; turn = processes().tryLock(0, 1, false)){ sleep(); }
+    if (turn == null){ return busy; }
     try{
       for (var name : wanted.edits().keySet()){
         var f= file(name);
@@ -342,24 +418,27 @@ final class ProcessLocks{
   /// One try to take `wanted`: when it is in vain, the result is what to wait for.
   private static Optional<CompletableFuture<Void>> look(Wait w, Locks wanted, boolean giveUp) throws IOException{
     var own= ofThisProcess(wanted);
+    var stops= until != Long.MAX_VALUE && !wanted.edits().isEmpty();
     if (w.yours == 0){
-      var res= own.isPresent() ? own : takeAll(w, wanted);
+      var res= own.isPresent() ? own : stops ? wanted.edits().keySet().stream().findFirst() : takeAll(w, wanted);
+      if (res == busy){ return Optional.of(soon); }
       if (res.isPresent() && own.isEmpty()){ List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.of(wanted).filter(l -> !giveUp && asked.get(n).covers(l) && !forOther(l, w, null)), w, null, 0)); }
       if (res.isEmpty() || giveUp){ close(w); }
-      return res.map(k -> own.isPresent() || giveUp ? never : seat(k, wanted.edit(k)));
+      return res.map(k -> own.isPresent() || giveUp || stops ? never : seat(k, wanted.edit(k)));
     }
     if (held.stream().noneMatch(h -> h.by() == w)){
-      if (own.isPresent()){ return Optional.of(never); }
+      if (stops){ return Optional.of(never); }
+      if (own.isPresent()){ return Optional.of(soon); }
       for (var name : wanted.edits().keySet()){
         var f= file(name);
         f.own = f.take(f.own, 1, wanted.edit(name));
-        if (f.own == null){ return Optional.of(never); }
+        if (f.own == null){ return Optional.of(soon); }
       }
       held.add(new Held(w, wanted));
     }
     close(w);
     complete();
-    return wanted.edits().keySet().stream().filter(k -> files.get(k).family == null).findFirst().map(_ -> never);
+    return wanted.edits().keySet().stream().filter(k -> files.get(k).family == null).findFirst().map(_ -> soon);
   }
   static boolean take(LongSupplier left, Wait w, Locks wanted){
     while (true){
@@ -368,7 +447,7 @@ final class ProcessLocks{
       var giveUp= left.getAsLong() <= 0;
       var inTheWay= with(() -> look(w, wanted, giveUp));
       if (inTheWay.isEmpty()){ return true; }
-      if (w.yours != 0){ sleep(); continue; }
+      if (inTheWay.get() == soon){ sleep(); continue; }
       if (giveUp){ return false; }
       await(seen, inTheWay.get(), left);
     }
@@ -412,16 +491,51 @@ final class ProcessLocks{
     close(s -> s.child() == c, "not");
     promised.removeIf(p -> p.child() == c);
     complete();
+    c.cut = c.p.exitValue() != 0;
+    c.out.add(() -> false);
+    cut |= c.cut;
+    children.remove(c);
     news += 1;
     c.over = true;
     return true;
   }
-  /// Runs `r`, unless `c` is over.
-  static boolean beforeEnd(Child c, Runnable r){
-    return with(() -> {
-      if (over(c)){ return false; }
+  /// Stops `c`, when it is not over, and waits for its end. `r` is made before that end, or never. The result is false when a lambda that edits was stopped in the middle, or when this can not be known.
+  static boolean terminate(Child c, long millis, Runnable r){
+    with(() -> {
+      if (over(c)){ return true; }
       r.run();
+      c.stop(now()+millis*1_000_000);
+      c.end();
       return true;
+    });
+    while (true){
+      DataFiles.reqNotForgotten();
+      var seen= seen();
+      if (with(() -> over(c))){ return !c.cut; }
+      await(seen, never, forever);
+    }
+  }
+  /// A process that is ending starts no other one.
+  static void reqNotEnding(){ while (with(() -> ending)){ sleepUninterruptibly(1000); } }
+  /// The main has returned: first the lambdas of the other threads end, and the processes that this one started.
+  static void awaitChildren(){
+    while (true){
+      while (with(() -> !held.isEmpty())){ sleep(); }
+      var c= with(() -> children.stream().findFirst());
+      if (c.isEmpty()){ return; }
+      awaitEnd(forever, c.get());
+    }
+  }
+  /// The end of a process that another one started, after its main: its hooks run. Any other process goes on.
+  static void finish(){
+    if (marker == null){ return; }
+    retry(() -> returned = told = true);
+    while (true){ sleepUninterruptibly(1000); }
+  }
+  static void parentGone(){
+    retry(() -> {
+      until = Math.min(until, now());
+      return told = true;
     });
   }
   /// All that `c` said has been read.
@@ -464,7 +578,7 @@ final class ProcessLocks{
     while (true){
       reqNotForgotten(lambda.by);
       var seen= seen();
-      var res= with(() -> over(c) ? Optional.of(Optional.<Boolean>empty()) : q.answer.map(yes -> Optional.of(yes.isPresent())));
+      var res= with(() -> ending ? Optional.<Optional<Boolean>>empty() : over(c) ? Optional.of(Optional.<Boolean>empty()) : q.answer.map(yes -> Optional.of(yes.isPresent())));
       if (res.isPresent()){ return res.get(); }
       await(seen, never, forever);
     }
@@ -474,7 +588,11 @@ final class ProcessLocks{
     var n= Long.parseLong(ws[1]);
     retry(() -> {
       switch (ws[0]){
-        case "ready" -> { c.number = n; c.say("go 0"); }
+        case "ready" -> {
+          c.number = n;
+          if (!c.told && !ending){ c.say("go 0"); }
+        }
+        case "alive" -> {}
         case "yes", "no" -> {
           var told= Optional.of(ws[0]).filter(w -> w.equals("yes")).map(_ -> Locks.of(ws[2]));
           var q= c.questions.stream().filter(qi -> qi.n == n).findFirst().orElse(null);
@@ -503,6 +621,8 @@ final class ProcessLocks{
     retry(() -> {
       switch (ws[0]){
         case "go" -> started = true;
+        case "stop" -> until = Math.min(until, now()+n*1_000_000);
+        case "end" -> told = true;
         case "book" -> {
           asked.put(n, Locks.of(ws[2]));
           if (!events.isEmpty()){ answer(n, Optional.empty(), null, null, 0); }

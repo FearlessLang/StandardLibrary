@@ -26,15 +26,23 @@ InfoMain: CaptureFree{ .main(sys: mut System, arg: Info): Info }
 ///The new process prints to the output of this program, and its error output goes to the error output of this program.
 ///The `Info` of a process is the one that its main returned, empty for a `Main`, or the one given to `.terminate`.
 ///A process that ends before its main, and not by `.terminate`, ended with a non deterministic error.
-///When a process ends, the processes that it started are ended too; it has ended only when all of them have.
+///A process has ended only when all the processes that it started have ended. When its main returns or throws, it waits for them: who starts a process that never ends by itself uses `.terminate` before its main returns.
 CapSync: ToIso[CapSync], WidenTo[CapSync]{
   mut .read(data: DataRead): mut CapDataRead;
   mut .edit(data: DataEdit): mut CapDataEdit;
   ///Starts ``main`` in a new process and returns at once.
   mut .start(main: Main, attenuators: List[SystemAttenuator]): RunningMain;
   mut .start(main: InfoMain, arg: Info, attenuators: List[SystemAttenuator]): RunningMain;
-  ///Ends ``process``, that then has ``info``; returns when it has ended. Does nothing on a process that has already ended.
-  mut .terminate(process: RunningMain, info: Info): Void;
+  ///Stops ``process`` and all the processes below it, and returns when they have ended. Then ``process`` has ``info``, or what its main returned, when it had returned before.
+  ///From the call on none of them takes a lock. A process ends at once, also when it computes forever, unless it is in a lambda that holds an edit lock.
+  ///Then that process and the ones below it go on until the lambda ends, but not longer than ``time``.
+  ///```
+  ///.let whole= {sys.sync.terminate(w, info, Duration.milliSeconds 5000)}
+  ///```
+  ///The result is `True` when each such lambda came to its end. It is `False` when one was stopped in the middle, now or before, or when that can not be known: then an edit of a data project can be half done.
+  ///A process that does not answer for 10 seconds is ended by the system, and the result is `False`.
+  ///On a process that has ended it does nothing, and gives the same result.
+  mut .terminate(process: RunningMain, info: Info, time: Duration): Bool;
   ///This CapSync, but the processes that it starts also apply ``attenuator``, after the attenuators this CapSync applies.
   mut .with(attenuator: SystemAttenuator): mut CapSync;
   ///Runs ``f`` when all of ``processes`` have ended, holding a read lock of each data project of ``reads`` and the edit lock of each one of ``edits``.

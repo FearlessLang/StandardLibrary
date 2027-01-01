@@ -93,11 +93,11 @@ Starter: Main { sys -> Block#
   .let spin= {sys.sync.start(Spin, {})}
   .do{ sys.out.println("spin now: "+(sys.sync.lockedUpTo(Duration.milliSeconds 0, Lists#(spin), {}, {}, {is -> is.get(0)}).isSome.str)) }
   .do{ sys.out.println("spin and failing: "+(sys.sync.lockedUpTo(Duration.milliSeconds 1, Lists#(failing, spin), {}, {}, {is -> is.get(0)}).isSome.str)) }
-  .do{ sys.sync.terminate(spin, Infos.msg "stopped") }
+  .do{ sys.out.println("whole: "+(sys.sync.terminate(spin, Infos.msg "stopped", Duration.milliSeconds 0).str)) }
   .do{ sys.out.println("spin terminated: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, spin)})))) }
-  .do{ sys.sync.terminate(spin, Infos.msg "again") }
+  .do{ sys.out.println("whole: "+(sys.sync.terminate(spin, Infos.msg "again", Duration.milliSeconds 0).str)) }
   .do{ sys.out.println("spin again: "+(sys.sync.lockedUpTo(Duration.milliSeconds 0, Lists#(spin), {}, {}, {is -> is.get(0).str}).str{::})) }
-  .do{ sys.sync.terminate(failing, Infos.msg "too late") }
+  .do{ sys.out.println("whole: "+(sys.sync.terminate(failing, Infos.msg "too late", Duration.milliSeconds 0).str)) }
   .do{ sys.out.println("failing: "+(Read#(sys.try#(sys.iso.self, {s -> Wait#(s, failing)})))) }
   .return{ sys.out.println "starter ends" }
   }

@@ -142,6 +142,8 @@ final class DataFiles{
     if (edit && !locked){ throw detErr("The data project mounted on \""+root.name()+"\" is changed in the lambda of a .locked that holds only a read lock of it: it is in the reads, not in the edits."); }
     return body.run();
   }
+  /// Inside of a lambda that it did not start itself, and outside of each lambda, a forgotten argument does not go on.
+  static void reqNotForgotten(){ ProcessLocks.reqNotForgotten(lambda().map(l -> l.wait.by).orElse(null)); }
   static void notInLambda(String msg){ if (lambda().isPresent()){ throw detErr(msg); } }
   static ProcessLocks.Wait inLambda(String msg){ return lambda().orElseThrow(() -> detErr(msg)).wait; }
   static Optional<Object> locked(LongSupplier left, Object processes, Object reads, Object edits, Function<Object,Object> f){
@@ -150,7 +152,6 @@ final class DataFiles{
     List$o$1Instance.asJava(reads).forEach(d -> want.put(reached("data project", d), false));
     List$o$1Instance.asJava(edits).forEach(d -> want.put(reached("dataEdit project", d), true));
     var l= new Lambda(new ProcessLocks.Locks(want));
-    Fork.inLambda(1);
     try{
       var infos= _RunningMain$2dk$0.infos(left, List$o$1Instance.asJava(processes));
       if (infos.isEmpty() || !ProcessLocks.take(left, l.wait, l.locks)){ return Optional.empty(); }
@@ -162,10 +163,7 @@ final class DataFiles{
     finally{
       mine.remove();
       try{ l.close(); }
-      finally{
-        ProcessLocks.end(l.wait);
-        Fork.inLambda(-1);
-      }
+      finally{ ProcessLocks.end(l.wait); }
     }
   }
   private static String reached(String kind, Object data){
