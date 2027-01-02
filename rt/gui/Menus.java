@@ -9,16 +9,19 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 import io.github.humbleui.skija.Canvas;
+import io.github.humbleui.skija.FilterBlurMode;
+import io.github.humbleui.skija.MaskFilter;
 import io.github.humbleui.skija.Paint;
 import io.github.humbleui.skija.PaintMode;
+import io.github.humbleui.types.RRect;
 import io.github.humbleui.types.Rect;
 
 final class CMenu implements Menu$o$0{
   final ArrayList<CMenuItem> items= new ArrayList<>();
   boolean built;
-  int bg= 0xFFFAFAFA;
-  int fg= 0xFF000000;
-  int high= 0xFFB4CDF5;
+  int bg= 0xFFFCFCFC;
+  int fg= 0xFF202020;
+  int high= 0xFF2D6CDF;
   static CMenu build(Object scope){
     var res= new CMenu();
     ((Scope$1c$1) scope).mut$run$1(res);
@@ -104,21 +107,27 @@ final class CMenuItem implements MenuItem$aw$0{
 }
 
 final class SkMenus{
-  record Open(CMenu menu, Rectangle box, int[] tops, int textAt, int from, int content, int[] scroll){
+  record Open(CMenu menu, Rectangle box, int[] tops, int textAt, int from, int content, int[] scroll, long born){
     boolean scrolls(){ return content > box.height; }
     int room(){ return scrolls() ? AWidget.bar + 4 : 0; }
     Rectangle track(){ return new Rectangle(box.x + box.width - 3 - AWidget.bar, box.y + 4, AWidget.bar, Math.max(0, box.height - 8)); }
     Rectangle thumb(){ return AWidget.thumb(track(), true, box.height, content, scroll[0]); }
     void scrollTo(int v){ scroll[0] = Math.clamp(v, 0, content - box.height); }
-    int height(int i){ return (i + 1 < tops.length ? tops[i + 1] : content - 4) - tops[i]; }
+    int height(int i){ return (i + 1 < tops.length ? tops[i + 1] : content - margin) - tops[i]; }
   }
   record Hit(int menu, int item){}
-  static final int row= 24;
-  static final int gap= 9;
-  static final int pad= 8;
+  static final int round= 10;
+  static final int margin= 5;
+  static final int gap= 11;
+  static final int pad= 16;
+  static final Sk.TextSettings letters= new Sk.TextSettings(14, 1, 0.5);
+  static final Paint far= shadow(0x60000000, 14);
+  static final Paint near= shadow(0x50000000, 2);
+  private static Paint shadow(int color, float blur){ return new Paint().setAntiAlias(true).setColor(color).setMaskFilter(MaskFilter.makeBlur(FilterBlurMode.NORMAL, blur)); }
   static final Paint line= new Paint().setAntiAlias(true).setMode(PaintMode.STROKE).setStrokeWidth(1.5f);
   final _Frame frame;
   final ArrayList<Open> open= new ArrayList<>();
+  AWidget owner;
   int highMenu= -1;
   int highItem= -1;
   int pressMenu= -1;
@@ -132,11 +141,12 @@ final class SkMenus{
 
   boolean isOpen(){ return !open.isEmpty(); }
 
-  void show(CMenu m, Rectangle anchor){
+  void show(CMenu m, Rectangle anchor, AWidget owner){
     if (m.empty()){ return; }
     close(0);
     frame.mouse.forget();
     took = true;
+    this.owner = owner;
     add(m, anchor, false, -1);
   }
 
@@ -144,27 +154,29 @@ final class SkMenus{
     boolean marks= m.items.stream().anyMatch(i -> i != null && i.mark != MenuMark.none);
     boolean subs= m.items.stream().anyMatch(i -> i != null && i.submenu != null);
     var tops= new int[m.items.size()];
-    int y= 4;
+    int y= margin;
     float text= 0;
     for (int i= 0; i < tops.length; i += 1){
       var it= m.items.get(i);
       tops[i] = y;
       if (it == null){ y += gap; continue; }
-      it.line = Sk.shape(it.text, Sk.TextSettings.label);
+      it.line = Sk.shape(it.text, letters);
       var need= Sk.need(it.line);
-      y += need.height + row - 18;
+      y += need.height + 12;
       text = Math.max(text, need.width);
     }
     int textAt= 1 + pad + (marks ? 18 : 0);
-    int content= y + 4;
+    int content= y + margin;
     int vw= frame.top.component.getWidth();
     int vh= frame.top.component.getHeight();
     int h= Math.min(content, vh);
-    int w= textAt + (int) Math.ceil(text) + (subs ? 20 : pad) + 1 + (content > vh ? AWidget.bar + 4 : 0);
+    int least= Math.min(vw, Math.max(150, side ? 0 : anchor.width));
+    int w= Math.max(least, textAt + (int) Math.ceil(text) + (subs ? 28 : pad) + 1 + (content > vh ? AWidget.bar + 4 : 0));
+    int away= anchor.height == 0 ? 0 : 4;
     int x= side ? place(anchor.x + anchor.width, anchor.x, w, vw) : place(anchor.x, anchor.x + anchor.width, w, vw);
-    int top= side ? clamp(anchor.y, h, vh) : place(anchor.y + anchor.height, anchor.y, h, vh);
+    int top= side ? clamp(anchor.y, h, vh) : place(anchor.y + anchor.height + away, anchor.y - away, h, vh);
     if (w > vw){ frame.guiRun.warn("a menu " + w + " virtual pixels wide does not fit in the virtual pixel space " + vw + " wide: the part outside it is clipped"); }
-    open.add(new Open(m, new Rectangle(x, top, w, h), tops, textAt, from, content, new int[1]));
+    open.add(new Open(m, new Rectangle(x, top, w, h), tops, textAt, from, content, new int[1], System.nanoTime()));
   }
 
   private static int place(int first, int second, int size, int room){
@@ -180,7 +192,7 @@ final class SkMenus{
     if (highMenu >= k){ highMenu = -1; }
     if (pressMenu >= k){ pressMenu = -1; }
     if (dragMenu >= k){ dragMenu = -1; }
-    if (k == 0){ frame.mouse.rehover(); }
+    if (k == 0){ owner = null; frame.mouse.rehover(); }
   }
 
   private void choose(int k, int i){
@@ -195,7 +207,7 @@ final class SkMenus{
     close(k + 1);
     if (was || it.submenu.empty()){ return; }
     var o= open.get(k);
-    add(it.submenu, new Rectangle(o.box().x, o.box().y + o.tops()[i] - 4 - o.scroll()[0], o.box().width, o.height(i)), true, i);
+    add(it.submenu, new Rectangle(o.box().x, o.box().y + o.tops()[i] - margin - o.scroll()[0], o.box().width, o.height(i)), true, i);
   }
 
   private Hit hit(Point p){
@@ -298,8 +310,8 @@ final class SkMenus{
   }
 
   private static void reveal(Open o, int i){
-    int top= o.tops()[i] - 4;
-    int bottom= o.tops()[i] + o.height(i) + 4 - o.box().height;
+    int top= o.tops()[i] - margin;
+    int bottom= o.tops()[i] + o.height(i) + margin - o.box().height;
     if (top < o.scroll()[0]){ o.scrollTo(top); }
     if (bottom > o.scroll()[0]){ o.scrollTo(bottom); }
   }
@@ -309,16 +321,23 @@ final class SkMenus{
       var o= open.get(k);
       var b= o.box();
       var m= o.menu();
-      Sk.paint.setColor(m.faded(47));
-      cv.drawRect(Rect.makeXYWH(b.x, b.y, b.width, b.height), Sk.paint);
+      float left= Math.max(0, 1 - (System.nanoTime() - o.born()) / 140e6f);
+      float grown= 1 - left * left * left;
+      int whole= cv.saveLayerAlpha(null, (int) (255 * grown));
+      Sk.at(cv, b.x * (1 - grown) * 0.08f, b.y * (1 - grown) * 0.08f, 0.92f + 0.08f * grown);
+      cv.drawRRect(RRect.makeXYWH(b.x, b.y + 10, b.width, b.height, round), far);
+      cv.drawRRect(RRect.makeXYWH(b.x, b.y + 1, b.width, b.height, round), near);
+      Sk.paint.setColor(m.faded(70));
+      cv.drawRRect(RRect.makeXYWH(b.x, b.y, b.width, b.height, round), Sk.paint);
       Sk.paint.setColor(m.bg);
-      var inside= Rect.makeXYWH(b.x + 1, b.y + 1, b.width - 2, Math.max(0, b.height - 2));
-      cv.drawRect(inside, Sk.paint);
+      var inside= RRect.makeXYWH(b.x + 1, b.y + 1, b.width - 2, Math.max(0, b.height - 2), round - 1);
+      cv.drawRRect(inside, Sk.paint);
       int save= cv.save();
-      cv.clipRect(inside);
+      cv.clipRRect(inside, true);
       for (int i= 0; i < o.tops().length; i += 1){ paint(cv, k, i); }
       cv.restoreToCount(save);
       if (o.scrolls()){ Sk.bar(cv, o.track(), o.thumb(), 0, false); }
+      cv.restoreToCount(whole);
     }
   }
 
@@ -330,8 +349,8 @@ final class SkMenus{
     var m= o.menu();
     var it= m.items.get(i);
     if (it == null){
-      Sk.paint.setColor(m.faded(80));
-      cv.drawRect(Rect.makeXYWH(b.x + 5, y + 4, w - 10, 1), Sk.paint);
+      Sk.paint.setColor(m.faded(82));
+      cv.drawRect(Rect.makeXYWH(b.x + margin + 5, y + gap / 2, w - 2 * margin - 10, 1), Sk.paint);
       return;
     }
     int h= o.height(i);
@@ -339,10 +358,13 @@ final class SkMenus{
     boolean path= open.size() > k + 1 && open.get(k + 1).from() == i;
     if (high || path){
       Sk.paint.setColor(high ? m.high : m.faded(88));
-      cv.drawRect(Rect.makeXYWH(b.x + 1, y, w - 2, h), Sk.paint);
+      var place= RRect.makeXYWH(b.x + margin, y, w - 2 * margin, h, round - 4);
+      cv.drawRRect(place, Sk.paint);
+      Sk.paint.setColor(0x2E000000);
+      if (high && pressMenu == k && pressItem == i){ cv.drawRRect(place, Sk.paint); }
     }
     boolean onDark= high && (m.high >> 8 & 255) < 140;
-    int ink= onDark ? m.bg : it.enabled ? m.fg : m.faded(62);
+    int ink= onDark ? m.bg : it.enabled ? m.fg : m.faded(55);
     Sk.paint.setColor(ink);
     line.setColor(ink);
     Sk.draw(cv, it.line, b.x + o.textAt(), y, Sk.need(it.line).width, h, Sk.paint);
@@ -356,7 +378,7 @@ final class SkMenus{
     if (it.mark == MenuMark.radio){ cv.drawCircle(mx, my, 5, line); }
     if (it.mark == MenuMark.radio && it.ticked){ cv.drawCircle(mx, my, 2.5f, Sk.paint); }
     if (it.submenu == null){ return; }
-    float ax= b.x + w - 14;
+    float ax= b.x + w - 18;
     cv.drawLine(ax, my - 4, ax + 4, my, line);
     cv.drawLine(ax + 4, my, ax, my + 4, line);
   }
