@@ -427,7 +427,7 @@ final class ProcessLocks{
     if (w.yours == 0 || stops){
       var res= own.isPresent() ? own : stops ? wanted.edits().keySet().stream().findFirst() : takeAll(w, wanted);
       if (res == busy){ return Optional.of(soon); }
-      if (res.isPresent() && own.isEmpty()){ List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.of(wanted).filter(l -> !giveUp && asked.get(n).covers(l) && !forOther(l, w, null)), w, null, 0)); }
+      if (res.isPresent() && own.isEmpty()){ List.copyOf(asked.keySet()).forEach(n -> answer(n, Optional.of(wanted).filter(l -> !giveUp && !stops && asked.get(n).covers(l) && !forOther(l, w, null)), w, null, 0)); }
       if (res.isEmpty() || giveUp || stops && w.yours != 0){ close(w); }
       return res.map(k -> own.isPresent() || giveUp || stops ? never : seat(k, wanted.edit(k)));
     }
