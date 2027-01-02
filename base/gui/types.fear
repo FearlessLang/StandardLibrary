@@ -468,11 +468,9 @@ _EditText[S]: Widget[S]{
   mut .belowBaseline:TextRatio;
   mut .editable(Bool):mut S;
   mut .editable:Bool;
-  ///The keys go to this text from now on, as after a click in this text.
   mut .focus:mut S;
   mut .textClearsUndo(Bool):mut S;
   mut .textClearsUndo:Bool;
-  ///Selects from ``anchor`` to ``caret``, counted as in a ``TextEvent``, and shows the caret. With two equal numbers nothing is selected.
   mut .select(anchor: Nat, caret: Nat):mut S;
   mut .caret(CaretPainter):mut S;
   }
