@@ -45,13 +45,19 @@ GuiSectionsTests: Test {::
     .sections{x -> Error.msg(x.section.pane{::}.and.pane{:: .width 100 .height 40}.section.pane{::}.and.pane{:: .width 60 .height 30}.width.str + " " + (x.height.str) + " " + (x.pack.width.str) + " " + (x.height.str) + " " + (x.tabs(True).pack.width.str) + " " + (x.height.str))}
     }}}).run{
       .ok _ -> Error.msg "The sections always stop the Gui before its window is shown";
-      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[112] Height[82] Width[112] Height[112] Width[112] Height[82]"}}.assertTrue{i};
+      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[112] Height[82] Width[112] Height[112] Width[112] Height[76]"}}.assertTrue{i};
+      }}
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.content.pane{::
+    .sections{x -> Error.msg(x.tabs(True).section.pane{::}.and.pane{:: .width 100 .height 40}.width.str + " " + (x.height.str))}
+    }}}).run{
+      .ok _ -> Error.msg "The sections always stop the Gui before its window is shown";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[112] Height[76]"}}.assertTrue{i};
       }}
   .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.virtualPixelSpace(Width#400, Height#300).content.pane{::
     .sections{:: .width 300 .height 200 .tabs(True) .section.pane{:: .width 50 .height 30}.and.pane{:: .fill .paint{g -> Error.msg(g.panelWidth.str + " " + (g.panelHeight.str))}} .expand 0}
     }}}).run{
       .ok _ -> Error.msg "The painter always stops the Gui before its window is shown";
-      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[288] Height[152]"}}.assertTrue{i};
+      .info i -> i.validate{:: > "info" .isMsg{:: == "Width[288] Height[158]"}}.assertTrue{i};
       }}
   .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.virtualPixelSpace(Width#400, Height#300).content.pane{::
     .sections{:: .width 300 .height 200 .section.pane{::}.and.pane{:: .fill .paint{g -> Error.msg(g.panelWidth.str + " " + (g.panelHeight.str))}} .expand 0}
