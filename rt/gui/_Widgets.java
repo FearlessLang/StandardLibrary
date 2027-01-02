@@ -212,7 +212,7 @@ final class _Pane extends AContainer implements Pane$o$0{
       // Removed widgets get no Exited events (DOM semantics: removal is not
       // an exit); SkMouse just forgets its references into the subtrees.
       // Handler tasks already queued for removed widgets are skipped.
-      for (var c : children()){ detach(c); }
+      for (var c : children()){ if (!c.removed){ takeOut(c); } }
     });
   }
   @Override public Object mut$lineScroll$1(Object b){ return reStyle(() -> lineScroll = Util.isTrue(b)); }
@@ -241,6 +241,32 @@ final class _Pane extends AContainer implements Pane$o$0{
       return rect(at.x - left + scrollX, at.y - top + scrollY, w.component.getWidth(), w.component.getHeight());
     });
   }
+  @Override public Object mut$place$3(Object o, Object x, Object y){
+    var at= new Point(coord(((XInt$s$0) x).read$get$0(), "place x"), coord(((YInt$s$0) y).read$get$0(), "place y"));
+    var c= (AWidget) o;
+    return reStyle(() -> {
+      var from= c.removed ? null : c.parent();
+      if (c.frame != frame){ throw Util.detErr("This " + c.kind() + " is in another window, so .place can not place it in this Pane"); }
+      if (c == frame.top){ throw Util.detErr("This " + c.kind() + " is the content of the window, so .place can not take it: only a new .content replaces it"); }
+      if (from != null && !(from instanceof _Pane)){ throw Util.detErr("This " + c.kind() + " is in a region of " + from.describe() + ", so .place can not take it: only a new widget replaces it in that region"); }
+      notInside(c);
+      component.add(c.component);
+      c.removed = false;
+      c.placed = at;
+    });
+  }
+  @Override public Object mut$remove$1(Object o){
+    var c= (AWidget) o;
+    return reStyle(() -> {
+      if (c.parent() != this || c.removed){ throw Util.detErr("This " + c.kind() + " is not a child of this Pane, so .remove can not remove it"); }
+      takeOut(c);
+    });
+  }
+  private void takeOut(AWidget c){
+    c.removed = true;
+    frame.removed.add(c);
+  }
+  @Override boolean hides(AWidget k){ return k.removed; }
   private static Object rect(int x, int y, int width, int height){ return Rects$1c$0.instance.imm$$hash$4(x(x), y(y), w(width), h(height)); }
   @Override public Object mut$centered$1(Object b){ return reStyle(() -> centered = Util.isTrue(b)); }
   @Override boolean barRight(){ return vertical ? lineScroll : stackScroll; }
@@ -467,6 +493,8 @@ abstract class AWidget implements Widget$2o$1{
   static final int bar= 5;
   int scrollX;
   int scrollY;
+  Point placed;
+  boolean removed;
   int contentW;
   int contentH;
   String tooltip= "";
@@ -483,14 +511,18 @@ abstract class AWidget implements Widget$2o$1{
   AWidget(_Frame frame){ this.frame= frame; }
 
   boolean canChange(){
-    return changeable || this == frame.top || parent() instanceof AWidget p && p.canChange();
+    return changeable || this == frame.top || !removed && parent() instanceof AWidget p && p.canChange();
+  }
+  private boolean inWindow(){ return this == frame.top || !removed && parent() instanceof AWidget p && p.inWindow(); }
+  void notInside(AWidget c){
+    if (SwingUtilities.isDescendingFrom(component, c.component)){ throw Util.detErr("This " + c.kind() + " can not be in this " + kind() + ": a widget is never inside itself"); }
   }
 
   void change(){
     if (frame.guiRun.completed()){ throw Util.detErr("This " + kind() + " is in a closed window: the CapGui.run that showed the window has returned, so changing it would have no visible effect"); }
     if (canChange()){ return; }
     throw Util.detErr("This " + kind()
-      + " is not in the window any more: .clear, a refilled region, a removed section or a new .content removed it,"
+      + " is not in the window any more: .clear, .remove, a refilled region, a removed section or a new .content removed it,"
       + " so changing it would have no visible effect. Change a widget that is not in the window inside .changeDetached{...}");
   }
 
@@ -567,13 +599,14 @@ abstract class AWidget implements Widget$2o$1{
   void attach(AWidget replaced, AWidget c){
     int at= -1;
     if (replaced != null){ at = indexOf(replaced); detach(replaced); }
+    else{ for (at = childCount(); at > 0 && child(at - 1).placed != null; at -= 1){} }
+    notInside(c);
     component.add(c.component, at);
     c.changeable = false;
+    c.removed = false;
+    c.placed = null;
   }
-  void detach(AWidget c){
-    frame.mouse.detached(c);
-    component.remove(c.component);
-  }
+  void detach(AWidget c){ component.remove(c.component); }
   void insetsFit(String setter, int l, int r, int t, int b, int w, int h){
     if (l + r > w){ throw Util.detErr(setter + " would make the insets of this " + kind() + " larger than the " + kind() + ": leftInset " + l + " + rightInset " + r + " is more than width " + w); }
     if (t + b > h){ throw Util.detErr(setter + " would make the insets of this " + kind() + " larger than the " + kind() + ": topInset " + t + " + bottomInset " + b + " is more than height " + h); }
@@ -642,7 +675,7 @@ abstract class AWidget implements Widget$2o$1{
     frame.changeOnEdt(() -> {
       if (frame.guiRun.completed()){ throw Util.detErr("This " + kind() + " is in a closed window: the CapGui.run that showed the window has returned, so .openMenu has no window to open a menu in"); }
       if (!frame.started){ throw Util.detErr(".openMenu opens a menu in the open window, and this window is not open yet: the consumer given to CapGui.run has not returned"); }
-      if (!SwingUtilities.isDescendingFrom(component, frame.top.component)){ throw Util.detErr("This " + kind() + " is not in the window, so .openMenu has no place below it to open a menu: .clear, a refilled region, a removed section or a new .content removed it, or the scope that adds it has not returned"); }
+      if (!inWindow()){ throw Util.detErr("This " + kind() + " is not in the window, so .openMenu has no place below it to open a menu: .clear, .remove, a refilled region, a removed section or a new .content removed it, or the scope that adds it has not returned"); }
       for (var k= this; k != frame.top; k = k.parent()){
         if (k.parent().hides(k)){ throw Util.detErr("This " + kind() + " is in the content of a collapsed section, so .openMenu has no place below it to open a menu: the content of a collapsed section is not drawn"); }
       }
@@ -798,6 +831,7 @@ final class _Frame implements Frame$1c$0{
   // happens-before. Single mutator at every point in time: no volatile.
   boolean started;
   boolean layoutDirty;
+  final ArrayList<AWidget> removed= new ArrayList<>();
   private Bitmap bitmap;
   private Surface gpu;
   private Canvas canvas;
@@ -934,6 +968,8 @@ final class _Frame implements Frame$1c$0{
     this.elapsed = elapsed;
     stage.tick();
     if (guiRun.queue.midTask().get()){ return; }
+    takeOut();
+    mouse.prune();
     // Never relayout while a press/release is already queued behind this
     // tick: the user made it on the pixels on screen, so it is interpreted
     // against the bounds those pixels show. The dirty flag stays set, so the
@@ -951,6 +987,15 @@ final class _Frame implements Frame$1c$0{
     if (surface.getWidth() > 0 && surface.getHeight() > 0){
       surface.paintImmediately(0, 0, surface.getWidth(), surface.getHeight());
     }
+  }
+
+  private void takeOut(){
+    for (var c : removed){
+      if (!c.removed){ continue; }
+      c.removed = false;
+      c.parent().detach(c);
+    }
+    removed.clear();
   }
 
   private boolean mouseEventPending(){
@@ -1013,6 +1058,7 @@ final class _Frame implements Frame$1c$0{
     assert SwingUtilities.isEventDispatchThread();
     if (top == null){ install(new _Pane(this)); }
     Desk.watchKeyboards();
+    takeOut();
     top.component.setBounds(0, 0, canvasW, canvasH);
     top.component.validate();
     layoutDirty = false;
@@ -1180,10 +1226,6 @@ final class _Frame implements Frame$1c$0{
       if (top != null){ uninstall(top); }// a later .content replaces an earlier one
       install(t);
       t.component.setBounds(0, 0, canvasW, canvasH);
-      // The old tree is gone: no Exited events for it, and a gesture in
-      // progress is forgotten (an in-flight release finds no press target,
-      // like a release over empty space).
-      mouse.reset();
       t.relayout();
     });
     return Void$o$0.instance;

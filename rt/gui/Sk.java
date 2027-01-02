@@ -223,7 +223,7 @@ interface Sk{
     for (int i= 0; i < w.childCount(); i += 1){
       var k= w.child(i);
       if (w.hides(k)){ continue; }
-      if (k.starts(AWidget.Warning.outsideParent, !fits(w, k))){ k.frame.guiRun.warn(fitWarning(w, k)); }
+      if (k.starts(AWidget.Warning.outsideParent, k.placed == null && !fits(w, k))){ k.frame.guiRun.warn(fitWarning(w, k)); }
       var o= covered(w, i);
       if (k.starts(AWidget.Warning.overlapping, o != null)){ k.frame.guiRun.warn(overlapWarning(w, k, o)); }
       int save= cv.save();

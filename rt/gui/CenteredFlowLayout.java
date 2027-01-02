@@ -1,6 +1,7 @@
 package _base;
 
 import java.awt.Dimension;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,8 +34,9 @@ public final class CenteredFlowLayout{
 
     int totalCross= crossSum(ls, lineGap);
     int longest= ls.stream().mapToInt(Line::primary).max().orElse(0);
-    gap.contentW = vert ? totalCross : longest;
-    gap.contentH = vert ? longest : totalCross;
+    var all= withPlaced(vert ? totalCross : longest, vert ? longest : totalCross);
+    gap.contentW = all.width;
+    gap.contentH = all.height;
     gap.scrollX = Math.clamp(gap.scrollX, 0, gap.maxScrollX());
     gap.scrollY = Math.clamp(gap.scrollY, 0, gap.maxScrollY());
 
@@ -59,6 +61,18 @@ public final class CenteredFlowLayout{
       }
       cross += ln.cross() + lineGap;
     }
+    for (var c : placed()){
+      var r= new Rectangle(c.placed, c.own());
+      if (c.fill){ r.setSize(Math.max(r.width, availW - r.x), Math.max(r.height, availH - r.y)); }
+      r.translate(gap.left - gap.scrollX, gap.top - gap.scrollY);
+      c.component.setBounds(r);
+    }
+  }
+  private List<AWidget> placed(){ return gap.children().stream().filter(c -> c.placed != null && !c.removed).toList(); }
+  private Dimension withPlaced(int width, int height){
+    var r= new Rectangle(width, height);
+    for (var c : placed()){ r.add(new Rectangle(c.placed, c.own())); }
+    return new Dimension(r.x + r.width, r.y + r.height);
   }
 
   private int half(int space){ return gap.centered ? Math.max(0, space) / 2 : 0; }
@@ -77,9 +91,8 @@ public final class CenteredFlowLayout{
     var ls= lines(Integer.MAX_VALUE, false);
     int cross= crossSum(ls, vert ? gap.widthGap : gap.heightGap);
     int primary= ls.stream().mapToInt(Line::primary).max().orElse(0);
-    return vert
-      ? new Dimension(cross + gap.edgeW(), primary + gap.edgeH())
-      : new Dimension(primary + gap.edgeW(), cross + gap.edgeH());
+    var all= withPlaced(vert ? cross : primary, vert ? primary : cross);
+    return new Dimension(all.width + gap.edgeW(), all.height + gap.edgeH());
   }
 
   private List<Line> lines(int availPrimary, boolean fills){
@@ -90,6 +103,7 @@ public final class CenteredFlowLayout{
     int lp= 0;
     int lc= 0;
     for (var c : gap.children()){
+      if (c.placed != null || c.removed){ continue; }
       var d= size(c, vert, availPrimary, fills);
       int cp= vert ? d.height : d.width;
       int cc= vert ? d.width : d.height;

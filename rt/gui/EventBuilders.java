@@ -86,30 +86,21 @@ final class SkMouse extends MouseAdapter{
 
   SkMouse(_Frame frame){ this.frame= frame; }
 
-  // A subtree was removed from the live tree: forget every reference into it.
-  void detached(AWidget root){
+  // Forget every reference to a widget that the next picture does not show.
+  void prune(){
     assert SwingUtilities.isEventDispatchThread();
-    hover = hover.stream().filter(t -> !within(t, root)).toList();
+    hover = hover.stream().filter(AWidget::shown).toList();
     var w= gesture == null ? null : gesture.widget();
-    if (w != null && within(w, root)){ stop(); }
-    if (frame.focus != null && within(frame.focus, root)){ frame.focus(null); }
+    if (w != null && !w.shown()){ stop(); }
+    if (frame.focus != null && !frame.focus.shown()){ frame.focus(null); }
   }
 
   void hidden(AWidget root){
     assert SwingUtilities.isEventDispatchThread();
     hoverTo(hover.stream().filter(t -> !within(t, root)).toList());
-    detached(root);
   }
 
   private static boolean within(AWidget t, AWidget root){ return SwingUtilities.isDescendingFrom(t.component, root.component); }
-
-  // The whole tree was replaced (content swap): forget everything.
-  void reset(){
-    assert SwingUtilities.isEventDispatchThread();
-    hover = List.of();
-    stop();
-    if (frame.focus != null && !within(frame.focus, frame.top)){ frame.focus(null); }
-  }
 
   void stopDividing(_Split s){ if (gesture instanceof Divide d && d.widget() == s){ stop(); } }
 

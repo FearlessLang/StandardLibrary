@@ -1,0 +1,118 @@
+GuiPlaceTests: Test {::
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b, X#(+200), Y#(+300)).placeOf b)}, "+200 +300 10 6")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b, X#(-5), Y#(-3)).placeOf b)}, "-5 -3 10 6")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b, X#(+1), Y#(+2)).place(b, X#(+7), Y#(+8)).placeOf b)}, "+7 +8 10 6")}
+  .checkWithSys{sys -> Placed#(sys, {p, w, b -> Scrolled.text(p.place(b, X#(+0), Y#(+0)).placeOf w)}, "+3 +64 10 6")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Placed.end p}, "+0 +116 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.place(b, X#(+0), Y#(+20)))}, "+0 +110 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.place(b, X#(+200), Y#(+300)))}, "+0 +256 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.lineScroll True .place(b, X#(+200), Y#(+300)))}, "+115 +261 95 45")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b, X#(+200), Y#(+300)).scroll(X#(+0), Y#(+50)).placeOf b)}, "+200 +300 10 6")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b.fill, X#(+20), Y#(+10)).placeOf b)}, "+20 +10 75 40")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b.fill, X#(+90), Y#(+48)).placeOf b)}, "+90 +48 10 6")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.remove b)}, "+0 +110 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.place(b, X#(+200), Y#(+300)).remove b)}, "+0 +110 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, w, _ -> Block#
+    .let[mut Pane] b = {Placed.box w}
+    .do{Block#(w.place(b, X#(+30), Y#(+40)).pack, Void)}
+    .return{"" + (w.width.get) + " " + (w.height.get)}}, "40 46")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.Button]] s = {Slots#[mut base.Button]}
+    .do{Block#(p.button{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut Label]] s = {Slots#[mut Label]}
+    .do{Block#(p.label{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.Picture]] s = {Slots#[mut base.Picture]}
+    .do{Block#(p.picture{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.TextField]] s = {Slots#[mut base.TextField]}
+    .do{Block#(p.textField{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.UTextField]] s = {Slots#[mut base.UTextField]}
+    .do{Block#(p.uTextField{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.TextArea]] s = {Slots#[mut base.TextArea]}
+    .do{Block#(p.textArea{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.UTextArea]] s = {Slots#[mut base.UTextArea]}
+    .do{Block#(p.uTextArea{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut Pane]] s = {Slots#[mut Pane]}
+    .do{Block#(p.pane{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.Border]] s = {Slots#[mut base.Border]}
+    .do{Block#(p.border{k -> k .center.label{:: .text "a"} .north.label{:: .text "b"} .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.Sections]] s = {Slots#[mut base.Sections]}
+    .do{Block#(p.sections{k -> k .section.label{:: .text "a"}.and.label{:: .text "b"} .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, _ -> Block#
+    .let[mut Slot[mut base.Split]] s = {Slots#[mut base.Split]}
+    .do{Block#(p.split.label{:: .text "a"}.and.label{:: .text "b"}.with{k -> k .width 60 .height 40 .save s}, Void)}
+    .return{Placed.all(p, s!)}}, Placed.expected)}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.remove b .place(b, X#(+200), Y#(+300)).placeOf b) + "; " + (Placed.end p)}, "+200 +300 10 6; +0 +256 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.place(b, X#(+1), Y#(+2)).remove b .place(b, X#(+200), Y#(+300)).placeOf b) + "; " + (Placed.end p)}, "+200 +300 10 6; +0 +256 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.remove b .place(b, X#(+200), Y#(+300)).remove b)}, "+0 +110 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Scrolled.text(p.clear.place(b, X#(+5), Y#(+70)).placeOf b) + "; " + (Placed.end p)}, "+5 +70 10 6; +0 +26 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, w, _ -> Scrolled.text(p.place(w, X#(+50), Y#(+60)).placeOf w) + "; " + (Placed.end(p.remove w))}, "+50 +60 10 6; +0 +116 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Block#
+    .let[mut Pane] k = {Placed.box b}
+    .do{Block#(b.place(k, X#(+30), Y#(+40)).pack, Void)}
+    .let[Str] with = {"" + (b.width.get) + " " + (b.height.get)}
+    .do{Block#(p.place(k, X#(+0), Y#(+0)), b.pack, Void)}
+    .return{with + "; " + (b.width.get) + " " + (b.height.get)}}, "40 46; 0 0")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Block#
+    .let[mut Slot[mut Label]] old = {Slots#[mut Label]}
+    .do{Block#(p.border{:: .center.label{:: .text "old" .width 60 .height 40 .save old} .center.label{:: .text "new"}}, Void)}
+    .return{Scrolled.text(p.place(old!, X#(+5), Y#(+70)).placeOf(old!))}}, "+5 +70 60 40")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Block#
+    .let[mut Slot[mut Pane]] holds = {Slots#[mut Pane]}
+    .do{Block#(p.pane{q -> Scrolled.bare q .width 90 .height 20 .place(b, X#(+3), Y#(+4)) .save holds}, Void)}
+    .return{Scrolled.text(holds!.placeOf b) + "; " + (Scrolled.text(p.placeOf b)) + "; " + (Placed.end p)}}, "+3 +4 10 6; +3 +164 10 6; +0 +130 95 50")}
+  .checkWithSys{sys -> Placed#(sys, {p, w, _ -> Placed.end(w.place(p, X#(+0), Y#(+0)))}, "This Pane is the content of the window, so .place can not take it: only a new .content replaces it")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Block#
+    .let[mut Slot[mut Label]] inside = {Slots#[mut Label]}
+    .do{Block#(p.border{:: .center.label{:: .save inside}}, Void)}
+    .return{Placed.end(p.place(inside!, X#(+0), Y#(+0)))}}, "This Label is in a region of a Border, so .place can not take it: only a new widget replaces it in that region")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(b.place(b, X#(+0), Y#(+0)))}, "This Pane can not be in this Pane: a widget is never inside itself")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(Placed.box b .place(b, X#(+0), Y#(+0)))}, "This Pane can not be in this Pane: a widget is never inside itself")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(b.pane{q -> q.place(b, X#(+0), Y#(+0))})}, "This Pane can not be in this Pane: a widget is never inside itself")}
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {r -> Block#
+    .openIso s = r
+    .let[mut Slot[mut Label]] old = {Slots#[mut Label]}
+    .do{s.gui.run{f -> Block#(f.modelFps(100, {:: .action{f.close}}), f.content.pane{:: .label{:: .save old}})}}
+    .return{s.gui.run{f -> f.content.pane{p -> p.place(old!, X#(+0), Y#(+0))}}}}).run{
+      .ok _ -> Error.msg "Placing a widget of another window always fails";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "This Label is in another window, so .place can not place it in this Pane"}}.assertTrue{i};
+      }}
+  .checkWithSys{sys -> Placed#(sys, {p, w, _ -> Placed.end(p.remove w)}, "This Pane is not a child of this Pane, so .remove can not remove it")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.remove b .remove b)}, "This Pane is not a child of this Pane, so .remove can not remove it")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Block#(p.remove b, b.width 5, "changed")}, "This Pane is not in the window any more: .clear, .remove, a refilled region, a removed section or a new .content removed it, so changing it would have no visible effect. Change a widget that is not in the window inside .changeDetached{...}")}
+  .checkWithSys{sys -> Placed#(sys, {p, _, b -> Placed.end(p.place(b, X#(+40000), Y#(+0)))}, "place x 40000 is out of range; it must be between -32768 and 32767")}
+  }
+Placed: {
+  #(sys: mut System, ask: F[mut Pane, mut Pane, mut Pane, Str], expected: Str): Void -> Scrolled#(sys, {p, w -> ask#(p, w, Placed.box p)}, expected);
+  .box(p: mut Pane): mut Pane -> Block#
+    .let[mut Slot[mut Pane]] box = {Slots#[mut Pane]}
+    .do{Block#(p.pane{b -> Scrolled.bare b .width 10 .height 6 .save box}, Void)}
+    .return{box!};
+  .all[W](p: mut Pane, w: mut base.Widget[W]): Str -> Block#
+    .let[Str] inLines = {Scrolled.text(p.placeOf w)}
+    .let[Str] first = {Scrolled.text(p.place(w, X#(+20), Y#(+300)).placeOf w) + ", " + (this.end p)}
+    .let[Str] again = {Scrolled.text(p.place(w, X#(+5), Y#(+200)).placeOf w) + ", " + (this.end p)}
+    .do{Block#(w.fill, Void)}
+    .let[Str] filled = {Scrolled.text(p.place(w, X#(+20), Y#(+0)).placeOf w)}
+    .return{inLines + "; " + first + "; " + again + "; " + filled + "; " + (this.end(p.remove w))};
+  .expected: Str -> "+0 +166 60 40; +20 +300 60 40, +0 +290 95 50; +5 +200 60 40, +0 +190 95 50; +20 +0 75 50; +0 +116 95 50";
+  .end(p: mut Pane): Str -> Scrolled.text(p.scroll(X#(+1000000), Y#(+1000000)).view);
+  }

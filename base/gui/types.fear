@@ -611,6 +611,8 @@ Pane:_Container[Pane]{
   mut .scroll(x: XInt, y: YInt): mut Pane;
   mut .view: Rect;
   mut .placeOf[W](w: mut Widget[W]): Rect;
+  mut .place[W](w: mut Widget[W], x: XInt, y: YInt): mut Pane;
+  mut .remove[W](w: mut Widget[W]): mut Pane;
   mut .centered(Bool): mut Pane;
   }
 
