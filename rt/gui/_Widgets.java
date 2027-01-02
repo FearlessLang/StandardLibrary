@@ -121,7 +121,8 @@ final class _Button extends ACaption implements Button$2o$0{
     return r > 0 ? Math.min(d, r) : d;
   }
   private static int baseColor(int c, boolean over, boolean down){
-    if (over){ c = mix(c, 0xFFFFFFFF, 12); }
+    boolean isLight= (c >> 8 & 255) > 180;
+    if (over){ c = mix(c, isLight ? 0xFF000000 : 0xFFFFFFFF, isLight ? 6 : 12); }
     if (down){ c = mix(c, 0xFF000000, 16); }
     return c;
   }
