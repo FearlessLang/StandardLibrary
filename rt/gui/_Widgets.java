@@ -681,7 +681,7 @@ abstract class AWidget implements Widget$2o$1{
         if (k.parent().hides(k)){ throw Util.detErr("This " + kind() + " is in the content of a collapsed section, so .openMenu has no place below it to open a menu: the content of a collapsed section is not drawn"); }
       }
       var at= SwingUtilities.convertPoint(component, 0, 0, frame.top.component);
-      frame.menus.show(m, new Rectangle(at.x, at.y, component.getWidth(), component.getHeight()));
+      frame.menus.show(m, new Rectangle(at.x, at.y, component.getWidth(), component.getHeight()), this);
     });
     return Void$o$0.instance;
   }

@@ -237,6 +237,11 @@ interface Sk{
     }
     w.skOver(cv);
     bars(cv, w);
+    if (w != w.frame.menus.owner){ return; }
+    float width= w.component.getWidth();
+    float height= w.component.getHeight();
+    paint.setColor(0x28000000);
+    rrect(cv, 0, 0, width, height, Math.min(w.radius, Math.min(width, height) / 2), paint);
   }
 
   static void bars(Canvas cv, AWidget s){

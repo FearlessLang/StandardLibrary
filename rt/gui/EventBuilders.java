@@ -319,7 +319,7 @@ final class SkMouse extends MouseAdapter{
       var s= t.contextMenu;
       frame.guiRun.queue.submit(whileShown(t, new MF$7$1(){ @Override public Object mut$$hash$0(){
         var m= CMenu.build(s);
-        frame.changeOnEdt(() -> frame.menus.show(m, new Rectangle(p.x, p.y, 0, 0)));
+        frame.changeOnEdt(() -> frame.menus.show(m, new Rectangle(p.x, p.y, 0, 0), null));
         return Void$o$0.instance;
       }}));
       return;
