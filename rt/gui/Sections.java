@@ -7,6 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.humbleui.skija.Canvas;
+import io.github.humbleui.skija.Paint;
+import io.github.humbleui.skija.PaintMode;
+import io.github.humbleui.skija.PathBuilder;
+import io.github.humbleui.types.Rect;
 
 import static _base.Scopes.*;
 
@@ -51,7 +55,7 @@ final class _Sections extends AContainer implements Sections$ao$0{
   void grow(Section s){
     var t= s.title.own();
     var k= s.content.own();
-    grow(Math.max(lead() + t.width + trail(), k.width) + edgeW(), t.height + heightGap + k.height + edgeH());
+    grow(Math.max(lead() + t.width + trail(), k.width) + edgeW(), t.height + (tabs ? 0 : heightGap) + k.height + edgeH());
   }
   Object replacer(long i, boolean title){ return new _RegionFiller(frame, (s, make) -> replace(i, title, frame.build(s, make))); }
   Object replace(long i, boolean title, AWidget w){
@@ -73,7 +77,7 @@ final class _Sections extends AContainer implements Sections$ao$0{
       int row= ts.stream().mapToInt(d -> d.width + trail()).sum() + widthGap * Math.max(0, n - 1);
       int rowH= ts.stream().mapToInt(d -> d.height).max().orElse(0);
       int contentH= cs.stream().mapToInt(d -> d.height).max().orElse(0);
-      return new Dimension(Math.max(row, contentW) + edgeW(), rowH + (n == 0 ? 0 : heightGap) + contentH + edgeH());
+      return new Dimension(Math.max(row, contentW) + edgeW(), rowH + contentH + edgeH());
     }
     int titleW= ts.stream().mapToInt(d -> lead() + d.width + trail()).max().orElse(0);
     int h= ts.stream().mapToInt(d -> d.height).sum() + cs.stream().mapToInt(d -> d.height).max().orElse(0) + heightGap * n;
@@ -104,8 +108,7 @@ final class _Sections extends AContainer implements Sections$ao$0{
       s.title.component.setBounds(x, top + (rowH - t.height) / 2, t.width, t.height);
       x += t.width + trail() + widthGap;
     }
-    int gap= sections.isEmpty() ? 0 : rowH + heightGap;
-    area = new Rectangle(left, top + gap, viewW(), Math.max(0, viewH() - gap));
+    area = new Rectangle(left, top + rowH, viewW(), Math.max(0, viewH() - rowH));
     if (expanded != null){ MutableBorderLayout.place(expanded.content, area.x, area.y, area.width, area.height, true, true); }
   }
   @Override boolean hides(AWidget k){
@@ -117,7 +120,42 @@ final class _Sections extends AContainer implements Sections$ao$0{
     for (var s : sections){ if (s.content == k){ return area; } }
     return null;
   }
+  private void skTabs(Canvas cv){
+    float r= 7;
+    float x0= area.x + .5f, y0= area.y + .5f, x1= area.x + area.width - .5f, y1= area.y + area.height - .5f;
+    int save= cv.save();
+    Sk.clip(cv, left, top, viewW(), viewH());
+    for (var s : sections){
+      if (s == expanded){ continue; }
+      var h= s.head;
+      int closed= cv.save();
+      cv.clipRect(Rect.makeXYWH(h.x, h.y + 3, h.width, h.height - 3));
+      Sk.paint.setColor(fg & 0xFFFFFF | 0x22 + shade(s) << 24);
+      Sk.rrect(cv, h.x, h.y + 3, h.width, h.height + r, r, Sk.paint);
+      cv.restoreToCount(closed);
+    }
+    var b= new PathBuilder().moveTo(x0, y0);
+    if (expanded != null){
+      var h= expanded.head;
+      float a= h.x + .5f, c= h.x + h.width - .5f, t= h.y + .5f;
+      b.lineTo(a, y0).lineTo(a, t + r).quadTo(a, t, a + r, t).lineTo(c - r, t).quadTo(c, t, c, t + r).lineTo(c, y0);
+    }
+    b.lineTo(x1 - r, y0).quadTo(x1, y0, x1, y0 + r).lineTo(x1, y1 - r).quadTo(x1, y1, x1 - r, y1).lineTo(x0 + r, y1).quadTo(x0, y1, x0, y1 - r).closePath();
+    Sk.paint.setColor(bg);
+    try (var p= b.build(); var line= new Paint().setAntiAlias(true).setMode(PaintMode.STROKE).setStrokeWidth(1).setColor(fg & 0xFFFFFF | 0x70000000)){
+      cv.drawPath(p, Sk.paint);
+      cv.drawPath(p, line);
+    }
+    if (onClose != null){ for (var s : sections){ skHead(cv, s); } }
+    cv.restoreToCount(save);
+  }
+  private int shade(Section s){
+    var under= frame.mouse.over(this) ? part(frame.mouse.at(this)) : null;
+    if (under == null || under.s != s){ return 0; }
+    return frame.mouse.pressing() && under.equals(pressed) ? 0x30 : 0x12;
+  }
   @Override void sk(Canvas cv){
+    if (tabs){ skTabs(cv); return; }
     super.sk(cv);
     int save= cv.save();
     Sk.clip(cv, left, top, viewW(), viewH());
@@ -126,8 +164,8 @@ final class _Sections extends AContainer implements Sections$ao$0{
   }
   void skHead(Canvas cv, Section s){
     var h= s.head;
-    Sk.paint.setColor(fg & 0xFFFFFF | (s == expanded ? 0x60000000 : 0x30000000));
-    Sk.rrect(cv, h.x, h.y, h.width, h.height, 4, Sk.paint);
+    Sk.paint.setColor(fg & 0xFFFFFF | (s == expanded ? 0x60 : 0x30) + shade(s) << 24);
+    if (!tabs){ Sk.rrect(cv, h.x, h.y, h.width, h.height, 4, Sk.paint); }
     Sk.stroke.setColor(fg & 0xFFFFFF | 0xA0000000);
     float y= h.y + h.height / 2f;
     if (!tabs){

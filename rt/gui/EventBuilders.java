@@ -123,6 +123,8 @@ final class SkMouse extends MouseAdapter{
 
   boolean over(AWidget t){ return !frame.menus.isOpen() && hover.contains(t); }
 
+  Point at(AWidget t){ return local(t, at); }
+  boolean pressing(){ return gesture instanceof Press; }
   boolean down(AWidget t){ return gesture instanceof Press q && q.widget() == t && q.inside(); }
 
   void paintTip(Canvas cv){
