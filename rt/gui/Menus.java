@@ -16,6 +16,9 @@ import io.github.humbleui.types.Rect;
 final class CMenu implements Menu$o$0{
   final ArrayList<CMenuItem> items= new ArrayList<>();
   boolean built;
+  int bg= 0xFFFAFAFA;
+  int fg= 0xFF000000;
+  int high= 0xFFB4CDF5;
   static CMenu build(Object scope){
     var res= new CMenu();
     ((Scope$1c$1) scope).mut$run$1(res);
@@ -33,6 +36,14 @@ final class CMenu implements Menu$o$0{
     i.built = true;
     items.add(i);
     return this;
+  }
+  @Override public Object mut$background$1(Object c){ open(); bg = Sk.color((Color$1c$0) c); return this; }
+  @Override public Object mut$foreground$1(Object c){ open(); fg = Sk.color((Color$1c$0) c); return this; }
+  @Override public Object mut$highlight$1(Object c){ open(); high = Sk.color((Color$1c$0) c); return this; }
+  int faded(int percent){
+    int res= 0;
+    for (int s= 0; s < 32; s += 8){ res |= ((fg >>> s & 255) * (100 - percent) + (bg >>> s & 255) * percent) / 100 << s; }
+    return res;
   }
   @Override public Object mut$separator$0(){
     open();
@@ -297,9 +308,10 @@ final class SkMenus{
     for (int k= 0; k < open.size(); k += 1){
       var o= open.get(k);
       var b= o.box();
-      Sk.paint.setColor(0xFF767676);
+      var m= o.menu();
+      Sk.paint.setColor(m.faded(47));
       cv.drawRect(Rect.makeXYWH(b.x, b.y, b.width, b.height), Sk.paint);
-      Sk.paint.setColor(0xFFFAFAFA);
+      Sk.paint.setColor(m.bg);
       var inside= Rect.makeXYWH(b.x + 1, b.y + 1, b.width - 2, Math.max(0, b.height - 2));
       cv.drawRect(inside, Sk.paint);
       int save= cv.save();
@@ -315,9 +327,10 @@ final class SkMenus{
     var b= o.box();
     int y= b.y + o.tops()[i] - o.scroll()[0];
     int w= b.width - o.room();
-    var it= o.menu().items.get(i);
+    var m= o.menu();
+    var it= m.items.get(i);
     if (it == null){
-      Sk.paint.setColor(0xFFC8C8C8);
+      Sk.paint.setColor(m.faded(80));
       cv.drawRect(Rect.makeXYWH(b.x + 5, y + 4, w - 10, 1), Sk.paint);
       return;
     }
@@ -325,10 +338,11 @@ final class SkMenus{
     boolean high= highMenu == k && highItem == i;
     boolean path= open.size() > k + 1 && open.get(k + 1).from() == i;
     if (high || path){
-      Sk.paint.setColor(high ? 0xFFB4CDF5 : 0xFFDCDCDC);
+      Sk.paint.setColor(high ? m.high : m.faded(88));
       cv.drawRect(Rect.makeXYWH(b.x + 1, y, w - 2, h), Sk.paint);
     }
-    int ink= it.enabled ? 0xFF000000 : 0xFF9A9A9A;
+    boolean onDark= high && (m.high >> 8 & 255) < 140;
+    int ink= onDark ? m.bg : it.enabled ? m.fg : m.faded(62);
     Sk.paint.setColor(ink);
     line.setColor(ink);
     Sk.draw(cv, it.line, b.x + o.textAt(), y, Sk.need(it.line).width, h, Sk.paint);
