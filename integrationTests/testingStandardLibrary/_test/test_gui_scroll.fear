@@ -1,0 +1,60 @@
+GuiScrollTests: Test {::
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.view)}, "+0 +0 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.placeOf w)}, "+3 +64 10 6")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.scroll(X#(+0), Y#(+30)).placeOf w) + "; " + (Scrolled.text(p.view))}, "+3 +64 10 6; +0 +30 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(ScrollTo.start(p, w).view)}, "+0 +64 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(ScrollTo.end(p, w).view)}, "+0 +20 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(ScrollTo.middle(p, w).view)}, "+0 +42 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(ScrollTo.least(p, w).view)}, "+0 +20 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(ScrollTo.least(p.scroll(X#(+0), Y#(+30)), w).view)}, "+0 +30 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(ScrollTo.least(p.scroll(X#(+0), Y#(+90)), w).view)}, "+0 +64 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.scroll(X#(-5), Y#(-5)).view)}, "+0 +0 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.scroll(X#(+1000000), Y#(+1000000)).view)}, "+0 +110 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.pane{:: .height 20} .scroll(X#(+0), Y#(+1000000)).view)}, "+0 +130 95 50")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.placeOf p)}, "This Pane is not shown inside this Pane, so .placeOf has no place to return")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(w.placeOf p)}, "This Pane is not shown inside this Pane, so .placeOf has no place to return")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(p.clear.placeOf w)}, "This Pane is not shown inside this Pane, so .placeOf has no place to return")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Block#(p.clear, Scrolled.text(w.view))}, "This Pane is not shown in the open window, so it has no .view")}
+  .checkWithSys{sys -> Scrolled#(sys, {p, w -> Scrolled.text(Scrolled.collapsed(p, w).view)}, "This Pane is not shown in the open window, so it has no .view")}
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> f.content.pane{p -> Error.msg(Scrolled.text(p.view))}}}).run{
+      .ok _ -> Error.msg "Reading .view before the window is open always fails";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "This Pane is not shown in the open window, so it has no .view"}}.assertTrue{i};
+      }}
+  .checkWithSys{sys -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
+    .let[mut Slot[mut Pane]] list = {Slots#[mut Pane]}
+    .do{Block#(f.virtualPixelSpace(Width#100, Height#50).modelFps(100, {:: .action{Error.msg(Scrolled.text(list!.view))}}), Void)}
+    .return{f.content.pane{p -> Scrolled.bare p .stackScroll True .scroll(X#(+0), Y#(+30)) .save list .pane{:: .height 200}}}
+    }}).run{
+      .ok _ -> Error.msg "A model action always stops the Gui";
+      .info i -> i.validate{:: > "info" .isMsg{:: == "+0 +30 95 50"}}.assertTrue{i};
+      }}
+  }
+ScrollTo: {
+  .start[W](p: mut Pane, w: mut base.Widget[W]): mut Pane -> p.scroll(p.view.x, p.placeOf w .y);
+  .end[W](p: mut Pane, w: mut base.Widget[W]): mut Pane -> p.scroll(p.view.x, p.placeOf w .bottom - (p.view.height));
+  .middle[W](p: mut Pane, w: mut base.Widget[W]): mut Pane -> p.scroll(p.view.x, p.placeOf w .y + (p.placeOf w .height.getTruncDiv 2) - (p.view.height.getTruncDiv 2));
+  .least[W](p: mut Pane, w: mut base.Widget[W]): mut Pane -> Block#
+    .if{p.placeOf w .y < (p.view.y)} .return{this.start(p, w)}
+    .if{p.placeOf w .bottom > (p.view.bottom)} .return{this.end(p, w)}
+    .return{p};
+  }
+Scrolled: {
+  #(sys: mut System, ask: F[mut Pane, mut Pane, Str], expected: Str): Void -> sys.try#(sys.iso.self, {s -> s.gui.run{f -> Block#
+    .let[mut Slot[mut Pane]] list = {Slots#[mut Pane]}
+    .let[mut Slot[mut Pane]] inner = {Slots#[mut Pane]}
+    .do{Block#(f.virtualPixelSpace(Width#100, Height#50).modelFps(100, {:: .action{Error.msg(ask#(list!, inner!))}}), Void)}
+    .return{f.content.pane{p -> Block#(this.bare p .stackScroll True .maxPerLine 1 .save list, this.rows(p, 3),
+      p.pane{r -> this.bare r .height 20 .width 90 .topInset 4 .leftInset 3 .pane{i -> this.bare i .width 10 .height 6 .save inner}},
+      this.rows(p, 4), p)}}
+    }}).run{
+      .ok _ -> Error.msg "A model action always stops the Gui";
+      .info i -> i.validate{:: > "info" .isMsg{:: == expected}}.assertTrue{i};
+      };
+  .bare(p: mut Pane): mut Pane -> p.centered False .topInset 0 .bottomInset 0 .leftInset 0 .rightInset 0 .heightGap 0 .widthGap 0;
+  .rows(p: mut Pane, n: Nat): Void -> (1 =~~= n).seqFlow.for{_ -> Block#(p.pane{r -> this.bare r .height 20 .width 90}, Void)};
+  .collapsed(p: mut Pane, w: mut Pane): mut Pane -> Block#
+    .let[mut Slot[mut Pane]] hidden = {Slots#[mut Pane]}
+    .do{Block#(p.sections{:: .section.pane{::}.and.pane{:: .save hidden}}, Void)}
+    .return{hidden!};
+  .text(r: Rect): Str -> "" + (r.x.get) + " " + (r.y.get) + " " + (r.width.get) + " " + (r.height.get);
+  }

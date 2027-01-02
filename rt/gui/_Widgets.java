@@ -217,6 +217,31 @@ final class _Pane extends AContainer implements Pane$o$0{
   }
   @Override public Object mut$lineScroll$1(Object b){ return reStyle(() -> lineScroll = Util.isTrue(b)); }
   @Override public Object mut$stackScroll$1(Object b){ return reStyle(() -> stackScroll = Util.isTrue(b)); }
+  @Override public Object mut$scroll$2(Object x, Object y){
+    return onEdt(() -> {
+      scrollX = Math.clamp(Util.intToLong(((XInt$s$0) x).read$get$0()), 0, Integer.MAX_VALUE);
+      scrollY = Math.clamp(Util.intToLong(((YInt$s$0) y).read$get$0()), 0, Integer.MAX_VALUE);
+      relayout();
+    });
+  }
+  @Override public Object mut$view$0(){
+    return frame.onEdtAndWait(() -> {
+      if (!shown()){ throw Util.detErr("This Pane is not shown in the open window, so it has no .view"); }
+      frame.top.component.validate();
+      return rect(scrollX, scrollY, viewW(), viewH());
+    });
+  }
+  @Override public Object mut$placeOf$1(Object o){
+    var w= (AWidget) o;
+    return frame.onEdtAndWait(() -> {
+      boolean inside= w != this && SwingUtilities.isDescendingFrom(w.component, component);
+      if (!inside || !w.shown()){ throw Util.detErr("This " + w.kind() + " is not shown inside this Pane, so .placeOf has no place to return"); }
+      frame.top.component.validate();
+      var at= SwingUtilities.convertPoint(w.component, 0, 0, component);
+      return rect(at.x - left + scrollX, at.y - top + scrollY, w.component.getWidth(), w.component.getHeight());
+    });
+  }
+  private static Object rect(int x, int y, int width, int height){ return Rects$1c$0.instance.imm$$hash$4(x(x), y(y), w(width), h(height)); }
   @Override public Object mut$centered$1(Object b){ return reStyle(() -> centered = Util.isTrue(b)); }
   @Override boolean barRight(){ return vertical ? lineScroll : stackScroll; }
   @Override boolean barBottom(){ return vertical ? stackScroll : lineScroll; }
@@ -494,6 +519,7 @@ abstract class AWidget implements Widget$2o$1{
   List<AWidget> children(){ return IntStream.range(0, childCount()).mapToObj(this::child).toList(); }
   int indexOf(AWidget k){ return component.getComponentZOrder(k.component); }
   boolean hides(AWidget k){ return false; }
+  boolean shown(){ return this == frame.top ? frame.started : parent() instanceof AWidget p && !p.hides(this) && p.shown(); }
   Rectangle region(AWidget k){ return null; }
   Rectangle clip(AWidget k){ return region(k); }
   boolean barRight(){ return false; }
