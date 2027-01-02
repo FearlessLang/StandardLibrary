@@ -554,7 +554,8 @@ abstract class AEditText extends AWidget implements _StrEditText$2h4$1, _UStrEdi
     return true;
   }
   private static boolean command(KeyEvent e, Runnable r){
-    if (!e.isControlDown() || e.isAltDown()){ return CTextKeys.types(e); }
+    boolean isCommand= e.isControlDown() || Desk.mac && e.isMetaDown();
+    if (!isCommand || e.isAltDown()){ return CTextKeys.types(e); }
     r.run();
     return true;
   }
